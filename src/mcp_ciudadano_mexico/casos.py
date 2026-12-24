@@ -350,9 +350,11 @@ _AVISO_FECHA_SUPUESTA = (
     "No consta qué día se envió: se anotó el día en que se registró. Si fue "
     "otro, corrígelo con registrar_envio y fecha_envio.")
 _RECURSO_SIN_PLAZO = (
-    "Puedes presentar un recurso de revisión ante la autoridad garante que "
-    "corresponda. Aquí no está verificado cuál es ni qué plazo da: pregúntalo "
-    "hoy a la Unidad de Transparencia, porque ese plazo vence.")
+    "Puedes presentar un recurso de revisión ante la autoridad garante o en "
+    "la misma Unidad de Transparencia, que se lo manda (artículo 144 de la "
+    "Ley General de Transparencia). Aquí no está "
+    "verificado cuál es ni qué plazo da: pregúntalo hoy, porque ese plazo "
+    "vence. reclamar_transparencia redacta el recurso.")
 
 
 def _calcular_plazo(fila, vigentes, vence_ley):
@@ -1418,7 +1420,7 @@ class CasosMixin:
         rid = responsable and responsable["id"]
         recibe = self._quien_recibe(tipo, responsable)
         avisos = (avisos + aviso_correo(tipo, recibe)
-                  + _aviso_sujeto_obligado(tipo, rid)
+                  + self._avisos_informacion(tipo, rid)
                   + avisos_privacidad(
                       descripcion, *(partes[c] for c in _PARTES))
                   + _habla_de_carretera(responsable, relato))
@@ -1618,10 +1620,18 @@ class CasosMixin:
             municipio=caso["municipio"], seccion=caso["seccion"],
             **{**partes, **opciones})
 
+    def _avisos_informacion(self, tipo, responsable_id):
+        """Lo que conviene saber antes de pedir información a esa oficina."""
+        cambio = tipo == "informacion" and publicos.aviso_del_estado(
+            self.resolver_responsable(responsable_id))
+        return (_aviso_sujeto_obligado(tipo, responsable_id)
+                + ([cambio] if cambio else []))
+
     def _avisos_caso(self, caso):
         avisos = avisos_privacidad(caso["titulo"], caso["descripcion"],
                                    *(caso[campo] for campo in _PARTES))
-        avisos += _aviso_sujeto_obligado(caso["tipo"], caso["responsable_id"])
+        avisos += self._avisos_informacion(
+            caso["tipo"], caso["responsable_id"])
         clave = canon_estado(caso["estado"])
         if caso["estado"] and not clave:
             avisos.append(f"No reconozco el estado «{caso['estado']}».")

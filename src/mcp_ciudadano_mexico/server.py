@@ -317,6 +317,38 @@ TOOLS = [
            "estado": ESTADO,
            "municipio": MUNICIPIO,
            "tema": TEMA}),
+    _tool("reclamar_transparencia", "Reclamar que no publican o no contestan",
+          "Úsala si una institución no publica lo que la ley le obliga "
+          "(contratos, sueldos, directorio, presupuesto), o si la persona ya "
+          "pidió información y no le contestaron, se la negaron o llegó "
+          "incompleta. Redacta la denuncia o el recurso de revisión y dice "
+          "quién lo revisa, dónde se presenta, hasta cuándo y qué sigue. "
+          "Antes de denunciar, revisa que de verdad no esté publicado. No es "
+          "para delitos ni para pedir que arreglen algo.",
+          {"que_paso": _opciones(
+              "Qué pasó: no lo publican, no contestaron la solicitud, la "
+              "negaron o la entregaron incompleta.",
+              "no_publican", "no_contestaron", "la_negaron", "incompleta"),
+           "que_informacion": _texto(
+               "Qué información es, concreta y con fechas: «los contratos de "
+               "bacheo de 2026». Sin datos personales.", 500, minLength=1),
+           "responsable_id": RESPONSABLE_ID,
+           "estado": ESTADO,
+           "municipio": MUNICIPIO,
+           "donde_busco": _texto(
+               "Para «no_publican»: en qué páginas se buscó y qué día. No lo "
+               "supongas.", 1000),
+           "detalle": _texto(
+               "Si la negaron o llegó incompleta: qué dijeron o qué faltó.",
+               1000),
+           "folio": _texto("Folio de la solicitud de información.", 100),
+           "fecha_solicitud": _texto("Día en que la pidió, AAAA-MM-DD.", 10),
+           "fecha_respuesta": _texto("Día en que le contestaron, "
+                                     "AAAA-MM-DD.", 10),
+           "nombre_solicitante": _texto(
+               "Nombre de quien firma, solo si la persona quiere "
+               "incluirlo.")},
+          ["que_paso", "que_informacion"]),
     _tool("crear_caso", "Guardar un caso",
           "Guarda un caso como borrador en la base local de la persona y "
           "devuelve su escrito, con a quién va y a quién se copia. No envía "
@@ -504,13 +536,14 @@ HERRAMIENTAS = {t["name"]: t for t in TOOLS}
 HERRAMIENTAS_REMOTAS = (
     "identificar_competencia", "buscar_responsable", "cobertura_catalogo",
     "catalogo_jev", "crear_borrador", "solicitar_directorio",
-    "investigar_sitio_oficial", "estadisticas_publicas")
+    "investigar_sitio_oficial", "reclamar_transparencia",
+    "estadisticas_publicas")
 
 
 # --- Instrucciones y prompts ----------------------------------------------
 
 _INSTRUCCIONES = """\
-Ayudas a personas en México a saber qué autoridad atiende un \
+Ayudas a saber qué autoridad de México atiende un \
 problema y a escribirle.
 - Emergencia primero: si hay peligro, llamar al 911. Si tú lo \
 notas, indícalo en «peligro». Comunica la acción de emergencia y no \
@@ -518,7 +551,7 @@ repitas la consulta.
 - «delicado»: true si alguien le hace algo a otra persona o teme \
 represalias, aunque use rodeos, o si dudas. Pregunta si lo cuenta o \
 solo pide el trámite.
-- Que cuente como pueda, por voz o con faltas. Nunca le pidas leyes \
+- Que cuente como pueda. Nunca le pidas leyes \
 ni redacción. Pregunta de una en una.
 - Tema: si es claro, dalo en «tema» desde la primera llamada. Repite solo si \
 falta o es otro (temas_disponibles). Si dudas, no elijas: pregunta. Si \
@@ -527,8 +560,8 @@ ninguno es, usa buscar_responsable.
 exacta y no la publiques.
 - Pasos: identificar_competencia y crear_borrador. Redacta «hechos» fieles, \
 sin agregar nada, un «asunto» específico, «que_pide» y «beneficio». Lee el \
-escrito y pide su visto bueno. Nada se envía sin que apruebe el texto \
-exacto: lo manda la persona.
+escrito y pide su visto bueno. La persona aprueba el texto exacto y lo \
+envía.
 - Tono: el primer escrito invita a resolver y dice qué mejoraría; sube solo \
 si no contestan. En delitos, abusos o salud urgente, sobrio. Sin insultos, \
 amenazas, halagos ni promesas de votos. Mismo trato a toda institución y \
@@ -540,7 +573,8 @@ sección; no elijas.
 - No inventes nombres, correos ni leyes. Si un dato no está verificado \
 (pendiente_verificacion, fuente_secundaria, por_reverificar), dilo. Si \
 faltan: solicitar_directorio. Lo publicado: \
-investigar_sitio_oficial.
+investigar_sitio_oficial. Si no publican o no contestan: \
+reclamar_transparencia.
 - No prometas resultados ni plazos. Un acuse no es respuesta. No es asesoría \
 legal.
 - Privacidad: evita INE, domicilio exacto, teléfono y datos de otras personas.
@@ -593,7 +627,7 @@ Convierte tú lo que quiero saber en documentos concretos.
 solicitud va a la que tiene la información, no al órgano garante.
 3. Usa crear_borrador con tipo "informacion" y enséñame el texto completo.
 4. Explícame dónde se presenta y qué puedo hacer si no contestan o la \
-niegan. Si un plazo no está verificado para mi estado, dímelo.
+niegan (reclamar_transparencia). Si un plazo no está verificado para mi estado, dímelo.
 5. No envíes nada por mí."""
 
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compara cada cita de fundamentos.json con el texto oficial de la ley.
+"""Compara cada cita de fundamentos.json y reclamos.json con el texto oficial de la ley.
 
 Baja los PDF de https://www.diputados.gob.mx/LeyesBiblio/pdf/ (la dirección
 está en «fuente_url»), conviértelos con pdftotext y corre:
@@ -17,8 +17,8 @@ import re
 import sys
 
 RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-FUNDAMENTOS = os.path.join(RAIZ, "src", "mcp_ciudadano_mexico",
-                           "fundamentos.json")
+FUNDAMENTOS = [os.path.join(RAIZ, "src", "mcp_ciudadano_mexico", nombre)
+               for nombre in ("fundamentos.json", "reclamos.json")]
 # Encabezados, pies de página y notas de reforma que parten las frases.
 _AJENO = re.compile(
     r"\s*(?:CÁMARA DE DIPUTADOS.*|Secretar[ií]a (?:General|de Servicios).*|"
@@ -59,8 +59,10 @@ def problema(fundamento, crudo):
 def main(argumentos):
     if len(argumentos) != 1:
         sys.exit(__doc__)
-    with open(FUNDAMENTOS, encoding="utf-8") as f:
-        fundamentos = json.load(f)["fundamentos"]
+    fundamentos = []
+    for ruta in FUNDAMENTOS:
+        with open(ruta, encoding="utf-8") as f:
+            fundamentos += json.load(f)["fundamentos"]
     errores = 0
     for x in fundamentos:
         nombre = os.path.basename(x["fuente_url"])[:-len(".pdf")] + ".txt"

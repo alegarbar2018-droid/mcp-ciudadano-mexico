@@ -745,7 +745,9 @@ class TestBorradores(CasoBase):
             self.assertTrue(b["texto"].startswith(inicio), rid)
             self.assertEqual(b["contacto_institucional"]["email"],
                              "transparencia@neza.gob.mx")
-            self.assertEqual(len(b["avisos"]), menciones, rid)
+            # Uno más: qué cambió en transparencia en el Estado de México.
+            self.assertIn("INFOEM se extinguió", b["avisos"][-1])
+            self.assertEqual(len(b["avisos"]) - 1, menciones, rid)
             caso = self.a.crear_caso("informacion", "T", "D",
                                      responsable_id=rid)
             self.assertEqual(caso["responsable_id"], "mun-15058")

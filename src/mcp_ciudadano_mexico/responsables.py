@@ -40,8 +40,8 @@ RUTA_TRANSPARENCIA = [
     "1. Pide la información a la institución que la tiene, en su unidad de "
     "transparencia o en la Plataforma Nacional de Transparencia, y guarda el "
     "folio.",
-    "2. Si no contestan, la niegan o llega incompleta: recurso de revisión "
-    "ante la autoridad garante que corresponda.",
+    "2. Si no contestan, la niegan o llega incompleta: recurso de revisión. "
+    "Si debía publicarse y no está: denuncia.",
 ]
 _PIDE_REPRESENTANTE = {"diputado", "diputada", "diputacion", "senador",
                        "senadora", "senaduria", "regidor", "regidora",

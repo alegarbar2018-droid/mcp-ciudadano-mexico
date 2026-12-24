@@ -127,7 +127,7 @@ details>details{margin-left:0}
 table{border-collapse:collapse;width:100%;font-size:16px;font-variant-numeric:tabular-nums}
 .tabla{overflow-x:auto;margin:18px 0}
 td,th{border-bottom:1.5px solid var(--linea);padding:10px 14px 10px 0;text-align:right}
-td:first-child,th:first-child{text-align:left}
+td:first-child,th:first-child,.quien td,.quien th{text-align:left}
 #stats{font-size:clamp(21px,2.6vw,27px);line-height:1.35;max-width:32em}
 #stats b{color:var(--rosa);font-weight:800}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;padding:16px;font-size:13px}
@@ -245,8 +245,8 @@ footer a{color:#fff}
 <div class="campo"><label for="previos">Si ya lo pediste: cuándo, a quién y qué folio te dieron</label><input id="previos" maxlength="1000" autocomplete="off"></div>
 <button id="hacer" class="boton">Hacer mi carta</button>
 </form>
-<div id="escrito" tabindex="-1"></div>
 </div></section>
+<div class="ancho" id="escrito" tabindex="-1"></div>
 
 <section class="parte" id="organigrama"><div class="ancho">
 <h2 id="org-titulo">Quién te representa</h2>
@@ -261,6 +261,53 @@ footer a{color:#fff}
 <div><blockquote>«Le escribo de nuevo porque sigue pendiente.»</blockquote><p class="mut">El recordatorio lleva tu folio y la fecha en que lo pediste.</p></div>
 <div><blockquote>«Con base en el artículo 8o. constitucional, solicito su intervención.»</blockquote><p class="mut">La formal cita la ley y puede llevar copia a la contraloría.</p></div>
 </div>
+</div></section>
+
+<section class="parte" id="reclamo"><div class="ancho">
+<h2>¿No publican algo o no te contestaron?</h2>
+<p>Contratos, sueldos, presupuesto: hay información que deben tener publicada, y si la pides te deben contestar. Aquí sale tu escrito para reclamarlo.</p>
+<form id="r" class="angosto">
+<div class="campo"><label for="r-paso">¿Qué pasó?</label><select id="r-paso">
+<option value="no_publican">La busqué y no está publicada</option>
+<option value="no_contestaron">La pedí y no me contestaron</option>
+<option value="la_negaron">La pedí y me la negaron</option>
+<option value="incompleta">Me la dieron incompleta</option></select></div>
+<div class="campo"><label for="r-que">¿Qué información es?</label>
+<input id="r-que" maxlength="500" autocomplete="off" aria-describedby="r-que-error" placeholder="los contratos de bacheo de 2026">
+<p class="err" id="r-que-error" role="alert"></p></div>
+<div class="campo"><label for="r-quien">¿Quién la tiene?</label><select id="r-quien">
+<option value="municipio">Mi ayuntamiento o alcaldía</option>
+<option value="estado">El gobierno de mi estado</option></select></div>
+<div class="par">
+<div class="campo"><label for="r-estado">Estado</label><select id="r-estado" aria-describedby="r-estado-error"></select><p class="err" id="r-estado-error" role="alert"></p></div>
+<div class="campo" id="r-lugar"><label for="r-municipio">Municipio o alcaldía</label><input id="r-municipio" autocomplete="off" aria-describedby="r-municipio-error"><p class="err" id="r-municipio-error" role="alert"></p></div>
+</div>
+<div class="campo" id="r-busque"><label for="r-donde">¿Dónde la buscaste y qué día?</label>
+<input id="r-donde" maxlength="1000" autocomplete="off" aria-describedby="r-donde-error" placeholder="en su página, sección Transparencia, el 5 de marzo">
+<p class="err" id="r-donde-error" role="alert"></p></div>
+<div id="r-pedida" hidden><div class="par">
+<div class="campo"><label for="r-folio">Folio de tu solicitud, si lo tienes</label><input id="r-folio" maxlength="100" autocomplete="off"></div>
+<div class="campo"><label for="r-fecha">¿Qué día la pediste?</label><input id="r-fecha" type="date"></div>
+<div class="campo" id="r-contestada"><label for="r-respuesta">¿Qué día te contestaron?</label><input id="r-respuesta" type="date"></div>
+</div></div>
+<button class="boton">Hacer mi reclamo</button>
+<p class="mut" style="margin-top:16px">¿La tiene otra institución? Busca tu problema arriba y saldrá en esta lista. No pongas datos personales.</p>
+</form>
+<details><summary>El orden que conviene</summary><ol>
+<li><b>Búscala</b> en su página oficial y en la <a href="https://www.plataformadetransparencia.org.mx" target="_blank" rel="noopener">Plataforma Nacional de Transparencia</a>.</li>
+<li><b>Pídela</b> con una solicitud de información. Guarda el folio.</li>
+<li><b>Reclama.</b> Si debía estar publicada, denuncia. Si no contestaron, la negaron o llegó incompleta, presenta un recurso de revisión.</li>
+<li><b>Acude a un juez</b> con un amparo si no te dan la razón. Pide asesoría pronto, porque hay plazo.</li></ol></details>
+<details><summary>Quién revisa ahora que ya no existe el INAI</summary>
+<div class="tabla" tabindex="0" role="region" aria-label="Quién revisa la transparencia"><table class="quien">
+<tr><th scope="col">Si la información es de</th><th scope="col">La revisa</th></tr>
+<tr><td>Gobierno federal</td><td>Transparencia para el Pueblo</td></tr>
+<tr><td>Gobierno del estado, ayuntamientos y alcaldías</td><td>La contraloría del estado</td></tr>
+<tr><td>Congreso federal o estatal</td><td>Su contraloría interna</td></tr>
+<tr><td>Poder Judicial de la Federación</td><td>Su órgano de control y disciplina</td></tr>
+<tr><td>Poder judicial del estado</td><td>Su contraloría interna</td></tr>
+<tr><td>Organismos autónomos, como el INE</td><td>Su propio órgano interno de control</td></tr></table></div>
+<p>En los estados que aún no cambian su ley, sigue a cargo su instituto de transparencia. En el Estado de México el INFOEM ya se extinguió. <a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LGTAIP.pdf" target="_blank" rel="noopener">Leer la ley</a></p></details>
 </div></section>
 
 <section class="parte" id="mapa"><div class="ancho">
@@ -505,6 +552,12 @@ function ofrecerCarta(args, t){
   }
   $('destino').innerHTML = destinos.map(([id, n]) => `<option value="${esc(id)}">${esc(n)}</option>`).join('');
   $('destino').value = destinos[0][0];
+  const suya = r.id && !/generico|transparencia/.test(r.id) ? `<option value="${esc(r.id)}">${esc(r.nombre)}</option>` : '';
+  $('r-quien').innerHTML = `<option value="municipio">Mi ayuntamiento o alcaldía</option><option value="estado">El gobierno de mi estado</option>${suya}`;
+  $('r-quien').value = 'municipio';
+  if(args.estado) $('r-estado').value = args.estado;
+  if(args.municipio) $('r-municipio').value = args.municipio;
+  alElegirReclamo();
   $('tipo').value = t.tema === 'transparencia' ? 'informacion' : 'arreglar';
   // Cada caso se pregunta de nuevo: nada delicado se hereda del anterior.
   for(const id of ['delicado','otra','calle','desde','afecta','previos']) $(id).value = '';
@@ -559,10 +612,11 @@ $('g').onsubmit = async e => {
     if(n === turnoCarta) $('escrito').innerHTML = `<p class="err">${falla(err)}</p>`;
   }
 };
+const cerrarAbierta = () => !$('escrito').innerHTML.includes('id="carta"') || confirm('Se va a cerrar la carta que tienes abierta. ¿Ya la guardaste o la mandaste?');
 // Solo viaja a qué oficina se le pregunta: nada de lo que contó la persona.
 async function pedirDatos(e){
   const {pedir: id, buscado} = e.target.dataset || {};
-  if(!id || $('escrito').innerHTML.includes('id="carta"') && !confirm('Se va a cerrar la carta que tienes abierta. ¿Ya la guardaste o la mandaste?')) return;
+  if(!id || !cerrarAbierta()) return;
   const n = ++turnoCarta;
   $('pedir').hidden = false;
   $('escrito').innerHTML = '<p class="mut">Un momento…</p>';
@@ -592,6 +646,64 @@ function mostrarBusqueda(c, id){
     <div class="botones"><button type="button" class="boton" data-pedir="${esc(id)}" data-buscado="1">No lo encontré: pedirlo por transparencia</button></div>`;
   $('escrito').focus();
 }
+// ---------- reclamar que no publican o no contestan ----------
+$('r-estado').innerHTML = $('estado').innerHTML;
+function alElegirReclamo(){
+  const p = $('r-paso').value || 'no_publican', q = $('r-quien').value || 'municipio';
+  $('r-busque').hidden = p !== 'no_publican';
+  $('r-pedida').hidden = p === 'no_publican';
+  $('r-contestada').hidden = p === 'no_contestaron';
+  // De una institución concreta ya se sabe el lugar.
+  $('r-lugar').hidden = q !== 'municipio';
+}
+$('r-paso').onchange = $('r-quien').onchange = alElegirReclamo;
+alElegirReclamo();
+$('r').onsubmit = async e => {
+  e.preventDefault();
+  const p = $('r-paso').value || 'no_publican', q = $('r-quien').value || 'municipio', aparte = !['municipio','estado'].includes(q);
+  const faltas = [['r-que', campo('r-que') ? '' : 'Escribe qué información es. Por ejemplo: «el presupuesto de 2026».'],
+    ['r-estado', aparte || campo('r-estado') ? '' : 'Elige el estado.'],
+    ['r-municipio', q !== 'municipio' || campo('r-municipio') ? '' : 'Escribe el municipio o la alcaldía.'],
+    ['r-donde', p !== 'no_publican' || campo('r-donde') ? '' : 'Di dónde la buscaste. Si no has buscado, revisa primero su página: quizá ya la tienes a la mano.']];
+  // Del último al primero, para que el foco quede en el primero que falta.
+  for(const [id, falta] of [...faltas].reverse()) marcar(id, falta);
+  if(faltas.some(([, falta]) => falta) || !cerrarAbierta()) return;
+  const n = ++turnoCarta, pedida = p !== 'no_publican';
+  $('escrito').innerHTML = '<p class="mut">Escribiendo…</p>';
+  try{
+    const c = await mcpCall('reclamar_transparencia', {que_paso: p, que_informacion: campo('r-que'),
+      responsable_id: aparte ? q : undefined, estado: aparte ? undefined : campo('r-estado'),
+      municipio: q === 'municipio' ? campo('r-municipio') : undefined,
+      donde_busco: pedida ? undefined : campo('r-donde'), folio: pedida ? campo('r-folio') : undefined,
+      fecha_solicitud: pedida ? campo('r-fecha') : undefined,
+      fecha_respuesta: pedida && p !== 'no_contestaron' ? campo('r-respuesta') : undefined});
+    if(n === turnoCarta) mostrarReclamo(c);
+  }catch(err){
+    if(n === turnoCarta) $('escrito').innerHTML = `<p class="err">${falla(err)}</p>`;
+  }
+  if(n === turnoCarta) $('escrito').scrollIntoView?.({block: 'start'});
+};
+function mostrarReclamo(c){
+  if(!c.texto){ $('escrito').innerHTML = `<p class="pend">${esc(c.pregunta)}</p>`; $('escrito').focus(); return; }
+  const r = c.quien_revisa;
+  $('escrito').innerHTML = `<h2>${c.tipo === 'denuncia' ? 'Tu denuncia por falta de publicación' : 'Tu recurso de revisión'}</h2>
+    <p>Llena lo que está entre [corchetes]. ${esc(c.tu_nombre)} ${esc(c.no_es)}</p>
+    <div class="mesa-carta">
+    <div class="pliego"><div class="hoja"><label for="carta" class="mut">Tu escrito</label><textarea id="carta" rows="22">${esc(c.texto)}</textarea></div></div>
+    <div class="envio">
+    <h3>Quién lo revisa</h3>
+    <p><b>${esc(r.autoridad || 'Por confirmar')}</b>${r.consta ? '' : ' <span class="pend">por confirmar</span>'}</p>
+    <p>${esc(r.por_que)}${enlace(r.fuente_url, 'Ver el documento oficial', true)}</p>
+    <h3>Dónde se presenta</h3>
+    ${lista('', c.donde_presentarlo.map(d => `${esc(d.que)}${enlace(d.url, 'Abrir', true)}`))}
+    <h3>Hasta cuándo</h3><p>${esc(c.plazo)}</p>
+    ${botonesCarta('')}
+    </div></div>
+    ${avisos(c.avisos)}
+    <div class="lista" style="margin-top:40px"><div>${lista('Qué adjuntar', c.que_adjuntar.map(esc))}</div><div>${lista('Qué sigue', c.despues.map(esc))}</div></div>
+    <details><summary>Qué leyes te respaldan</summary>${lista('', c.por_que_estas_leyes.map(leyDicha))}<p class="mut">${esc(c.aviso_leyes)}</p></details>`;
+  activarCarta();
+}
 const lista = (titulo, cosas) => cosas?.length ? `${titulo ? `<p><b>${titulo}</b></p>` : ''}<ul>${cosas.map(x=>`<li>${x}</li>`).join('')}</ul>` : '';
 const quien = p => `${esc(p.nombre ? `${p.nombre}, ${p.cargo}` : p.cargo)}`;
 const documento = p => `${esc(p.nombre)}${p.cita ? `: «${esc(p.cita)}».` : '.'} ${esc(p.cuidado || '')}${enlace(p.fuente_url, 'Abrir el documento')}`;
@@ -603,6 +715,27 @@ function publicados(c){
     ${p ? `<details><summary>Esto ya deberían tenerlo publicado</summary>${lista('', p.que_incluye.map(esc))}<p>${documento(p)}</p></details>` : ''}
     ${m ? `<details><summary>Un compromiso suyo que puedes recordarles</summary><p>${documento(m)}</p>
       <p>Puedes agregar a tu carta: «${esc(m.para_agregar_a_la_carta)}»</p></details>` : ''}`;
+}
+const leyDicha = l => `<b>${esc(l.norma)}.</b> ${esc(l.articulo ? `${l.articulo}: ` : '')}${esc(l.que_dice)} ${esc(l.cuidado || '')}${enlace(l.fuente_url, 'Leer la ley')}`;
+const botonesCarta = primero => `<div class="botones">${primero}
+      <button type="button" id="copiar" class="boton${primero ? ' otro' : ''}">Copiar</button>
+      <button type="button" id="imprimir" class="boton otro">Imprimir</button></div>
+    <p id="listo" class="pend" role="status"></p>`;
+const incompleta = () => /\[[^\]]+\]/.test($('carta').value) ? ' Te falta llenar lo que está entre [corchetes].' : '';
+function activarCarta(){
+  $('copiar').onclick = async () => {
+    try{ await navigator.clipboard.writeText($('carta').value); $('listo').textContent = `Copiada.${incompleta()}`; }
+    catch{ $('carta').focus(); $('carta').select?.(); $('listo').textContent = 'Ya está seleccionada: cópiala desde tu teclado o menú.'; }
+  };
+  $('imprimir').onclick = () => {
+    $('hoja-texto').textContent = $('carta').value;
+    $('listo').textContent = incompleta().trim();
+    document.body.classList.add('imprime'); print(); document.body.classList.remove('imprime');
+  };
+  $('escrito').focus();
+  // La hoja crece con la carta donde el navegador aún no lo hace solo.
+  const hoja = $('carta'), crecer = () => { hoja.style.height = 'auto'; hoja.style.height = `${hoja.scrollHeight + 4}px`; };
+  if(hoja.style && !globalThis.CSS?.supports?.('field-sizing', 'content')){ crecer(); hoja.oninput = crecer; }
 }
 function mostrarCarta(c, d0){
   if(!c.texto){
@@ -636,10 +769,7 @@ function mostrarCarta(c, d0){
     ${cc ? '<p class="mut">Quienes reciben copia ven tu nombre, tu correo y todo el texto.</p>'
       : d.sin_copias_porque ? `<p class="mut">${c.tono === 'sobrio' ? 'Va sin copias para no exponerte.' : esc(d.sin_copias_porque)}</p>` : ''}
     ${d.falta_para_copiar ? `<p class="mut">${esc(d.falta_para_copiar)}</p>` : ''}
-    <div class="botones"><button type="button" id="correo" class="boton">Abrir en mi correo</button>
-      <button type="button" id="copiar" class="boton otro">Copiar</button>
-      <button type="button" id="imprimir" class="boton otro">Imprimir</button></div>
-    <p id="listo" class="pend" role="status"></p>
+    ${botonesCarta('<button type="button" id="correo" class="boton">Abrir en mi correo</button>')}
     </div></div>
     ${espera ? `<h3>Mientras contestan</h3><p>${esc(espera.tu_carta)}</p>${lista('', espera.donde_buscar.map(p => `${esc(p.que)}${enlace(p.url, 'Abrir')}`))}` : ''}
     ${avisos(c.avisos)}
@@ -652,7 +782,7 @@ function mostrarCarta(c, d0){
     ${d.cabildo ? `<details><summary>Escribirle al cabildo</summary><p>${esc(d.cabildo.por_que)} ${esc(d.cabildo.como)}</p>
       <p>${esc(d.cabildo.linea)}</p>${lista('', d.cabildo.integrantes.map(esc))}<p class="mut">Datos del ${esc(d.cabildo.verificado_en)}.${enlace(d.cabildo.fuente_url, 'Su página oficial')}</p></details>` : ''}
     ${(c.por_que_estas_leyes || []).length ? `<details><summary>Qué leyes te respaldan</summary>${
-      lista('', c.por_que_estas_leyes.map(l => `<b>${esc(l.norma)}.</b> ${esc(l.que_dice)} ${esc(l.cuidado || '')}${enlace(l.fuente_url, 'Leer la ley')}`))}<p class="mut">${esc(c.aviso_leyes || '')}</p></details>` : ''}
+      lista('', c.por_que_estas_leyes.map(leyDicha))}<p class="mut">${esc(c.aviso_leyes || '')}</p></details>` : ''}
     ${publicados(c)}
     <details><summary>Versión corta, para un formulario o por teléfono</summary><p>${esc(c.texto_corto || '')}</p></details>`;
   const destino = () => d.linea_para || (dudoso && $('comprobado').checked ? para.correo : '');
@@ -660,7 +790,6 @@ function mostrarCarta(c, d0){
   const revisar = () => { $('correo').disabled = !destino(); };
   revisar();
   if(dudoso) $('comprobado').onchange = revisar;
-  const incompleta = () => /\[[^\]]+\]/.test($('carta').value) ? ' Te falta llenar lo que está entre [corchetes].' : '';
   $('correo').onclick = () => {
     if(!destino()) return;
     const partes = [cc && `cc=${encodeURIComponent(cc)}`, `subject=${encodeURIComponent(d.asunto || '')}`,
@@ -668,19 +797,7 @@ function mostrarCarta(c, d0){
     $('listo').textContent = `Se abre en tu correo para que la revises y la envíes tú.${incompleta()} Si no se abre, usa «Copiar».`;
     location.href = `mailto:${encodeURIComponent(destino())}?${partes.join('&')}`;
   };
-  $('copiar').onclick = async () => {
-    try{ await navigator.clipboard.writeText($('carta').value); $('listo').textContent = `Copiada.${incompleta()}`; }
-    catch{ $('carta').focus(); $('carta').select?.(); $('listo').textContent = 'Ya está seleccionada: cópiala desde tu teclado o menú.'; }
-  };
-  $('imprimir').onclick = () => {
-    $('hoja-texto').textContent = $('carta').value;
-    $('listo').textContent = incompleta().trim();
-    document.body.classList.add('imprime'); print(); document.body.classList.remove('imprime');
-  };
-  $('escrito').focus();
-  // La hoja crece con la carta donde el navegador aún no lo hace solo.
-  const hoja = $('carta'), crecer = () => { hoja.style.height = 'auto'; hoja.style.height = `${hoja.scrollHeight + 4}px`; };
-  if(hoja.style && !globalThis.CSS?.supports?.('field-sizing', 'content')){ crecer(); hoja.oninput = crecer; }
+  activarCarta();
 }
 
 (async () => {
