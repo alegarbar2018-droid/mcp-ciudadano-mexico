@@ -27,6 +27,9 @@ con `cobertura_catalogo`.
   revisa, dónde se presenta, hasta cuándo y qué sigue.
 - Estado de México: avisa que el INFOEM ya no existe, que las solicitudes siguen
   por SAIMEX y que puede haber plazos suspendidos.
+- Al reclamar, las comisiones estatales de derechos humanos ya no se mandan a la
+  contraloría del gobierno: tienen su propio órgano de control. En fiscalías y
+  defensorías se dice que depende del estado.
 - El recurso de revisión se puede entregar en la misma oficina que no contestó;
   antes solo se decía que faltaba saber ante quién.
 - Las instrucciones sirven para Muse, Claude o cualquier asistente: le dicen que

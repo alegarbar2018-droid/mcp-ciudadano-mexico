@@ -68,6 +68,8 @@ _PODER_FEDERAL = {
 }
 # No consta en la ley, con esas palabras, a quién le toca.
 _SIN_CLASIFICAR = {"asf", "prodecon"}
+# En unos estados son autónomas y en otros dependen del gobierno.
+_AUTONOMIA_VARIA = ("-fiscalia", "-defensoria")
 
 
 def obligacion(texto):
@@ -97,18 +99,31 @@ def quien_revisa(ficha):
             "consta": True,
             "por_que": "Lo dice el artículo 3, fracciones III y V, de la Ley "
                        "General de Transparencia. El INAI ya no existe."}
+    if id_.endswith(_AUTONOMIA_VARIA):
+        return {"autoridad": None, "consta": False, "por_que":
+                "Depende del estado: si esta institución es autónoma, la "
+                "revisa su propio órgano interno de control; si depende del "
+                "gobierno, la contraloría del estado. Pregúntalo en su Unidad "
+                "de Transparencia."}
     estado = ESTADOS[clave]
-    poder = next((nombre for final, nombre in (
-        ("-congreso", "Congreso"), ("-judicial", "Poder Judicial"))
+    propia = next((nombre for final, nombre in (
+        ("-congreso", f"Contraloría interna del Congreso ({estado})"),
+        ("-judicial", f"Contraloría interna del Poder Judicial ({estado})"),
+        # Las comisiones de derechos humanos son autónomas.
+        ("-cedh", f"Órgano interno de control ({ficha['nombre']})"))
         if id_.endswith(final)), None)
     entidad = ENTIDADES.get(clave)
-    nueva = (f"Contraloría interna del {poder} ({estado})" if poder
+    nueva = (propia if propia
              else entidad["autoridad"] if entidad
              else f"Contraloría del gobierno del estado ({estado})")
     if entidad:
         return {
             "autoridad": nueva, "consta": True,
-            "por_que": f"{entidad['ya_no']} {entidad['por_confirmar']}",
+            "por_que": " ".join((
+                entidad["ya_no"],
+                "Lo dice el artículo 3, fracción V, de la Ley General de "
+                "Transparencia. No confirmamos en qué ventanilla recibe "
+                "estos reclamos." if propia else entidad["por_confirmar"])),
             "fuente": entidad["fuente"], "fuente_url": entidad["fuente_url"],
             "consultado_en": entidad["consultado_en"]}
     return {

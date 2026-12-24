@@ -298,10 +298,14 @@ class DestinatariosMixin:
                 "para": linea_para or "pendiente_verificacion",
                 "cc": ", ".join(c["correo"] for c in copiados),
                 "asunto": asunto,
+                # Un asunto delicado o una solicitud van sin copias.
                 "nota": ("Pega «para» en Para y «cc» en CC, a la vista "
                          "de todos. Si no hay respuesta sustantiva, "
                          "escala citando el mismo folio a la ruta de "
-                         "control de identificar_competencia.")},
+                         "control de identificar_competencia."
+                         if copiados else
+                         "Va sin copias. Sigue lo que dice "
+                         "«como_enviarlo».")},
             "asunto": asunto,
             "sin_copias_porque": motivo, "falta_para_copiar": falta,
             "tambien_puedes_escribir_a": otras,
