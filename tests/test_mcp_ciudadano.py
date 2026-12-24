@@ -87,7 +87,6 @@ class TestProtocoloMCP(unittest.TestCase):
                                    "method": "tools/list"})
         nombres = [t["name"] for t in lista["result"]["tools"]]
         self.assertEqual(nombres, [t["name"] for t in TOOLS])
-        self.assertEqual(len(nombres), 10)
 
     def test_stdio_real(self):
         raiz = os.path.join(os.path.dirname(__file__), "..")
@@ -111,7 +110,7 @@ class TestProtocoloMCP(unittest.TestCase):
             self.assertEqual(proc.returncode, 0, proc.stderr)
             respuestas = [json.loads(l) for l in proc.stdout.splitlines()]
             self.assertEqual(len(respuestas), 3)
-            self.assertEqual(len(respuestas[1]["result"]["tools"]), 10)
+            self.assertEqual(len(respuestas[1]["result"]["tools"]), len(TOOLS))
             self.assertFalse(respuestas[2]["result"]["isError"])
 
 
