@@ -5,7 +5,7 @@
  "personas_con_correo_institucional": 92,
  "personas_con_foto_verificada": 27,
  "faltantes_por_fase": {
-  "fase_1_federal": "42 nodos federales sin titular confirmado, y correos o cuentas que no constan en directorio oficial.",
+  "fase_1_federal": "43 nodos federales sin titular confirmado, y correos o cuentas que no constan en directorio oficial.",
   "fase_2_estatal": "Secretarías estatales por tema del resto de entidades, correos, cuentas y fotos pendientes, y representantes legislativos locales por distrito cuando un dataset oficial lo permita.",
   "fase_3_municipal": "Titular de 2406 municipios y alcaldías, y su correo, foto y cuenta; primero capitales y municipios de 500 mil habitantes o más, luego el resto por población.",
   "fase_4_colonias": "Solo hay 97 colonias piloto de Nezahualcóyotl (SEPOMEX); falta el resto del país.",
@@ -1424,9 +1424,9 @@
     "sitio": "https://ine.mx",
     "formulario": null,
     "cuenta_publica_institucional": null,
-    "nota": "INETEL correo institucional publicado. Cartografía/distritación en cartografia.ine.mx/sige8 (corte oct 2026). Corrección verificada 2026-12-24: Guadalupe Taddei Zavala renunció; Blanca Yassahara Cruz García es Consejera Presidenta provisional desde 2026-10-27 según INE Central Electoral.",
-    "email_estado": "verificado",
-    "estado": "verificado"
+    "nota": "El correo sale de una página de enero de 2024: confírmalo. Cartografía/distritación en cartografia.ine.mx/sige8 (corte oct 2026). Corrección verificada 2026-12-24: Guadalupe Taddei Zavala renunció; Blanca Yassahara Cruz García es Consejera Presidenta provisional desde 2026-10-27 según INE Central Electoral.",
+    "email_estado": "por_reverificar",
+    "estado": "por_reverificar"
    },
    "secretario_particular": {
     "nombre": null,
@@ -4412,9 +4412,9 @@
     "sitio": "https://www.gob.mx/conagua",
     "formulario": null,
     "cuenta_publica_institucional": null,
-    "nota": "Correo verificado es Unidad de Transparencia, no atención general. SMN: ventanillaunica.smn@conagua.gob.mx. Ventanillas CIS por entidad en app.conagua.gob.mx con correos de personal: no cargar como correo general.",
-    "email_estado": "verificado",
-    "estado": "verificado"
+    "nota": "El correo es de la Unidad de Transparencia, no de atención general, y sale de un directorio de 2025: confírmalo. SMN: ventanillaunica.smn@conagua.gob.mx. Ventanillas CIS por entidad en app.conagua.gob.mx con correos de personal: no cargar como correo general.",
+    "email_estado": "por_reverificar",
+    "estado": "por_reverificar"
    },
    "secretario_particular": {
     "nombre": null,
@@ -4753,7 +4753,7 @@
   {
    "id": "asf",
    "nombre": "David Colmenares Páramo",
-   "titular_estado": "verificado",
+   "titular_estado": "pendiente_confirmacion_oficial",
    "rol": "Auditor Superior de la Federación",
    "institucion": "Auditoría Superior de la Federación (ASF)",
    "nivel": "federal",
@@ -4785,9 +4785,9 @@
     "sitio": "https://www.asf.gob.mx",
     "formulario": null,
     "cuenta_publica_institucional": null,
-    "nota": "Correo institucional en membrete oficial ASF. Sistema de Participación Ciudadana para irregularidades.",
-    "email_estado": "verificado",
-    "estado": "verificado"
+    "nota": "El nombre sale de un boletín de la ASF de 2025 y el correo, de uno de 2024: confirma ambos en su sitio. Sistema de Participación Ciudadana para irregularidades.",
+    "email_estado": "por_reverificar",
+    "estado": "por_reverificar"
    },
    "secretario_particular": {
     "nombre": null,
@@ -4835,7 +4835,7 @@
     "sitio": "https://congresoags.gob.mx",
     "formulario": null,
     "cuenta_publica_institucional": null,
-    "nota": "Periodo ordinario previo: Emanuelle Sánchez Nájera.",
+    "nota": "No consta cuándo termina este encargo: confírmalo antes de escribir. Periodo ordinario previo: Emanuelle Sánchez Nájera.",
     "email_estado": "verificado",
     "estado": "verificado"
    },
@@ -5508,7 +5508,7 @@
     "sitio": "https://www.congresocdmx.gob.mx",
     "formulario": null,
     "cuenta_publica_institucional": null,
-    "nota": "Correo institucional pendiente de verificación.",
+    "nota": "No consta cuándo termina este encargo: confírmalo antes de escribir. Correo institucional pendiente de verificación.",
     "email_estado": "pendiente_verificacion",
     "estado": "pendiente_verificacion"
    },
@@ -5655,7 +5655,7 @@
   {
    "id": "ent-11-congreso",
    "nombre": "Karol Jared González Márquez",
-   "titular_estado": "verificado",
+   "titular_estado": "pendiente_confirmacion_oficial",
    "rol": "Presidencia de la Mesa Directiva (gaceta oficial, diciembre 2026)",
    "institucion": "Congreso del Estado de Guanajuato",
    "nivel": "estatal",
@@ -5684,7 +5684,7 @@
     "sitio": "https://www.congresogto.gob.mx",
     "formulario": null,
     "cuenta_publica_institucional": null,
-    "nota": "Pendiente confirmar si Diputación Permanente de receso tiene otra presidencia; oficialía en oficialiapartes.congresogto.gob.mx sin correo verificado.",
+    "nota": "La gaceta solo muestra que presidió en diciembre de 2026: confirma quién preside hoy. Pendiente confirmar si Diputación Permanente de receso tiene otra presidencia; oficialía en oficialiapartes.congresogto.gob.mx sin correo verificado.",
     "email_estado": "pendiente_verificacion",
     "estado": "pendiente_verificacion"
    },
@@ -6221,7 +6221,7 @@
     "sitio": "https://congresomorelos.gob.mx",
     "formulario": null,
     "cuenta_publica_institucional": null,
-    "nota": "Correo pendiente.",
+    "nota": "No consta cuándo termina este encargo: confírmalo antes de escribir. Correo pendiente.",
     "email_estado": "pendiente_verificacion",
     "estado": "pendiente_verificacion"
    },
@@ -6282,7 +6282,7 @@
   {
    "id": "ent-18-congreso",
    "nombre": "Marisol Contreras Pérez",
-   "titular_estado": "verificado",
+   "titular_estado": "pendiente_confirmacion_oficial",
    "rol": "Presidenta de la Mesa Directiva (2026-12-17)",
    "institucion": "Congreso del Estado de Nayarit",
    "nivel": "estatal",
@@ -6311,9 +6311,9 @@
     "sitio": "https://congresonayarit.gob.mx",
     "formulario": null,
     "cuenta_publica_institucional": null,
-    "nota": "Correo oficial de transparencia en aviso oficial.",
-    "email_estado": "verificado",
-    "estado": "verificado"
+    "nota": "Presidía en la sesión del 2026-12-17 y no consta cuándo termina: confirma quién preside hoy. El correo de transparencia sale de un aviso oficial de 2024: confírmalo.",
+    "email_estado": "por_reverificar",
+    "estado": "por_reverificar"
    },
    "secretario_particular": null,
    "oficialia": null,
@@ -6851,7 +6851,7 @@
     "sitio": "https://congresosanluis.gob.mx",
     "formulario": null,
     "cuenta_publica_institucional": null,
-    "nota": "Solo se localizó Gmail de transparencia en sitio oficial; no cargado. Correo institucional pendiente.",
+    "nota": "No consta cuándo termina este encargo: confírmalo antes de escribir. Solo se localizó Gmail de transparencia en sitio oficial; no cargado. Correo institucional pendiente.",
     "email_estado": "pendiente_verificacion",
     "estado": "pendiente_verificacion"
    },
@@ -7092,7 +7092,7 @@
   {
    "id": "ent-27-congreso",
    "nombre": "Claudia Marcela Vélez Lanz",
-   "titular_estado": "verificado",
+   "titular_estado": "pendiente_confirmacion_oficial",
    "rol": "Presidenta de la Mesa Directiva, tercer año",
    "institucion": "Congreso del Estado de Tabasco",
    "nivel": "estatal",
@@ -7121,7 +7121,7 @@
     "sitio": "https://congresotabasco.gob.mx",
     "formulario": null,
     "cuenta_publica_institucional": null,
-    "nota": "Directorio oficial también publica udat_ciudadana@congresotabasco.gob.mx (Atención Ciudadana).",
+    "nota": "La fuente es la nota de clausura de ese periodo ordinario: confirma quién preside hoy. Directorio oficial también publica udat_ciudadana@congresotabasco.gob.mx (Atención Ciudadana).",
     "email_estado": "verificado",
     "estado": "verificado"
    },
@@ -7182,7 +7182,7 @@
   {
    "id": "ent-28-congreso",
    "nombre": "Eliphaleth Gómez Lozano",
-   "titular_estado": "verificado",
+   "titular_estado": "pendiente_confirmacion_oficial",
    "rol": "Presidente de la Mesa Directiva, primer periodo ordinario tercer año",
    "institucion": "Congreso del Estado de Tamaulipas",
    "nivel": "estatal",
@@ -7211,7 +7211,7 @@
     "sitio": "https://www.congresotamaulipas.gob.mx",
     "formulario": null,
     "cuenta_publica_institucional": null,
-    "nota": "Correo pendiente.",
+    "nota": "Presidía el primer periodo ordinario y no consta cuándo termina: confirma quién preside hoy. Correo pendiente.",
     "email_estado": "pendiente_verificacion",
     "estado": "pendiente_verificacion"
    },
@@ -7542,7 +7542,7 @@
   {
    "id": "ent-32-congreso",
    "nombre": "Jaime Manuel Esquivel Hurtado",
-   "titular_estado": "verificado",
+   "titular_estado": "pendiente_confirmacion_oficial",
    "rol": "Presidente de la Mesa Directiva (sesión 2026-12-01)",
    "institucion": "Congreso del Estado de Zacatecas",
    "nivel": "estatal",
@@ -7571,7 +7571,7 @@
     "sitio": "https://www.congresozac.gob.mx",
     "formulario": null,
     "cuenta_publica_institucional": null,
-    "nota": "Correo de 2023 no cargado por no constar vigencia 2026.",
+    "nota": "Presidía en la sesión del 2026-12-01 y no consta cuándo termina: confirma quién preside hoy. Correo de 2023 no cargado por no constar vigencia 2026.",
     "email_estado": "pendiente_verificacion",
     "estado": "pendiente_verificacion"
    },
@@ -7931,9 +7931,9 @@
     "sitio": "https://transparencia.gob.mx/home.html",
     "formulario": null,
     "cuenta_publica_institucional": null,
-    "nota": "INAI extinto por reforma de simplificación; Transparencia para el Pueblo es autoridad garante federal sectorizada a SABG, creada mar 2025. No es sucesor único de todo el INAI: datos personales quedaron en Unidad de Protección de Datos Personales de SABG y hay autoridades garantes por poder/sector. Recurso de revisión: recursos.revision@transparencia.gob.mx y oficialía Insurgentes Sur 3211 PB, Coyoacán, 9-15h según sitio oficial.",
-    "email_estado": "verificado",
-    "estado": "verificado"
+    "nota": "El correo sale de un boletín de 2025: confírmalo. INAI extinto por reforma de simplificación; Transparencia para el Pueblo es autoridad garante federal sectorizada a SABG, creada mar 2025. No es sucesor único de todo el INAI: datos personales quedaron en Unidad de Protección de Datos Personales de SABG y hay autoridades garantes por poder/sector. Recurso de revisión: recursos.revision@transparencia.gob.mx y oficialía Insurgentes Sur 3211 PB, Coyoacán, 9-15h según sitio oficial.",
+    "email_estado": "por_reverificar",
+    "estado": "por_reverificar"
    },
    "secretario_particular": {
     "nombre": null,
@@ -10321,9 +10321,9 @@
     "sitio": "https://transparencia.villahermosa.gob.mx",
     "formulario": null,
     "cuenta_publica_institucional": null,
-    "nota": "Correo/teléfono del directorio oficial de transparencia 2024; misma titular en el periodo.",
-    "email_estado": "verificado",
-    "estado": "verificado"
+    "nota": "El correo y el teléfono salen de un directorio oficial de 2024: confírmalos. Misma titular en el periodo.",
+    "email_estado": "por_reverificar",
+    "estado": "por_reverificar"
    },
    "secretario_particular": null,
    "oficialia": null,

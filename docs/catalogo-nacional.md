@@ -16,13 +16,13 @@ Corte: 2026-12-24. Una prueba compara estas cifras con los datos.
 | Nodos de nivel municipal | 2,478 |
 | Nodos de nivel colonia | 97 |
 | Personas en personas.json | 240 |
-| Titular `verificado` | 165 |
+| Titular `verificado` | 159 |
 | Titular `fuente_secundaria` | 71 |
-| Titular `pendiente_confirmacion_oficial` | 4 |
+| Titular `pendiente_confirmacion_oficial` | 10 |
 | Municipios y alcaldías sin titular confirmado | 2,406 |
 | Correos institucionales | 92 |
-| Correo `verificado` | 72 |
-| Correo `por_reverificar` | 4 |
+| Correo `verificado` | 66 |
+| Correo `por_reverificar` | 10 |
 | Correo `publicado_sin_url` | 16 |
 | Fotos con imagen, crédito y página | 27 |
 
@@ -41,14 +41,15 @@ Nadie puede declarar un dato como verificado a mano.
   lista `HOSTS_OFICIALES`).
 - `fuente_secundaria`: lo dicen la prensa, Wikipedia u otro sitio. El nombre
   se muestra, con el aviso de confirmarlo en el sitio oficial.
-- `pendiente_confirmacion_oficial`: nombre probable. No cuenta como titular
-  en la cobertura.
+- `pendiente_confirmacion_oficial`: nombre probable. Por ejemplo, la única
+  fuente es de un año anterior, o el encargo era de un mes, sesión o periodo
+  sin fecha de fin publicada. No cuenta como titular en la cobertura.
 - `pendiente_verificacion`: no hay nombre cargado.
 
 **Correo (`contacto.email_estado`)**
 
 - `verificado`: página oficial, con URL y fecha.
-- `por_reverificar`: hay página, pero es vieja o dudosa.
+- `por_reverificar`: hay página, pero es de un año anterior o dudosa.
 - `publicado_sin_url`: se tomó de un sitio oficial, pero no se guardó la
   página exacta.
 - `pendiente_verificacion`: no hay correo cargado.
@@ -100,12 +101,17 @@ Reglas al editar:
 
 - Una clave con `null` **borra** el dato; una clave ausente lo conserva.
 - Si cambia la persona titular, se borran el correo, el teléfono, la foto y la
-  nota de la anterior. Solo quedan el sitio y el formulario.
+  nota de la anterior. Solo quedan el sitio y el formulario. El registro debe
+  traer su `rol`; si falta, el proceso se detiene.
+- Si el encargo es corto, como una mesa directiva, anota `vigente_hasta`. Si no
+  se publicó la fecha, no la deduzcas: pide confirmarla en la `nota` y, si el
+  periodo puede haber terminado, usa `pendiente_confirmacion_oficial`.
 - Solo correos institucionales publicados. Nunca personales ni deducidos.
 - Una clave desconocida o una URL con espacios detiene el proceso.
 
 `scripts/validate_datos.py` también da avisos que no detienen nada: cargos
-vencidos, suplencias terminadas y nombres por reconfirmar. Para revisar muchos
+vencidos, suplencias terminadas, nombres por reconfirmar, encargos cortos sin
+fecha de fin y páginas cuya dirección trae un año anterior. Para revisar muchos
 registros por estado, usa [verificacion-por-estado.md](verificacion-por-estado.md).
 
 ## Uso responsable

@@ -168,6 +168,9 @@ def aplicar(n, ov):
         raise ValueError(f"{n['id']}: claves desconocidas {sorted(desconocidas)}")
     if "titular" in ov:
         otra_persona = norm(ov["titular"]) != norm(n["titular"])
+        relevo = n["titular"] and ov["titular"] and otra_persona
+        if relevo and not ov.get("rol"):  # no heredar el rol de la anterior
+            raise ValueError(f"{n['id']}: cambia la persona y falta su rol")
         if n["titular"] and otra_persona:
             olvidar_titular(n)
         if otra_persona or n["titular_estado"]:

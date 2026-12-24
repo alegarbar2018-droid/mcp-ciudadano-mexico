@@ -59,7 +59,10 @@ class TestFuentes(unittest.TestCase):
         for url in (None, "", "https://gob.mx.falso.com/x", "https://fine.mx/",
                     "https://es.wikipedia.org/wiki/gob.mx", "ftp://x.gob.mx/",
                     "https://x.gob.mx/con espacio", "https://congresomich.site/",
-                    "https://x.gob.mx@falso.com/", "http://[mal"):
+                    "https://x.gob.mx@falso.com/", "http://[mal",
+                    "https://falso.com\\@x.gob.mx/a",
+                    "https://falso.com\\.x.gob.mx/a",
+                    "https://ana@x.gob.mx/a", "https://x.gob.mx/\x01a"):
             self.assertFalse(fuentes.es_oficial(url), url)
 
     def test_nadie_puede_declararse_verificado(self):
@@ -143,6 +146,12 @@ class TestAplicar(unittest.TestCase):
         bc.aplicar(n, ov())
         self.assertIsNone(n["nota"])
 
+    def test_otra_persona_sin_rol_detiene_la_construccion(self):
+        """Antes se quedaba con el rol de la persona anterior."""
+        n = self.nodo()
+        with self.assertRaisesRegex(ValueError, "falta su rol"):
+            bc.aplicar(n, ov(titular="Luis Soto", rol=None))
+
     def test_clave_mal_escrita_detiene_la_construccion(self):
         for malo in (ov(titlar="x"), ov(contacto={"correo": "a@x.gob.mx"})):
             with self.assertRaises(ValueError):
@@ -170,7 +179,10 @@ class TestPublicado(unittest.TestCase):
     def test_nombres_por_confirmar_no_cuentan_como_titular(self):
         por_confirmar = {i for i, n in NODOS.items()
                          if n["titular_estado"] == "pendiente_confirmacion_oficial"}
-        self.assertEqual(por_confirmar, {"renapo", "mun-15013", "mun-18017", "mun-25012"})
+        self.assertEqual(por_confirmar, {
+            "renapo", "asf", "mun-15013", "mun-18017", "mun-25012",
+            "ent-11-congreso", "ent-18-congreso", "ent-27-congreso",
+            "ent-28-congreso", "ent-32-congreso"})
         for c in NACIONAL["cobertura"]["por_nivel"].values():
             self.assertEqual(c["con_titular"],
                              c["titular_verificado"] + c["titular_fuente_secundaria"])
@@ -179,6 +191,23 @@ class TestPublicado(unittest.TestCase):
     def test_el_uso_distingue_correos_que_no_son_de_atencion(self):
         self.assertEqual(PERSONA["conagua"]["contacto"]["email_uso"], "transparencia")
         self.assertEqual(PERSONA["cofepris"]["contacto"]["email_uso"], "tema_especifico")
+
+    def test_un_correo_de_una_pagina_vieja_no_es_verificado(self):
+        for id_ in ("ine", "asf", "conagua", "transparencia-pueblo",
+                    "ent-18-congreso", "mun-27004"):
+            self.assertEqual(NODOS[id_]["contacto"]["email_estado"],
+                             "por_reverificar", id_)
+        for n in NODOS.values():
+            c = n["contacto"]
+            if c["email_estado"] == "verificado":
+                self.assertIsNone(vd.fuente_vieja(
+                    c["email_fuente_url"], c["email_verificado_en"]), n["id"])
+
+    def test_un_encargo_corto_dice_cuando_termina_o_pide_confirmar(self):
+        for n in NODOS.values():
+            if "encargo corto" in " ".join(
+                    vd.avisos_evidencia(n, n.get("titular"))):
+                self.assertRegex(n["nota"], "(?i)conf[ií]rma", n["id"])
 
     def test_correo_dudoso_del_imss(self):
         self.assertEqual(NODOS["imss"]["contacto"]["email_estado"], "por_reverificar")
@@ -267,6 +296,25 @@ class TestValidador(unittest.TestCase):
         self.assertEqual(errores, [])
         self.assertTrue(any("venció el 2026-12-20" in a for a in avisos))
         self.assertTrue(any("la suplencia de Luis Javier" in a for a in avisos))
+
+
+    def test_avisa_de_fuentes_viejas_y_encargos_sin_fin(self):
+        def avisos(id_, cambio):
+            n = copy.deepcopy(NODOS[id_])
+            cambio(n)
+            return " | ".join(vd.avisos_registro(n, n["titular"], HOY))
+        vieja = {"fuente_url": "https://x.gob.mx/2024/a", "titular": "Ana"}
+        self.assertIn("parece de 2024",
+                      avisos("mun-08037", lambda n: n.update(vieja)))
+        self.assertIsNone(vd.fuente_vieja("https://x.gob.mx/2026/2025", HOY))
+        self.assertEqual(
+            vd.fuente_vieja("https://x.gob.mx/periodo-2024-2027", HOY), "2024")
+        for rol in ("Presidenta, diciembre 2026", "Presidenta (2026-12-17)",
+                    "Presidenta, primer periodo ordinario"):
+            for hasta, avisa in ((None, True), ("2027-01-31", False)):
+                texto = avisos("ent-02-congreso", lambda n: n.update(
+                    rol=rol, vigente_hasta=hasta))
+                self.assertEqual("encargo corto" in texto, avisa, rol)
 
 
 class TestProceso(unittest.TestCase):

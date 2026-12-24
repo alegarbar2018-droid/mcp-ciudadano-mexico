@@ -14,6 +14,9 @@ h1{margin:0 0 6px;font-size:clamp(26px,5vw,42px);letter-spacing:-.02em}
 header p{margin:4px 0;max-width:760px;opacity:.94}
 nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 nav a{color:#fff;text-decoration:none;border:1px solid #ffffff66;padding:6px 12px;border-radius:999px;font-size:14px}
+.peligro{margin:0;padding:10px 16px;text-align:center;font-weight:650;
+  background:#fdf1ef;color:var(--acc2)}
+.peligro a,.err a{color:inherit;font-weight:800}
 main{padding:20px 0 48px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
@@ -24,9 +27,8 @@ label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
 input,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
 .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
 button{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:650;cursor:pointer;margin-top:14px}
-button.ghost{background:#fff;color:var(--acc);border:1px solid var(--acc)}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.chip{background:var(--chip);border:0;color:var(--ink);padding:6px 11px;border-radius:999px;font-size:13px;margin:0;font-weight:500}
+.chip{text-align:left;background:var(--chip);border:0;color:var(--ink);padding:6px 11px;border-radius:999px;font-size:13px;margin:0;font-weight:500}
 .mut{color:var(--mut);font-size:14px}.err{color:var(--acc2);font-weight:600}
 .org{display:flex;gap:10px;overflow-x:auto;padding:10px 2px;align-items:stretch}
 .node{min-width:210px;max-width:250px;background:#fbfdfb;border:1px solid var(--line);border-top:4px solid var(--acc);border-radius:12px;padding:12px}
@@ -42,6 +44,8 @@ table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--li
 </style>
 </head>
 <body>
+<p class="peligro">¿Alguien corre peligro?
+  <a href="tel:911">Llama al 911</a></p>
 <header><div class="wrap">
 <h1>Mapa completo de México</h1>
 <p>Di qué está mal y dónde. El catálogo verificado te dice quién es responsable, quién te representa en los <b>3 poderes</b>, a qué instancia acudir y a qué correo institucional verificado escribir.</p>
@@ -64,7 +68,9 @@ table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--li
 
 <section class="card" id="buscar">
 <h2>¿Qué está mal y dónde?</h2>
-<p class="mut">Este sitio consulta en vivo el MCP ciudadano público (<code>identificar_competencia</code>). Jev/OpenRouter clasifica el problema cuando está activado; el catálogo verificado pone persona, rol y contacto. Sin llave o con baja confianza se usa el respaldo por palabras clave.</p>
+<p class="mut">Este sitio consulta en vivo el MCP ciudadano público (<code>identificar_competencia</code>). La orientación usa reglas por palabras clave y el catálogo verificado; tu texto no se envía a ninguna IA.</p>
+<noscript><p class="err">Este buscador necesita JavaScript.</p></noscript>
+<form id="f">
 <label for="desc">Problema, propuesta o reporte</label>
 <textarea id="desc" rows="2" placeholder="Ej. luminaria apagada en mi calle / cargo no reconocido en mi tarjeta / fuga de agua"></textarea>
 <div class="chips" id="ejemplos"></div>
@@ -77,9 +83,8 @@ table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--li
 </div>
 <p class="mut" id="seccion-ayuda">La sección del lugar del problema sirve para saber qué diputación lo representa. Si es donde vives, viene en tu credencial del INE.</p>
 <button id="go">Encontrar responsable</button>
-<button id="geo" class="ghost" type="button">Usar mi ubicación</button>
-<p class="mut" id="geostatus">La ubicación exacta solo se usa con tu permiso para enrutar el caso. En público solo se agrega por colonia/municipio, nunca tu domicilio exacto sin consentimiento.</p>
-<div id="result" aria-live="polite"></div>
+</form>
+<div id="result" aria-live="polite" tabindex="-1"></div>
 </section>
 
 <section class="card" id="organigrama">
@@ -112,24 +117,37 @@ table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--li
 </footer>
 
 <script>
-const MCP = location.origin.includes('vercel.app') || location.protocol.startsWith('http') && !location.hostname.includes('github')
-  ? '/mcp' : 'https://mcp-ciudadano-mexico.vercel.app/mcp';
+const PUBLICO = 'https://mcp-ciudadano-mexico.vercel.app/mcp';
+let MCP = location.protocol.startsWith('http') ? '/mcp' : PUBLICO;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let coords = null;
+
+// Un hosting estático no tiene MCP: contesta con uno de estos estados o con
+// una página. Solo entonces se usa el público; con otra falla no se reenvía
+// el texto de la persona a otro servidor.
+const sinMcp = r => [404, 405, 501].includes(r.status)
+  || !(r.headers.get('Content-Type') || '').includes('json');
 
 async function mcpCall(name, args){
-  const r = await fetch(MCP, {method:'POST', headers:{'Content-Type':'application/json'},
-    body: JSON.stringify({jsonrpc:'2.0', id:Date.now(), method:'tools/call', params:{name, arguments:args}})});
-  if(!r.ok) throw new Error('MCP HTTP ' + r.status);
+  const pedir = () => fetch(MCP, {method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({jsonrpc:'2.0', id:Date.now(),
+      method:'tools/call', params:{name, arguments:args}})});
+  const propio = MCP !== PUBLICO;
+  let r = await pedir();
+  if(propio && sinMcp(r)){ MCP = PUBLICO; r = await pedir(); }
   const d = await r.json();
-  if(d.error) throw new Error(d.error.message);
-  const text = d?.result?.content?.[0]?.text;
-  if(!text) throw new Error('Respuesta MCP vacía');
-  const datos = JSON.parse(text);
-  if(d.result.isError) throw new Error(datos.error || 'error del servidor');
+  const datos = d.result && JSON.parse(d.result.content[0].text);
+  const error = d.error?.message || d.result?.isError && datos.error;
+  if(error) throw Object.assign(new Error(error), {delServidor:true});
   return datos;
 }
+// Lo que explica el servidor ayuda; lo que dice el navegador, no.
+const falla = e => e.delServidor ? esc(e.message)
+  : 'No pudimos conectar con el servicio. Intenta de nuevo.';
+const avisos = lista => (lista || [])
+  .map(a => `<p class="pend">${esc(a)}</p>`).join('');
+
 function contact(c){
   if(!c) return '<span class="pend">contacto pendiente de verificar</span>';
   const bits=[];
@@ -142,9 +160,10 @@ function contact(c){
 }
 function node(n, cls=''){
   if(!n || typeof n !== 'object') return '';
-  const dudoso = n.titular && n.titular_estado && n.titular_estado!=='verificado' ? '<div class="pend">Nombre sin confirmar en fuente oficial</div>' : '';
+  // El aviso del servidor ya dice por qué falta confirmar el nombre.
+  const dudoso = n.titular && !n.avisos && n.titular_estado && n.titular_estado!=='verificado' ? '<div class="pend">Nombre sin confirmar en fuente oficial</div>' : '';
   const titular = n.titular ? `<b>${esc(n.titular)}</b>${dudoso}` : '<b class="pend">Titular pendiente de verificar</b>';
-  return `<div class="node ${cls}"><div class="rol">${esc(n.rol||n.nivel||'')}</div>${titular}
+  return `<div class="node ${cls}"><div class="rol">${esc(n.rol||n.nivel||'')}</div>${titular}${avisos(n.avisos)}
     <div>${esc(n.nombre||'')}</div><div class="mut">${esc(n.territorio||n.estado||'')}</div>
     <div style="margin-top:6px">${contact(n.contacto||n.canal_contacto)}</div>
     ${n.fuente?`<div class="mut" style="margin-top:6px">Fuente: ${esc(n.fuente)}${n.verificado_en?' · '+esc(n.verificado_en):''}</div>`:''}</div>`;
@@ -176,10 +195,10 @@ function representantes(r){
       <p class="mut">Puede: ${(n.pueden||[]).map(esc).join('; ')}.</p></div>`; }).join('');
   return `<h3>Quién representa a este lugar</h3><p class="mut">${esc(r.nota||'')}</p>
     ${r.como_precisar?`<p class="pend">${esc(r.como_precisar)}</p>`:''}
-    ${(r.avisos||[]).map(a=>`<p class="pend">${esc(a)}</p>`).join('')}
+    ${avisos(r.avisos)}
     ${tarjetas?`<div class="org">${tarjetas}</div>`:''}`;
 }
-function renderResult(t){
+function renderResult(t, tema){
   const r = t.responsable_directo_optimo || t.responsable || {};
   const tp = t.tres_poderes || {};
   let org = '';
@@ -197,11 +216,16 @@ function renderResult(t){
   $('org').innerHTML = org || '<p class="mut">Sin cadena territorial: agrega estado y municipio.</p>';
 
   const posibles = t.municipios_posibles || [];
+  const otras = t.confianza_tema === 'alta' ? [] : t.alternativas || [];
   $('result').innerHTML = `${emergencia(t.emergencia)}
     <h3>A quién le toca</h3>
     <div class="org">${node(r)}</div>
+    ${otras.length?`<p><b>No estamos seguros. También podría ser:</b></p>
+      <div class="chips" id="otras">${otras.map((o,i)=>
+        `<button type="button" class="chip" data-i="${i}">${esc(o.rol)}</button>`
+      ).join('')}</div>`:''}
     ${t.canal_sugerido?`<p><b>Por dónde empezar:</b> ${esc(t.canal_sugerido)}</p>`:''}
-    ${(t.avisos||[]).map(a=>`<p class="pend">${esc(a)}</p>`).join('')}
+    ${avisos(t.avisos)}
     ${posibles.length?`<p><b>¿Es alguno de estos lugares?</b></p><div class="chips" id="posibles">${posibles.map((m,i)=>`<button type="button" class="chip" data-i="${i}">${esc(m.municipio)}, ${esc(m.estado)}</button>`).join('')}</div>`:''}
     ${t.opciones_segun_institucion?`<p><b>Según la institución:</b> ${Object.entries(t.opciones_segun_institucion).map(([k,o])=>`${esc(k)}: ${esc(o.nombre)}`).join(' · ')}</p>`:''}
     <p><b>Tema:</b> ${esc(t.tema||'')} · <b>Nivel:</b> ${esc(t.nivel||'')} · <b>Confianza:</b> ${esc(t.confianza||'')}</p>
@@ -213,39 +237,43 @@ function renderResult(t){
     <p class="mut">${esc(t.nota||'')}</p>
     <details><summary>Respuesta completa del MCP (JSON)</summary><pre>${esc(JSON.stringify(t,null,2))}</pre></details>`;
   if(posibles.length) $('posibles').onclick = e => { const m = posibles[e.target.dataset?.i]; if(!m) return;
-    $('municipio').value = m.municipio; $('estado').value = m.estado; buscar(); };
+    $('municipio').value = m.municipio; $('estado').value = m.estado; elegir(tema); };
+  if(otras.length) $('otras').onclick = e => {
+    const o = otras[e.target.dataset?.i]; if(o) elegir(o.tema); };
 }
+// El botón elegido desaparece: el foco pasa al resultado para no perderse.
+function elegir(tema){ $('result').focus(); buscar(tema); }
 const ejemplos = [
   ['Luminaria apagada','Estado de México','Nezahualcóyotl','Prados de Aragón','57179'],
   ['Cargo no reconocido en mi tarjeta','Estado de México','Nezahualcóyotl','Prados de Aragón','57179'],
   ['Fuga de agua en la calle','Estado de México','Nezahualcóyotl','',''],
   ['No pasó la basura','Ciudad de México','Iztapalapa','',''],
   ['Quiero información pública de un contrato','','','','']];
-$('ejemplos').innerHTML = ejemplos.map((e,i)=>`<button class="chip" data-i="${i}">${esc(e[0])}</button>`).join('');
+$('ejemplos').innerHTML = ejemplos.map((e,i)=>`<button type="button" class="chip" data-i="${i}">${esc(e[0])}</button>`).join('');
 $('ejemplos').onclick = e => { const i=e.target.dataset?.i; if(i==null) return; const x=ejemplos[i];
   $('desc').value=x[0]; $('estado').value=x[1]; $('municipio').value=x[2]; $('colonia').value=x[3]; $('cp').value=x[4]; buscar(); };
 
-async function buscar(){
+let turno = 0;  // una respuesta tardía no reemplaza a la búsqueda actual
+async function buscar(tema){
+  const n = ++turno;
   const desc = $('desc').value.trim();
   if(!desc){ $('result').innerHTML='<p class="err">Describe el problema.</p>'; return; }
   $('result').innerHTML='<p class="mut">Consultando el MCP…</p>';
-  const args = {descripcion:desc, estado:$('estado').value.trim()||undefined,
+  const args = {descripcion: tema ? `${desc}\ntema: ${tema}` : desc,
+    estado:$('estado').value.trim()||undefined,
     municipio:$('municipio').value.trim()||undefined, colonia:$('colonia').value.trim()||undefined,
     codigo_postal:$('cp').value.trim()||undefined};
   args.detalle = 'completo';
   args.seccion_electoral = $('seccion').value.trim() || undefined;
-  if(coords){ args.latitud = coords.lat; args.longitud = coords.lon; args.permiso_ubicacion = true; args.precision_ubicacion = 'exacta_pin'; }
-  try{ renderResult(await mcpCall('identificar_competencia', args)); }
-  catch(err){ $('result').innerHTML = `<p class="err">No se pudo consultar el MCP: ${esc(err.message)}</p>`; }
+  try{
+    const t = await mcpCall('identificar_competencia', args);
+    if(n === turno) renderResult(t, tema);
+  }catch(err){
+    if(n === turno) $('result').innerHTML = `<p class="err">${falla(err)}
+      Si hay peligro, <a href="tel:911">llama al 911</a>.</p>`;
+  }
 }
-$('go').onclick = buscar;
-$('geo').onclick = () => {
-  if(!navigator.geolocation){ $('geostatus').textContent='Este navegador no da ubicación; escribe colonia/municipio/CP.'; return; }
-  navigator.geolocation.getCurrentPosition(p=>{
-    coords = {lat:+p.coords.latitude.toFixed(6), lon:+p.coords.longitude.toFixed(6)};
-    $('geostatus').textContent = `Ubicación tomada con tu permiso (${coords.lat}, ${coords.lon}). Escribe también municipio y estado: este sitio no los deduce de las coordenadas.`;
-  }, ()=>{ $('geostatus').textContent='Permiso denegado. Escribe colonia/municipio/CP.'; });
-};
+$('f').onsubmit = e => { e.preventDefault(); buscar(); };
 
 (async () => {
   try{
@@ -258,7 +286,7 @@ $('geo').onclick = () => {
       <table><tr><th>Nivel</th><th>Nodos</th><th>Titular oficial</th><th>Titular sin confirmar</th><th>Correo</th><th>Falta titular</th></tr>
       ${Object.entries(c.por_nivel||{}).map(([k,n])=>`<tr><td>${esc(k)}</td><td>${n.nodos}</td><td>${n.titular_verificado}</td><td>${(n.con_titular||0)-(n.titular_verificado||0)}</td><td>${n.con_correo_institucional}</td><td>${n.titular_pendiente}</td></tr>`).join('')}
       </table><p class="mut">${esc(c.nota||'')}</p>`;
-  }catch(e){ $('cob').innerHTML=`<p class="err">Cobertura no disponible: ${esc(e.message)}</p>`; }
+  }catch(e){ $('cob').innerHTML=`<p class="err">Cobertura no disponible. ${falla(e)}</p>`; }
   try{
     const s = await mcpCall('estadisticas_publicas', {});
     if(s.datos_disponibles===false){ $('statsPub').innerHTML = `<p class="mut">${esc(s.alcance||'Este servidor público no guarda casos.')}</p>`; return; }
@@ -267,7 +295,7 @@ $('geo').onclick = () => {
       ${[['Enviados',t.enviados],['Respondidos válidos',t.respondidos_validos],['Resueltos',t.resueltos],['Vencidos sin respuesta',t.vencidos_sin_respuesta]]
         .map(([k,v])=>`<div class="stat"><b>${v??0}</b><span>${k}</span></div>`).join('')}</div>
       <p class="mut">${esc(s.definiciones?.respuesta_valida||'')}</p>`;
-  }catch(e){ $('statsPub').innerHTML=`<p class="err">Cuenta pública no disponible: ${esc(e.message)}</p>`; }
+  }catch(e){ $('statsPub').innerHTML=`<p class="err">Cuenta pública no disponible. ${falla(e)}</p>`; }
 })();
 </script>
 </body>

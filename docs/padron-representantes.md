@@ -38,7 +38,7 @@ Cada persona:
 | `id` | Único y estable: `sen-15-1`, `dip-15-29`, `loc-15-41`; proporcional: `sen-rp-1`, `dip-rp-5-12`, `loc-15-rp-3` |
 | `nombre` | Quien ejerce hoy el cargo. Si hay licencia, la suplencia en funciones, con `nota` |
 | `principio` | `mayoria`, `primera_minoria` (solo Senado) o `proporcional` |
-| `clave_entidad` | `"01"` a `"32"` |
+| `clave_entidad` | `"01"` a `"32"`. Opcional solo en senadurías y diputaciones federales proporcionales, que no representan a un estado |
 | `distrito` | Número; obligatorio en mayoría, salvo Senado |
 | `circunscripcion` | Solo diputación federal proporcional |
 | `email`, `email_fuente_url` | Solo si la página oficial muestra ese correo; nunca deducido por patrón |

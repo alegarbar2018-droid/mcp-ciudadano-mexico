@@ -6,11 +6,15 @@ export const meta = {
     { title: 'Verificar', detail: 'otro agente intenta refutar cada dato con esa u otra fuente oficial; solo con abrir: true', model: 'haiku' }],
 }
 const nul = t => ({ type: [t, 'null'] })
+// Los mismos usos que USOS_EMAIL en scripts/fuentes.py; una prueba los compara.
+const USOS = ['titular', 'secretaria_particular', 'atencion_ciudadana', 'general', 'transparencia', 'quejas_oic', 'denuncia', 'tema_especifico', 'buzon_web']
+const USO = { type: ['string', 'null'], enum: [...USOS, null] }
+const REGLA_USO = `email_uso: para qué sirve el correo según el texto de esa misma página: ${USOS.join(', ')}. Si la página no lo dice, null: no lo deduzcas de la dirección.`
 const SALIDA = {
   type: 'object', required: ['registros'],
   properties: { registros: { type: 'array', items: {
     type: 'object',
-    required: ['id', 'veredicto', 'titular', 'rol', 'fuente_url', 'fecha_fuente', 'cita', 'fuentes_alternas', 'relevo', 'email', 'email_fuente_url', 'email_cita', 'nota'],
+    required: ['id', 'veredicto', 'titular', 'rol', 'fuente_url', 'fecha_fuente', 'cita', 'fuentes_alternas', 'relevo', 'email', 'email_fuente_url', 'email_cita', 'email_uso', 'nota'],
     properties: {
       id: { type: 'string' },
       fuentes_alternas: { type: 'array', items: { type: 'string' } },
@@ -18,7 +22,7 @@ const SALIDA = {
       veredicto: { type: 'string', enum: ['confirma', 'cambio', 'nuevo', 'contradictorio', 'no_encontrado'] },
       titular: nul('string'), rol: nul('string'),
       fuente_url: nul('string'), fecha_fuente: nul('string'), cita: nul('string'),
-      email: nul('string'), email_fuente_url: nul('string'), email_cita: nul('string'),
+      email: nul('string'), email_fuente_url: nul('string'), email_cita: nul('string'), email_uso: USO,
       telefono: nul('string'), sitio: nul('string'), nota: nul('string'),
     } } } },
 }
@@ -44,6 +48,7 @@ Reglas duras:
 - cita: el fragmento del resultado que nombra a la persona Y su cargo. fecha_fuente: fecha o año del documento, null si no consta.
 - Vigencia: las administraciones municipales no empiezan igual en todos los estados (algunas renovaron en 2025 o 2026). Un documento de la administración anterior no sirve. Prefiere fuentes de los últimos 6 meses o un directorio vigente. Si solo hay un documento viejo pero de la administración actual y no encontraste relevo, propón el nombre y dilo en nota: otro agente decide si basta. Si dos fuentes chocan: "contradictorio" y explica en nota.
 - email: solo si el correo aparece literal en un resultado, institucional y de esa oficina. Nunca deducirlo por patrón ni usar gmail/hotmail/outlook/yahoo. Si es de un área (transparencia, oficialía), dilo en nota.
+- ${REGLA_USO}
 - Nada de vida privada, partido político, domicilio o teléfono particular. En nota habla solo de vigencia y fuentes: nunca de denuncias, procesos penales ni acusaciones contra nadie.
 - cita es texto literal del resultado, no una paráfrasis; si no tienes texto literal, null.
 veredicto: "confirma" si coincide con titular_catalogo; "cambio" si hoy es otra persona; "nuevo" si el catálogo no tenía titular.`
@@ -51,12 +56,12 @@ veredicto: "confirma" si coincide con titular_catalogo; "cambio" si hoy es otra 
 const VEREDICTOS = {
   type: 'object', required: ['registros'],
   properties: { registros: { type: 'array', items: {
-    type: 'object', required: ['id', 'titular_verificado', 'titular_fuente', 'titular_cita', 'vigencia', 'vigencia_motivo', 'email_verificado', 'email_cita', 'motivo'],
+    type: 'object', required: ['id', 'titular_verificado', 'titular_fuente', 'titular_cita', 'vigencia', 'vigencia_motivo', 'email_verificado', 'email_cita', 'email_uso', 'motivo'],
     properties: {
       id: { type: 'string' },
       titular_verificado: { type: 'boolean' }, titular_fuente: nul('string'), titular_cita: nul('string'),
       vigencia: { type: 'string', enum: ['vigente', 'en_duda', 'sustituido'] }, vigencia_motivo: { type: 'string' },
-      email_verificado: { type: 'boolean' }, email_fuente: nul('string'), email_cita: nul('string'),
+      email_verificado: { type: 'boolean' }, email_fuente: nul('string'), email_cita: nul('string'), email_uso: USO,
       motivo: { type: 'string' },
     } } } },
 }
@@ -69,6 +74,7 @@ Por cada registro con titular:
 - titular_verificado = true solo si una página oficial que TÚ abriste nombra a esa persona en ese cargo. titular_fuente = URL exacta de esa página; titular_cita = su texto literal con el nombre completo.
 Por cada registro con email: abre email_fuente_url o, si falla, la página oficial de contacto.
 - email_verificado = true solo si la página abierta muestra ese correo literal, institucional y de esa oficina. email_fuente = su URL; email_cita = su texto.
+- ${REGLA_USO}
 - Si no lo menciona, es de otra administración o tienes duda: false y explica en motivo. Nunca completes de memoria ni con el texto del propio candidato.
 Devuelve un registro por cada id.
 Candidatos: ${JSON.stringify(regs)}`
@@ -107,6 +113,8 @@ const combinar = (x, v) => {
     fuente_url: titularOk ? limpiaUrl(v.titular_fuente) : x.fuente_url,
     fuente_propuesta: x.fuente_url,
     email_fuente_url: emailOk && v.email_fuente ? limpiaUrl(v.email_fuente) : x.email_fuente_url,
+    // Si los dos agentes no coinciden, el uso no consta.
+    email_uso: v.email_uso === x.email_uso ? x.email_uso : null,
     nota: [x.nota, v.vigencia !== 'vigente' ? `${v.vigencia}: ${v.vigencia_motivo}` : null, v.motivo].filter(Boolean).join(' | ') || null,
     verificacion: { ...v, titular_verificado: titularOk, email_verificado: emailOk },
   }

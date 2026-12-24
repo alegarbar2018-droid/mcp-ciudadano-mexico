@@ -9,20 +9,26 @@ personales.
 - Producción: https://mcp-ciudadano-mexico.vercel.app/ (sitio) y
   https://mcp-ciudadano-mexico.vercel.app/mcp (MCP Streamable HTTP).
 - Sin build: HTML/CSS/JS en un archivo. En GitHub Pages u otro hosting
-  estático, el JS cae al MCP público de Vercel.
+  estático, el JS usa el MCP público de Vercel: solo cambia a él si `/mcp`
+  contesta 404, 405, 501 o algo que no es JSON. Ante otra falla no reenvía
+  el texto de la persona a otro servidor.
+- «¿Alguien corre peligro? Llama al 911» va fijo en el HTML, antes de todo.
+  Se ve aunque falle la red o no haya JavaScript.
 - Herramientas MCP que consume: `identificar_competencia` (responsable
   óptimo, 3 poderes, instancias según problema, transparencia, ruta de
   presión institucional), `cobertura_catalogo` (conteos honestos por nivel)
   y `estadisticas_publicas` (cuenta pública; acuse automático no cuenta).
-- Búsqueda por problema + estado/municipio/alcaldía/colonia/CP y ubicación
-  del navegador solo con permiso; público agregado por colonia/municipio,
-  nunca domicilio exacto sin consentimiento.
+- Búsqueda por problema + estado/municipio/alcaldía/colonia/CP. No pide la
+  ubicación del navegador: el servidor no convierte coordenadas en municipio.
+- Si el tema no es seguro (`confianza_tema` distinta de `alta`), ofrece las
+  `alternativas` como botones que repiten la búsqueda con «tema: …».
 - Organigrama horizontal: Ejecutivo, Legislativo,
   Judicial e instancias (PROFECO, CONDUSEF, CNDH, INE, transparencia…) en
   filas que bajan un nivel, con titular/correo institucional verificado o
   `pendiente_verificacion`. Nada inventado ni personal.
-- Jev/OpenRouter clasifica cuando está activado en el servidor; el catálogo
-  verificado pone persona, rol y contacto. Sin llave: fallback palabras clave.
+- La orientación usa reglas por palabras clave y el catálogo verificado. El
+  sitio no envía el texto a ninguna IA: Jev solo actúa en `catalogo_jev`, que
+  el sitio no llama (ver [jev-openrouter.md](jev-openrouter.md)).
 - Prados de Aragón (Nezahualcóyotl) es el piloto GIS replicable por fases;
   el sitio no afirma ese detalle para todo el país.
 - Tono ciudadano firme y profesional, sin insultos: hechos, petición

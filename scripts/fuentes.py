@@ -50,17 +50,24 @@ USOS_EMAIL = {
 
 CORREO = re.compile(r"[a-z0-9._%+-]+@[a-z0-9-]+(\.[a-z0-9-]+)+", re.I)
 CORREO_GRATUITO = re.compile(
-    r"@(gmail|hotmail|outlook|live|yahoo|icloud|prodigy|proton(mail)?)\.", re.I)
+    r"@(gmail|hotmail|outlook|live|msn|yahoo|icloud|prodigy|proton(mail)?)\.",
+    re.I)
 
 
 def host(url):
-    """Dominio de una URL http(s) sin 'www.' ni puerto, o '' si no es válida."""
-    if not url or re.search(r"\s", url):
+    """Dominio de una URL http(s) sin 'www.' ni puerto, o '' si no es válida.
+
+    Una barra invertida, un carácter de control o un usuario («a@b») hacen
+    que el navegador abra un dominio distinto del que se lee aquí.
+    """
+    if not url or re.search(r"[\s\\\x00-\x1f\x7f]", url):
         return ""
     try:
         partes = urlsplit(url)
         nombre = partes.hostname or ""
     except ValueError:
+        return ""
+    if "@" in partes.netloc:
         return ""
     return nombre.removeprefix("www.") if partes.scheme in ("http", "https") else ""
 

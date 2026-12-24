@@ -8,13 +8,13 @@ vive en el catálogo, con fuente y fecha.
 import re
 from functools import lru_cache
 
-from .emergencias import detectar_emergencia, tipo_emergencia
+from .emergencias import detectar_emergencia, sin_negar, tipo_emergencia
 from .temas import TEMAS
 from .territorio import norm
 
 __all__ = ["TEMAS", "canon_tema", "confianza_tema", "detectar_emergencia",
            "institucion_nombrada", "norm", "palabras", "peor_confianza",
-           "puntuar"]
+           "puntuar", "sin_nombres_de_lugar"]
 
 PUNTOS_MINIMOS = 5
 PALABRAS_INTERMEDIAS = 2
@@ -33,6 +33,21 @@ _MEDIDAS = (
     (re.compile(rf"\b{_NUMERO} metros?\b"), "medida"),
     (re.compile(r"\bmetros\b"), "medida"),
 )
+
+
+# "Calle Río Lerma" o "colonia Marina" son lugares, no el río ni la Marina.
+_NOMBRE_DE_LUGAR = re.compile(
+    r"\b(calles?|avenida|av|colonia|col|fraccionamiento|fracc|calzada|"
+    r"boulevard|bulevar|blvd|privada|cerrada|callejon|glorieta|metro|"
+    r"estacion|barrio)((?: (?:del?|lomas|villas?|jardines|paseos?|valle))*)"
+    r" (?:rios?|arroyos?|lagunas?|bosques?|marina|ejercito|militar|"
+    r"gobernador|congreso|municipio)\b|"
+    r"\b(?:ejercito|marina) nacional\b")
+
+
+def sin_nombres_de_lugar(limpio):
+    """Quita de un texto normalizado los nombres de calles y colonias."""
+    return _NOMBRE_DE_LUGAR.sub(r"\1\2", limpio)
 
 
 def _singular(palabra):
@@ -106,6 +121,7 @@ _TEMA_DE_EMERGENCIA = {
     "extorsion": ("extorsion", 12),
     "violencia_en_curso": ("seguridad_local", 8),
     "riesgo_electrico": ("electricidad", 10),
+    "derrumbe": ("proteccion_civil", 9),
 }
 _TEMA_INDICADO = re.compile(r"\btema:\s*([^\W\d]+)", re.IGNORECASE)
 PUNTOS_TEMA_INDICADO = 40
@@ -173,7 +189,8 @@ def puntuar(descripcion):
 
     [{tema, score, peso_mayor, palabras_clave_detectadas}]
     """
-    texto = palabras(descripcion)
+    # Un peligro que se niega no cuenta: "no huele a gas, huele a caño".
+    texto = palabras(sin_nombres_de_lugar(sin_negar(descripcion)))
     sigue = bool(_SIGUE.search(norm(descripcion)))
     por_tema = {tema: _aciertos(tema, claves, texto, sigue)
                 for tema, claves in _claves_por_tema().items()}
@@ -225,7 +242,8 @@ def peor_confianza(*valores):
 
 
 # ---------- instituciones nombradas ----------
-# (referencia, nivel, nombre, expresiones). Gana la primera que aparece aquí.
+# (referencia, nivel, nombre, expresiones). Gana la que se menciona primero;
+# si dos empiezan en el mismo punto, la que va antes aquí.
 # En lo federal la referencia es el id del catálogo; en lo estatal, el órgano
 # (ver ruteo.py). None: no está en el catálogo.
 _INSTITUCIONES = (
@@ -280,13 +298,29 @@ _INSTITUCIONES = tuple(
     for *datos, patron in _INSTITUCIONES)
 
 
+# "Afuera del IMSS" o "en el municipio de Tala" dicen dónde fue, no quién.
+_SOLO_UBICA = re.compile(
+    r"\b(?:afuera|fuera|enfrente|frente|cerca|junto|atras|detras|al lado|"
+    r"a un lado|a espaldas|a (?:una|dos|tres|\d+) cuadras?) (?:del?|al?|con) "
+    r"(?:(?:el|la|las|los|del?|hospital|clinica|oficinas?|edificio|"
+    r"cuartel) )*$")
+_MUNICIPIO_COMO_LUGAR = re.compile(
+    r"\ben (?:el|la) (?:municipio|alcaldia) de\b")
+
+
 def institucion_nombrada(texto):
-    """{ref, nivel, nombre} de la institución que menciona el texto, o None."""
-    limpio = norm(texto)
-    for ref, nivel, nombre, patron in _INSTITUCIONES:
-        if patron.search(limpio):
-            return {"ref": ref, "nivel": nivel, "nombre": nombre}
-    return None
+    """{ref, nivel, nombre} de la primera institución que se menciona.
+
+    None si no hay ninguna o si solo sirve para ubicar el lugar.
+    """
+    limpio = _MUNICIPIO_COMO_LUGAR.sub(
+        "en", sin_nombres_de_lugar(norm(texto)))
+    menciones = [
+        (m.start(), {"ref": ref, "nivel": nivel, "nombre": nombre})
+        for ref, nivel, nombre, patron in _INSTITUCIONES
+        for m in patron.finditer(limpio)
+        if not _SOLO_UBICA.search(limpio[:m.start()])]
+    return min(menciones, key=lambda x: x[0])[1] if menciones else None
 
 
 # ---------- nombres de tema ----------

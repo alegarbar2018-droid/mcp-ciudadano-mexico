@@ -9,7 +9,8 @@ from collections import Counter
 from urllib.parse import urlsplit
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src"))
-from mcp_ciudadano_mexico.representacion import DISTRITOS, PADRON
+from mcp_ciudadano_mexico.representacion import (DISTRITOS, PADRON,
+                                                 organo_de_representante)
 from mcp_ciudadano_mexico.territorio import ESTADOS
 
 CAMPOS = {"id", "nombre", "principio", "clave_entidad", "distrito", "circunscripcion",
@@ -36,12 +37,16 @@ def validar(padron, distritos=None):
             quien = f"{lista} {p.get('id')}"
             if set(p) - CAMPOS:
                 errores.append(f"{quien}: campos no permitidos {sorted(set(p) - CAMPOS)}")
-            if not str(p.get("id")).startswith(prefijo + "-") or not (p.get("nombre") or "").strip():
-                errores.append(f"{quien}: falta id o nombre")
+            if not (str(p.get("id")).startswith(prefijo + "-")
+                    and organo_de_representante(p["id"])):
+                errores.append(f"{quien}: falta id o tiene otra forma")
+            if not (p.get("nombre") or "").strip():
+                errores.append(f"{quien}: falta nombre")
             if p.get("principio") not in principios:
                 errores.append(f"{quien}: principio inválido")
             nacional = p.get("principio") == "proporcional" and lista != "diputaciones_locales"
-            if p.get("clave_entidad") not in ESTADOS and not nacional:
+            clave = p.get("clave_entidad")
+            if clave not in ESTADOS and not (nacional and clave is None):
                 errores.append(f"{quien}: clave_entidad inválida")
             if lista != "senadurias" and p.get("principio") == "mayoria" and not isinstance(p.get("distrito"), int):
                 errores.append(f"{quien}: falta distrito (número)")
@@ -52,7 +57,8 @@ def validar(padron, distritos=None):
             if p.get("email") and not re.fullmatch(r"[^@\s]+@([\w-]+\.)*gob\.mx", p["email"]):
                 errores.append(f"{quien}: correo no institucional")
     for lista in ("diputaciones_federales", "diputaciones_locales"):
-        lugares = Counter((p["clave_entidad"], p.get("distrito")) for p in padron.get(lista, [])
+        lugares = Counter((p.get("clave_entidad"), p.get("distrito"))
+                          for p in padron.get(lista, [])
                           if p.get("principio") == "mayoria")
         errores += [f"{lista}: dos personas en {k}" for k, n in lugares.items() if n > 1]
     for lista, principio, total in (("diputaciones_federales", "mayoria", 300),
@@ -69,9 +75,10 @@ def validar(padron, distritos=None):
         reales = {(k[:2], d) for k, m in distritos["municipios"].items() for d in m["federal"]}
         if len(reales) != 300:
             errores.append(f"distritos federales en la tabla INE: {len(reales)}, deben ser 300")
-        errores += [f"{p['id']}: ese distrito no existe en la tabla INE"
+        errores += [f"{p.get('id')}: ese distrito no existe en la tabla INE"
                     for p in padron.get("diputaciones_federales", [])
-                    if p.get("principio") == "mayoria" and (p["clave_entidad"], p.get("distrito")) not in reales]
+                    if p.get("principio") == "mayoria"
+                    and (p.get("clave_entidad"), p.get("distrito")) not in reales]
     return errores, avisos
 
 

@@ -65,10 +65,26 @@ class Almacen(ResponsablesMixin, CasosMixin):
         self.catalogo_personas = {
             k: v for k, v in personas.items() if k != "personas"}
         self.nodos = {n["id"]: n for n in nodos_semilla()}
-        if self.ruta != ":memory:":
-            # 0o700: los casos pueden traer datos personales.
-            os.makedirs(os.path.dirname(os.path.abspath(self.ruta)),
-                        mode=0o700, exist_ok=True)
-        self.conn = sqlite3.connect(self.ruta)
-        self.conn.row_factory = sqlite3.Row
-        self._crear_esquema()
+        self._conn = None
+
+    @property
+    def conn(self):
+        """La base se abre al usarla: orientar y redactar no la necesitan."""
+        if self._conn is None:
+            if self.ruta != ":memory:":
+                # 0o700: los casos pueden traer datos personales.
+                os.makedirs(os.path.dirname(os.path.abspath(self.ruta)),
+                            mode=0o700, exist_ok=True)
+            self._conn = sqlite3.connect(self.ruta)
+            try:
+                self._conn.row_factory = sqlite3.Row
+                self._crear_esquema()
+            except BaseException:
+                self.cerrar()
+                raise
+        return self._conn
+
+    def cerrar(self):
+        if self._conn is not None:
+            self._conn.close()
+            self._conn = None

@@ -164,7 +164,7 @@
       },
       "contacto": {
         "email": "inetelmx@ine.mx",
-        "email_estado": "verificado",
+        "email_estado": "por_reverificar",
         "email_fuente_url": "https://ine.mx/ecwd_calendar/lic-guadalupe-taddei-zavala/?date=2024-1-9&t=day",
         "email_verificado_en": "2026-12-24",
         "sitio": "https://ine.mx",
@@ -182,7 +182,7 @@
       "fuente": "INE sitio oficial",
       "fuente_url": "https://centralelectoral.ine.mx/2026/10/28/blanca-y-cruz-nueva-consejera-presidenta-provisional-del-ine",
       "verificado_en": "2026-12-24",
-      "nota": "INETEL correo institucional publicado. Cartografía/distritación en cartografia.ine.mx/sige8 (corte oct 2026). Corrección verificada 2026-12-24: Guadalupe Taddei Zavala renunció; Blanca Yassahara Cruz García es Consejera Presidenta provisional desde 2026-10-27 según INE Central Electoral."
+      "nota": "El correo sale de una página de enero de 2024: confírmalo. Cartografía/distritación en cartografia.ine.mx/sige8 (corte oct 2026). Corrección verificada 2026-12-24: Guadalupe Taddei Zavala renunció; Blanca Yassahara Cruz García es Consejera Presidenta provisional desde 2026-10-27 según INE Central Electoral."
     },
     {
       "id": "fed-transparencia-pueblo",
@@ -210,7 +210,7 @@
       },
       "contacto": {
         "email": "atencion.conecta@transparencia.gob.mx",
-        "email_estado": "verificado",
+        "email_estado": "por_reverificar",
         "email_fuente_url": "https://transparencia.gob.mx/boletines/boletin003-2025.html",
         "email_verificado_en": "2026-12-24",
         "sitio": "https://transparencia.gob.mx/home.html",
@@ -228,7 +228,7 @@
       "fuente": "Transparencia para el Pueblo, sitio oficial; instalación Consejo 2025 y sesión sep 2026",
       "fuente_url": "https://transparencia.gob.mx/boletines/boletin001-2025.html",
       "verificado_en": "2026-12-24",
-      "nota": "INAI extinto por reforma de simplificación; Transparencia para el Pueblo es autoridad garante federal sectorizada a SABG, creada mar 2025. No es sucesor único de todo el INAI: datos personales quedaron en Unidad de Protección de Datos Personales de SABG y hay autoridades garantes por poder/sector. Recurso de revisión: recursos.revision@transparencia.gob.mx y oficialía Insurgentes Sur 3211 PB, Coyoacán, 9-15h según sitio oficial."
+      "nota": "El correo sale de un boletín de 2025: confírmalo. INAI extinto por reforma de simplificación; Transparencia para el Pueblo es autoridad garante federal sectorizada a SABG, creada mar 2025. No es sucesor único de todo el INAI: datos personales quedaron en Unidad de Protección de Datos Personales de SABG y hay autoridades garantes por poder/sector. Recurso de revisión: recursos.revision@transparencia.gob.mx y oficialía Insurgentes Sur 3211 PB, Coyoacán, 9-15h según sitio oficial."
     },
     {
       "id": "fed-sabg",
@@ -301,7 +301,7 @@
       },
       "contacto": {
         "email": "asf@asf.gob.mx",
-        "email_estado": "verificado",
+        "email_estado": "por_reverificar",
         "email_fuente_url": "https://www.asf.gob.mx/uploads/72_Boletines_de_prensa/NI_ASF_32-24_1.pdf",
         "email_verificado_en": "2026-12-24",
         "sitio": "https://www.asf.gob.mx",
@@ -319,7 +319,8 @@
       "fuente": "ASF boletines oficiales",
       "fuente_url": "https://www.asf.gob.mx/uploads/72_Boletines_de_prensa/NI_ASF_3425.pdf",
       "verificado_en": "2026-12-24",
-      "nota": "Correo institucional en membrete oficial ASF. Sistema de Participación Ciudadana para irregularidades."
+      "nota": "El nombre sale de un boletín de la ASF de 2025 y el correo, de uno de 2024: confirma ambos en su sitio. Sistema de Participación Ciudadana para irregularidades.",
+      "titular_estado": "pendiente_confirmacion_oficial"
     },
     {
       "id": "fed-fgr",
@@ -392,7 +393,7 @@
       },
       "contacto": {
         "email": "uetransparencia@conagua.gob.mx",
-        "email_estado": "verificado",
+        "email_estado": "por_reverificar",
         "email_fuente_url": "https://files.conagua.gob.mx/transparencia/documentos/Directorio_UnidadTransparencia_2025.pdf",
         "email_verificado_en": "2026-12-24",
         "sitio": "https://www.gob.mx/conagua",
@@ -410,7 +411,7 @@
       "fuente": "DOF convenios 2026 y directorio Unidad de Transparencia CONAGUA",
       "fuente_url": "https://dof.gob.mx/nota_detalle.php?codigo=5788987&fecha=29/05/2026",
       "verificado_en": "2026-12-24",
-      "nota": "Correo verificado es Unidad de Transparencia, no atención general. SMN: ventanillaunica.smn@conagua.gob.mx. Ventanillas CIS por entidad en app.conagua.gob.mx con correos de personal: no cargar como correo general."
+      "nota": "El correo es de la Unidad de Transparencia, no de atención general, y sale de un directorio de 2025: confírmalo. SMN: ventanillaunica.smn@conagua.gob.mx. Ventanillas CIS por entidad en app.conagua.gob.mx con correos de personal: no cargar como correo general."
     },
     {
       "id": "fed-cfe",

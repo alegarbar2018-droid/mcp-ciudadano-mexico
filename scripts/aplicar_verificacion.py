@@ -3,8 +3,9 @@
 
 Lee el resultado del workflow funcionarios-por-estado (con abrir: true) y
 actualiza data/fragmento_verificacion_estados.json. Todo lo dudoso (cargos en
-conflicto, fuentes no oficiales, citas que no nombran a la persona) va a un
-reporte para revisión humana y NO entra al catálogo. No usa la red.
+conflicto, fuentes no oficiales, citas que no nombran a la persona, correos
+que reemplazarían a otro) va a un reporte para revisión humana y NO entra al
+catálogo. No usa la red.
 
 Uso: python3 scripts/aplicar_verificacion.py RESULTADO.json --fecha AAAA-MM-DD
 Después: python3 scripts/pipeline.py --sin-red
@@ -15,60 +16,114 @@ import os
 import re
 from datetime import date
 
-from fuentes import CORREO, CORREO_GRATUITO, DATA, es_oficial, host, norm
+from build_catalogo_nacional import aplicar, contacto_vacio, nodo_base
+from fuentes import (CORREO, CORREO_GRATUITO, DATA, USOS_EMAIL,
+                     dominio_oficial, es_oficial, host, norm)
 from lista_trabajo_funcionarios import CATALOGO, DEPENDENCIAS
+from mcp_ciudadano_mexico.catalogo import USOS_RESTRINGIDOS
 
 FRAGMENTO = os.path.join(DATA, "fragmento_verificacion_estados.json")
 TEMAS = {"salud": "salud", "educacion": "escuela", "movilidad": "transporte",
          "seguridad": "seguridad_local", "contraloria": "corrupcion",
          "agua": "agua_municipal", "fiscalia": "justicia",
          "cedh": "derechos_humanos"}
+# Palabras de cargos y vacantes que a veces llegan en lugar del nombre.
+# «Alcalde» también es apellido: esos casos los confirma una persona.
+NO_ES_NOMBRE = set(
+    "vacante vacancia acefalia designar definir nombrar asignar confirmar "
+    "pendiente disponible titular municipal estatal despacho interino "
+    "interina presidente presidenta secretario secretaria encargado "
+    "encargada director directora alcalde alcaldesa gobernador gobernadora "
+    "suplente".split())
+# Correos que sirven sin importar quién sea titular.
+USOS_SIN_TITULAR = ("general", "atencion_ciudadana")
 
 
-def motivo_titular(r, v):
+def parece_nombre(titular):
+    """Al menos dos palabras de más de dos letras y ninguna de un cargo."""
+    palabras = {p for p in norm(titular).split() if len(p) > 2}
+    return len(palabras) > 1 and not palabras & NO_ES_NOMBRE
+
+
+def otra_persona(r, nodo):
+    return norm(r.get("titular")) != norm(nodo.get("titular"))
+
+
+def motivo_titular(r, v, nodo):
     """Por qué no se acepta el titular propuesto, o None si se acepta."""
-    cita = norm(v.get("titular_cita")).split()
     if r["veredicto"] == "contradictorio":
         return "titular: fuentes en conflicto"
+    if r["veredicto"] not in ("confirma", "cambio", "nuevo"):
+        return "titular: el veredicto no propone a nadie"
+    if not parece_nombre(r["titular"]):
+        return "titular: no parece un nombre completo"
     if v.get("titular_verificado") is not True:
         return "titular: no confirmado al abrir la fuente"
     if not es_oficial(r.get("fuente_url")):
         return "titular: la fuente no es un sitio oficial"
-    if any(len(p) > 2 and p not in cita for p in norm(r["titular"]).split()):
-        return "titular: la cita no contiene el nombre completo"
+    if f" {norm(r['titular'])} " not in f" {norm(v.get('titular_cita'))} ":
+        return "titular: la cita no contiene el nombre completo y seguido"
+    if nodo.get("en_funciones"):
+        return "titular: hay una suplencia registrada; confirma si terminó"
+    if otra_persona(r, nodo) and not r.get("rol"):
+        return "titular: cambia la persona y falta su rol"
     return None
 
 
-def motivo_correo(r, v, correo):
+def motivo_correo(r, v, correo, uso, actual):
+    """Por qué no se acepta el correo. actual: el contacto de hoy."""
     if v.get("email_verificado") is not True:
         return "correo: no confirmado al abrir la fuente"
-    if not CORREO.fullmatch(correo) or CORREO_GRATUITO.search(correo):
-        return "correo: no es institucional"
+    if (not CORREO.fullmatch(correo) or CORREO_GRATUITO.search(correo)
+            or not dominio_oficial(correo.rpartition("@")[2])):
+        return "correo: no es de un dominio oficial"
     if not es_oficial(r.get("email_fuente_url")):
         return "correo: la fuente no es un sitio oficial"
-    if correo not in (v.get("email_cita") or "").lower():
+    # Correos completos: «a@x.gob.mx» no consta en «ma@x.gob.mx».
+    cita = re.split(r"[^\w.%+@-]+", (v.get("email_cita") or "").lower())
+    if correo not in {palabra.strip(".") for palabra in cita}:
         return "correo: la cita no lo muestra literal"
+    if (actual.get("email") or correo).lower() != correo and (
+            not uso or uso in USOS_RESTRINGIDOS
+            and actual.get("email_uso") not in USOS_RESTRINGIDOS):
+        return (f"correo: reemplazaría a {actual['email']} y no consta que "
+                "sirva para lo mismo")
     return None
 
 
-def revisar(r):
+def uso_correo(r, correo, actual):
+    """El uso que dice la página o, si es el mismo correo, el ya cargado."""
+    if r.get("email_uso") in USOS_EMAIL:
+        return r["email_uso"]
+    mismo = (actual.get("email") or "").lower() == correo
+    return actual.get("email_uso") if mismo else None
+
+
+def revisar(r, nodo=None):
     """Devuelve (campos aprobados, motivos de rechazo)."""
+    nodo = nodo or {}
     v, ok, motivos = r.get("verificacion") or {}, {}, []
     if r.get("titular"):
-        motivo = motivo_titular(r, v)
+        motivo = motivo_titular(r, v, nodo)
         if motivo:
             motivos.append(motivo)
         else:
-            ok.update(titular=r["titular"], rol=r.get("rol"),
+            ok.update(titular=r["titular"],
+                      rol=r.get("rol") or nodo.get("rol"),
                       fuente_url=r["fuente_url"],
                       fuente=f"Sitio oficial ({host(r['fuente_url'])})")
     if r.get("email"):
-        correo = r["email"].strip().lower()
-        motivo = motivo_correo(r, v, correo)
+        correo, actual = r["email"].strip().lower(), nodo.get("contacto") or {}
+        uso = uso_correo(r, correo, actual)
+        motivo = motivo_correo(r, v, correo, uso, actual)
+        if (not motivo and r.get("titular") and not ok.get("titular")
+                and otra_persona(r, nodo) and uso not in USOS_SIN_TITULAR):
+            motivo = "correo: depende de un titular no confirmado"
         if motivo:
             motivos.append(motivo)
         else:
-            ok.update(email=correo, email_fuente_url=r["email_fuente_url"])
+            ok.update(email=correo, email_uso=uso,
+                      email_fuente_url=r["email_fuente_url"])
     return ok, motivos
 
 
@@ -89,13 +144,9 @@ def fusionar(previo, ok, nodo, fecha):
         nuevo.update({k: ok[k] for k in ("titular", "rol", "fuente", "fuente_url")},
                      verificado_en=fecha)
     if ok.get("email"):
-        actual = nodo.get("contacto", {})
         nuevo["contacto"] = {
             "email": ok["email"], "email_fuente_url": ok["email_fuente_url"],
-            "email_verificado_en": fecha,
-            # El uso del correo solo se conserva si es el mismo correo.
-            "email_uso": (actual.get("email_uso")
-                          if actual.get("email") == ok["email"] else None)}
+            "email_verificado_en": fecha, "email_uso": ok["email_uso"]}
     return nuevo
 
 
@@ -118,6 +169,14 @@ def dependencia_nueva(id_, entidades):
             "temas": [TEMAS[m[2]]]}
 
 
+def nodo_actual(nodo, previo):
+    """El nodo como quedará con lo ya aprobado, aunque falte reconstruir."""
+    contacto = contacto_vacio(**nodo.get("contacto") or {})
+    n = nodo_base(**{**nodo, "contacto": contacto})
+    aplicar(n, previo)
+    return n
+
+
 def procesar(lotes, catalogo, previos, fecha):
     """(registros del fragmento, pendientes, cambios de titular, conteos)."""
     nodos = {n["id"]: n for n in
@@ -131,22 +190,26 @@ def procesar(lotes, catalogo, previos, fecha):
         if nueva is None:
             pendientes.append({"id": id_, "motivos": ["id desconocido"]})
             continue
-        ok, motivos = revisar(r)
+        previo = registros.get(id_, {})
+        actual = nodo_actual(nodo, previo)
+        ok, motivos = revisar(r, actual)
         if nueva and ok.get("email") and not ok.get("titular"):
             motivos.append("correo confirmado, sin cargar: la dependencia es nueva "
                            "y falta su titular")
         if motivos:
             pendientes.append({
-                **{k: r.get(k) for k in ("id", "titular", "email", "fuente_url", "nota")},
+                **{k: r.get(k) for k in (
+                    "id", "titular", "rol", "fuente_url", "email", "email_uso",
+                    "email_fuente_url", "nota")},
                 "motivos": motivos})
         if not ok or (nueva and not ok.get("titular")):
             continue
-        anterior = nodo.get("titular")
-        if ok.get("titular") and anterior and norm(anterior) != norm(ok["titular"]):
+        anterior = actual["titular"]
+        if ok.get("titular") and anterior and otra_persona(r, actual):
             cambios.append(f"{id_}: {anterior} -> {ok['titular']}")
         conteos["titulares"] += bool(ok.get("titular"))
         conteos["correos"] += bool(ok.get("email"))
-        registros[id_] = {**fusionar(registros.get(id_, {}), ok, nodo, fecha), **nueva}
+        registros[id_] = {**fusionar(previo, ok, actual, fecha), **nueva}
     return registros, pendientes, cambios, conteos
 
 
@@ -171,6 +234,9 @@ def main(argv=None):
     if a.reporte:
         with open(a.reporte, "w", encoding="utf-8") as f:
             json.dump(pendientes, f, ensure_ascii=False, indent=1)
+    else:  # sin reporte, que nada quede sin verse
+        for x in pendientes:
+            print(f"a revisión: {x['id']}: {'; '.join(x['motivos'])}")
     print(f"{conteos['titulares']} titulares y {conteos['correos']} correos aprobados; "
           f"{len(pendientes)} registros a revisión humana")
     for c in cambios:

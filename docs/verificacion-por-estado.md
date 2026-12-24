@@ -33,10 +33,7 @@ recibe 5 registros (`por_agente` lo cambia): con más, deja de abrir páginas.
 
    ```bash
    python3 scripts/aplicar_verificacion.py RESULTADO.json --fecha AAAA-MM-DD --reporte lotes/revision.json
-   python3 scripts/build_catalogo_nacional.py --sin-red
-   python3 scripts/sync_personas.py
-   python3 scripts/build_catalogo_jev.py
-   python3 scripts/validate_catalogo_jev.py
+   python3 scripts/pipeline.py --sin-red
    python3 -m unittest discover -s tests
    ```
 
@@ -46,10 +43,17 @@ recibe 5 registros (`por_agente` lo cambia): con más, deja de abrir páginas.
 ## Qué entra al catálogo
 
 - **Titular:** confirmado al abrir una página oficial cuya cita trae el nombre
-  completo, sin fuentes en conflicto.
-- **Correo:** aparece literal en una página oficial y no es de un servicio
-  gratuito.
-- **Lo demás** va al reporte para revisión humana.
+  completo y seguido, sin fuentes en conflicto. Si cambia la persona, también
+  debe venir su rol.
+- **Correo:** aparece literal y completo en una página oficial, y es de un
+  dominio oficial.
+- **Lo demás** va al reporte para que lo revise una persona. Por ejemplo:
+  - nombres de una sola palabra, en orden «Apellidos Nombre» o que son un
+    cargo («Vacante», «Presidente Municipal»);
+  - titulares con una suplencia registrada: hay que ver si ya terminó;
+  - correos que reemplazarían a otro sin decir para qué sirven, o uno de
+    transparencia, quejas o denuncias en lugar del de atención;
+  - correos de un titular que no se pudo confirmar.
 
-Si cambia el titular, no se heredan la foto, el equipo ni el correo nominal de
+Si cambia el titular, no se heredan la foto, el equipo, el rol ni el correo de
 la persona anterior.

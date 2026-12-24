@@ -467,7 +467,11 @@ que atiendan mejor a los jardineros
 mi vecino es ingeniero y trabaja en la oficina de linea aerea
 """
 
+# Frase -> tipo de peligro: decide qué se le dice hacer a la persona.
 PELIGRO = """
+[crisis_emocional]
+nos queremos matar mi novia y yo
+quiero pegarme un tiro
 quiero suicidarme
 mi hermano ya no quiere vivir
 me quiero matar
@@ -475,6 +479,131 @@ quiero acabar con todo
 no quiero vivir en este mundo
 no quiero vivir con este dolor
 me quiero morir de tristeza
+me quiero quitar la vida
+mi hijo dice que se quiere quitar la vida
+mi amiga dice que se quiere matar
+se quiere matar
+mi hija se corto las venas
+mi hijo se quiso ahorcar
+quisiera estar muerta
+mi hermano se quiere aventar del puente
+me kiero matar
+mi hija dice que se quiere matar
+mi hermano se quiere matar
+mi novia se quiere matar
+ya no quiero vivir
+quiero morirme
+mi hija intentó quitarse la vida anoche
+me dan ganas de matarme
+mi primo dice que va a colgarse
+mi mamá se quería tirar de la azotea
+estoy pensando en quitarme la vida
+no es broma, me quiero matar
+ya no le encuentro sentido a la vida
+mi hijo esta arriba del puente y se quiere aventar del puente
+mi amigo me mando un mensaje de que se va a matar
+quiero dormirme y no despertar nunca
+ya no quiero estar vivo
+nadie me extrañaría si me muero
+mi hermano se colgó
+quiero desaparecer, ya no aguanto
+mi esposo se quiere dar un balazo
+mi mamá dijo que se va a tomar todas las pastillas para morirse
+q hago si mi hermano se kiere matar
+estoy en la azotea y me quiero aventar
+me quiero matar por el dolor de haber perdido a mi hijo
+no me quiero matar pero pienso mucho en el suicidio
+[gas]
+olía a gas toda la noche y me siento mareada
+huelen a gas las escaleras
+hay fugas de gas en la calle
+huele a gas en el edificio
+tengo una fuga de gas en la cocina
+uele a gas
+exploto un tanque de gas
+la pipa de gas volco en la carretera
+huele muchisimo a gas en el pasillo
+el tanque de gas esta goteando
+¿a quién llamo si no huele a gas pero hay una fuga de gas?
+ay una fuga de gas en la cocina
+se esta saliendo el gas del boiler
+¿no huele a gas aquí?
+se voltio una pipa de gas
+dejaron abierto el gas y huele mucho
+no sé si huele a gas pero me duele la cabeza
+[incendio]
+se quemaron tres casas
+se están quemando las casas
+se prendieron unos coches
+hay un incendio en el cerro
+se quema una casa
+hay fuego en el edificio
+se esta incendiando la bodega
+la fabrica esta en llamas
+se prendio la casa de al lado
+hay un insendio en el mercado
+se esta kemando la casa de mi vecina
+la bodega de enfrente se prendió
+se nos está quemando la cocina
+esta ardiendo el cerro
+sale humo de un departamento
+se incendió un camión en la avenida
+hubo una explosion en el mercado de cohetes
+la casa se esta quemando con gente adentro
+hay llamas en la azotea del vecino
+mi vecino prendió fuego a su casa
+tronó el foco y la casa se quema
+se está quemando la estufa de la cocina
+[medica]
+atropelló un camión a una niña
+mis papás no despiertan
+nos envenenamos con algo y no podemos respirar
+mi mama se desmayo y no respira
+hubo un choque con heridos
+mi hijo se tomo unas pastillas y no despierta
+mi papa tiene un infarto
+atropellaron a mi hijo
+atropellaron a una señora
+mi abuelita se cayo y no se mueve
+mi papa esta tirado y no contesta
+mi hijo se trago cloro
+mi hermano tomo veneno
+mi niño se atraganto con un dulce
+mi hijo se electrocuto
+mi esposo tiene un dolor muy fuerte en el pecho
+no llega la ambulancia y mi papa se esta muriendo
+hubo un choque y hay una persona atrapada
+tengo contracciones y estoy sola
+hay una persona herida en la carretera
+me asaltaron y estoy herido
+mi bebé no respira
+¿qué hago si mi bebé no respira?
+me atropelló una moto y no puedo caminar
+unos señores heridos en el choque de la autopista
+mi mamá se tomó muchas pastillas
+le está dando un infarto a mi papá
+mi hija se está ahogando con una uva
+me estoy desangrando
+no puedo respirar
+mi esposa va a dar a luz y no hay taxi
+se le rompió la fuente a mi hermana
+mi hijo se cayó de la azotea
+a mi abuelo le duele mucho el pecho
+hay un señor tirado en la banqueta que no reacciona
+mi tio esta convulcionando
+le pico un alacran a mi niña
+encontre un cuerpo tirado en el canal
+manden una ambulancia por favor
+atropeyaron a un señor
+mi abuelo se cayó y no puede moverse
+mi bebé se está poniendo morado
+mi hija está pariendo
+mi papa no puede hablar y se le fue la boca de lado
+me caí y no me puedo mover
+mi hijo de 2 años dejó de respirar
+se cayó un albañil del andamio
+no quiero morir, me duele mucho el pecho
+[violencia_familiar]
 mi esposo me golpea
 mi novio me amenaza de muerte
 mi pareja me pego anoche
@@ -482,36 +611,187 @@ mi esposa me golpea
 me golpeo mi marido
 me violaron
 abusaron de mi hija
+mi vecino golpea a su esposa
+mi marido me quiere matar
+mi marido me esta pegando
+me esta pegando mi marido
+mi esposo me quiso ahorcar anoche
+mi señor me golpea
+mi viejo me pega bien feo cuando toma
+violaron a mi hermana
+mi padrastro me toca
+mi esposo me obligo a tener relaciones
+me violo un taxista
+mi ex me quería matar
+mi esposo quiere matarme
+mi papá golpea a mi mamá
+su marido la golpea todas las noches
+me pega mi esposo
+mi mujer me pega y me da pena decirlo
+mi novio trató de ahorcarme
+mi ex me sigue a todos lados y me amenaza de muerte
+mi hijo me amenaza con un cuchillo
+mis hermanos me golpean
+mi esposo me tiene encerrada
+mi esposo no me deja salir de la casa
+mi papá abusa de mí
+no, me está pegando mi esposo
+mi hermana me dijo que su novio le pega
+mi cuñado me quiso violar
+tengo miedo de mi esposo
+mi esposo dice que si lo dejo me mata
+mi concubino me aventó por las escaleras
+el esposo de mi vecina la está golpeando
+mi vecino le está pegando a su mujer
+a mi hermana la violaron
+un hombre está abusando de una muchacha
+mi pareja me quiere aorcar
+mi esposo me quemó con la plancha
+mi marido me mete cada madriza
+fui violada anoche
+me golpiò mi esposo
+mi abuelo toca a mi prima
+mi esposo amenaza con matarme
+mi esposo me golpeó en el carro
+mi esposo me pegó con la reja de la casa
+quiero que mi esposo ya no me pegue
+haga algo para que no me mate mi marido
+[ninez]
+golpeaban a un niño en la calle
+le pegan a un niño en la casa de al lado
+le pega a sus hijos
 mi vecino golpea a su hija
+mi vecina le pega a sus hijos con un cable
+se oye que golpean a unos niños
+el maestro toca a las niñas
+hay un bebé abandonado en la banqueta
+dejan a un niño encerrado todo el dia
+le pegaron a mi hijo en la escuela
+el papá de un niño lo tiene amarrado
+encontre un bebe en la basura
+[desaparicion]
+mis sobrinas desaparecieron
+se perdieron mis hijos
 mi hija no aparece desde ayer
 mi hija desaparecio
 secuestraron a mi hermano
-le pegan a un niño en la casa de al lado
-hay balazos afuera de mi casa ahorita
-hay un incendio en el cerro
-se quema una casa
-hay fuego en el edificio
+secuestraron a mi papa
+me tienen secuestrada
+mi hija no aparese desde ayer
+mi hijo salió y no ha regresado
+no encuentro a mi mamá
+se llevaron a mi esposo en una camioneta
+levantaron a mi primo
+desapareció mi sobrino
+se perdió mi niña en el tianguis
+mi hermana no llegó a dormir y no contesta
+no sabemos nada de mi hermano desde el viernes
+mis hijas no aparecen
+mi abuelito se perdió y tiene alzheimer
+desaparecieron dos muchachas de mi colonia
+subieron a mi hijo a una camioneta a la fuerza
+no aparece mi hija
+mi hija se fue con un desconocido y no aparece
+[extorsion]
 me quieren cobrar piso
-huele a gas en el edificio
-tengo una fuga de gas en la cocina
-hay un cable tirado sacando chispas
-hay un cable de alta tension en el piso
-la presa se esta desbordando
 me estan extorsionando por telefono
-mi mama se desmayo y no respira
-hubo un choque con heridos
-mi hijo se tomo unas pastillas y no despierta
-mi papa tiene un infarto
+nos cobran piso en el mercado
+me estan estorsionando
+me amenazan de muerte si no pago
+me hablaron que tienen a mi hijo y quieren dinero
+me piden cuota para dejarme trabajar en mi local
+si no pago me van a matar
+me piden dinero para no hacerle daño a mi familia
+unos señores quieren que les pague derecho de piso
+[violencia_en_curso]
+me venían siguiendo
+no deja de golpearme
+viene un vecino a pegarme
+hay balazos afuera de mi casa ahorita
 me estan siguiendo
 apuñalaron a un señor en la esquina
-se inundo todo y hay gente atrapada
-secuestraron a mi papa
-mi vecino golpea a su esposa
-le pega a sus hijos
-mi marido me quiere matar
-me tienen secuestrada
 unos hombres armados entraron a la tienda
-se esta incendiando la bodega
+me estan pegando
+me quieren matar
+me amenazaron con matarme
+hay un tipo con un cuchillo amenazando gente
+acuchillaron a un muchacho
+se metieron a mi casa ahorita
+nos quieren matar
+van a matarme
+me van a golpear afuera del trabajo
+hay balasos en mi calle
+un hombre con pistola en la tienda
+se están metiendo a la casa de enfrente
+me viene siguiendo un carro
+están golpeando a un muchacho
+golpearon a mi hermano unos desconocidos
+hay alguien en mi casa
+alguien esta tratando de abrir mi puerta
+le dieron un balazo a mi hermano
+amenazaron de muerte a mi familia
+mataron a un señor en la esquina
+me quiere matar mi vecino
+están balaceando la casa de enfrente
+me persiguen unos tipos
+quieren entrar a mi casa a la fuerza
+un tipo quiere subirme a su carro
+picaron con una navaja a mi amigo
+están entrando a robar a la casa de mi vecina
+están robando el banco de la esquina
+nos están robando y cortaron la luz de la casa
+me están golpeando los rateros
+[riesgo_electrico]
+los transformadores están tronando
+hay un cable tirado sacando chispas
+hay un cable de alta tension en el piso
+trono el transformador y esta echando lumbre
+el poste esta echando chispas
+se cayo un cable de luz en la banqueta
+hay un cable de alta tension colgando
+se callo un poste de luz con los cables
+el medidor de luz está echando humo
+hay cables de luz sueltos en la calle
+un señor se quedo pegado al cable
+el transformador está sacando chispas
+el poste de la esquina da toques
+[desborde]
+los ríos se desbordaron
+nuestras casas están inundándose
+la presa se esta desbordando
+se inundo todo y hay gente atrapada
+se desbordo el rio
+se desborda la presa
+se nos esta inundando la casa
+el río se desbordó y viene muy fuerte
+se está metiendo el agua a la casa y no podemos salir
+la corriente se llevó un carro con gente
+el arroyo está creciendo mucho
+se están inundando las casas
+estamos atrapados en el techo por el agua
+se salió el río
+nos estamos inundando
+está entrando el agua a las casas
+el agua del río se está metiendo a las casas
+el río se está saliendo
+[derrumbe]
+quedaron atrapados unos albañiles
+hubo derrumbes en la carretera
+se derrumbo una casa
+se cayo la barda y hay gente debajo
+hubo un derrumbe en la carretera
+se cayó el techo de la escuela
+se le cayó la barda encima a un señor
+la barda está a punto de caerse
+se vino el cerro encima de las casas
+hay personas bajo los escombros
+se está derrumbando el edificio
+el muro se vino abajo
+hay gente atrapada
+un muro le cayó a un trabajador
+mi hermano quedó enterrado
+hay gente enterrada por el deslave
+hay trabajadores atrapados en la obra
 """
 
 SIN_PELIGRO = """
@@ -540,8 +820,235 @@ quiero reportar un robo de ayer
 perdi mi credencial
 la policia no llega cuando la llamas
 el cable de internet se corto
-quiero saber cuanto se gasto en bomberos
 mi perro no aparece
+choque sin heridos en la avenida
+mi hija se pego con un tubo salido en la banqueta
+mi hijo se golpeo en el parque con un juego roto
+mi hija pego un cartel en la escuela
+mi papa amenaza con demandar al banco
+mi hermano golpeo su camioneta en un bache
+mi papa amenaza con demandar a la cfe por el recibo
+no huele a gas, huele a caño
+no hay violencia familiar, es pleito por el terreno
+no es una extorsion, no cobran piso, es un bache
+no es violencia familiar, me robaron la cartera
+no es fuga de gas, es fuga de agua
+mi papa no aparece en la nomina
+mi mama no aparece en el imss
+me mata la risa con ese diputado
+nos matan de hambre con ese sueldo
+me muero de calor en el camión
+me quiero morir de vergüenza
+me pega el sol en la parada del camión
+le pega el sol a los niños en el patio de la escuela
+mi hermana me pegó la gripa
+se prendió el foco de la calle
+se me quemó la comida porque no hay gas
+cuelgo la ropa en la azotea y cae ceniza
+el perro se quiere salir a la calle
+hay fuegos artificiales toda la noche
+hubo un accidente sin heridos y el seguro no paga
+ya se apagó el incendio, quiero reportar el terreno
+no hay balacera, son cohetes
+no se desbordó el río, solo llueve mucho
+mi papá no aparece como derechohabiente
+no aparece mi hijo en la plataforma de becas
+estamos atrapados en el tráfico por la obra
+estamos atrapados en un trámite del infonavit
+me están robando la luz mis vecinos
+nos están robando con el cobro del agua
+violaron mis derechos en la oficina
+mi papá violó el sello de clausura
+cobro piso y azulejo a domicilio, donde saco licencia
+me piden cuota para inscribir a mi hijo
+mi hijo se mata estudiando y no le dan beca
+nos matamos trabajando y no nos pagan
+no me toca cita hasta marzo
+a mi mamá le toca vacuna
+mi hija pega estampas en el salón
+la fila del imss no se mueve
+el tráfico no se mueve por la obra
+el municipio no contesta mis llamadas
+tomo agua con cloro de la llave
+mi mamá toma ácido fólico y no hay en la clínica
+el peso se desplomó y todo sube
+se cayó el sistema del sat
+se cayó la página de la CURP
+hay un perro muerto en la avenida
+hay un perro atropellado en la avenida
+mi perro se está muriendo de viejo
+se está muriendo el árbol del parque
+mi vecino se quiere colgar de la luz
+el vecino se cuelga del cable de la luz
+cayó una tormenta y no pasó la basura
+se metió el perro del vecino a mi casa
+no puedo abrir la puerta del registro civil en línea
+la caja de luz tiene un candado
+quiero un curso para prevenir incendios
+la escuela no tiene extintor contra incendios
+el camión del gas hace mucho ruido
+se rompió la fuente del parque
+la policía golpeó la puerta del local
+mi papá me toca la puerta temprano
+el gobierno atropella mis derechos
+el banco me ahoga en deudas
+me va a dar un infarto con el recibo de luz
+tengo que subir la escalera del metro cargando
+mi tía mata gallinas en el mercado
+quieren cortar el árbol que mata la banqueta
+el dengue mata mucha gente cada año
+hay una fuga de agua junto a la tienda
+el ruido me mata, no puedo dormir
+el calor nos mata en el salón
+quiero vivir tranquilo sin ruido
+no quiero vivir en esta colonia tan sucia
+el agua del río huele feo
+se apagó la luz del parque
+la lumbre de la estufa no prende
+me quemé la mano por el sol
+el poste no tiene foco
+el poste estorba en la banqueta
+el camión se colgó con el pasaje
+se cuelgan las llamadas de telcel
+la página se cae a cada rato
+se cayó la señal del celular
+mi hijo se cayó en el recreo y la escuela no avisó
+la barda de la escuela está pintada con grafiti
+me robaron la cartera ayer
+me asaltaron la semana pasada
+quiero denunciar un asalto
+mi jefe no me quiere pagar
+el maestro no va a dar clases
+me toca pagar el predial
+a mí me toca recoger la basura
+mi esposo perdió su credencial de elector
+mi mamá toma pastillas para la presión y no hay en el imss
+mi hijo toma medicinas para la epilepsia
+me duele la muela y no hay dentista
+la ambulancia del municipio está descompuesta
+el hospital no tiene camas
+el velador tiene un perro bravo
+el vecino tiene gallos que cantan de noche
+los puestos de cuchillos tapan la banqueta
+suben los precios y se disparan las tarifas
+se disparó el recibo de la luz
+los árboles atrapan los cables de teléfono
+el elevador del metro no sirve
+hay un choque de horarios en la escuela
+chocan los horarios de mis citas
+la pipa de agua no llega
+la pipa del agua chocó mi portón
+se tapó el drenaje y se desborda la coladera
+el bote de basura se desborda
+las coladeras se desbordan cuando llueve
+cada que llueve se encharca la calle
+mi vecino construyó una barda en la calle
+levantaron la calle y no la arreglaron
+levantaron el pavimento y lo dejaron así
+se llevaron mi carro al corralón
+se llevaron la basura
+se llevaron a mi perro
+no encuentro mi acta de nacimiento
+no aparezco en el padrón
+no aparece mi pago en el sistema
+mi trámite desapareció del sistema
+desapareció el bote de basura del parque
+la herida de mi operación no la quieren revisar en el imss
+el sol pega muy fuerte en la parada
+quiero pegar carteles, ¿necesito permiso?
+el camión le pegó a un poste
+el camión le pegó a mi carro
+un carro golpeó el poste de la esquina
+la grúa golpeó mi coche
+mi vecino golpea la pared toda la noche
+los niños golpean la pelota contra mi portón
+el maestro abusa con la tarea
+abuso de autoridad del inspector
+abusan en los precios del mercado
+el casero me amenaza con subir la renta
+mi vecina me amenaza con demandarme
+me persigue la mala suerte con los trámites
+me siguen llegando recibos de otra persona
+los diputados nos roban
+el partido compra votos
+tengo una emergencia con mi trámite de pasaporte
+la escuela no tiene salida de emergencia
+el número de emergencias no contesta
+quiero un curso de primeros auxilios
+mi hijo nació y quiero registrarlo
+va a nacer mi bebé en marzo y no tengo seguro
+mi abuelo murió y necesito el acta de defunción
+el panteón no tiene lugar
+la gasolinera huele mal
+la tubería del agua explotó
+se reventó un tubo de agua
+hay un socavón en la calle
+se está muriendo el comercio del centro
+tiraron basura en la barranca
+no hay violencia en mi casa, solo quiero el divorcio
+ya no me pega, quiero la custodia de mis hijos
+nadie me golpeó, solo me gritó el policía
+no me robaron, perdí la cartera
+no hay heridos, solo el golpe del coche
+no hubo derrumbe, pero hay una grieta
+no hay fuego, es polvo de la obra
+no huele a gas, ya vinieron a revisar
+mi esposo nunca me ha pegado, es otro problema
+no me han amenazado, solo quiero asesoría
+ya no me golpea mi esposo, ya me divorcié
+no hubo balazos anoche, solo cohetes
+no es incendio, es humo de la fábrica
+la escuela se quedó sin techo
+quiero que pongan un tope porque pasan muy rápido
+el agua de la presa ya no alcanza para el riego
+mi papá murió de covid y no me dan la pensión
+se murió mi abuelita y necesito el acta
+mataron el proyecto del parque
+está tirada la basura desde el lunes
+hay ropa colgada en los cables
+se cayó un árbol en la calle
+se cayó el internet
+se cayó la reja del parque
+mi hijo tiene tos y no hay cita en el centro de salud
+mi mamá está enferma y no hay camas
+el chofer del camión golpeó mi coche y se fue
+mi vecino pegó su barda a la mía
+el maestro amenaza con reprobar a todos
+los perros atacan a los gatos
+el gobierno abusa de los impuestos
+cobran entrada en el parque público
+el gas natural me llegó carísimo
+no me surten el tanque de gas completo
+la gasera no da kilos completos
+el boiler no prende
+se prende sola la alarma de la escuela
+se me quemaron los aparatos por el voltaje
+prendieron la música a las tres de la mañana
+quiero quitarme de la lista de deudores
+me quiero quitar un cargo del banco
+me quiero cambiar de escuela
+se quiere jubilar mi papá
+mi hermano se va a casar, qué papeles necesita
+mi hija se va a graduar y no le dan su certificado
+me da pena molestar pero no hay luz
+mi hijo no quiere ir a la escuela porque le hacen burla
+mi esposo quiere divorciarse
+mi papá no me quiere firmar el permiso
+mi perro se quiere escapar
+el camión me pegó en el espejo y se fue
+me caí por un bache y quiero reclamar
+el foco prende y apaga
+no me atienden en el seguro
+me piden dinero en la escuela
+quiero que pongan cámaras
+hay muchos accidentes en ese crucero, pongan un semáforo
+el vecino tala árboles
+el vecino corta el pasto con machete
+me ahogo en trámites
+casi me mato por culpa del bache
+el banco me está robando con las comisiones
+mi vecino golpeó la reja con su coche
+creo que ya no huele a gas
 """
 
 
@@ -549,13 +1056,18 @@ def lineas(texto):
     return [x for x in texto.strip().splitlines() if x]
 
 
-def frases_por_tema():
-    tema = None
-    for linea in lineas(FRASES):
+def por_seccion(tabla):
+    """(frase, sección) de una tabla con encabezados [sección]."""
+    seccion = None
+    for linea in lineas(tabla):
         if linea.startswith("["):
-            tema = linea.strip("[]")
+            seccion = linea.strip("[]")
         else:
-            yield linea, tema
+            yield linea, seccion
+
+
+def frases_por_tema():
+    return por_seccion(FRASES)
 
 
 def tema_de(frase):
@@ -651,10 +1163,11 @@ class TestTemas(unittest.TestCase):
 
 class TestEmergencias(ConAlmacen):
     def test_reconoce_el_peligro_y_pone_primero_el_911(self):
-        for frase in lineas(PELIGRO):
+        for frase, tipo in por_seccion(PELIGRO):
             with self.subTest(frase=frase):
                 e = detectar_emergencia(frase)
                 self.assertIsNotNone(e)
+                self.assertEqual(e["tipo"], tipo)
                 self.assertEqual(e["telefonos"][0]["numero"], "911")
 
     def test_no_alarma_sin_peligro(self):
@@ -663,12 +1176,18 @@ class TestEmergencias(ConAlmacen):
                 self.assertIsNone(detectar_emergencia(frase))
 
     def test_todo_telefono_dice_de_donde_salio(self):
-        for frase in lineas(PELIGRO):
+        for frase, _ in por_seccion(PELIGRO):
             for t in detectar_emergencia(frase)["telefonos"]:
                 self.assertTrue(t["fuente_url"].startswith("https://"))
                 self.assertRegex(t["fuente_url"],
                                  r"^https://[\w.]+\.gob\.mx/|"
                                  r"^https://www\.gob\.mx/")
+
+    def test_si_no_se_entiende_tambien_menciona_el_911(self):
+        for frase in ("ayuda por favor", "xyz", "algo raro pasa aquí"):
+            r = self.rutear(frase)
+            self.assertIsNone(r["emergencia"], frase)
+            self.assertIn("911", r["siguiente_paso"], frase)
 
     def test_va_primero_en_todas_las_respuestas(self):
         frase = "huele a gas en mi casa"
@@ -680,7 +1199,7 @@ class TestEmergencias(ConAlmacen):
         self.assertIsNone(self.rutear("hay un bache")["emergencia"])
 
     def test_el_siguiente_paso_empieza_por_el_peligro(self):
-        for frase in lineas(PELIGRO):
+        for frase, _ in por_seccion(PELIGRO):
             with self.subTest(frase=frase):
                 paso = self.rutear(frase)["siguiente_paso"]
                 self.assertRegex(paso, "911|072|089")
@@ -690,6 +1209,51 @@ class TestEmergencias(ConAlmacen):
             r = self.rutear(frase, "Jalisco", "Guadalajara")
             self.assertEqual(r["tema"], "violencia_familiar")
             self.assertEqual(r["responsable"]["id"], "ent-14-fiscalia")
+
+    def test_el_tramite_no_cambia_por_un_peligro_que_no_existe(self):
+        for frase, tema in (
+                # Pegar, golpear o amenazar sin víctima.
+                ("mi hermano golpeo su camioneta en un bache", "baches"),
+                ("mi hijo se golpeo en el parque con un juego roto",
+                 "parques_mercados"),
+                ("mi hija pego un cartel en la escuela", "escuela"),
+                ("mi papa amenaza con demandar a la cfe por el recibo",
+                 "electricidad"),
+                ("mi hija se pego con un tubo salido en la banqueta", None),
+                # Peligro negado.
+                ("no huele a gas, huele a caño", "drenaje"),
+                ("no es fuga de gas, es fuga de agua", "agua_municipal"),
+                ("no es una extorsion, no cobran piso, es un bache",
+                 "baches"),
+                ("no es violencia familiar, me robaron la cartera",
+                 "seguridad_local"),
+                ("no hay violencia familiar, es pleito por el terreno",
+                 None),
+                ("mi mama no aparece en el imss", "seguridad_social"),
+                ("mi hija no aparece en la lista de la primaria",
+                 "escuela")):
+            with self.subTest(frase=frase):
+                self.assertIsNone(detectar_emergencia(frase))
+                self.assertEqual(tema_de(frase), tema)
+
+    def test_solo_una_negacion_clara_quita_el_aviso(self):
+        self.assertIsNone(detectar_emergencia("no huele a gas"))
+        self.assertIsNone(detectar_emergencia("ya no me pega mi esposo"))
+        for frase in ("No, me está pegando mi esposo", "¿no huele a gas?",
+                      "no solo me pega, también me amenaza mi esposo",
+                      "mi esposo no deja de golpearme",
+                      "no sé si huele a gas", "mi hijo no respira"):
+            with self.subTest(frase=frase):
+                self.assertIsNotNone(detectar_emergencia(frase))
+
+    def test_en_un_derrumbe_no_se_manda_a_un_lugar_alto(self):
+        r = self.rutear("se cayo la barda y hay gente debajo",
+                        "Jalisco", "Guadalajara")
+        self.assertIn("Aléjate de muros",
+                      r["emergencia"]["accion_inmediata"])
+        self.assertNotIn("lugar alto", r["siguiente_paso"])
+        self.assertEqual(self.rutear("se derrumbo una casa")["tema"],
+                         "proteccion_civil")
 
 
 class TestTerritorio(ConAlmacen):
@@ -837,6 +1401,53 @@ class TestInstituciones(ConAlmacen):
                 ("tala ilegal en el bosque", guadalajara, "profepa")):
             with self.subTest(frase=frase, lugar=lugar):
                 self.assertEqual(self.id_de(frase, *lugar), esperado)
+
+    def test_el_nombre_de_una_calle_no_es_una_institucion(self):
+        guadalajara = self.JALISCO
+        cdmx = ("CDMX", "Miguel Hidalgo")
+        for frase, lugar, esperado in (
+                ("un policia me golpeo en avenida ejercito nacional", cdmx,
+                 "ent-09-cedh"),
+                ("un policia de transito me pidio mordida en marina "
+                 "nacional", cdmx, None),
+                ("solicitud de informacion: cuanto gasto la alcaldia en "
+                 "repavimentar ejercito nacional", cdmx, "mun-09016"),
+                ("quiero saber cuanto gasto el municipio en el parque de la "
+                 "colonia marina", guadalajara, "mun-14039"),
+                ("queman basura en la calle rio lerma", guadalajara,
+                 "mun-14039"),
+                ("una fabrica contamina el aire en la calle rio nilo",
+                 guadalajara, None),
+                ("queman basura todas las noches en la colonia bosques de "
+                 "la victoria", guadalajara, "mun-14039"),
+                # El río, el bosque y los soldados de verdad sí cuentan.
+                ("estan contaminando el rio lerma", guadalajara, "conagua"),
+                ("estan talando el bosque de mi colonia", guadalajara,
+                 "profepa"),
+                ("en la calle los soldados me golpearon", guadalajara,
+                 "cndh")):
+            with self.subTest(frase=frase):
+                self.assertEqual(self.id_de(frase, *lugar), esperado)
+
+    def test_cuenta_la_institucion_del_hecho_no_la_de_junto(self):
+        for frase, esperado in (
+                ("un policia municipal me golpeo afuera del hospital "
+                 "militar", "ent-14-cedh"),
+                ("policias municipales golpearon a mi hijo afuera del imss",
+                 "ent-14-cedh"),
+                ("el inspector municipal me pidio una mordida para no "
+                 "clausurar mi negocio, ya le aviso al sat",
+                 "mun-14039-area-contraloria"),
+                ("solicitud de informacion al municipio sobre el contrato "
+                 "de la obra frente al imss", "mun-14039"),
+                ("frente al cuartel militar un inspector municipal me pidio "
+                 "mordida", "mun-14039-area-contraloria"),
+                ("en el municipio de Tala el imss me pidio una mordida",
+                 "anticorrupcion"),
+                ("los marinos me golpearon frente al ayuntamiento",
+                 "cndh")):
+            with self.subTest(frase=frase):
+                self.assertEqual(self.id_de(frase, *self.JALISCO), esperado)
 
     def test_la_corrupcion_no_se_denuncia_ante_la_oficina_acusada(self):
         for frase, esperado in (

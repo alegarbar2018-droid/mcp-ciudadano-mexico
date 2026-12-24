@@ -69,6 +69,21 @@ class CasoBase(unittest.TestCase):
     def totales(self, **filtros):
         return self.a.estadisticas_publicas(**filtros)["totales"]
 
+    def solicitud(self, fecha="2026-11-02"):
+        """Solicitud de información federal; la del 2 vence el 1 de dic."""
+        return self.enviado(fecha, "informacion", responsable_id="sep")
+
+    def seguimiento(self, caso_id):
+        return self.a.consultar_caso(caso_id)["seguimiento"]
+
+    def responder(self, caso_id, tipo, fecha, resumen="Contestaron", **datos):
+        return self.a.registrar_respuesta(
+            caso_id, tipo, resumen, fecha_respuesta=fecha, **datos)
+
+    def confirmar(self, caso_id, resultado, fecha=None):
+        return self.a.confirmar_resultado(
+            caso_id, resultado, confirmacion_humana=True, fecha=fecha)
+
     def contar(self, tabla):
         return self.a.conn.execute(
             f"SELECT COUNT(*) FROM {tabla}").fetchone()[0]
@@ -94,8 +109,10 @@ class TestFechasYPlazos(CasoBase):
             fecha_envio="2026-11-20")
         self.assertFalse(corregido["fecha_envio_supuesta"])
         self.assertEqual(corregido["seguimiento"]["dias_transcurridos"], 34)
+        # Se llena lo que faltaba; lo que ya estaba se conserva y se avisa.
+        self.assertEqual(corregido["folio"], "OTRO")
         self.assertEqual(corregido["canal_envio"], "ventanilla")
-        self.assertIsNone(corregido["folio"])
+        self.assertIn("otro canal", corregido["avisos"][0])
 
     def test_rechaza_fechas_imposibles(self):
         for fecha in ("2099-01-01", "01/11/2026", "2026-02-30", "20261101"):
@@ -164,15 +181,131 @@ class TestFechasYPlazos(CasoBase):
                          ("informado", "2027-01-09"))
         self.assertEqual(self.totales()["vencidos_sin_respuesta"], 0)
 
-    def test_un_plazo_informado_no_alarga_el_maximo_legal_federal(self):
-        caso_id = self.enviado("2026-11-02", "informacion",
-                               responsable_id="sep")
-        r = self.a.registrar_respuesta(
-            caso_id, "acuse_con_folio", fecha_respuesta="2026-11-03",
-            plazo_informado_dias=300)
+    def test_una_prorroga_no_mueve_la_fecha_del_recurso(self):
+        """No consta su tope: vale la fecha más temprana y se avisa."""
+        caso_id = self.solicitud()
+        r = self.responder(caso_id, "acuse_con_folio", "2026-11-03",
+                           plazo_informado_dias=300,
+                           plazo_en_dias_habiles=False)
         s = r["caso"]["seguimiento"]
         self.assertEqual((s["tipo_plazo"], s["fecha_limite_estimada"]),
-                         ("legal", "2026-12-15"))
+                         ("legal", "2026-12-01"))
+        self.assertEqual(s["fecha_limite_mas_tardia"], "2027-08-30")
+        self.assertEqual(s["limite_recurso"]["fecha_estimada"], "2026-12-22")
+        for texto in (r["avisos"][0], s["siguiente_paso"]):
+            self.assertIn("no está verificado cuánto puede durar", texto)
+        self.assertNotIn("hasta 10", s["fuente_plazo"])
+        # Tampoco se acusa a la autoridad mientras haya duda.
+        self.assertIs(s["supera_plazo"], False)
+        self.assertEqual(self.totales()["vencidos_sin_respuesta"], 0)
+        self.assertNotIn("terminó", self.a.preparar_seguimiento(
+            caso_id)["texto"])
+
+    def test_un_aviso_tardio_no_reabre_el_recurso(self):
+        caso_id = self.solicitud()
+        antes = self.seguimiento(caso_id)
+        r = self.responder(caso_id, "acuse_automatico", "2026-12-20",
+                           plazo_informado_dias=15)
+        self.assertEqual(r["caso"]["seguimiento"], antes)
+        self.assertIn("ya había vencido", r["avisos"][0])
+        self.assertEqual(len(r["caso"]["respuestas"]), 1)
+
+    def test_cada_respuesta_tiene_su_plazo_de_recurso(self):
+        for primera in ("respuesta_sustantiva", "canalizacion"):
+            caso_id = self.solicitud("2026-10-15")
+            self.responder(caso_id, primera, "2026-11-09",
+                           institucion_destino="SAT")
+            r = self.responder(caso_id, "negativa_fundada", "2026-12-22")
+            s = r["caso"]["seguimiento"]
+            recurso = s["limite_recurso"]
+            self.assertEqual(recurso["fecha_estimada"], "2027-01-14")
+            self.assertIn("22 de diciembre", recurso["contada_desde"])
+            self.assertEqual([f["fecha_estimada"] for f in
+                              recurso["todas_las_fechas"]],
+                             ["2026-12-01", "2027-01-14"])
+            self.assertIn("14 de enero de 2027", s["siguiente_paso"])
+            self.assertIn("la respuesta del 9 de noviembre de 2026, ya "
+                          "terminó", s["siguiente_paso"])
+            self.assertIn("no reabre", s["siguiente_paso"])
+        # Si ambas siguen abiertas, manda la más temprana.
+        caso_id = self.solicitud("2026-12-01")
+        for dia in ("2026-12-10", "2026-12-20"):
+            self.responder(caso_id, "negativa_fundada", dia)
+        self.assertEqual(self.seguimiento(caso_id)["limite_recurso"][
+            "fecha_estimada"], casos.sumar_habiles(
+                date(2026, 12, 10), 15).isoformat())
+
+    def test_no_resuelto_conserva_el_recurso(self):
+        caso_id = self.solicitud("2026-12-01")
+        self.responder(caso_id, "negativa_fundada", "2026-12-19")
+        for resultado in ("no_resuelto", "resuelto_parcial"):
+            paso = self.confirmar(caso_id, resultado)["seguimiento"][
+                "siguiente_paso"]
+            self.assertTrue(paso.startswith("Puedes presentar un recurso"))
+            self.assertIn("Pide por escrito lo que falta", paso)
+
+    def test_una_respuesta_posterior_al_resultado_se_revisa(self):
+        def paso(caso_id):
+            return self.seguimiento(caso_id)["siguiente_paso"]
+
+        for fecha in ("2026-12-20", "2026-12-10"):  # después y el mismo día
+            caso_id = self.enviado()
+            self.responder(caso_id, "respuesta_sustantiva", "2026-12-10")
+            self.confirmar(caso_id, "no_resuelto", "2026-12-10")
+            self.assertIn("Pide por escrito lo que falta", paso(caso_id))
+            self.responder(caso_id, "respuesta_sustantiva", fecha,
+                           "Ya lo reparamos")
+            self.assertIn("Revisa si la respuesta atiende", paso(caso_id))
+            self.confirmar(caso_id, "no_resuelto")
+            self.assertIn("Pide por escrito lo que falta", paso(caso_id))
+
+    def test_plazo_informado_en_dias_habiles(self):
+        caso_id = self.enviado("2026-11-20")
+        r = self.responder(caso_id, "acuse_con_folio", "2026-12-01",
+                           plazo_informado_dias=20,
+                           plazo_en_dias_habiles=True)
+        s = r["caso"]["seguimiento"]
+        self.assertEqual(s["fecha_limite_estimada"], "2026-12-30")
+        self.assertIs(s["supera_plazo"], False)
+        self.assertNotIn("duda_plazo", s)
+        self.assertIs(
+            r["caso"]["respuestas"][0]["plazo_en_dias_habiles"], True)
+        r = self.responder(caso_id, "respuesta_sustantiva", "2026-12-11",
+                           plazo_informado_dias=10,
+                           plazo_en_dias_habiles=True)
+        self.assertEqual(
+            r["caso"]["seguimiento"]["fecha_compromiso_autoridad"],
+            "2026-12-28")
+        for datos in ({"plazo_en_dias_habiles": True},
+                      {"plazo_en_dias_habiles": "true",
+                       "plazo_informado_dias": 5}):
+            with self.assertRaises(ErrorDominio):
+                self.a.registrar_respuesta(caso_id, "acuse_automatico",
+                                           **datos)
+
+    def test_sin_saber_si_son_habiles_no_se_afirma_que_vencio(self):
+        caso_id = self.enviado("2026-11-20")
+        r = self.responder(caso_id, "acuse_con_folio", "2026-12-01",
+                           plazo_informado_dias=20)
+        s = r["caso"]["seguimiento"]
+        self.assertEqual((s["fecha_limite_estimada"],
+                          s["fecha_limite_mas_tardia"]),
+                         ("2026-12-21", "2026-12-30"))
+        self.assertIs(s["supera_plazo"], False)
+        self.assertIn("El plazo pudo terminar el 21", s["siguiente_paso"])
+        self.assertTrue(any("plazo_en_dias_habiles" in a
+                            for a in r["avisos"]))
+        escrito = self.a.preparar_seguimiento(caso_id)
+        self.assertNotIn("terminó", escrito["texto"])
+        self.assertIn("hábiles o naturales", escrito["avisos"][0])
+        self.assertEqual(self.totales()["vencidos_sin_respuesta"], 0)
+
+        seguro = self.enviado("2026-11-20")
+        self.responder(seguro, "acuse_con_folio", "2026-12-01",
+                       plazo_informado_dias=20, plazo_en_dias_habiles=False)
+        self.assertIn("me informaron terminó el 21 de diciembre",
+                      self.a.preparar_seguimiento(seguro)["texto"])
+        self.assertEqual(self.totales()["vencidos_sin_respuesta"], 1)
 
     def test_respuesta_tardia_no_cuenta_como_a_tiempo(self):
         tarde, atiempo = self.enviado("2026-11-01"), self.enviado("2026-11-01")
@@ -305,6 +438,52 @@ class TestFolioYRespuestas(CasoBase):
             self.a.registrar_folio(self.caso(), "F",
                                    confirmacion_humana=True)
 
+    def test_corregir_un_folio_mal_escrito(self):
+        caso_id = self.enviado(folio="123")
+        r = self.a.registrar_folio(caso_id, "124", confirmacion_humana=True)
+        self.assertEqual(r["folio"], "123")
+        self.assertIn("corregir=true", r["avisos"][0])
+        with self.assertRaisesRegex(ErrorDominio, "confirmación"):
+            self.a.registrar_folio(caso_id, "124", corregir=True)
+        r = self.a.registrar_folio(caso_id, "124", confirmacion_humana=True,
+                                   corregir=True)
+        self.assertEqual(r["folio"], "124")
+        self.assertEqual(r["eventos"][-1]["detalle"],
+                         {"folio": "124", "folio_anterior": "123"})
+        self.assertIn("folio 124", self.a.preparar_seguimiento(
+            caso_id)["texto"])
+
+    def test_corregir_el_envio_guarda_todo_o_avisa(self):
+        caso_id = self.enviado(None)
+        r = self.a.registrar_envio(
+            caso_id, "ventanilla", folio="ABC-9", texto_enviado="hola",
+            fecha_envio="2025-11-03", confirmacion_humana=True)
+        self.assertEqual((r["folio"], r["texto_enviado"]), ("ABC-9", "hola"))
+        self.assertNotIn("avisos", r)
+
+        nueva = dict(fecha_envio="2026-11-03", confirmacion_humana=True)
+        with self.assertRaisesRegex(ErrorDominio, "corregir=true"):
+            self.a.registrar_envio(caso_id, "ventanilla", **nueva)
+        r = self.a.registrar_envio(caso_id, "correo", texto_enviado="adiós",
+                                   corregir=True, **nueva)
+        self.assertEqual((r["enviado_en"][:10], r["canal_envio"], r["folio"],
+                          r["texto_enviado"]),
+                         ("2026-11-03", "correo", "ABC-9", "adiós"))
+        detalle = r["eventos"][-1]["detalle"]
+        self.assertEqual(detalle["antes"]["enviado_en"][:10], "2025-11-03")
+        self.assertEqual(detalle["antes"]["canal_envio"], "ventanilla")
+        self.assertNotIn("adiós", json.dumps(detalle, ensure_ascii=False))
+
+    def test_la_fecha_corregida_no_pasa_de_lo_ya_registrado(self):
+        con_respuesta, con_resultado = self.enviado(), self.enviado()
+        self.responder(con_respuesta, "acuse_automatico", "2026-12-05")
+        self.confirmar(con_resultado, "resuelto", "2026-12-05")
+        for caso_id in (con_respuesta, con_resultado):
+            with self.assertRaisesRegex(ErrorDominio, "posterior"):
+                self.a.registrar_envio(
+                    caso_id, "ventanilla", confirmacion_humana=True,
+                    fecha_envio="2026-12-06", corregir=True)
+
     def test_una_respuesta_sin_contenido_no_cuenta(self):
         caso_id = self.enviado()
         with self.assertRaisesRegex(ErrorDominio, "resumen"):
@@ -433,6 +612,57 @@ class TestBorradores(CasoBase):
             for tipo, avisos in (("arreglar", 1), ("informacion", 0)):
                 b = self.a.crear_borrador(tipo, "x", responsable_id="x")
                 self.assertEqual(len(b["avisos"]), avisos, tipo)
+
+    def test_avisa_si_no_consta_para_que_sirve_el_correo(self):
+        ficha = {"id": "x", "nombre": "X", "nivel": "estatal",
+                 "contacto": {"email": "algo@x.gob.mx"}}
+        with mock.patch.object(self.a, "resolver_responsable",
+                               lambda _id: ficha):
+            avisos = self.a.crear_borrador("arreglar", "x", "x")["avisos"]
+        self.assertEqual(len(avisos), 1)
+        self.assertIn("No consta para qué sirve este correo", avisos[0])
+
+    def test_a_un_organo_legislativo_no_se_le_pide_reparar(self):
+        for rid in ("ent-15-congreso", "diputados", "senado",
+                    "congreso-union", "est-jalisco-congreso"):
+            b = self.a.crear_borrador("arreglar", "El bache sigue", rid)
+            self.assertNotIn("La reparación", b["texto"], rid)
+            self.assertIn("Que gestione este asunto", b["texto"])
+            self.assertIn("Folio de mi reporte", b["texto"])
+            self.assertIn("no ordenar ni ejecutar", " ".join(b["avisos"]))
+        # Una queja sobre el propio órgano, o su auditoría, no cambian.
+        for tipo, rid in (("reportar", "senado"), ("arreglar", "asf")):
+            texto = self.texto(tipo, responsable_id=rid)
+            self.assertNotIn("Que gestione este asunto", texto)
+
+    def test_una_propuesta_a_quien_representa_no_es_una_queja(self):
+        for tipo, propia in (("proponer", "cómo puedo participar"),
+                             ("sugerir", "si se adoptará y por qué")):
+            b = self.a.crear_borrador(tipo, "Un parque", "dip-15-29")
+            self.assertIn(propia, b["texto"])
+            self.assertIn("iniciativa, exhorto o propuesta", b["texto"])
+            self.assertNotIn("Folio de mi reporte", b["texto"])
+            avisos = " ".join(b["avisos"])
+            self.assertIn("no ordenar ni ejecutar", avisos)
+            self.assertNotIn("Reporta primero", avisos)
+
+    def test_la_solicitud_a_una_diputacion_va_a_su_organo(self):
+        for rid, organo, nombre in (
+                ("dip-15-29", "diputados", "Cámara de Diputados"),
+                ("loc-15-3", "ent-15-congreso", "Congreso del Estado")):
+            b = self.a.crear_borrador("informacion", "Gestiones", rid)
+            self.assertTrue(b["texto"].startswith(
+                f"Unidad de Transparencia\n{nombre}"))
+            self.assertIn("menciona la diputación", b["avisos"][0])
+            self.assertEqual(b["contacto_institucional"],
+                             self.a.resolver_responsable(organo)["contacto"])
+            caso = self.a.crear_caso("informacion", "T", "D",
+                                     responsable_id=rid)
+            self.assertEqual(caso["responsable_id"], organo)
+            self.assertIn("menciona la diputación", caso["avisos"][0])
+        otro = self.a.crear_caso("arreglar", "T", "D",
+                                 responsable_id="dip-15-29")
+        self.assertEqual(otro["responsable_id"], "dip-15-29")
 
     def test_avisa_de_datos_personales_sin_repetirlos(self):
         privados = {
@@ -631,6 +861,59 @@ class TestCuenta(CasoBase):
                           in cuenta["por_tema"].items()},
                          {"otros_agrupados": 6})
 
+    def test_restar_un_desglose_de_otro_no_senala_un_caso(self):
+        """Con cualquier cruce de 5 o más, ninguna resta deja menos."""
+        for rid, cuantos in (("mun-14039", 5), ("mun-14120", 1),
+                             ("mun-21114", 4), ("mun-21156", 5)):
+            for _ in range(cuantos):
+                self.enviado(responsable_id=rid, municipio=None, estado=None)
+        cuenta = self.a.estadisticas_publicas(para_publicar=True)
+
+        def enviados(desglose):
+            return {k: v["enviados"] for k, v in cuenta[desglose].items()}
+
+        self.assertEqual(enviados("por_institucion"),
+                         {"mun-14039": 5, "mun-21156": 5,
+                          "otros_agrupados": 5})
+        # Jalisco (6) menos Guadalajara (5) delataría un solo caso.
+        self.assertEqual(enviados("por_estado"), {"otros_agrupados": 15})
+        self.assertEqual(enviados("por_nivel"), {"municipal": 15})
+        self.assertEqual(self.a.estadisticas_publicas()["por_estado"][
+            "Jalisco"]["enviados"], 6)
+
+    def test_las_fechas_supuestas_no_miden_tiempos(self):
+        for _ in range(4):
+            self.a.registrar_respuesta(self.enviado(None),
+                                       "respuesta_sustantiva", "Sí")
+        sin_fecha = self.enviado("2026-12-01")
+        self.a.registrar_respuesta(sin_fecha, "respuesta_sustantiva", "Sí")
+        cuenta = self.a.estadisticas_publicas(para_publicar=True)
+        t = cuenta["totales"]
+        self.assertEqual((t["respondidos_validos"], t["con_fecha_supuesta"]),
+                         (5, 5))
+        self.assertIsNone(t["dias_medianos_respuesta"])
+        self.assertIsNone(t["tasa_respuesta_en_plazo"])
+        self.assertEqual((t["respondidos_en_plazo"],
+                          t["respondidos_fuera_de_plazo"]), (0, 0))
+        self.assertIn("con_fecha_supuesta", cuenta["definiciones"])
+
+    def test_resuelto_a_tiempo_sin_carta_no_es_vencido(self):
+        a_tiempo = self.enviado("2026-10-25")
+        caso = self.confirmar(a_tiempo, "resuelto", "2026-10-30")
+        self.assertIs(caso["seguimiento"]["supera_plazo"], False)
+        t = self.totales()
+        self.assertEqual((t["resueltos"], t["vencidos_sin_respuesta"],
+                          t["resueltos_sin_respuesta_escrita"]), (1, 0, 1))
+        self.assertIsNone(t["tasa_respuesta_en_plazo"])
+
+        # Sin fecha no consta si fue tarde; con fecha tardía, sí.
+        self.confirmar(self.enviado("2026-10-25"), "resuelto")
+        t = self.totales()
+        self.assertEqual((t["vencidos_sin_respuesta"],
+                          t["con_fecha_supuesta"]), (0, 1))
+        self.confirmar(self.enviado("2026-10-25"), "resuelto", "2026-12-20")
+        self.assertEqual(self.totales()["vencidos_sin_respuesta"], 1)
+
     def test_base_vacia_en_memoria_no_finge_ceros(self):
         almacen = Almacen(":memory:")
         self.addCleanup(almacen.conn.close)
@@ -689,11 +972,30 @@ class TestMigracion(unittest.TestCase):
         self.assertTrue(caso["fecha_envio_supuesta"])
         self.assertEqual([e["tipo"] for e in caso["eventos"]],
                          ["caso_creado", "resultado_por_confirmar"])
+        # 03:00 UTC del día 2 todavía era el día 1 en el centro.
+        self.assertEqual(casos._a_fecha(caso["enviado_en"]),
+                         date(2026, 10, 1))
         cuenta = a.estadisticas_publicas()
         self.assertEqual(cuenta["totales"]["resueltos"], 0)
-        # 03:00 UTC del día 2 todavía era el día 1 en el centro.
-        self.assertEqual(cuenta["totales"]["dias_medianos_respuesta"], 11)
+        # Esas fechas eran las de captura: no miden cuánto tardaron.
+        self.assertEqual(cuenta["totales"]["con_fecha_supuesta"], 1)
+        self.assertIsNone(cuenta["totales"]["dias_medianos_respuesta"])
         self.assertEqual(list(cuenta["por_institucion"]), ["mun-14039"])
+
+    def test_una_base_de_la_version_1_conserva_sus_plazos(self):
+        with mock.patch.object(Almacen, "_migrar_a_2"):
+            anterior = self.abrir()
+            anterior.conn.execute(
+                "INSERT INTO respuestas (id, caso_id, tipo_respuesta, valida,"
+                " recibida_en, plazo_informado_dias) VALUES ('resp-2',"
+                "'caso-1','acuse_con_folio',0,'2026-10-13T12:00:00-06:00',9)")
+            self.assertEqual(anterior._version_esquema(), 1)
+            anterior.cerrar()
+        a = self.abrir()
+        self.assertEqual(a._version_esquema(), casos.VERSION_ESQUEMA)
+        nueva = a.consultar_caso("caso-1")["respuestas"][1]
+        self.assertEqual((nueva["plazo_informado_dias"],
+                          nueva["plazo_en_dias_habiles"]), (9, None))
 
     def test_las_claves_anteriores_siguen_evitando_duplicados(self):
         a = self.abrir()
@@ -718,7 +1020,7 @@ class TestMigracion(unittest.TestCase):
         with mock.patch.object(Almacen, "_migrar_idempotencia",
                                side_effect=OSError):
             with self.assertRaises(OSError):
-                Almacen(self.ruta)
+                self.abrir()
         self.assertEqual(self.abrir().consultar_caso("caso-1")["folio"],
                          "F-1")
 

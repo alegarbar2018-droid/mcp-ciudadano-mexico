@@ -68,9 +68,13 @@ completas:
 ```
 
 En Windows el programa queda en
-`.venv\Scripts\mcp-ciudadano-mexico.exe`. `MCP_CIUDADANO_DB` es el archivo
-donde se guardan tus casos; si la quitas, se usa la carpeta de datos de tu
-usuario. Respalda ese archivo y no lo compartas: puede tener datos personales.
+`.venv\Scripts\mcp-ciudadano-mexico.exe`.
+
+`MCP_CIUDADANO_DB` es el archivo donde se guardan tus casos. Si la quitas, con
+esta instalación se guardan en `data/casos.sqlite3`, dentro de la carpeta que
+clonaste: respáldalo antes de borrar o limpiar esa carpeta (`git clean -x`
+también lo borra). Si instalaste el paquete sin clonar, se usa la carpeta de
+datos de tu usuario. No compartas ese archivo: puede tener datos personales.
 
 ## Un ejemplo
 
@@ -83,8 +87,8 @@ Escríbele a tu asistente como hablas:
    la responsable, por qué, con qué confianza, por qué canal acudir y qué
    datos faltan o están sin verificar.
    También dice **quién representa a ese lugar** (cabildo, diputaciones y
-   senadurías) y qué puede hacer por ti: gestionar, exhortar, presupuestar y
-   legislar. No ejecuta obras; por eso conviene llevarle el folio del reporte.
+   senadurías) y qué puede hacer por ti según su cargo: gestionar, supervisar,
+   exhortar, presupuestar o legislar. No ejecuta obras; por eso conviene llevarle el folio del reporte.
 2. **El texto.** `crear_borrador` redacta el reporte: hechos, ubicación
    general, petición concreta y solicitud de folio. También puede redactar
    una petición de apoyo para quien te representa. Lo corriges hasta que
@@ -121,8 +125,8 @@ La misma consulta, como la envía un programa:
 | `catalogo_jev` | Clasificar un problema; para integradores | sí | sí |
 | `estadisticas_publicas` | Contar casos enviados, respondidos, resueltos y vencidos | solo avisa que no hay casos | sí |
 | `crear_caso` | Guardar un caso | no | sí |
-| `registrar_envio` | Anotar que ya lo enviaste | no | sí |
-| `registrar_folio` | Agregar el folio si te lo dieron después | no | sí |
+| `registrar_envio` | Anotar que ya lo enviaste, o corregir ese registro | no | sí |
+| `registrar_folio` | Agregar el folio si te lo dieron después, o corregirlo | no | sí |
 | `registrar_respuesta` | Anotar lo que contestó la autoridad | no | sí |
 | `anular_respuesta` | Corregir una respuesta mal registrada | no | sí |
 | `confirmar_resultado` | Decir si el problema se resolvió | no | sí |
@@ -143,7 +147,9 @@ La misma consulta, como la envía un programa:
 - **La orientación puede fallar.** Reconoce palabras y frases comunes; si la
   confianza es baja, agrega detalles o confirma con la institución.
 - **Los plazos suelen ser referencias** para dar seguimiento. Solo se llama
-  legal a un plazo que trae su fundamento; confírmalo antes de impugnar.
+  legal a un plazo que trae su fundamento; confírmalo antes de impugnar. Si
+  hay dudas, se muestra la fecha más temprana. No está verificado cuánto puede
+  durar una prórroga: pregúntalo a la Unidad de Transparencia.
 - **Aún no trae los nombres de tus representantes.** El padrón de diputaciones
   y senadurías está pendiente
   ([cómo se arma](docs/padron-representantes.md)). Mientras tanto explica
@@ -169,9 +175,12 @@ dice además qué tan firme es su evidencia, con fuente y fecha.
   números de identificación ni datos de otras personas.
 - La versión local guarda los casos sin cifrar en tu computadora. Puedes
   exportarlos con `listar_casos` y borrarlos con `eliminar_caso`.
-- La clasificación con inteligencia artificial de un tercero (OpenRouter)
-  está apagada. Solo la activa quien opera el servidor, y entonces la
-  descripción sale a ese servicio: [docs/jev-openrouter.md](docs/jev-openrouter.md).
+- `identificar_competencia` usa reglas escritas en el código: el servidor no
+  manda tu texto a ninguna inteligencia artificial.
+- La clasificación con inteligencia artificial de un tercero (Jev, por
+  OpenRouter) solo existe en `catalogo_jev` y está apagada. Solo la activa quien
+  opera el servidor, y entonces la descripción que se manda a esa herramienta
+  sale a ese servicio: [docs/jev-openrouter.md](docs/jev-openrouter.md).
 
 ## Para quien desarrolla u opera un servidor
 
@@ -185,7 +194,7 @@ dice además qué tan firme es su evidencia, con fuente y fecha.
 | Variable | Uso |
 |---|---|
 | `MCP_CIUDADANO_DB` | Archivo SQLite de los casos (solo local) |
-| `OPENROUTER_API_KEY` y `MCP_JEV_ENABLED=1` | Clasificación en vivo en local |
+| `OPENROUTER_API_KEY` y `MCP_JEV_ENABLED=1` | Clasificación en vivo en local, solo en `catalogo_jev` |
 | `MCP_JEV_REMOTO=1` | Permite lo anterior también en el remoto. Cualquiera podría gastar tu saldo: pon antes un límite de uso |
 | `MCP_ORIGENES_PERMITIDOS` | Lista de orígenes web separados por coma. Sin ella entra cualquiera; si la usas, incluye el de tu propio sitio |
 

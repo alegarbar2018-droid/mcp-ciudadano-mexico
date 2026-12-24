@@ -39,7 +39,7 @@ Corte: 2026-12-24. Una prueba compara estas cifras con `catalogo_jev.json`.
 | Ejemplos ciudadanos | 107 |
 | Anti-ejemplos | 141 |
 | Funcionarios enlazados | 240 |
-| Nodos sin titular confirmado | 2,546 |
+| Nodos sin titular confirmado | 2,552 |
 
 Cada funcionario trae `titular_estado`, y su contacto trae `email_estado` y
 `email_uso`: dicen con qué evidencia consta el nombre y para qué sirve el
@@ -78,6 +78,10 @@ alternativas. Si el tema es `otro_no_claro`, se pide el dato faltante en
 vez de adivinar responsable.
 
 ## Herramienta MCP
+
+Jev solo actúa en `catalogo_jev`. `identificar_competencia`, que es la que
+usa el sitio, clasifica siempre por palabras clave y no lo llama, aunque haya
+llave.
 
 `catalogo_jev` devuelve resumen, endpoints/modelo, request etapa 1 listo
 sin llave, clasificación (Jev solo si llave + habilitado; si no,

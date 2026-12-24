@@ -8,7 +8,8 @@ nombre oficial por confirmar.
 import re
 
 from .catalogo import de_estado
-from .competencia import TEMAS, institucion_nombrada
+from .competencia import (
+    TEMAS, institucion_nombrada, sin_nombres_de_lugar)
 from .territorio import ESTADOS, norm
 
 TEMAS_FEDERALES = {
@@ -148,7 +149,8 @@ class Ruteador:
         """
         regla = getattr(self, f"_{tema}", None)
         if regla:
-            return regla(institucion_nombrada(descripcion), norm(descripcion),
+            return regla(institucion_nombrada(descripcion),
+                         sin_nombres_de_lugar(norm(descripcion)),
                          clave, municipio)
         if tema in TEMAS_FEDERALES:
             return {"id": TEMAS_FEDERALES[tema], "nivel": "federal"}

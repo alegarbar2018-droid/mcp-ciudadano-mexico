@@ -481,7 +481,7 @@
       "oficialia": null,
       "contacto": {
         "email": "presidencia@villahermosa.gob.mx",
-        "email_estado": "verificado",
+        "email_estado": "por_reverificar",
         "telefono": "993 310 32 32 ext. 1102",
         "sitio": "https://transparencia.villahermosa.gob.mx",
         "formulario": null,
@@ -494,7 +494,7 @@
       "fuente": "Ayuntamiento de Centro (villahermosa.gob.mx), directorio de transparencia 2024",
       "fuente_url": "https://transparencia.villahermosa.gob.mx/doctos/files/2024/particular/4/Dir_Cabildo.pdf",
       "verificado_en": "2026-12-24",
-      "nota": "Correo/teléfono del directorio oficial de transparencia 2024; misma titular en el periodo."
+      "nota": "El correo y el teléfono salen de un directorio oficial de 2024: confírmalos. Misma titular en el periodo."
     },
     "28041": {
       "titular": "Eduardo Abraham Gattás Báez",

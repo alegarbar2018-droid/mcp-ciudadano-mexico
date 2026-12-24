@@ -180,6 +180,40 @@ class TestLlamadas(unittest.TestCase):
             r = servidor.procesar(llamar("consultar_caso", {"caso_id": "c"}))
         self.assertTrue(r["result"]["isError"])
 
+    def test_sin_base_de_casos_se_puede_orientar_y_redactar(self):
+        """El 911 no puede depender de que abra un archivo."""
+        with tempfile.TemporaryDirectory() as carpeta:
+            danada = os.path.join(carpeta, "x.sqlite3")
+            with open(danada, "wb") as archivo:
+                archivo.write(b"esto no es una base" * 100)
+            for ruta in (danada, os.path.join(danada, "c.sqlite3"), carpeta):
+                with self.subTest(ruta=ruta), sin_stderr(), \
+                        mock.patch.dict(os.environ, MCP_CIUDADANO_DB=ruta):
+                    servidor = ServidorMCP()
+                    self.addCleanup(servidor.cerrar)
+                    r = servidor.procesar(llamar("identificar_competencia", {
+                        "descripcion": "Mi esposo me está golpeando ahora"}))
+                    self.assertFalse(r["result"]["isError"])
+                    self.assertIn("911", json.dumps(
+                        r["result"]["structuredContent"]["emergencia"]))
+                    for nombre, datos in (
+                            ("crear_borrador", {"tipo": "arreglar",
+                                                "descripcion": "Un bache"}),
+                            ("buscar_responsable", {"consulta": "agua"}),
+                            ("cobertura_catalogo", {})):
+                        r = servidor.procesar(llamar(nombre, datos))
+                        self.assertFalse(r["result"]["isError"], nombre)
+                    r = servidor.procesar(llamar("listar_casos"))
+                    self.assertIn("MCP_CIUDADANO_DB", error_de(r))
+
+    def test_cerrar_no_crea_la_base(self):
+        with tempfile.TemporaryDirectory() as carpeta, mock.patch.dict(
+                os.environ, MCP_CIUDADANO_DB=os.path.join(carpeta, "n/c.db")):
+            servidor = ServidorMCP()
+            servidor.procesar(llamar("cobertura_catalogo"))
+            servidor.cerrar()
+            self.assertEqual(os.listdir(carpeta), [])
+
     def test_valores_raros_en_cada_parametro(self):
         """Ningún tipo inesperado llega a la lógica ni rompe la respuesta."""
         servidor = ServidorMCP(Almacen(":memory:"))
@@ -517,6 +551,16 @@ class TestGastoRemoto(unittest.TestCase):
             servidor.cerrar()
         self.assertFalse(r["result"]["isError"])
         return red.called, r["result"]["content"][0]["text"]
+
+    def test_identificar_competencia_no_manda_el_texto_a_una_ia(self):
+        with mock.patch.dict(os.environ, self.LLAVES), \
+                mock.patch("urllib.request.urlopen") as red:
+            servidor = ServidorMCP(Almacen(":memory:"))
+            self.addCleanup(servidor.cerrar)
+            r = servidor.procesar(llamar("identificar_competencia", {
+                "descripcion": "luminaria apagada"}))
+        self.assertFalse(r["result"]["isError"])
+        self.assertFalse(red.called)
 
     def test_un_anonimo_no_gasta_la_llave(self):
         salio, texto = self.clasificar()

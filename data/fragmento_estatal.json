@@ -22,7 +22,7 @@
         "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
         "fuente_url": "https://congresoags.gob.mx/boletines_de_prensa/boletin/7337",
         "verificado_en": "2026-12-24",
-        "nota": "Periodo ordinario previo: Emanuelle Sánchez Nájera."
+        "nota": "No consta cuándo termina este encargo: confírmalo antes de escribir. Periodo ordinario previo: Emanuelle Sánchez Nájera."
       },
       "judicial": {
         "nombre": "Poder Judicial / Tribunal Superior de Justicia de Aguascalientes",
@@ -413,7 +413,7 @@
         "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
         "fuente_url": "https://www.congresocdmx.gob.mx/comsoc-instalan-comision-permanente-congreso-cdmx-8204-1.html",
         "verificado_en": "2026-12-24",
-        "nota": "Correo institucional pendiente de verificación."
+        "nota": "No consta cuándo termina este encargo: confírmalo antes de escribir. Correo institucional pendiente de verificación."
       },
       "judicial": {
         "nombre": "Poder Judicial / Tribunal Superior de Justicia de la Ciudad de México",
@@ -506,7 +506,8 @@
         "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
         "fuente_url": "https://www.congresogto.gob.mx/gacetas/4669/detalle_orden_del_dia",
         "verificado_en": "2026-12-24",
-        "nota": "Pendiente confirmar si Diputación Permanente de receso tiene otra presidencia; oficialía en oficialiapartes.congresogto.gob.mx sin correo verificado."
+        "nota": "La gaceta solo muestra que presidió en diciembre de 2026: confirma quién preside hoy. Pendiente confirmar si Diputación Permanente de receso tiene otra presidencia; oficialía en oficialiapartes.congresogto.gob.mx sin correo verificado.",
+        "titular_estado": "pendiente_confirmacion_oficial"
       },
       "judicial": {
         "nombre": "Poder Judicial / Tribunal Superior de Justicia de Guanajuato",
@@ -802,7 +803,7 @@
         "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
         "fuente_url": "https://congresomorelos.gob.mx/2026/11/12/eligen-a-alfonso-de-jesus-sotelo-martinez-como-quinto-diputado-para-la-diputacion-permanente-del-primer-receso-del-tercer-ano-legislativo/",
         "verificado_en": "2026-12-24",
-        "nota": "Correo pendiente."
+        "nota": "No consta cuándo termina este encargo: confírmalo antes de escribir. Correo pendiente."
       },
       "judicial": {
         "nombre": "Poder Judicial / Tribunal Superior de Justicia de Morelos",
@@ -845,13 +846,14 @@
           "telefono": "3112152500 ext. 165",
           "formulario": null,
           "email_uso": "transparencia",
-          "email_estado": "verificado"
+          "email_estado": "por_reverificar"
         },
         "foto": null,
         "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
         "fuente_url": "https://congresonayarit.gob.mx/amplia-poder-legislativo-periodo-de-sesiones-2/",
         "verificado_en": "2026-12-24",
-        "nota": "Correo oficial de transparencia en aviso oficial."
+        "nota": "Presidía en la sesión del 2026-12-17 y no consta cuándo termina: confirma quién preside hoy. El correo de transparencia sale de un aviso oficial de 2024: confírmalo.",
+        "titular_estado": "pendiente_confirmacion_oficial"
       },
       "judicial": {
         "nombre": "Poder Judicial / Tribunal Superior de Justicia de Nayarit",
@@ -1143,7 +1145,7 @@
         "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
         "fuente_url": "https://congresosanluis.gob.mx/node/21490",
         "verificado_en": "2026-12-24",
-        "nota": "Solo se localizó Gmail de transparencia en sitio oficial; no cargado. Correo institucional pendiente."
+        "nota": "No consta cuándo termina este encargo: confírmalo antes de escribir. Solo se localizó Gmail de transparencia en sitio oficial; no cargado. Correo institucional pendiente."
       },
       "judicial": {
         "nombre": "Poder Judicial / Tribunal Superior de Justicia de San Luis Potosí",
@@ -1295,7 +1297,8 @@
         "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
         "fuente_url": "https://congresotabasco.gob.mx/clausuran-trabajos-del-primer-periodo-ordinario-de-sesiones-del-tercer-ano-de-ejercicio-de-la-lxv-legislatura/",
         "verificado_en": "2026-12-24",
-        "nota": "Directorio oficial también publica udat_ciudadana@congresotabasco.gob.mx (Atención Ciudadana)."
+        "nota": "La fuente es la nota de clausura de ese periodo ordinario: confirma quién preside hoy. Directorio oficial también publica udat_ciudadana@congresotabasco.gob.mx (Atención Ciudadana).",
+        "titular_estado": "pendiente_confirmacion_oficial"
       },
       "judicial": {
         "nombre": "Poder Judicial / Tribunal Superior de Justicia de Tabasco",
@@ -1342,7 +1345,8 @@
         "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
         "fuente_url": "https://www.congresotamaulipas.gob.mx/TrabajoLegislativo/Sesiones/Sesion.asp?IdSesion=6734&Pag=1",
         "verificado_en": "2026-12-24",
-        "nota": "Correo pendiente."
+        "nota": "Presidía el primer periodo ordinario y no consta cuándo termina: confirma quién preside hoy. Correo pendiente.",
+        "titular_estado": "pendiente_confirmacion_oficial"
       },
       "judicial": {
         "nombre": "Poder Judicial / Tribunal Superior de Justicia de Tamaulipas",
@@ -1537,7 +1541,8 @@
         "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
         "fuente_url": "https://www.congresozac.gob.mx/p/28053",
         "verificado_en": "2026-12-24",
-        "nota": "Correo de 2023 no cargado por no constar vigencia 2026."
+        "nota": "Presidía en la sesión del 2026-12-01 y no consta cuándo termina: confirma quién preside hoy. Correo de 2023 no cargado por no constar vigencia 2026.",
+        "titular_estado": "pendiente_confirmacion_oficial"
       },
       "judicial": {
         "nombre": "Poder Judicial / Tribunal Superior de Justicia de Zacatecas",

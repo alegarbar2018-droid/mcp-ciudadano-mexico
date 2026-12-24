@@ -83,6 +83,10 @@ RESPONSABLE_ID = _texto("Id de la institución responsable, tal como lo "
 CASO_ID = _texto("Id del caso (caso-…). Si la persona no lo tiene, "
                  "búscalo con listar_casos.")
 FOLIO = _texto("Folio o número de reporte que dio la autoridad, tal cual.")
+CORREGIR = {
+    "type": "boolean", "default": False,
+    "description": "true solo si la persona dice que el dato guardado está "
+                   "mal: lo reemplaza y el anterior queda en el historial."}
 CLAVE_UNICA = _texto("Clave propia para que un reintento no registre lo mismo "
                      "dos veces. Usa una distinta en cada acción.")
 NIVEL = _opciones("Nivel de gobierno.", "federal", "estatal", "municipal")
@@ -97,9 +101,10 @@ TOOLS = [
           "Dice qué autoridad debe atender un problema, a quién acudir "
           "después si no responde, por qué canal, con qué confianza y qué "
           "datos faltan. También dice quién representa a ese lugar (cabildo, "
-          "diputaciones y senadurías) y para qué pedirle ayuda. Úsala primero. Si la respuesta trae una "
-          "emergencia, comunícala antes que todo lo demás. Lo marcado "
-          "pendiente_verificacion no se conoce: dilo así.",
+          "diputaciones y senadurías) y para qué pedirle ayuda. Úsala "
+          "primero. Si la respuesta trae una emergencia, comunícala antes que "
+          "todo lo demás. Lo marcado pendiente_verificacion no se conoce: "
+          "dilo así.",
           {"descripcion": _texto("El problema, con palabras de la persona.",
                                  5000, minLength=1),
            "estado": ESTADO,
@@ -201,11 +206,13 @@ TOOLS = [
           ["tipo", "titulo", "descripcion"], escribe=True),
     _tool("registrar_envio", "Registrar que ya se envió",
           "Anota que la persona ya envió su petición por un canal oficial. "
-          "Este servidor no envía nada. También corrige la fecha de envío "
-          "cuando se había supuesto.",
+          "Este servidor no envía nada. También sirve para dar la fecha "
+          "cuando se había supuesto y, con corregir=true, para cambiar un "
+          "dato del envío que quedó mal.",
           {"caso_id": CASO_ID,
            "canal": _texto("Medio usado: oficialía de partes, correo "
-                           "institucional, portal, teléfono, etcétera.",
+                           "institucional, portal, teléfono, etcétera. Al "
+                           "corregir otro dato, repite el que ya estaba.",
                            minLength=1),
            "folio": FOLIO,
            "confirmacion_humana": _confirmacion(
@@ -214,14 +221,16 @@ TOOLS = [
                                  "Si se omite, hoy.", 10),
            "texto_enviado": _texto("Texto exacto que la persona aprobó y "
                                    "envió.", 10000),
+           "corregir": CORREGIR,
            "idempotency_key": CLAVE_UNICA},
           ["caso_id", "canal", "confirmacion_humana"], escribe=True),
     _tool("registrar_folio", "Agregar el folio",
           "Agrega el folio a un caso ya enviado, si la autoridad lo dio "
-          "después.",
+          "después, o corrige uno mal escrito.",
           {"caso_id": CASO_ID,
            "folio": {**FOLIO, "minLength": 1},
-           "confirmacion_humana": _confirmacion("confirmó ese folio")},
+           "confirmacion_humana": _confirmacion("confirmó ese folio"),
+           "corregir": CORREGIR},
           ["caso_id", "folio", "confirmacion_humana"],
           escribe=True, repetible=True),
     _tool("registrar_respuesta", "Registrar una respuesta",
@@ -246,7 +255,14 @@ TOOLS = [
            "plazo_informado_dias": {
                "type": "integer", "minimum": 1, "maximum": 3650,
                "description": "Días que la autoridad dijo que tardará, "
-                              "si los dijo."},
+                              "contados desde la fecha de este aviso. Si es "
+                              "una prórroga, los que faltan desde el aviso "
+                              "hasta la nueva fecha."},
+           "plazo_en_dias_habiles": {
+               "type": "boolean",
+               "description": "true si la autoridad dijo días hábiles; false "
+                              "si dijo naturales. Si no lo dijo, omítelo: no "
+                              "lo supongas."},
            "idempotency_key": CLAVE_UNICA},
           ["caso_id", "tipo_respuesta"], escribe=True),
     _tool("anular_respuesta", "Anular una respuesta mal registrada",
@@ -339,7 +355,8 @@ _INSTRUCCIONES = """\
 Ayudas a personas en México a encontrar a la autoridad que debe atender un \
 problema, escribirle y darle seguimiento.
 - Emergencia primero: si hay peligro para alguien, lo primero es llamar al \
-911. El trámite va después.
+911. El trámite va después. El campo emergencia reconoce frases comunes, no \
+todas: si tú notas peligro, dilo aunque venga vacío.
 - Ubicación: pide municipio (o alcaldía) y estado si faltan. Pide permiso \
 antes de usar la ubicación exacta y no la publiques.
 - Pasos: identificar_competencia, luego crear_borrador, y muestra el texto \
@@ -618,14 +635,14 @@ class ServidorMCP:
 
     @property
     def almacen(self):
-        """Se abre al usarla: una base dañada no impide arrancar."""
+        """Se carga al usarlo; la base, hasta que se guarda o lee un caso."""
         if self._almacen is None:
             self._almacen = Almacen(":memory:" if self.remoto else None)
         return self._almacen
 
     def cerrar(self):
         if self._almacen is not None:
-            self._almacen.conn.close()
+            self._almacen.cerrar()
             self._almacen = None
 
     def _initialize(self, params):
@@ -651,11 +668,13 @@ class ServidorMCP:
             return _resultado(self._ejecutar(nombre, argumentos))
         except ErrorDominio as exc:
             mensaje = str(exc)
-        except (sqlite3.OperationalError, PermissionError):
+        except (sqlite3.DatabaseError, OSError):
             traceback.print_exc(file=sys.stderr)
-            mensaje = ("La base de datos está ocupada o no se puede escribir. "
-                       "Intenta de nuevo; si sigue igual, revisa los permisos "
-                       "de la ruta en MCP_CIUDADANO_DB.")
+            mensaje = ("No se pudo usar la base de casos: está ocupada, "
+                       "dañada o no se puede abrir. Intenta de nuevo; si "
+                       "sigue igual, revisa la ruta en MCP_CIUDADANO_DB y sus "
+                       "permisos. Encontrar a la autoridad y redactar "
+                       "funciona sin esa base.")
         except Exception:
             traceback.print_exc(file=sys.stderr)
             mensaje = "Error interno; no se completó la operación."

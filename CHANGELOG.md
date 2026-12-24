@@ -27,8 +27,28 @@ con `cobertura_catalogo`.
 - Sin municipio y estado claros ya no se nombra a una persona de otro lugar: se
   pide el dato que falta.
 - Cada nombre y correo dice qué tan firme es su evidencia.
-- Sitio: «Usar mi ubicación» ya no falla, los contadores solo suman lo que
-  tiene fuente oficial y los datos sin confirmar se marcan.
+- Se reconocen muchas más formas de contar un peligro, incluido un derrumbe. Una
+  negación clara («no huele a gas») ya no cambia el trámite, y si el problema no
+  se entiende también se menciona el 911.
+- El nombre de una calle o colonia ya no cambia a la autoridad.
+- Las fechas del recurso de revisión se calculan por respuesta, y ante la duda
+  se da la más temprana.
+- La orientación y los borradores funcionan aunque la base de casos no abra.
+- Una solicitud de información a una diputación va a su cámara o congreso.
+- La cuenta para publicar ya no permite deducir un caso, y aparta los de fecha
+  supuesta (`con_fecha_supuesta`) y los resueltos sin carta
+  (`resueltos_sin_respuesta_escrita`).
+- Sitio: el 911 está siempre a la vista, Enter busca, una respuesta tardía no
+  borra la actual, se muestran los avisos de cada cargo y otras opciones si hay
+  duda. Los contadores solo suman lo que tiene fuente oficial. Ya no pide la
+  ubicación, porque no servía para encontrar a la autoridad.
+
+### Datos
+
+- `aplicar_verificacion.py` es más estricto: no acepta correos parciales,
+  «Vacante» ni cargos como nombre, ni cambia un correo sin saber para qué sirve.
+- Quedan por confirmar la ASF, la presidencia de cinco congresos y seis correos
+  cuya fuente es vieja o no dice cuándo termina el encargo.
 
 ### Servidor
 
@@ -52,6 +72,10 @@ con `cobertura_catalogo`.
 
 ### Cambios que pueden afectar a integraciones
 
+- Parámetros nuevos: `plazo_en_dias_habiles` en `registrar_respuesta` y
+  `corregir` en `registrar_envio` y `registrar_folio`.
+- El seguimiento agrega `duda_plazo` y `fecha_limite_mas_tardia`, y
+  `limite_recurso` agrega `contada_desde` y `todas_las_fechas`.
 - `identificar_competencia` devuelve un resumen. Campos como
   `responsable_directo_optimo`, `canal_contacto` y
   `ruta_presion_institucional` solo vienen con `detalle="completo"`; usa

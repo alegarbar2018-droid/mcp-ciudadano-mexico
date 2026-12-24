@@ -58,6 +58,42 @@ def errores_registro(r, titular):
             yield f"URL inválida en {campo}: {url}"
 
 
+# Una mesa directiva que se elige por mes, sesión o periodo rota pronto.
+ENCARGO_CORTO = re.compile(
+    r"\b(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|"
+    r"noviembre|diciembre|sesi[oó]n|periodo|receso|permanente)\b|"
+    r"\d-\d\d-\d\d",
+    re.I)
+
+
+def fuente_vieja(url, consultado):
+    """El año de la URL si es anterior al de la consulta, o None.
+
+    En «2024-2027» cuenta el primero: el otro es el fin del periodo.
+    """
+    anios = re.findall(r"(?<!\d)(?<!\d{4}-)20[0-4]\d(?!\d)", url or "")
+    viejo = anios and consultado and max(anios) < consultado[:4]
+    return max(anios) if viejo else None
+
+
+def avisos_evidencia(r, titular):
+    """Lo que hoy pasa por verificado y conviene revisar a mano."""
+    c = r["contacto"]
+    for dato, estado, url, fecha in (
+            ("titular", r["titular_estado"], r.get("fuente_url"),
+             r.get("verificado_en")),
+            ("correo", c["email_estado"], c.get("email_fuente_url"),
+             c.get("email_verificado_en"))):
+        anio = estado == "verificado" and fuente_vieja(url, fecha)
+        if anio:
+            yield f"{dato} verificado con una página que parece de {anio}"
+    if (titular and r["titular_estado"] != "pendiente_confirmacion_oficial"
+            and re.fullmatch(r"ent-\d\d-congreso", r["id"])
+            and ENCARGO_CORTO.search(r.get("rol") or "")
+            and not r.get("vigente_hasta")):
+        yield "encargo corto sin vigente_hasta: confirma cuándo termina"
+
+
 def avisos_registro(r, titular, hoy):
     en_funciones = r.get("en_funciones") or {}
     nota = r.get("nota") or r["contacto"].get("nota") or ""
@@ -73,6 +109,7 @@ def avisos_registro(r, titular, hoy):
         yield f"correo en un dominio que no está en la lista oficial: {email}"
     if email and not r["contacto"].get("email_uso"):
         yield "correo sin email_uso: revisa para qué sirve y clasifícalo"
+    yield from avisos_evidencia(r, titular)
 
 
 def errores_nodo_persona(n, p):

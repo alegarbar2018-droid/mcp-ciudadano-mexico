@@ -114,6 +114,9 @@ USOS_RESTRINGIDOS = {
     "quejas_oic": "quejas contra personas servidoras públicas",
     "denuncia": "denuncias", "tema_especifico": "un tema específico"}
 
+AVISO_CORREO_SIN_USO = ("No consta para qué sirve este correo: confírmalo "
+                        "antes de escribir.")
+
 
 def contacto_visible(contacto):
     """Los canales de una institución, con el uso real del correo."""
@@ -125,6 +128,8 @@ def contacto_visible(contacto):
     if contacto.get("email") and uso in USOS_RESTRINGIDOS:
         visible["aviso_correo"] = ("Este correo es solo para "
                                    f"{USOS_RESTRINGIDOS[uso]}.")
+    elif contacto.get("email") and not uso:
+        visible["aviso_correo"] = AVISO_CORREO_SIN_USO
     return visible
 
 
@@ -303,20 +308,23 @@ class CatalogoNacional:
         col, segura = self._colonia_piloto(colonia, codigo_postal)
         if col:
             neza = self.nodo(col["municipio_id"])
-            if mun and mun is not neza:
+            otro_lugar = (mun is not neza if mun else
+                          clave not in (None, neza["clave_entidad"]))
+            if otro_lugar:
                 if segura:
+                    dicho = mun["territorio"] if mun else ESTADOS[clave]
                     avisos.append(
                         f"El código postal {codigo_postal} es de "
-                        f"{neza['territorio']}, no de {mun['territorio']}: "
+                        f"{neza['territorio']}, no de {dicho}: "
                         "confirma el lugar.")
+                    if not mun:
+                        posibles = posibles or [neza]
                 col = None
-            elif not mun and clave in (None, neza["clave_entidad"]):
+            elif not mun:
                 if segura and not norm(nombre) and not estado_dudoso:
                     mun = neza
                 else:
                     posibles, col = posibles or [neza], None
-            elif not mun:
-                col = None
         elif norm(codigo_postal) and not mun:
             avisos.append("Todavía no puedo ubicar ese código postal: dime "
                           "municipio o alcaldía y estado.")

@@ -45,7 +45,9 @@ RUTA_TRANSPARENCIA = [
 _PIDE_REPRESENTANTE = {"diputado", "diputada", "diputacion", "senador",
                        "senadora", "senaduria", "regidor", "regidora",
                        "sindico", "sindica", "representante", "legislador",
-                       "legisladora", "cabildo"}
+                       "legisladora", "cabildo", "concejal",
+                       "concejala", "concejalia", "concejo", "regiduria",
+                       "sindicatura"}
 # Temas en los que el control no es la contraloría del municipio o el estado.
 _CONTROL_PROPIO = {"corrupcion", "transparencia"}
 
@@ -56,9 +58,11 @@ _CARGO_MUNICIPAL = re.compile(
 
 
 def _pide_representante(consulta):
-    sueltas = {p.removesuffix(fin) for p in norm(consulta).split()
+    texto = norm(consulta)
+    sueltas = {p.removesuffix(fin) for p in texto.split()
                for fin in ("", "s", "es")}
-    return bool(sueltas & _PIDE_REPRESENTANTE)
+    return bool(sueltas & _PIDE_REPRESENTANTE
+                or re.search(r"\b(?:me|nos) representan?\b", texto))
 
 
 def _pregunta_un_problema(resultados):
@@ -206,7 +210,8 @@ class ResponsablesMixin:
             estado, municipio, colonia, texto=consulta)
         avisos = list(lugar["avisos"])
         resultados = puntuar(consulta)
-        tema_detectado = canon_tema(tema) or canon_tema(consulta) or (
+        tema_consulta = canon_tema(consulta)
+        tema_detectado = canon_tema(tema) or tema_consulta or (
             resultados[0]["tema"] if _pregunta_un_problema(resultados)
             else None)
         if tema and not canon_tema(tema):
@@ -215,9 +220,9 @@ class ResponsablesMixin:
         registros = {}
         coincidencias = self._coincidencias(consulta, nivel, lugar)
         # Un nombre completo gana; si no, primero quien atiende el problema.
-        for puntos, registro in coincidencias:
-            if norm(consulta) and puntos >= 50 and not canon_tema(consulta):
-                registros[registro["id"]] = registro
+        if norm(consulta) and not tema_consulta:
+            registros.update((registro["id"], registro) for puntos, registro
+                             in coincidencias if puntos >= 50)
         if tema_detectado:
             for id_ in self._ids_del_tema(tema_detectado, consulta, lugar):
                 registro = self._registro(id_)
@@ -228,7 +233,7 @@ class ResponsablesMixin:
                 avisos.append("Este tema lo atiende el gobierno local: dime "
                               "municipio o alcaldía y estado.")
         # En un problema bien reconocido, el resto solo haría ruido.
-        if not registros or canon_tema(consulta):
+        if not registros or tema_consulta:
             for _, registro in coincidencias:
                 registros.setdefault(registro["id"], registro)
         elegidos = list(registros.values())[:limite]
@@ -247,9 +252,14 @@ class ResponsablesMixin:
     @staticmethod
     def _representantes(lugar, ubicacion=None):
         ubicacion = ubicacion or {}
-        municipio = lugar["municipio"]
+        municipio, clave = lugar["municipio"], lugar["clave"]
+        posibles = {m["cvegeo"][:2] for m in lugar["municipios_posibles"]}
+        if clave and not municipio and posibles and clave not in posibles:
+            return {**representantes(), "como_precisar":
+                    "El lugar que diste no está en ese estado: confirma "
+                    "municipio o alcaldía y estado."}
         return representantes(
-            lugar["clave"], municipio and municipio["cvegeo"],
+            clave, municipio and municipio["cvegeo"],
             ubicacion.get("seccion_electoral"),
             ubicacion.get("distrito_federal"),
             ubicacion.get("distrito_local"))
@@ -341,9 +351,14 @@ class ResponsablesMixin:
         faltan = ["qué servicio o problema es", "desde cuándo ocurre"]
         if not lugar["municipio"]:
             faltan.insert(1, "municipio o alcaldía y estado")
-        siguiente = "Cuéntame qué falla y dónde, con otras palabras."
+        # Ninguna lista de frases reconoce todos los peligros: sin tema, el
+        # 911 se menciona siempre.
         if emergencia:
-            siguiente = f"{emergencia['accion_inmediata']} {siguiente}"
+            siguiente = (f"{emergencia['accion_inmediata']} Cuando estés a "
+                         "salvo, dime qué pasó y dónde.")
+        else:
+            siguiente = ("Si alguien corre peligro, llama al 911. Si no, "
+                         "cuéntame qué falla y dónde, con otras palabras.")
         return {
             "tema": None, "nivel": None, "confianza": "sin_coincidencia",
             "confianza_tema": "sin_coincidencia", "confianza_responsable":

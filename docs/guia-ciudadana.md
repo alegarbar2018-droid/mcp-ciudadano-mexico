@@ -11,7 +11,8 @@ en «Qué falta».
 
 Si alguien corre peligro, lo primero que se dice es que **llame al 911**. El
 trámite va después. Otros teléfonos de ayuda se muestran solo si constan en una
-fuente oficial con fecha.
+fuente oficial con fecha. Ninguna lista reconoce todas las formas de pedir
+ayuda: si el problema no se entiende, también se menciona el 911.
 
 ## 1. Los 3 poderes del lugar
 
@@ -29,9 +30,9 @@ los **3 poderes** de ese territorio, no solo el ejecutivo:
     listado/perfiles de la Cámara de Diputados, directorio y datos abiertos
     del Senado, cartografía INE (SIGE8). Padrón completo 500 diputados +
     128 senadores y distritos locales: extracción por fases, pendiente.
-  - Primero la autoridad responsable, luego quien representa al lugar. Puede
-    gestionar, exhortar, presupuestar y legislar; no ejecuta obras ni da
-    órdenes. El MCP explica eso y redacta la petición de apoyo, con el folio
+  - Primero la autoridad responsable, luego quien representa al lugar. Según
+    su cargo puede gestionar, supervisar, exhortar, presupuestar o legislar;
+    no ejecuta obras ni da órdenes. El MCP explica eso y redacta la petición de apoyo, con el folio
     del reporte previo. Sin partido ni preferencias.
 - **Judicial:** poder judicial/tribunal superior estatal → Suprema Corte.
   Delitos se denuncian en fiscalía; defensa gratuita en defensoría pública.
@@ -144,6 +145,9 @@ de la comunidad.
 
 ## 8. Jev / OpenRouter con catálogo
 
+Solo actúa en la herramienta `catalogo_jev`; `identificar_competencia` y el
+sitio usan reglas y no mandan tu texto a ninguna IA.
+
 Jev (TypeSafe, `typesafe/jev-1.16` vía OpenRouter) decide tema, nivel,
 urgencia y riesgo con preguntas Choice/Score/Noul acotadas. El catálogo
 verificado pone funcionario, rol, contacto y fuente: **Jev no inventa
@@ -174,4 +178,6 @@ Estructura nacional completa no es lo mismo que catálogo completo:
   [verificacion-por-estado.md](verificacion-por-estado.md).
 - Autoridad garante y plazos de transparencia de cada entidad (§2): mientras no
   consten en fuente oficial, se dicen pendientes.
+- Cuánto puede durar una prórroga en transparencia federal: falta confirmarlo
+  en fuente oficial.
 - Réplica del piloto de Prados de Aragón en otras colonias (§4).

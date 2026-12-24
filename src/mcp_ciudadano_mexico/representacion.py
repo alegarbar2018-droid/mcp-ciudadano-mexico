@@ -21,7 +21,15 @@ AYUDA = {
     "cabildo": {
         "pueden": ["Votar el presupuesto y las obras del municipio",
                    "Llevar tu petición o proyecto a sesión de cabildo",
-                   "Pedir cuentas a las direcciones del ayuntamiento"]},
+                   "Pedir cuentas a las direcciones del ayuntamiento"],
+        "nota": "Sus facultades exactas dependen de la ley municipal de cada "
+                "estado."},
+    "concejo": {
+        "pueden": ["Supervisar y evaluar las acciones de gobierno de la "
+                   "alcaldía"],
+        "nota": "Puedes llevar tu petición a una concejalía.",
+        "fundamento": "Constitución Política de la Ciudad de México, "
+                      "artículo 53, apartado C"},
     "diputacion_local": {
         "pueden": ["Gestionar tu petición ante el gobierno del estado o el municipio",
                    "Proponer un exhorto a la autoridad que no responde",
@@ -35,10 +43,10 @@ AYUDA = {
                    "Impulsar cambios a leyes federales",
                    "Dar visibilidad a un problema de todo el estado"]},
 }
-NOTA = ("Quien te representa puede gestionar, exhortar, presupuestar y "
-        "legislar, pero no ejecuta obras ni da órdenes a la autoridad, y un "
-        "exhorto no obliga. Reporta primero a la autoridad responsable y "
-        "lleva ese folio cuando pidas ayuda.")
+NOTA = ("Según su cargo, quien te representa puede gestionar, exhortar, "
+        "presupuestar o legislar, pero no ejecuta obras ni da órdenes a la "
+        "autoridad, y un exhorto no obliga. Reporta primero a la autoridad "
+        "responsable y lleva ese folio cuando pidas ayuda.")
 
 
 @lru_cache(maxsize=None)
@@ -51,9 +59,17 @@ def _leer(ruta):
 
 
 def _numero(valor):
-    """Número de distrito o sección escrito como '05', 5 o 'Distrito 5'."""
-    digitos = "".join(c for c in str(valor or "") if c.isdigit())
-    return int(digitos) if digitos else None
+    """Número escrito como '05', 5 o 'Distrito 5'. Si hay varios, ninguno."""
+    hallados = re.findall(r"[0-9]+", str(valor or ""))
+    return int(hallados[0]) if len(hallados) == 1 else None
+
+
+def _leer_numero(valor, que, avisos):
+    """El número que dio la persona; si no se entiende, lo avisa."""
+    numero = _numero(valor)
+    if not numero and str(valor or "").strip():
+        avisos.append(f"No entendí {que} «{valor}»: escribe solo un número.")
+    return numero
 
 
 def _distritos(tabla, cvegeo, seccion, clave):
@@ -74,11 +90,32 @@ def _distritos(tabla, cvegeo, seccion, clave):
     return municipio or {}, "municipio" if municipio else None, avisos
 
 
+def _distrito_del_lugar(indicado, ambito, clave, numeros, origen, tabla,
+                        avisos):
+    """(distritos, de dónde salieron). Manda el lugar del problema."""
+    del_lugar = numeros.get(ambito)
+    if not indicado:
+        return del_lugar, origen
+    distrito = f"El distrito {ambito} {indicado}"
+    if not _existe_distrito(indicado, ambito, clave, tabla):
+        avisos.append(f"{distrito} no existe en {ESTADOS[clave]}: revísalo.")
+        return del_lugar, origen
+    if del_lugar and indicado not in del_lugar:
+        avisos.append(f"{distrito} no corresponde al lugar del problema; "
+                      "se usa el lugar del problema.")
+        return del_lugar, origen
+    if not del_lugar:
+        avisos.append(f"{distrito} es el que indicaste: no pude comprobar "
+                      "que corresponda al lugar del problema.")
+    return [indicado], "distrito indicado"
+
+
 def _opciones(padron, lista, clave, numeros):
     """Una opción por distrito. Sin nombre también sirve: el escrito se
     dirige a la oficina de ese distrito."""
     por_distrito = {p["distrito"]: p for p in padron.get(lista, [])
-                    if p["clave_entidad"] == clave and p.get("distrito")}
+                    if p.get("clave_entidad") == clave
+                    and p.get("principio") == "mayoria" and p.get("distrito")}
     prefijo = "dip" if lista == "diputaciones_federales" else "loc"
     return [breve(por_distrito[n]) if n in por_distrito else
             {"id": f"{prefijo}-{clave}-{n}", "distrito": n, "nombre": None,
@@ -117,21 +154,31 @@ def representantes(clave_entidad=None, cvegeo=None, seccion=None,
         return {"estado": "falta_ubicacion", "nota": NOTA,
                 "como_precisar": "Dime al menos el estado; con municipio y sección es más exacto."}
     padron = _leer(rutas[0]) or {}
-    numeros, origen, avisos = _distritos(_leer(rutas[1]), cvegeo, _numero(seccion), clave_entidad)
-    fed, loc = _numero(distrito_federal), _numero(distrito_local)
+    tabla, leidos = _leer(rutas[1]), []
+    seccion = _leer_numero(seccion, "la sección", leidos)
+    fed = _leer_numero(distrito_federal, "el distrito federal", leidos)
+    loc = _leer_numero(distrito_local, "el distrito local", leidos)
+    numeros, origen, avisos = _distritos(tabla, cvegeo, seccion, clave_entidad)
+    avisos = leidos + avisos
+    federales, segun_federal = _distrito_del_lugar(
+        fed, "federal", clave_entidad, numeros, origen, tabla, avisos)
+    locales, segun_local = _distrito_del_lugar(
+        loc, "local", clave_entidad, numeros, origen, tabla, avisos)
     senadurias = [p for p in padron.get("senadurias", [])
-                  if p["clave_entidad"] == clave_entidad and p["principio"] != "proporcional"]
+                  if p.get("clave_entidad") == clave_entidad
+                  and p.get("principio") != "proporcional"]
+    cabildo = {"quienes": "Regidurías y sindicatura del ayuntamiento",
+               **AYUDA["cabildo"]}
+    if clave_entidad == "09":
+        cabildo = {"quienes": "Concejalías de la alcaldía", **AYUDA["concejo"]}
     return {
-        "cabildo": {"quienes": "Regidurías y sindicatura del ayuntamiento"
-                    if clave_entidad != "09" else "Concejalías de la alcaldía", **AYUDA["cabildo"]},
+        "cabildo": cabildo,
         "diputacion_local": _por_distrito(
             padron, "diputaciones_locales", clave_entidad,
-            [loc] if loc else numeros.get("local"),
-            "distrito indicado" if loc else origen, AYUDA["diputacion_local"]),
+            locales, segun_local, AYUDA["diputacion_local"]),
         "diputacion_federal": _por_distrito(
             padron, "diputaciones_federales", clave_entidad,
-            [fed] if fed else numeros.get("federal"),
-            "distrito indicado" if fed else origen, AYUDA["diputacion_federal"]),
+            federales, segun_federal, AYUDA["diputacion_federal"]),
         "senadurias": {"estado": "identificada" if senadurias else "pendiente",
                        "opciones": [breve(p) for p in senadurias], **AYUDA["senadurias"]},
         "avisos": avisos,
@@ -146,6 +193,25 @@ _MAX_DISTRITO = 60  # solo para rechazar números absurdos sin tabla del INE
 
 def es_representante(id_):
     return bool(re.match(r"(?:sen|dip|loc)-", id_ or ""))
+
+
+_ENTIDAD = "|".join(ESTADOS)
+# Ids sin distrito: senadurías y lugares de representación proporcional.
+_SIN_DISTRITO = re.compile(
+    rf"sen-(?:{_ENTIDAD}|rp)-[1-9][0-9]*|dip-rp-[1-5]-[1-9][0-9]*|"
+    rf"loc-(?:{_ENTIDAD})-rp-[1-9][0-9]*")
+
+
+def organo_de_representante(id_):
+    """Id del órgano de quien representa, o None si el id no es válido.
+
+    Basta la forma del id: también responde si aún no hay padrón.
+    """
+    id_ = str(id_ or "")
+    if not (_SIN_DISTRITO.fullmatch(id_) or _distrito_sin_nombre(id_, None)):
+        return None
+    organos = {"sen": "senado", "dip": "diputados"}
+    return organos.get(id_[:3]) or f"ent-{id_[4:6]}-congreso"
 
 
 def registro_representante(id_, rutas=(PADRON, DISTRITOS)):
@@ -190,15 +256,21 @@ def registro_representante(id_, rutas=(PADRON, DISTRITOS)):
     }
 
 
+def _existe_distrito(numero, ambito, clave, tabla):
+    """Según la tabla del INE; si no trae ese dato, solo que sea creíble."""
+    conocidos = {n for k, m in (tabla or {"municipios": {}})[
+        "municipios"].items() if k[:2] == clave for n in m[ambito]}
+    if conocidos:
+        return numero in conocidos
+    return 1 <= numero <= _MAX_DISTRITO
+
+
 def _distrito_sin_nombre(id_, tabla):
     partes = re.fullmatch(r"(dip|loc)-(\d\d)-([1-9]\d?)", id_)
     if not partes or partes[2] not in ESTADOS:
         return None
     ambito = "federal" if partes[1] == "dip" else "local"
     numero = int(partes[3])
-    if tabla:
-        existe = any(numero in m[ambito] for k, m in tabla["municipios"].items()
-                     if k[:2] == partes[2])
-    else:
-        existe = numero <= _MAX_DISTRITO
-    return {"clave_entidad": partes[2], "distrito": numero} if existe else None
+    if not _existe_distrito(numero, ambito, partes[2], tabla):
+        return None
+    return {"clave_entidad": partes[2], "distrito": numero}
