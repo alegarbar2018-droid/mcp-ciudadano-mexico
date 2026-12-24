@@ -218,7 +218,8 @@ TOOLS = [
            "confirmacion_humana": _confirmacion(
                "dijo expresamente que ya lo envió"),
            "fecha_envio": _texto("Día en que se envió, AAAA-MM-DD. "
-                                 "Si se omite, hoy.", 10),
+                                 "Pregúntalo: si se omite, se supone que "
+                                 "fue hoy.", 10),
            "texto_enviado": _texto("Texto exacto que la persona aprobó y "
                                    "envió.", 10000),
            "corregir": CORREGIR,
@@ -339,7 +340,10 @@ TOOLS = [
                "type": "boolean", "default": False,
                "description": "true si la persona piensa compartir el "
                               "resultado: agrupa los conteos pequeños para "
-                              "no señalar a nadie."}}),
+                              "no señalar a nadie. Avísale que no publique "
+                              "otra versión con filtros distintos ni de una "
+                              "fecha cercana: al compararlas se puede deducir "
+                              "un caso."}}),
 ]
 HERRAMIENTAS = {t["name"]: t for t in TOOLS}
 

@@ -62,6 +62,9 @@ def de_estado(clave):
     return f"{articulo} {ESTADOS[clave]}"
 
 
+_CONGRESO = re.compile(r"ent-\d\d-congreso")
+
+
 def titularidad(registro):
     """Quién es titular hoy, con qué evidencia y qué conviene confirmar."""
     titular = registro.get("titular")
@@ -81,6 +84,10 @@ def titularidad(registro):
     elif titular and estado == "fuente_secundaria":
         avisos.append("El nombre consta en una fuente no oficial: confírmalo "
                       "en el sitio de la institución.")
+    # Una mesa directiva puede durar solo unos meses.
+    if titular and not vence and _CONGRESO.fullmatch(registro["id"]):
+        avisos.append("No consta cuándo termina este encargo: confirma quién "
+                      "preside hoy.")
     datos.update(titular=titular, titular_estado=estado)
 
     suplente = registro.get("en_funciones")
@@ -164,8 +171,21 @@ _PREFIJO_MUNICIPIO = re.compile(
     r"(?:el )?ayuntamiento de) ")
 _LUGAR_EN_TEXTO = re.compile(
     r"\b(?:en|alcaldia|municipio de|ayuntamiento de|alcaldia de) (?=(\w.*))")
+_ANTES_DEL_ESTADO = {"de", "del", "en"}
 # Palabras comunes que también son nombre de municipio.
 _AMBIGUOS_EN_TEXTO = {"centro", "progreso", "la paz", "reforma", "general"}
+
+
+def _estado_al_inicio(partes):
+    """Clave del estado con que empiezan esas palabras, o None.
+
+    Sin abreviaturas cortas: «son», «sin» y «ver» también son palabras.
+    """
+    if partes and partes[0] in _ANTES_DEL_ESTADO:
+        partes = partes[1:]
+    dichos = (" ".join(partes[:n]) for n in range(len(partes), 0, -1))
+    return next((clave for dicho in dichos if len(dicho) > 3
+                 for clave in [canon_estado(dicho)] if clave), None)
 
 
 def _ordenados(municipios):
@@ -273,31 +293,79 @@ class CatalogoNacional:
             return (ambas or [por_cp[0]])[0], True
         return (por_nombre[0] if por_nombre else None), False
 
+    def _nombrados(self, texto):
+        """Por cada «en ...»: [(nombre, municipios, palabras que siguen)].
+
+        Del nombre más largo al más corto.
+        """
+        for lugar in _LUGAR_EN_TEXTO.finditer(norm(texto)):
+            partes = lugar[1].split()
+            nombres = [(" ".join(partes[:n]), partes[n:n + 6])
+                       for n in range(min(6, len(partes)), 0, -1)]
+            yield [(nombre, self.municipios_llamados(nombre), siguen)
+                   for nombre, siguen in nombres]
+
     def municipios_en_texto(self, texto, clave=None):
         """Municipios que la descripción menciona. Solo para preguntar."""
-        limpio, hallados = norm(texto), []
-        for lugar in _LUGAR_EN_TEXTO.finditer(limpio):
-            partes = lugar[1].split()
-            for n in range(min(6, len(partes)), 0, -1):
-                nombre = " ".join(partes[:n])
-                if nombre in _AMBIGUOS_EN_TEXTO:
-                    continue
-                iguales = [m for m in self.municipios_llamados(nombre)
-                           if clave in (None, m["clave_entidad"])]
+        hallados = []
+        for opciones in self._nombrados(texto):
+            for nombre, municipios, _ in opciones:
+                iguales = [m for m in municipios
+                           if nombre not in _AMBIGUOS_EN_TEXTO
+                           and clave in (None, m["clave_entidad"])]
                 if iguales:
                     hallados += [m for m in iguales if m not in hallados]
                     break
         return hallados
 
+    def _municipios_con_estado(self, texto):
+        """Municipios escritos junto a su estado: «en Ecatepec, Edomex».
+
+        Nombrar los dos es claro; un municipio solo puede ser una calle.
+        """
+        hallados = []
+        for opciones in self._nombrados(texto):
+            for _, municipios, siguen in opciones:
+                clave = municipios and _estado_al_inicio(siguen)
+                iguales = [m for m in municipios
+                           if m["clave_entidad"] == clave]
+                if iguales:
+                    hallados += [m for m in iguales if m not in hallados]
+                    break
+        return hallados
+
+    def _comparar_lugares(self, nombre, clave, otra, mun, texto):
+        """(aviso, municipios) si la persona dio dos lugares distintos."""
+        if clave and otra and otra != clave:
+            llamados = self.municipios_llamados(nombre)
+            return (f"Diste dos estados: {ESTADOS[clave]} y {ESTADOS[otra]}. "
+                    "Confirma cuál es.",
+                    [m for m in llamados
+                     if m["clave_entidad"] in (clave, otra)] or llamados)
+        dichos = self._municipios_con_estado(texto)
+        coincide = (mun in dichos if mun else
+                    clave in {m["clave_entidad"] for m in dichos})
+        if not dichos or coincide or not (mun or clave):
+            return None, []
+        indicado = mun["territorio"] if mun else ESTADOS[clave]
+        return (f"Indicaste {indicado}, pero mencionas "
+                f"{dichos[0]['territorio']}. Confirma el lugar.",
+                [mun, *dichos] if mun else dichos)
+
     def ubicar(self, estado=None, municipio=None, colonia=None,
                codigo_postal=None, texto=None):
         """Lugar del problema por clave INEGI, sin suponer lo que no consta.
 
-        {clave, municipio, colonia, avisos, municipios_posibles}
+        {clave, municipio, colonia, avisos, contradice, municipios_posibles}
+        contradice: los datos señalan dos lugares y la persona debe aclarar.
         """
         avisos, posibles, mun = [], [], None
         nombre, _, resto = str(municipio or "").partition(",")
-        clave = canon_estado(estado) or canon_estado(resto)
+        clave, otra = canon_estado(estado), canon_estado(resto)
+        if norm(resto) == "mexico" and otra not in {
+                m["clave_entidad"] for m in self.municipios_llamados(nombre)}:
+            otra = None  # «Zapopan, México»: aquí es el país
+        clave = clave or otra
         estado_dudoso = bool(norm(estado)) and not clave
         if estado_dudoso:
             avisos.append(f"No reconozco el estado «{estado}». Escribe su "
@@ -332,8 +400,17 @@ class CatalogoNacional:
             posibles = self.municipios_en_texto(texto, clave)
         if mun:
             clave = mun["clave_entidad"]
+        contradice = bool(clave and not mun and posibles and clave not in {
+            m["clave_entidad"] for m in posibles})
+        aviso, lugares = self._comparar_lugares(
+            nombre, clave, otra, mun, texto)
+        if aviso:
+            avisos.append(aviso)
+            contradice, mun, col, posibles = True, None, None, lugares
+            if {m["clave_entidad"] for m in lugares} != {clave}:
+                clave = None  # ni el estado es seguro
         return {"clave": clave, "municipio": mun, "colonia": col,
-                "avisos": avisos,
+                "avisos": avisos, "contradice": contradice,
                 "municipios_posibles": [
                     sin_vacios({"id": m["id"], "municipio": m["nombre"],
                                 "estado": m["estado"], "cvegeo": m["cvegeo"],

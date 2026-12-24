@@ -273,7 +273,7 @@ TEMAS = {
             "tiraderos clandestinos locales", "contenedores y acopio",
         ],
         "claves": {
-            11: ["camión recolector"],
+            11: ["camión recolector", "camión de la basura"],
             10: ["no pasó la basura", "no recogieron la basura"],
             9: [
                 "basura acumulada", "recoleccion de basura",
@@ -282,15 +282,14 @@ TEMAS = {
                 "bolsas llevan días", "bolsas de basura",
             ],
             8: [
-                "camion de la basura", "basurero", "escombro", "tiradero",
-                "cascajo",
+                "basurero", "escombro", "tiradero", "cascajo",
             ],
             7: [
                 "basura", "desperdicios", "barrendero", "contenedor de basura",
                 "desechos domésticos",
             ],
             6: [
-                "camión recolector no pasó", "bolsas de basura en la calle",
+                "bolsas de basura en la calle",
                 "escombro tirado", "residuos acumulados",
                 "contenedor desbordado", "mal olor por basura",
                 "barrido de calle", "limpia pública",
@@ -1948,7 +1947,7 @@ TEMAS = {
             "PROFEDET orienta gratis y canaliza a la procuraduría del "
             "trabajo del estado cuando corresponde."),
         "datos_faltan": [
-            "giro de la empresa y estado",
+            "para quién trabajas: una empresa y su giro, o qué gobierno",
             "fecha del despido o de la falta de pago",
             "contrato, recibos o mensajes que tengas",
         ],
@@ -1963,6 +1962,7 @@ TEMAS = {
         "claves": {
             10: [
                 "aguinaldo", "finiquito", "me despidieron",
+                "me despidió",
                 "despid* injustificad*", "despido", "me corrieron",
                 "corrieron del trabajo", "no me pagan sueldo",
                 "no me pagan mi salario", "reparto de utilidades",

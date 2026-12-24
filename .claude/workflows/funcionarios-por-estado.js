@@ -10,18 +10,19 @@ const nul = t => ({ type: [t, 'null'] })
 const USOS = ['titular', 'secretaria_particular', 'atencion_ciudadana', 'general', 'transparencia', 'quejas_oic', 'denuncia', 'tema_especifico', 'buzon_web']
 const USO = { type: ['string', 'null'], enum: [...USOS, null] }
 const REGLA_USO = `email_uso: para qué sirve el correo según el texto de esa misma página: ${USOS.join(', ')}. Si la página no lo dice, null: no lo deduzcas de la dirección.`
+const REGLA_FECHA = 'AAAA-MM-DD, o solo el año si es lo único que muestra; null si no consta. No uses la fecha de hoy ni el periodo de gobierno.'
 const SALIDA = {
   type: 'object', required: ['registros'],
   properties: { registros: { type: 'array', items: {
     type: 'object',
-    required: ['id', 'veredicto', 'titular', 'rol', 'fuente_url', 'fecha_fuente', 'cita', 'fuentes_alternas', 'relevo', 'email', 'email_fuente_url', 'email_cita', 'email_uso', 'nota'],
+    required: ['id', 'veredicto', 'titular', 'rol', 'fuente_url', 'fecha_fuente', 'cita', 'vigente_hasta', 'fuentes_alternas', 'relevo', 'email', 'email_fuente_url', 'email_cita', 'email_uso', 'nota'],
     properties: {
       id: { type: 'string' },
       fuentes_alternas: { type: 'array', items: { type: 'string' } },
       relevo: { type: 'string' },
       veredicto: { type: 'string', enum: ['confirma', 'cambio', 'nuevo', 'contradictorio', 'no_encontrado'] },
       titular: nul('string'), rol: nul('string'),
-      fuente_url: nul('string'), fecha_fuente: nul('string'), cita: nul('string'),
+      fuente_url: nul('string'), fecha_fuente: nul('string'), cita: nul('string'), vigente_hasta: nul('string'),
       email: nul('string'), email_fuente_url: nul('string'), email_cita: nul('string'), email_uso: USO,
       telefono: nul('string'), sitio: nul('string'), nota: nul('string'),
     } } } },
@@ -45,7 +46,8 @@ Pasos para CADA registro:
 Reglas duras:
 - Prohibido responder de memoria. Sin página o resultado que lo diga: veredicto "no_encontrado" y titular null. "No encontrado" es una respuesta correcta; inventar no lo es.
 - fuente_url y email_fuente_url: copia exacta de una URL que apareció en tus resultados o que abriste. Prefiere sitio oficial (gob.mx, congreso, poder judicial, gaceta, periódico oficial, instituto electoral). Si solo hay prensa o Wikipedia, úsala y dilo en nota.
-- cita: el fragmento del resultado que nombra a la persona Y su cargo. fecha_fuente: fecha o año del documento, null si no consta.
+- cita: el fragmento del resultado que nombra a la persona Y su cargo. fecha_fuente: fecha de ese documento: ${REGLA_FECHA}
+- vigente_hasta: último día del encargo (AAAA-MM-DD), solo si la misma página publica la fecha completa; si no, null: no la calcules. Búscala siempre en los congresos, porque la mesa directiva rota.
 - Vigencia: las administraciones municipales no empiezan igual en todos los estados (algunas renovaron en 2025 o 2026). Un documento de la administración anterior no sirve. Prefiere fuentes de los últimos 6 meses o un directorio vigente. Si solo hay un documento viejo pero de la administración actual y no encontraste relevo, propón el nombre y dilo en nota: otro agente decide si basta. Si dos fuentes chocan: "contradictorio" y explica en nota.
 - email: solo si el correo aparece literal en un resultado, institucional y de esa oficina. Nunca deducirlo por patrón ni usar gmail/hotmail/outlook/yahoo. Si es de un área (transparencia, oficialía), dilo en nota.
 - ${REGLA_USO}
@@ -56,12 +58,13 @@ veredicto: "confirma" si coincide con titular_catalogo; "cambio" si hoy es otra 
 const VEREDICTOS = {
   type: 'object', required: ['registros'],
   properties: { registros: { type: 'array', items: {
-    type: 'object', required: ['id', 'titular_verificado', 'titular_fuente', 'titular_cita', 'vigencia', 'vigencia_motivo', 'email_verificado', 'email_cita', 'email_uso', 'motivo'],
+    type: 'object', required: ['id', 'titular_verificado', 'titular_fuente', 'titular_fecha', 'titular_cita', 'vigencia', 'vigencia_motivo', 'vigente_hasta', 'vigente_hasta_cita', 'email_verificado', 'email_fecha', 'email_cita', 'email_uso', 'motivo'],
     properties: {
       id: { type: 'string' },
-      titular_verificado: { type: 'boolean' }, titular_fuente: nul('string'), titular_cita: nul('string'),
+      titular_verificado: { type: 'boolean' }, titular_fuente: nul('string'), titular_fecha: nul('string'), titular_cita: nul('string'),
       vigencia: { type: 'string', enum: ['vigente', 'en_duda', 'sustituido'] }, vigencia_motivo: { type: 'string' },
-      email_verificado: { type: 'boolean' }, email_fuente: nul('string'), email_cita: nul('string'), email_uso: USO,
+      vigente_hasta: nul('string'), vigente_hasta_cita: nul('string'),
+      email_verificado: { type: 'boolean' }, email_fuente: nul('string'), email_fecha: nul('string'), email_cita: nul('string'), email_uso: USO,
       motivo: { type: 'string' },
     } } } },
 }
@@ -71,10 +74,12 @@ Por cada registro con titular:
 1. Abre fuente_url. Si no abre, no se lee o no sirve, abre las de fuentes_alternas y, si hace falta, busca otra página OFICIAL del mismo cargo. ${AL_FALLAR}
 2. Haz al menos una búsqueda propia de relevo: "<nombre> licencia", "<cargo> <lugar> suplente rinde protesta 2026".
 - vigencia: "sustituido" si alguien más ejerce el cargo hoy; "en_duda" si la única página es vieja (más de 6 meses y sin ser un directorio vigente) o si las fuentes chocan; "vigente" en otro caso. Explica en vigencia_motivo, solo sobre fechas y fuentes.
-- titular_verificado = true solo si una página oficial que TÚ abriste nombra a esa persona en ese cargo. titular_fuente = URL exacta de esa página; titular_cita = su texto literal con el nombre completo.
+- titular_verificado = true solo si una página oficial que TÚ abriste nombra a esa persona en ese cargo. titular_fuente = URL exacta de esa página; titular_cita = su texto literal con el nombre completo. titular_fecha = fecha de ese documento: ${REGLA_FECHA}
+- vigente_hasta = último día del encargo (AAAA-MM-DD), solo si titular_fuente publica la fecha completa; vigente_hasta_cita = su texto literal con esa fecha. Si no, null en los dos: no la calcules ni copies la del candidato. Búscala siempre en los congresos, porque la mesa directiva rota.
 Por cada registro con email: abre email_fuente_url o, si falla, la página oficial de contacto.
-- email_verificado = true solo si la página abierta muestra ese correo literal, institucional y de esa oficina. email_fuente = su URL; email_cita = su texto.
+- email_verificado = true solo si la página abierta muestra ese correo literal, institucional y de esa oficina. email_fuente = su URL; email_cita = su texto. email_fecha = fecha de ese documento: ${REGLA_FECHA}
 - ${REGLA_USO}
+- Si el documento es de un año anterior, busca una página más reciente. Si no la hay, da su fecha real: una persona decidirá.
 - Si no lo menciona, es de otra administración o tienes duda: false y explica en motivo. Nunca completes de memoria ni con el texto del propio candidato.
 Devuelve un registro por cada id.
 Candidatos: ${JSON.stringify(regs)}`
@@ -112,6 +117,7 @@ const combinar = (x, v) => {
     ...x,
     fuente_url: titularOk ? limpiaUrl(v.titular_fuente) : x.fuente_url,
     fuente_propuesta: x.fuente_url,
+    vigente_hasta: v.vigente_hasta,
     email_fuente_url: emailOk && v.email_fuente ? limpiaUrl(v.email_fuente) : x.email_fuente_url,
     // Si los dos agentes no coinciden, el uso no consta.
     email_uso: v.email_uso === x.email_uso ? x.email_uso : null,

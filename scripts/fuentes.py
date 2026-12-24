@@ -52,6 +52,8 @@ CORREO = re.compile(r"[a-z0-9._%+-]+@[a-z0-9-]+(\.[a-z0-9-]+)+", re.I)
 CORREO_GRATUITO = re.compile(
     r"@(gmail|hotmail|outlook|live|msn|yahoo|icloud|prodigy|proton(mail)?)\.",
     re.I)
+# Su mesa directiva rota: el nombre solo sirve si se sabe cuándo termina.
+CONGRESO = re.compile(r"ent-\d\d-congreso")
 
 
 def host(url):
@@ -78,6 +80,16 @@ def dominio_oficial(nombre):
 
 def es_oficial(url):
     return dominio_oficial(host(url))
+
+
+def fuente_vieja(texto, consultado):
+    """El año de una URL o fecha si es anterior al de la consulta, o None.
+
+    En «2024-2027» cuenta el primero: el otro es el fin del periodo.
+    """
+    anios = re.findall(r"(?<!\d)(?<!\d{4}-)20[0-4]\d(?!\d)", texto or "")
+    viejo = anios and consultado and max(anios) < consultado[:4]
+    return max(anios) if viejo else None
 
 
 def estado_titular(titular, fuente_url, declarado=None):

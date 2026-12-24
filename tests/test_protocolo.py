@@ -325,6 +325,11 @@ class TestContrato(unittest.TestCase):
             with self.subTest(tool=tool):
                 self.assertEqual(opciones(tool, campo), set(dominio))
 
+    def test_para_publicar_advierte_de_comparar_versiones(self):
+        campos = next(h for h in TOOLS if h["name"] == "estadisticas_publicas"
+                      )["inputSchema"]["properties"]
+        self.assertIn("fecha cercana", campos["para_publicar"]["description"])
+
     def test_prompts(self):
         for remoto, nombres in (
                 (False, list(PROMPTS)),

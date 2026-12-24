@@ -252,14 +252,13 @@ class ResponsablesMixin:
     @staticmethod
     def _representantes(lugar, ubicacion=None):
         ubicacion = ubicacion or {}
-        municipio, clave = lugar["municipio"], lugar["clave"]
-        posibles = {m["cvegeo"][:2] for m in lugar["municipios_posibles"]}
-        if clave and not municipio and posibles and clave not in posibles:
+        if lugar["contradice"]:
             return {**representantes(), "como_precisar":
-                    "El lugar que diste no está en ese estado: confirma "
-                    "municipio o alcaldía y estado."}
+                    "Los datos del lugar no coinciden: confirma municipio o "
+                    "alcaldía y estado."}
+        municipio = lugar["municipio"]
         return representantes(
-            clave, municipio and municipio["cvegeo"],
+            lugar["clave"], municipio and municipio["cvegeo"],
             ubicacion.get("seccion_electoral"),
             ubicacion.get("distrito_federal"),
             ubicacion.get("distrito_local"))
@@ -351,8 +350,6 @@ class ResponsablesMixin:
         faltan = ["qué servicio o problema es", "desde cuándo ocurre"]
         if not lugar["municipio"]:
             faltan.insert(1, "municipio o alcaldía y estado")
-        # Ninguna lista de frases reconoce todos los peligros: sin tema, el
-        # 911 se menciona siempre.
         if emergencia:
             siguiente = (f"{emergencia['accion_inmediata']} Cuando estés a "
                          "salvo, dime qué pasó y dónde.")
@@ -389,7 +386,12 @@ class ResponsablesMixin:
         emergencia = detectar_emergencia(descripcion)
         siguiente = datos["siguiente_paso"]
         if emergencia and "911" not in siguiente[:80]:
-            siguiente = f"{emergencia['accion_inmediata']} Después: {siguiente}"
+            siguiente = (f"{emergencia['accion_inmediata']} Después: "
+                         f"{siguiente}")
+        elif "911" not in siguiente:
+            # Ninguna lista de frases reconoce todos los peligros: el 911 se
+            # menciona siempre. Igual en _sin_tema.
+            siguiente = f"{siguiente} Si alguien corre peligro, llama al 911."
         respuesta = {
             "tema": tema, "nivel": destino["nivel"],
             "confianza": peor_confianza(seguro, lugar_seguro),

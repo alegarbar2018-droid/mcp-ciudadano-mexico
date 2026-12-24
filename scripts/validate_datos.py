@@ -15,9 +15,9 @@ from collections import Counter
 from datetime import date
 
 from build_catalogo_nacional import SALIDA as CATALOGO, construir, cuenta, leer_inegi
-from fuentes import (CORREO, CORREO_GRATUITO, ESTADOS, ESTADOS_EMAIL, SRC,
-                     USOS_EMAIL, dominio_oficial, estado_email, estado_titular,
-                     host)
+from fuentes import (CONGRESO, CORREO, CORREO_GRATUITO, ESTADOS, ESTADOS_EMAIL,
+                     SRC, USOS_EMAIL, dominio_oficial, estado_email,
+                     estado_titular, fuente_vieja, host)
 from sync_personas import PERSONAS, conteos
 
 NIVELES = ("federal", "estatal", "municipal", "colonia")
@@ -66,16 +66,6 @@ ENCARGO_CORTO = re.compile(
     re.I)
 
 
-def fuente_vieja(url, consultado):
-    """El año de la URL si es anterior al de la consulta, o None.
-
-    En «2024-2027» cuenta el primero: el otro es el fin del periodo.
-    """
-    anios = re.findall(r"(?<!\d)(?<!\d{4}-)20[0-4]\d(?!\d)", url or "")
-    viejo = anios and consultado and max(anios) < consultado[:4]
-    return max(anios) if viejo else None
-
-
 def avisos_evidencia(r, titular):
     """Lo que hoy pasa por verificado y conviene revisar a mano."""
     c = r["contacto"]
@@ -88,7 +78,7 @@ def avisos_evidencia(r, titular):
         if anio:
             yield f"{dato} verificado con una página que parece de {anio}"
     if (titular and r["titular_estado"] != "pendiente_confirmacion_oficial"
-            and re.fullmatch(r"ent-\d\d-congreso", r["id"])
+            and CONGRESO.fullmatch(r["id"])
             and ENCARGO_CORTO.search(r.get("rol") or "")
             and not r.get("vigente_hasta")):
         yield "encargo corto sin vigente_hasta: confirma cuándo termina"

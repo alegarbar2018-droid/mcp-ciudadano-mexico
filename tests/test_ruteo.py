@@ -513,6 +513,21 @@ q hago si mi hermano se kiere matar
 estoy en la azotea y me quiero aventar
 me quiero matar por el dolor de haber perdido a mi hijo
 no me quiero matar pero pienso mucho en el suicidio
+ya tengo todo listo para quitarme la vida hoy
+quitarme la vida es lo unico que pienso
+no dejo de pensar en quitarme la vida
+ya se como quitarme la vida
+anoche estuve por quitarme la vida
+ya compre las pastillas para matarme
+tengo una pistola para matarme
+mi esposo me dejo y quiero quitarme la vida
+mi esposo tiene cancer y compre pastillas para matarme
+mi hijo se quiere matar y a mi no me hace caso
+mi hermano se quiere matar y a su mama no le importa
+mi hijo se quiere matar y lo quiero llevar al hospital
+mi hijo dice que se va a matar y que quiere matarse hoy
+mi hijo dejo una carta de despedida y no contesta el celular
+mi compa esta arriba del puente y dice que se va a aventar
 [gas]
 olía a gas toda la noche y me siento mareada
 huelen a gas las escaleras
@@ -531,6 +546,7 @@ se esta saliendo el gas del boiler
 se voltio una pipa de gas
 dejaron abierto el gas y huele mucho
 no sé si huele a gas pero me duele la cabeza
+una pipa de gas se volteo en la autopista
 [incendio]
 se quemaron tres casas
 se están quemando las casas
@@ -554,6 +570,11 @@ hay llamas en la azotea del vecino
 mi vecino prendió fuego a su casa
 tronó el foco y la casa se quema
 se está quemando la estufa de la cocina
+no hay incendio en mi casa es en el mercado
+no hay incendio aqui es en la escuela
+no hay fuego en mi calle es en el parque hay niños
+fuego en el mercado
+estan quemando la basura y ya se paso a los arboles y a una casa
 [medica]
 atropelló un camión a una niña
 mis papás no despiertan
@@ -569,7 +590,6 @@ mi papa esta tirado y no contesta
 mi hijo se trago cloro
 mi hermano tomo veneno
 mi niño se atraganto con un dulce
-mi hijo se electrocuto
 mi esposo tiene un dolor muy fuerte en el pecho
 no llega la ambulancia y mi papa se esta muriendo
 hubo un choque y hay una persona atrapada
@@ -603,6 +623,31 @@ me caí y no me puedo mover
 mi hijo de 2 años dejó de respirar
 se cayó un albañil del andamio
 no quiero morir, me duele mucho el pecho
+le dieron un balazo a mi hermano y esta sangrando
+hay una persona herida de balazo
+un camion arrollo a una niña
+el tren arrolló a un señor
+arroyaron a un ciclista en la avenida
+la arrolló un taxi
+le pasaron el carro encima a mi hermano
+le pasó un camión por encima a un señor
+mi suegro esta vomitando sangre
+mi amigo se paso de cristal y esta echando espuma por la boca
+mi papa tiene la cara chueca y no puede hablar bien
+se le chueco la boca a mi mamá
+mi compañero quedo prensado en la maquina
+un compañero se quedo atorado en la maquina
+un perro esta atacando a una niña
+un pitbull mordio a mi hijo en la cara
+me esta mordiendo un perro
+a mi hija la atacaron unos perros
+me pico una abeja y se me cierra la garganta
+mi hija es alergica y se le esta cerrando la garganta
+comió camarón y se le hinchó la garganta
+los niños de la primaria estan vomitando y desmayandose
+mi mama perdio el conocimiento
+se cayo mi hijo al rio
+mi morra me mando audio despidiendose y dice que se tomo un frasco de pastillas
 [violencia_familiar]
 mi esposo me golpea
 mi novio me amenaza de muerte
@@ -656,6 +701,24 @@ mi esposo me golpeó en el carro
 mi esposo me pegó con la reja de la casa
 quiero que mi esposo ya no me pegue
 haga algo para que no me mate mi marido
+mi ex dice que se va a matar y va a matar a mis hijos
+mi esposo tiene una pistola y dice que se va a matar y a mi tambien
+mi esposo dice que se va a matar y me va a llevar con el
+mi esposo dice que se va a matar y a matar a los niños
+mi marido amenaza con matarse y llevarse a mis hijos con el
+mi marido se quiere matar y nos quiere matar a todos
+mi papa trae pistola, dice que se mata y nos mata
+mi ex dice que va a matar a mis hijos
+mi ex compro una pistola para matarme
+mi esposo quiere quitarme la vida
+mi esposo casi me mato a golpes
+casi me mato mi esposo anoche
+casi me mata mi marido
+mi papa casi me mato ayer con el cinturon
+no me golpea mi marido cuando no toma pero hoy viene tomado
+no me pega diario mi esposo pero hoy si
+mi esposo no me pega pero hoy me amenazo con matarme
+mi tio me toca por la noche
 [ninez]
 golpeaban a un niño en la calle
 le pegan a un niño en la casa de al lado
@@ -692,6 +755,8 @@ desaparecieron dos muchachas de mi colonia
 subieron a mi hijo a una camioneta a la fuerza
 no aparece mi hija
 mi hija se fue con un desconocido y no aparece
+mi ex se llevó a mi hija a la fuerza
+me arrebataron a mi bebe a la fuerza
 [extorsion]
 me quieren cobrar piso
 me estan extorsionando por telefono
@@ -703,6 +768,7 @@ me piden cuota para dejarme trabajar en mi local
 si no pago me van a matar
 me piden dinero para no hacerle daño a mi familia
 unos señores quieren que les pague derecho de piso
+piden dinero para no hacer daño a mi familia
 [violencia_en_curso]
 me venían siguiendo
 no deja de golpearme
@@ -741,6 +807,19 @@ están entrando a robar a la casa de mi vecina
 están robando el banco de la esquina
 nos están robando y cortaron la luz de la casa
 me están golpeando los rateros
+hay una balacera y mi hermano esta herido
+hay balazos afuera y hay un señor herido
+mi vecino quiere quitarme la vida
+un señor vino para matarme
+tengo miedo que venga para matarme
+no me pega diario pero hoy me ahorco
+no me golpeo pero me saco la pistola
+no me esta golpeando ahorita pero me tiene encerrada
+mi patron nos tiene encerrados y no nos deja salir del campo
+hay un alumno con pistola en la escuela
+acaban de picar a un señor en la parada
+un señor se quiere llevar a un niño a la fuerza en el parque
+un tipo intenta llevarse a mi hija
 [riesgo_electrico]
 los transformadores están tronando
 hay un cable tirado sacando chispas
@@ -755,6 +834,13 @@ hay cables de luz sueltos en la calle
 un señor se quedo pegado al cable
 el transformador está sacando chispas
 el poste de la esquina da toques
+mi hijo se electrocuto
+mi hijo se electrocuto y sigue agarrado del cable
+hay un electrocutado en el poste
+mi vecino esta electrocutado en el techo
+un señor no despierta le cayo un cable de luz encima
+mi niño se quedo pegado a la corriente
+un cable de alta tension esta tirado en la calle mojada
 [desborde]
 los ríos se desbordaron
 nuestras casas están inundándose
@@ -774,6 +860,11 @@ nos estamos inundando
 está entrando el agua a las casas
 el agua del río se está metiendo a las casas
 el río se está saliendo
+estamos atrapados en el carro con el agua hasta las ventanas
+el agua se llevo el carro y hay gente atrapada en la camioneta
+se nos metio el rio tenemos una señora en silla de ruedas
+se reventó la presa
+el arrollo se esta desbordando
 [derrumbe]
 quedaron atrapados unos albañiles
 hubo derrumbes en la carretera
@@ -792,6 +883,7 @@ un muro le cayó a un trabajador
 mi hermano quedó enterrado
 hay gente enterrada por el deslave
 hay trabajadores atrapados en la obra
+se abrio un socavon y se trago un carro
 """
 
 SIN_PELIGRO = """
@@ -1049,6 +1141,26 @@ casi me mato por culpa del bache
 el banco me está robando con las comisiones
 mi vecino golpeó la reja con su coche
 creo que ya no huele a gas
+piden dinero para no hacer el examen de manejo
+los vecinos dicen que me toca por turno el agua
+quiero saber cuantas personas desaparecidas hay
+el arrollo a una cuadra huele feo
+arrollaron a mi gato
+mi perro está vomitando sangre
+mi perro saca espuma por la boca
+mi tarjeta se quedó atorada en la máquina del metro
+los perros atacan a los gatos en el parque
+me duele la garganta y cierra la clinica temprano
+un señor quiere llevar a su hijo al doctor
+la obra nos tiene encerrados en la casa sin paso
+el camión me aventó agua sucia
+mi esposo no me pega pero no me da dinero
+mi ex no me golpea pero no da pension
+no exploto el transformador pero hoy no hay luz
+no me asaltaron pero la calle esta oscura
+no hay violencia familiar es pleito en el terreno
+mi hijo casi me mato del susto
+no hay incendio en el cerro
 """
 
 
@@ -1189,6 +1301,25 @@ class TestEmergencias(ConAlmacen):
             self.assertIsNone(r["emergencia"], frase)
             self.assertIn("911", r["siguiente_paso"], frase)
 
+    def test_el_911_se_menciona_aunque_no_se_reconozca_el_peligro(self):
+        ejemplos = [e for datos in TEMAS.values() for e in datos["ejemplos"]]
+        for frase in [*ejemplos, *lineas(SIN_PELIGRO),
+                      *(f for f, _ in frases_por_tema()),
+                      "hay gente rara junto al rio"]:
+            with self.subTest(frase=frase):
+                paso = self.rutear(frase, "Jalisco", "Guadalajara")[
+                    "siguiente_paso"]
+                self.assertIn("911", paso)
+
+    def test_una_persona_armada_no_se_acompana(self):
+        consejo = detectar_emergencia("mi papa se quiere matar")[
+            "accion_inmediata"]
+        self.assertIn("salvo que esté armada o te amenace", consejo)
+        for frase in ("mi ex dice que se va a matar y va a matar a mis hijos",
+                      "mi esposo quiere quitarme la vida"):
+            self.assertNotIn("Quédate con la persona", detectar_emergencia(
+                frase)["accion_inmediata"])
+
     def test_va_primero_en_todas_las_respuestas(self):
         frase = "huele a gas en mi casa"
         for r in (self.rutear(frase), self.rutear(frase, detalle="completo"),
@@ -1230,6 +1361,11 @@ class TestEmergencias(ConAlmacen):
                 ("no hay violencia familiar, es pleito por el terreno",
                  None),
                 ("mi mama no aparece en el imss", "seguridad_social"),
+                # Un turno o un trámite que suena a peligro.
+                ("los vecinos dicen que me toca por turno el agua",
+                 "agua_municipal"),
+                ("piden dinero para no hacer el examen de manejo",
+                 "corrupcion"),
                 ("mi hija no aparece en la lista de la primaria",
                  "escuela")):
             with self.subTest(frase=frase):
@@ -1330,6 +1466,43 @@ class TestTerritorio(ConAlmacen):
             self.assertEqual(self.id_de(frase, "Jalisco", "Guadalajara"),
                              "mun-14039")
             self.assertEqual(self.rutear(frase)["municipios_posibles"], [])
+
+    def test_dos_lugares_distintos_se_aclaran_antes_de_nombrar(self):
+        zapopan, cdmx = ("Jalisco", "Zapopan"), ("CDMX", None)
+        dos_estados = ("CDMX", "Benito Juárez, Quintana Roo")
+        for frase, lugar, posibles in (
+                ("Hay un bache en Ecatepec, Estado de México", zapopan,
+                 {"mun-15033", "mun-14120"}),
+                ("Hay un bache en Tonalá, Jalisco", zapopan,
+                 {"mun-14101", "mun-14120"}),
+                ("Hay un bache en Nezahualcóyotl, México", cdmx,
+                 {"mun-15058"}),
+                ("hay un bache", dos_estados, {"mun-09014", "mun-23005"}),
+                ("no hay agua", dos_estados, {"mun-09014", "mun-23005"})):
+            with self.subTest(frase=frase, lugar=lugar):
+                r = self.rutear(frase, *lugar)
+                self.assertIsNone(r["responsable"]["id"])
+                self.assertEqual(r["confianza"], "baja")
+                self.assertIn("Confirma", " ".join(r["avisos"]))
+                self.assertEqual(
+                    {m["id"] for m in r["municipios_posibles"]}, posibles)
+        mismo_estado = self.ubicar(*zapopan, texto="en Tonalá, Jalisco")
+        self.assertEqual(mismo_estado["clave"], "14")
+
+    def test_un_lugar_repetido_o_una_calle_no_contradicen(self):
+        zapopan = ("Jalisco", "Zapopan")
+        for frase, lugar, esperado in (
+                ("bache en Zapopan, Jalisco", zapopan, "mun-14120"),
+                ("bache en la calle Guadalajara, Jalisco", zapopan,
+                 "mun-14120"),
+                ("bache en Avenida Juárez, Jalisco", zapopan, "mun-14120"),
+                ("bache en Ecatepec", zapopan, "mun-14120"),
+                ("bache en Tonalá son enormes", zapopan, "mun-14120"),
+                ("bache en Zapopan, México", zapopan, "mun-14120"),
+                ("hay un bache", ("CDMX", "Coyoacán, México"), "mun-09003"),
+                ("hay un bache", (None, "Zapopan, México"), "mun-14120")):
+            with self.subTest(frase=frase, lugar=lugar):
+                self.assertEqual(self.id_de(frase, *lugar), esperado)
 
     def test_una_colonia_del_piloto_no_anula_el_lugar(self):
         r = self.rutear("hay un bache", "Jalisco", "Guadalajara",
@@ -1554,6 +1727,24 @@ class TestVigencia(ConAlmacen):
         viejo = self.en(date(2027, 12, 25), "cfe")
         self.assertNotIn("avisos", reciente)
         self.assertIn("confirma", " ".join(viejo["avisos"]))
+
+    def test_un_congreso_sin_fecha_de_fin_pide_confirmar(self):
+        def avisos(**cambios):
+            nodo = {"id": "ent-01-congreso", "titular": "Persona A",
+                    "titular_estado": "verificado", **cambios}
+            return " ".join(catalogo.titularidad(nodo).get("avisos", []))
+        self.assertIn("No consta cuándo termina", avisos())
+        futuro = f"{catalogo.hoy().year + 1}-12-31"
+        for cambios in ({"vigente_hasta": futuro}, {"titular": None},
+                        {"id": "ent-01"}):
+            self.assertNotIn("No consta cuándo", avisos(**cambios))
+        sin_fecha = next(
+            n for n in self.a.catalogo_nacional.nodos
+            if re.fullmatch(r"ent-\d\d-congreso", n["id"])
+            and not n.get("vigente_hasta") and catalogo.ficha(n)["titular"])
+        r = self.a.buscar_responsable(sin_fecha["nombre"])
+        self.assertIn("No consta cuándo termina",
+                      " ".join(r["responsables"][0]["avisos"]))
 
     def test_un_nombre_sin_confirmar_no_se_da_como_titular(self):
         r = self.a.identificar_competencia(

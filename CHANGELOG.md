@@ -28,14 +28,24 @@ con `cobertura_catalogo`.
   pide el dato que falta.
 - Cada nombre y correo dice qué tan firme es su evidencia.
 - Se reconocen muchas más formas de contar un peligro, incluido un derrumbe. Una
-  negación clara («no huele a gas») ya no cambia el trámite, y si el problema no
-  se entiende también se menciona el 911.
-- El nombre de una calle o colonia ya no cambia a la autoridad.
-- Las fechas del recurso de revisión se calculan por respuesta, y ante la duda
-  se da la más temprana.
+  negación clara («no huele a gas») ya no cambia el trámite, y toda respuesta
+  sobre a quién acudir menciona el 911.
+- El nombre de una calle o colonia ya no cambia a la autoridad, ni tampoco la
+  institución donde trabaja o se atiende la persona.
+- Agua en Querétaro y Baja California: se nombra al organismo que da el
+  servicio o, si no consta, se pide verlo en el recibo.
+- A quien trabaja para un gobierno estatal o municipal ya no se le nombra a
+  PROFEDET como responsable.
+- Un daño de hace tiempo se trata como reparación, no como emergencia.
+- Las fechas del recurso de revisión se calculan por respuesta y ante la duda se
+  da la más temprana. Con una prórroga avisada se dan las dos posibles.
+- Una solicitud estatal o municipal negada o sin respuesta menciona el recurso
+  de revisión, sin inventar su plazo.
+- Los escritos a un área municipal dicen de qué ayuntamiento es.
 - La orientación y los borradores funcionan aunque la base de casos no abra.
 - Una solicitud de información a una diputación va a su cámara o congreso.
-- La cuenta para publicar ya no permite deducir un caso, y aparta los de fecha
+- Dentro de una misma cuenta para publicar ya no se puede deducir un caso; al
+  comparar dos versiones sí, y ahora se advierte. Se cuentan aparte los de fecha
   supuesta (`con_fecha_supuesta`) y los resueltos sin carta
   (`resueltos_sin_respuesta_escrita`).
 - Sitio: el 911 está siempre a la vista, Enter busca, una respuesta tardía no
@@ -47,6 +57,9 @@ con `cobertura_catalogo`.
 
 - `aplicar_verificacion.py` es más estricto: no acepta correos parciales,
   «Vacante» ni cargos como nombre, ni cambia un correo sin saber para qué sirve.
+  Las fuentes de un año anterior y el mismo nombre escrito distinto van a
+  revisión humana.
+- Los congresos sin fecha de fin del encargo piden confirmar quién preside.
 - Quedan por confirmar la ASF, la presidencia de cinco congresos y seis correos
   cuya fuente es vieja o no dice cuándo termina el encargo.
 

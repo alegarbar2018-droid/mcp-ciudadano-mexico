@@ -260,6 +260,7 @@ _PETICION_GENERAL = TIPOS_CASO - {"informacion"}
 _USOS_CORREO = {
     "atencion_ciudadana": (_PETICION_GENERAL, "atención ciudadana"),
     "buzon_web": (_PETICION_GENERAL, "un buzón web"),
+    "general": (_PETICION_GENERAL, "atención general"),
     "titular": (_PETICION_GENERAL, "la oficina de la persona titular"),
     "secretaria_particular": (_PETICION_GENERAL, "la secretaría particular"),
     "oficialia": (TIPOS_CASO, "la oficialía de partes"),
@@ -268,16 +269,6 @@ _USOS_CORREO = {
     "denuncia": ({"reportar"}, "denuncias"),
     "tema_especifico": (set(), "un tema específico"),
 }
-
-
-def _destinatario(tipo, responsable):
-    """Nombre de la institución para el escrito, o qué falta por llenar."""
-    rid = responsable and responsable["id"]
-    if rid in _GENERICOS:
-        return "Ayuntamiento o alcaldía de [municipio, estado]"
-    if tipo == "informacion" and (not rid or rid in _CANALES_TRANSPARENCIA):
-        return "[institución que tiene la información]"
-    return responsable["nombre"] if responsable else "[institución competente]"
 
 
 def _aviso_correo(tipo, responsable):
@@ -400,6 +391,15 @@ Lugar relacionado: {lugar}
 
 
 # ---------- plazos y seguimiento ----------
+_AVISO_FECHA_SUPUESTA = (
+    "No consta qué día se envió: se anotó el día en que se registró. Si fue "
+    "otro, corrígelo con registrar_envio y fecha_envio.")
+_RECURSO_SIN_PLAZO = (
+    "Puedes presentar un recurso de revisión ante la autoridad garante que "
+    "corresponda. Aquí no está verificado cuál es ni qué plazo da: pregúntalo "
+    "hoy a la Unidad de Transparencia, porque ese plazo vence.")
+
+
 def _calcular_plazo(fila, vigentes, vence_ley):
     """Plazo para la primera respuesta, con dos fechas.
 
@@ -481,8 +481,27 @@ def _recurso_vigente(recursos, hoy):
     return next((r for r in recursos if hoy <= r[1]), recursos[-1])
 
 
-def _paso_recurso(recursos, hoy):
+def _recurso_con_prorroga(vigentes, vence_ley, plazo, hoy):
+    """Último día del recurso si vale la prórroga avisada; None si no la hay.
+
+    Va aparte de _recursos: no consta que sea válida, así que no debe
+    reemplazar a la fecha más temprana ni callarse cuando esta ya pasó.
+    """
+    if (not vence_ley or hoy <= vence_ley or plazo["tope"] <= vence_ley
+            or any(r["valida"] for r in vigentes)):
+        return None
+    return sumar_habiles(plazo["tope"], PLAZO_RECURSO_FEDERAL)
+
+
+def _paso_recurso(recursos, con_prorroga, hoy):
     desde, limite = _recurso_vigente(recursos, hoy)
+    if con_prorroga and limite < hoy <= con_prorroga:
+        return (f"Contando desde {desde}, el plazo para el recurso de "
+                f"revisión terminó el {_fecha_larga(limite)}. Si la prórroga "
+                "que te avisaron es válida, terminaría el "
+                f"{_fecha_larga(con_prorroga)} (fecha estimada): confírmalo "
+                "hoy con la Unidad de Transparencia y, si aún procede, "
+                "preséntalo cuanto antes.")
     if hoy > limite:
         return ("El plazo estimado para el recurso de revisión también "
                 "terminó: pregunta a la Unidad de Transparencia si aún "
@@ -526,9 +545,11 @@ def _siguiente_paso(fila, vigentes, plazo, supera, recurso, por_revisar):
     if not supera:
         return _paso_en_espera(fila, plazo, recurso)
     if recurso:
-        return " ".join(filter(None, [
-            "Ya pasó la fecha estimada. Confirma que no hubo prórroga ni te "
-            "pidieron una aclaración.", recurso, plazo["duda"]]))
+        pasada = ("Ya pasó la fecha estimada, incluso la más tardía. Confirma "
+                  "que no te pidieron una aclaración." if plazo["duda"] else
+                  "Ya pasó la fecha estimada. Confirma que no hubo prórroga "
+                  "ni te pidieron una aclaración.")
+        return " ".join(filter(None, [pasada, recurso, plazo["duda"]]))
     return ("Pregunta por escrito cómo va tu asunto, con el mismo folio "
             "(preparar_seguimiento lo redacta). Si siguen sin responder, "
             "acude a la contraloría u órgano interno de control de la "
@@ -540,14 +561,17 @@ def _paso_en_espera(fila, plazo, recurso):
     if not limite:
         espera = ("Confirma con la Unidad de Transparencia cuál es la fecha "
                   "límite de respuesta.")
+        recurso = recurso and f"Si la niegan o no contestan: {recurso}"
     elif _hoy() <= limite:
         espera = (f"Espera respuesta hasta el {_fecha_larga(limite)} (fecha "
                   "estimada).")
+        recurso = None  # todavía no procede
     else:
         espera = f"El plazo pudo terminar el {_fecha_larga(limite)}."
+        recurso = recurso and (
+            f"En la duda, cuenta la fecha más temprana: {recurso}")
     return " ".join(filter(None, [
-        espera, plazo["duda"],
-        recurso and f"En la duda, cuenta la fecha más temprana: {recurso}",
+        espera, plazo["duda"], recurso,
         "Guarda tu comprobante." if fila["folio"]
         else "Pide tu folio y guárdalo con registrar_folio."]))
 
@@ -567,9 +591,13 @@ def _metricas(casos, hoy):
                 if c["limite"] and c["primera"] <= c["limite"]]
     fuera = [c for c in con_fechas
              if c["limite"] and c["primera"] > c["limite"]]
-    terminados = [c for c in medibles if c["limite"] and hoy > c["limite"]
-                  and not c["resuelto_a_tiempo"]]
-    vencidos = [c for c in terminados if not c["primera"]]
+    pasados = [c for c in casos if c["limite"] and hoy > c["limite"]
+               and not c["resuelto_a_tiempo"]]
+    terminados = [c for c in pasados if not c["fecha_supuesta"]]
+    # Una fecha supuesta es la de captura, nunca anterior al envío real: si ya
+    # venció desde ella, venció. En lo resuelto sin fecha no consta cuándo.
+    vencidos = [c for c in pasados if not c["primera"] and not (
+        c["fecha_supuesta"] and c["resultado"] == "resuelto")]
     dias = [(c["primera"] - c["enviado"]).days for c in con_fechas]
     return {
         "enviados": len(casos),
@@ -645,7 +673,9 @@ _DEFINICIONES = {
         "resueltos sin registrar una respuesta escrita.",
     "con_fecha_supuesta": "Casos en los que no se dijo la fecha de envío, de "
         "respuesta o de solución. Cuentan en los totales, pero no en los "
-        "tiempos, los plazos ni los vencidos.",
+        "tiempos ni en las tasas de plazo. Sin respuesta, solo son vencidos "
+        "si el plazo ya pasó aun contando desde el día en que se "
+        "registraron.",
     "con_plazo_por_verificar": "Solicitudes de información cuyo plazo local "
         "no está verificado; no se cuentan como vencidas.",
     "tasa_respuesta": "Respondidos entre enviados, incluidos los recientes.",
@@ -895,6 +925,34 @@ class CasosMixin:
             "id": rid, "nombre": fila["institucion"], "nivel": fila["nivel"],
             "territorio": None, "clave_entidad": None}
 
+    def _ayuntamiento_de(self, responsable):
+        """Ficha del ayuntamiento si el responsable es una de sus áreas.
+
+        ODAPAS queda fuera: es un organismo con nombre propio y no consta si
+        tiene su propia Unidad de Transparencia.
+        """
+        area = responsable and re.fullmatch(
+            r"(mun-\d{5})-area-(?!odapas$).+", responsable["id"])
+        return self.resolver_responsable(area[1]) if area else None
+
+    def _destinatario(self, tipo, responsable):
+        """Nombre de la institución para el escrito, o qué falta llenar."""
+        rid = responsable and responsable["id"]
+        if rid in _GENERICOS:
+            return "Ayuntamiento o alcaldía de [municipio, estado]"
+        if tipo == "informacion" and (
+                not rid or rid in _CANALES_TRANSPARENCIA):
+            return "[institución que tiene la información]"
+        if not responsable:
+            return "[institución competente]"
+        ayuntamiento = self._ayuntamiento_de(responsable)
+        if not ayuntamiento:
+            return responsable["nombre"]
+        if tipo == "informacion":
+            return ayuntamiento["nombre"]
+        return (f"{responsable['nombre']}, {ayuntamiento['nombre']}, "
+                f"{ESTADOS[ayuntamiento['clave_entidad']]}")
+
     def _institucion_de(self, fila):
         """Institución a la que se atribuye el caso en la cuenta."""
         ficha = self._ficha_de(fila)
@@ -936,17 +994,37 @@ class CasosMixin:
         """(responsable, avisos) de quien debe responder ese escrito.
 
         Una diputación o senaduría no tiene Unidad de Transparencia propia:
-        la solicitud de información va a su cámara o congreso.
+        la solicitud de información va a su cámara o congreso. La de un área
+        municipal va a su ayuntamiento.
         """
-        organo = tipo == "informacion" and organo_de_representante(
-            responsable and responsable["id"])
-        destino = organo and self.resolver_responsable(organo)
+        if tipo != "informacion" or not responsable:
+            return responsable, []
+        rid = responsable["id"]
+        destino = self._ayuntamiento_de(responsable)
+        if destino:
+            if rid.endswith("-area-transparencia"):
+                return destino, []  # es quien recibe, no de quien se pide
+            mencion = f"esta área ({responsable['nombre']})"
+        else:
+            organo = organo_de_representante(rid)
+            destino = organo and self.resolver_responsable(organo)
+            mencion = "la diputación o senaduría"
         if not destino:
             return responsable, []
         return destino, [
             f"La solicitud se dirige a esta institución: {destino['nombre']}. "
-            "Es la que debe responderla; menciona la diputación o senaduría "
-            "en lo que pides."]
+            f"Es la que debe responderla; menciona {mencion} en lo que pides."]
+
+    def _quien_recibe(self, tipo, responsable):
+        """Ficha con el contacto para ese escrito.
+
+        Una solicitud de información va a la Unidad de Transparencia del
+        ayuntamiento, si está en el catálogo.
+        """
+        unidad = tipo == "informacion" and responsable and (
+            self.resolver_responsable(
+                f"{responsable['id']}-area-transparencia"))
+        return unidad or responsable
 
     # ---------- borradores ----------
     def crear_borrador(self, tipo, descripcion, responsable_id=None,
@@ -958,14 +1036,15 @@ class CasosMixin:
         responsable, avisos = self._quien_responde(
             tipo, self._resolver_o_error(responsable_id))
         rid = responsable and responsable["id"]
-        avisos = (avisos + _aviso_correo(tipo, responsable)
+        recibe = self._quien_recibe(tipo, responsable)
+        avisos = (avisos + _aviso_correo(tipo, recibe)
                   + _aviso_sujeto_obligado(tipo, rid)
                   + avisos_privacidad(descripcion, ubicacion))
 
         if rid in _GENERICOS:
             avisos.append("Falta decir de qué municipio es el ayuntamiento.")
 
-        institucion = _destinatario(tipo, responsable)
+        institucion = self._destinatario(tipo, responsable)
         lugar = ubicacion or _LUGAR
         if tipo == "informacion":
             federal = (responsable and responsable["nivel"] == "federal"
@@ -982,7 +1061,7 @@ class CasosMixin:
         return {
             "emergencia": detectar_emergencia(descripcion),
             "tipo": tipo, "institucion": institucion, "texto": texto,
-            "contacto_institucional": (responsable or {}).get("contacto"),
+            "contacto_institucional": (recibe or {}).get("contacto"),
             "avisos": avisos,
             "requiere_confirmacion_humana": True,
             "tono": "firme_y_respetuoso",
@@ -1178,7 +1257,10 @@ class CasosMixin:
 
         refs, repetido = self._escribir_una_vez(
             "registrar_envio", idempotency_key, payload, _registrar)
-        return self._caso_tras_escribir(refs, repetido)
+        caso = self._caso_tras_escribir(refs, repetido)
+        if caso["fecha_envio_supuesta"]:
+            caso["avisos"] = [*caso.get("avisos", []), _AVISO_FECHA_SUPUESTA]
+        return caso
 
     def _corregir_envio(self, fila, fecha, reemplazar, datos):
         """Llena lo que faltaba y, si se pide, reemplaza lo que estaba mal.
@@ -1459,6 +1541,12 @@ class CasosMixin:
                             or fila["resuelto_en"])
         supera = (atendido or hoy) > plazo["tope"] if limite else None
         recursos = _recursos(vigentes, vence_ley, hoy)
+        con_prorroga = _recurso_con_prorroga(vigentes, vence_ley, plazo, hoy)
+        if recursos:
+            paso_recurso = _paso_recurso(recursos, con_prorroga, hoy)
+        else:
+            paso_recurso = (_RECURSO_SIN_PLAZO if not vence_ley
+                            and fila["tipo"] == "informacion" else None)
         salida = {
             "dias_transcurridos": (hoy - _a_fecha(fila["enviado_en"])).days,
             "fecha_limite_estimada": limite.isoformat() if limite else None,
@@ -1466,8 +1554,7 @@ class CasosMixin:
             "fuente_plazo": plazo["fuente"],
             "supera_plazo": supera,
             "siguiente_paso": _siguiente_paso(
-                fila, vigentes, plazo, supera,
-                _paso_recurso(recursos, hoy) if recursos else None,
+                fila, vigentes, plazo, supera, paso_recurso,
                 self._respuesta_por_revisar(fila, vigentes)),
         }
         if plazo["duda"]:
@@ -1492,6 +1579,9 @@ class CasosMixin:
                         "la fecha más temprana que siga abierta. Confírmala "
                         "con la Unidad de Transparencia; no esperes al último "
                         "día."}
+            if con_prorroga:
+                salida["limite_recurso"]["si_la_prorroga_es_valida"] = (
+                    con_prorroga.isoformat())
         return salida
 
     def _resultados_confirmados(self, caso_id=None):
@@ -1538,7 +1628,8 @@ class CasosMixin:
             casos.append({
                 **{k: fila[k] for k in ("id", "titulo", "tipo", "estado_caso",
                                         "folio", "creado_en", "enviado_en")},
-                "institucion": ficha and _destinatario(fila["tipo"], ficha),
+                "institucion":
+                    ficha and self._destinatario(fila["tipo"], ficha),
                 "fecha_limite_estimada":
                     seguimiento.get("fecha_limite_estimada"),
                 "supera_plazo": seguimiento.get("supera_plazo")})
@@ -1558,7 +1649,7 @@ class CasosMixin:
         enviado = _fecha_larga(_a_fecha(fila["enviado_en"]))
         referencia = (f"folio {fila['folio']}" if fila["folio"]
                       else "[folio, si te lo dieron]")
-        institucion = _destinatario(fila["tipo"], self._ficha_de(fila))
+        institucion = self._destinatario(fila["tipo"], self._ficha_de(fila))
         area = ("Unidad de Transparencia" if informacion
                 else "A la persona titular o al área competente")
         texto = f"""\
@@ -1588,12 +1679,11 @@ Atentamente,
                   "requiere_confirmacion_humana": True,
                   "nota": "Es un borrador; este servidor no lo envía."}
         if fila["fecha_envio_supuesta"]:
-            salida["avisos"].append(
-                "La fecha de envío es supuesta (el día en que se registró). "
-                "Corrígela con registrar_envio y fecha_envio.")
+            salida["avisos"].append(_AVISO_FECHA_SUPUESTA)
         if "duda_plazo" in seguimiento:
             salida["avisos"].append(seguimiento["duda_plazo"])
-        if "limite_recurso" in seguimiento:
+        if ("limite_recurso" in seguimiento
+                or _RECURSO_SIN_PLAZO in seguimiento["siguiente_paso"]):
             salida["datos_para_recurso_de_revision"] = [
                 "Folio de la solicitud e institución a la que se pidió.",
                 "Fecha de la solicitud y de la respuesta, si la hubo.",
@@ -1713,7 +1803,8 @@ Atentamente,
                 f"Casos de una sola base, con grupos de {CELDA_MINIMA} o más "
                 "enviados, también al comparar un desglose con otro; lo demás "
                 "va en otros_agrupados. No publiques versiones con filtros "
-                "distintos: al compararlas se puede deducir un caso.")
+                "distintos ni de fechas cercanas: si entre una y otra "
+                "cambiaron pocos casos, al compararlas se puede deducir uno.")
             if len(enviados) < CELDA_MINIMA:
                 cuenta["totales"] = None
                 cuenta["motivo"] = (f"Hay menos de {CELDA_MINIMA} casos "

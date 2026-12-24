@@ -14,9 +14,11 @@ from .territorio import norm
 
 __all__ = ["TEMAS", "canon_tema", "confianza_tema", "detectar_emergencia",
            "institucion_nombrada", "norm", "palabras", "peor_confianza",
-           "puntuar", "sin_nombres_de_lugar"]
+           "puntuar", "sin_nombres_de_lugar",
+           "trabaja_para_gobierno_local"]
 
 PUNTOS_MINIMOS = 5
+PUNTOS_ORIENTA = 8
 PALABRAS_INTERMEDIAS = 2
 CASTIGO_NEGACION = 6
 
@@ -33,21 +35,6 @@ _MEDIDAS = (
     (re.compile(rf"\b{_NUMERO} metros?\b"), "medida"),
     (re.compile(r"\bmetros\b"), "medida"),
 )
-
-
-# "Calle Río Lerma" o "colonia Marina" son lugares, no el río ni la Marina.
-_NOMBRE_DE_LUGAR = re.compile(
-    r"\b(calles?|avenida|av|colonia|col|fraccionamiento|fracc|calzada|"
-    r"boulevard|bulevar|blvd|privada|cerrada|callejon|glorieta|metro|"
-    r"estacion|barrio)((?: (?:del?|lomas|villas?|jardines|paseos?|valle))*)"
-    r" (?:rios?|arroyos?|lagunas?|bosques?|marina|ejercito|militar|"
-    r"gobernador|congreso|municipio)\b|"
-    r"\b(?:ejercito|marina) nacional\b")
-
-
-def sin_nombres_de_lugar(limpio):
-    """Quita de un texto normalizado los nombres de calles y colonias."""
-    return _NOMBRE_DE_LUGAR.sub(r"\1\2", limpio)
 
 
 def _singular(palabra):
@@ -109,6 +96,194 @@ def _claves_por_tema():
             for tema, datos in TEMAS.items()}
 
 
+# ---------- instituciones ----------
+# (referencia, nivel, nombre, expresiones). Si dos empiezan en el mismo punto,
+# gana la que va antes aquí.
+# En lo federal la referencia es el id del catálogo; en lo estatal, el órgano
+# (ver ruteo.py). None: no está en el catálogo.
+_CARGO_PUBLICO = (r"(?:funcionari[oa]|servidor(?:a)?(?: public[oa])?|"
+                  r"emplead[oa]|trabajador(?:a)?|maestr[oa]|enfermer[oa]|"
+                  r"medic[oa]|doctor(?:a)?)")
+_INSTITUCIONES = (
+    (None, "federal", "IMSS-Bienestar", r"imss bienestar"),
+    ("imss", "federal", "IMSS", r"imss|seguro social"),
+    ("issste", "federal", "ISSSTE", r"issste"),
+    (None, "federal", "INFONAVIT", r"infonavit"),
+    (None, "federal", "FOVISSSTE", r"fovissste"),
+    ("sat", "federal", "SAT", r"sat"),
+    ("cfe", "federal", "CFE", r"cfe"),
+    ("conagua", "federal", "CONAGUA", r"conagua"),
+    ("pemex", "federal", "Pemex", r"pemex"),
+    ("profeco", "federal", "PROFECO", r"profeco"),
+    ("condusef", "federal", "CONDUSEF", r"condusef"),
+    # "Mi INE" es la credencial, no el instituto.
+    ("ine", "autonomo_federal", "INE",
+     r"(?<!\bmi )(?<!\bsu )(?<!\bla )(?<!credencial del )ine"),
+    ("fgr", "autonomo_federal", "FGR",
+     r"fgr|fiscalia general de la republica"),
+    ("guardia-nacional", "federal", "Guardia Nacional", r"guardia nacional"),
+    ("sedena", "federal", "Ejército (SEDENA)",
+     r"sedena|ejercito|soldados?|militar(?:es)?"),
+    ("semar", "federal", "Marina", r"semar|marina|marinos?"),
+    ("inm", "federal", "Instituto Nacional de Migración",
+     r"inm|(?:instituto|agentes?|oficiales) (?:nacional )?de migracion"),
+    ("capufe", "federal", "CAPUFE", r"capufe"),
+    ("sep", "federal", "SEP", r"sep"),
+    ("sre", "federal", "SRE", r"sre|relaciones exteriores"),
+    ("bienestar", "federal", "Secretaría de Bienestar",
+     r"secretaria del? bienestar|servidor(?:es)? de la nacion"),
+    ("correos", "federal", "Correos de México", r"correos de mexico"),
+    (None, "federal", "Gobierno federal",
+     r"gobierno (?:federal|de mexico|de la republica)|"
+     r"presidencia de la republica|(?:dependencia|funcionari[oa]|servidor"
+     r"(?:a)?(?: public[oa])?|policia) federal"),
+    ("judicial", "judicial", "Poder Judicial",
+     r"juez|jueza|juzgado|magistrad[oa]|tribunal|poder judicial"),
+    ("fiscalia", "estatal", "Fiscalía del estado",
+     r"fiscalia|ministerio publico|policia ministerial"),
+    ("congreso", "estatal", "Congreso del estado",
+     r"congreso (?:del estado|local|estatal)|diputad[oa] local"),
+    ("", "estatal", "Gobierno del estado",
+     r"gobierno (?:del estado|estatal)|gobernador(?:a)?|"
+     rf"(?:policia|dependencia|secretaria|{_CARGO_PUBLICO}) "
+     r"(?:estatal|del estado)"),
+    ("", "municipal", "Ayuntamiento o alcaldía",
+     r"ayuntamiento|municipio|alcaldia|alcaldes?a?|president[ea] municipal|"
+     r"policias? municipal(?:es)?|regidor(?:a)?|sindic[oa] municipal|"
+     rf"cabildo|(?:inspector(?:a)?|{_CARGO_PUBLICO}|tesoreria|gobierno|"
+     r"obras?) municipal"),
+)
+_NOMBRES = "|".join(patron for *_, patron in _INSTITUCIONES)
+_INSTITUCIONES = tuple(
+    (*datos, re.compile(rf"\b(?:{patron})\b"))
+    for *datos, patron in _INSTITUCIONES)
+
+# ---------- nombres de lugar ----------
+_VIA = (r"(?:calles?|avenida|av|colonia|col|fraccionamiento|fracc|calzada|"
+        r"boulevard|bulevar|blvd|privada|cerrada|callejon|glorieta|metro|"
+        r"estacion|barrio)")
+# "Calle Río Lerma" o "colonia Marina" son lugares, no el río ni la Marina.
+# Sin "la" suelto: "en la calle la marina me detuvo" sí habla de la Marina.
+_NOMBRE_DE_LUGAR = re.compile(
+    rf"\b({_VIA}(?: (?:de (?:la|las|los)|del?|lomas|villas?|jardines|"
+    r"paseos?|valle))*)"
+    r" (?:rios?|arroyos?|lagunas?|bosques?|marina|ejercito|militar|"
+    r"gobernador|congreso|municipio)\b|"
+    r"\b(?:ejercito|marina) nacional\b")
+# Palabras que van entre la frase y la institución: "la clínica 25 del IMSS".
+_OFICINA = (r"(?:(?:el|la|los|las|un|una|del?|hospital|clinica|escuela|"
+            r"oficinas?|edificio|cuartel|area|direccion|secretaria|"
+            r"departamento|obras|general|regional|zona|\d+) )*")
+_JUNTO_A = (
+    r"(?:afuera|fuera|enfrente|frente|cerca|junto|atras|detras|al? lado|"
+    r"a un lado|a espaldas|a (?:una|dos|tres|\d+) cuadras?) "
+    rf"(?:del?|al?) {_OFICINA}")
+# "Afuera del IMSS" y "avenida Pemex 20" dicen dónde fue, no quién. El nombre
+# de la calle debe cerrar la frase: "en mi colonia Pemex tiene una fuga".
+_INSTITUCION_QUE_UBICA = re.compile(
+    rf"\b(?:{_JUNTO_A}(?:{_NOMBRES})|"
+    rf"({_VIA}|unidad habitacional) (?:imss|issste|infonavit|fovissste|"
+    r"pemex|cfe|fiscalia|soldados?)(?= \d| esq| entre |$))\b")
+_ABREVIATURA = re.compile(
+    r"\b(av|col|fracc|blvd|calz|priv)\.", re.IGNORECASE)
+_SIGNOS = re.compile(r"([.,;:!?¿¡\n]+)")
+_MUNICIPIO_COMO_LUGAR = re.compile(
+    r"\ben (?:el|la) (?:municipio|alcaldia)(?= de\b)")
+
+
+def sin_nombres_de_lugar(limpio):
+    """Quita de un texto normalizado los nombres de calles y colonias."""
+    return _NOMBRE_DE_LUGAR.sub(r"\1", limpio)
+
+
+def _quitar(patron, texto, queda=""):
+    """Quita el patrón frase por frase, sin perder los signos."""
+    trozos = _SIGNOS.split(_ABREVIATURA.sub(r"\1 ", str(texto or "")))
+    trozos[::2] = [patron.sub(queda, norm(t)) for t in trozos[::2]]
+    return " ".join(trozos)
+
+
+def _sin_institucion_que_ubica(texto):
+    return _quitar(_INSTITUCION_QUE_UBICA, texto, queda=r"\1")
+
+
+# ---------- quién hizo qué ----------
+_SOY = (r"(?:soy|somos|era|fui|mis? (?:espos[oa]|marido|pareja|pap[ai]|"
+        r"mam[ai]|padre|madre|hij[oa]|herman[oa]|abuel[oa]|ti[oa]) "
+        r"(?:es|era|fue))")
+_TRABAJA_EN = rf"trabaj\w+ (?:como \w+ )?(?:en|para|con) {_OFICINA}"
+_DONDE_TRABAJA = re.compile(rf"\b{_TRABAJA_EN}(?:{_NOMBRES})\b")
+# La institución de la víctima, o a la que avisó, no es la señalada.
+_SEGUNDO_PLANO = re.compile(
+    rf"\b(?:{_TRABAJA_EN}|"
+    rf"{_SOY} (?:una? )?(?:(?:(?!y )\w+ ){{0,2}}(?:del?|en) {_OFICINA})?|"
+    r"(?:credencial|identificacion|tarjeta|carnet|cartilla) "
+    rf"(?:del?|en) {_OFICINA}|"
+    rf"(?:avis\w+|dije|conte) (?:\w+ )?al? {_OFICINA}|"
+    rf"(?:denunci|report|quej)\w+ (?:\w+ )?(?:ante|en|con) {_OFICINA})$")
+# "Saliendo del IMSS un policía municipal…": importa quien actuó.
+_DE_PASO = re.compile(
+    r"\b(?:saliendo|sali|salia|salimos|iba|ibamos|fui|fuimos|voy|estaba|"
+    rf"estabamos) (?:del?|al?|en) {_OFICINA}$")
+_AGENTE = re.compile(
+    r"(?:polic|inspector|agente|oficial|guardia|soldad|militar|marin|"
+    r"funcionari|servidor|juez|magistrad|alcaldes?a?\b|regidor|president)")
+
+_EMPLEO = re.compile(
+    rf"\b(?:{_TRABAJA_EN}|patron es {_OFICINA})$")
+_SOY_EMPLEADO = re.compile(
+    rf"\b{_SOY} (?:una? )?(?:(?!vecin|habitante|residente|originari|"
+    r"ciudadan)\w{3,} (?:de (?:base|confianza) )?(?:del?|en) "
+    rf"{_OFICINA})?$|\b(?:despid|corri)\w+ (?:del?|en) {_OFICINA}$")
+_NO_ME_PAGA = re.compile(
+    r"(?: de(?: (?!y )\w+){1,3}?)? (?:ya |todavia )?(?:no )?(?:me|nos|le) "
+    r"(?:pag|debe|despidi|corri)")
+
+
+def _menciones(texto):
+    """Instituciones del texto, en orden, con lo que va antes y después."""
+    limpio = sin_nombres_de_lugar(norm(_sin_institucion_que_ubica(texto)))
+    lugares = {m.end() for m in _MUNICIPIO_COMO_LUGAR.finditer(limpio)}
+    return sorted((
+        {"ref": ref, "nivel": nivel, "nombre": nombre,
+         "solo_lugar": m.end() in lugares, "dicho": m[0],
+         "antes": limpio[:m.start()], "despues": limpio[m.end():]}
+        for ref, nivel, nombre, patron in _INSTITUCIONES
+        for m in patron.finditer(limpio)), key=lambda x: len(x["antes"]))
+
+
+def institucion_nombrada(texto, la_propia=False):
+    """{ref, nivel, nombre, solo_lugar} de la institución señalada, o None.
+
+    Es la primera que se menciona; la que solo es de la víctima, o donde
+    estaba, cede ante otra. Con `la_propia` se queda la primera: en salud y
+    seguridad social importa justo la de la persona. `solo_lugar`: quizá «en
+    el municipio de X» solo dice dónde fue.
+    """
+    def cede(m):
+        return bool(_SEGUNDO_PLANO.search(m["antes"]))
+
+    menciones = _menciones(texto)
+    if not menciones:
+        return None
+    if not la_propia:
+        hay_agente = any(_AGENTE.match(m["dicho"]) and not cede(m)
+                         for m in menciones)
+        menciones.sort(key=lambda m: cede(m) or (
+            hay_agente and bool(_DE_PASO.search(m["antes"]))))
+    elegida = min(menciones, key=lambda m: m["solo_lugar"])
+    return {k: elegida[k] for k in ("ref", "nivel", "nombre", "solo_lugar")}
+
+
+def trabaja_para_gobierno_local(texto):
+    """Si el patrón parece ser un gobierno estatal o municipal."""
+    return any(
+        _EMPLEO.search(m["antes"]) or not m["solo_lugar"] and (
+            _SOY_EMPLEADO.search(m["antes"])
+            or _NO_ME_PAGA.match(m["despues"]))
+        for m in _menciones(texto) if m["nivel"] in ("estatal", "municipal"))
+
+
 # ---------- puntaje ----------
 # Un peligro reconocido señala también el tema del trámite posterior.
 _TEMA_DE_EMERGENCIA = {
@@ -123,6 +298,11 @@ _TEMA_DE_EMERGENCIA = {
     "riesgo_electrico": ("electricidad", 10),
     "derrumbe": ("proteccion_civil", 9),
 }
+# Lo que se cayó o se quemó hace tiempo es una reparación, no un peligro.
+_DANO_DE_UNA_VEZ = {"derrumbe", "incendio", "riesgo_electrico"}
+_HACE_TIEMPO = re.compile(
+    r"\b(?<!desde )hace (?:\w+ ){0,2}(?:ano|mes|semana)(?:e?s)?\b|"
+    r"\b(?:ano|mes|semana) pasad[oa]\b")
 _TEMA_INDICADO = re.compile(r"\btema:\s*([^\W\d]+)", re.IGNORECASE)
 PUNTOS_TEMA_INDICADO = 40
 # "Mordida en el IMSS" trata de la mordida, por más que se nombre al IMSS.
@@ -184,19 +364,41 @@ def _tema_indicado(descripcion):
     return canon_tema(indicado[1]) if indicado else None
 
 
+def _reconocidos(texto, sigue):
+    """{tema: aciertos} de un texto normalizado."""
+    texto = palabras(texto)
+    return {tema: _aciertos(tema, claves, texto, sigue)
+            for tema, claves in _claves_por_tema().items()}
+
+
+def _orienta(por_tema):
+    """Si algún tema tiene al menos una frase que no sea ambigua."""
+    return any(a["puntos"] >= PUNTOS_ORIENTA and not a["negada"]
+               for aciertos in por_tema.values() for a in aciertos)
+
+
 def puntuar(descripcion):
     """Temas reconocidos, del más probable al menos.
 
     [{tema, score, peso_mayor, palabras_clave_detectadas}]
     """
-    # Un peligro que se niega no cuenta: "no huele a gas, huele a caño".
-    texto = palabras(sin_nombres_de_lugar(sin_negar(descripcion)))
-    sigue = bool(_SIGUE.search(norm(descripcion)))
-    por_tema = {tema: _aciertos(tema, claves, texto, sigue)
-                for tema, claves in _claves_por_tema().items()}
+    limpio = norm(descripcion)
+    sigue = bool(_SIGUE.search(limpio))
+    # "Bache en la avenida IMSS" trata del bache, y "trabajo en la CFE y me
+    # despidieron", del despido. Si sin ese nombre no queda un problema claro,
+    # el nombre sí cuenta.
+    for texto in (_quitar(_DONDE_TRABAJA, _sin_institucion_que_ubica(
+            descripcion)), descripcion):
+        # Un peligro que se niega no cuenta: "no huele a gas, huele a caño".
+        por_tema = _reconocidos(
+            sin_nombres_de_lugar(sin_negar(texto)), sigue)
+        if _orienta(por_tema):
+            break
     tipo = tipo_emergencia(descripcion)
     if tipo in _TEMA_DE_EMERGENCIA:
         tema, puntos = _TEMA_DE_EMERGENCIA[tipo]
+        if tipo in _DANO_DE_UNA_VEZ and _HACE_TIEMPO.search(limpio):
+            puntos = PUNTOS_MINIMOS
         if sum(a["puntos"] for a in por_tema[tema]) < puntos:
             por_tema[tema] = [{"palabra_clave": f"señal de peligro: {tipo}",
                                "puntos": puntos, "negada": False}]
@@ -216,7 +418,9 @@ def puntuar(descripcion):
                 "palabras_clave_detectadas": [
                     {"palabra_clave": a["palabra_clave"],
                      "puntos": a["puntos"]} for a in aciertos]})
+    # Lo que la persona eligió va primero, pase lo que pase.
     resultados.sort(key=lambda r: (
+        r["tema"] != indicado,
         not (r["tema"] in _PREVALECEN and r["peso_mayor"] >= 9),
         -r["score"], r["tema"]))
     return resultados
@@ -234,93 +438,11 @@ def confianza_tema(resultados):
     segundo = resultados[1]["score"] if len(resultados) > 1 else 0
     if primero["peso_mayor"] >= 9 and primero["score"] - segundo >= 4:
         return "alta"
-    return "media" if primero["peso_mayor"] >= 8 else "baja"
+    return "media" if primero["peso_mayor"] >= PUNTOS_ORIENTA else "baja"
 
 
 def peor_confianza(*valores):
     return min(valores, key=_ORDEN_CONFIANZA.index)
-
-
-# ---------- instituciones nombradas ----------
-# (referencia, nivel, nombre, expresiones). Gana la que se menciona primero;
-# si dos empiezan en el mismo punto, la que va antes aquí.
-# En lo federal la referencia es el id del catálogo; en lo estatal, el órgano
-# (ver ruteo.py). None: no está en el catálogo.
-_INSTITUCIONES = (
-    (None, "federal", "IMSS-Bienestar", r"imss bienestar"),
-    ("imss", "federal", "IMSS", r"imss|seguro social"),
-    ("issste", "federal", "ISSSTE", r"issste"),
-    (None, "federal", "INFONAVIT", r"infonavit"),
-    (None, "federal", "FOVISSSTE", r"fovissste"),
-    ("sat", "federal", "SAT", r"sat"),
-    ("cfe", "federal", "CFE", r"cfe"),
-    ("conagua", "federal", "CONAGUA", r"conagua"),
-    ("pemex", "federal", "Pemex", r"pemex"),
-    ("profeco", "federal", "PROFECO", r"profeco"),
-    ("condusef", "federal", "CONDUSEF", r"condusef"),
-    ("ine", "autonomo_federal", "INE", r"ine"),
-    ("fgr", "autonomo_federal", "FGR",
-     r"fgr|fiscalia general de la republica"),
-    ("guardia-nacional", "federal", "Guardia Nacional", r"guardia nacional"),
-    ("sedena", "federal", "Ejército (SEDENA)",
-     r"sedena|ejercito|soldados?|militar(?:es)?"),
-    ("semar", "federal", "Marina", r"semar|marina|marinos?"),
-    ("inm", "federal", "Instituto Nacional de Migración",
-     r"inm|(?:instituto|agentes?|oficiales) (?:nacional )?de migracion"),
-    ("capufe", "federal", "CAPUFE", r"capufe"),
-    ("sep", "federal", "SEP", r"sep"),
-    ("sre", "federal", "SRE", r"sre|relaciones exteriores"),
-    ("bienestar", "federal", "Secretaría de Bienestar",
-     r"secretaria del? bienestar|servidor(?:es)? de la nacion"),
-    ("correos", "federal", "Correos de México", r"correos de mexico"),
-    (None, "federal", "Gobierno federal",
-     r"gobierno (?:federal|de mexico|de la republica)|"
-     r"presidencia de la republica|(?:dependencia|funcionari[oa]|servidor"
-     r"(?:a)?(?: public[oa])?|policia) federal"),
-    ("judicial", "judicial", "Poder Judicial",
-     r"juez|jueza|juzgado|magistrad[oa]|tribunal|poder judicial"),
-    ("fiscalia", "estatal", "Fiscalía del estado",
-     r"fiscalia|ministerio publico|policia ministerial"),
-    ("congreso", "estatal", "Congreso del estado",
-     r"congreso (?:del estado|local|estatal)|diputad[oa] local"),
-    ("", "estatal", "Gobierno del estado",
-     r"gobierno (?:del estado|estatal)|gobernador(?:a)?|"
-     r"(?:policia|dependencia|secretaria|funcionari[oa]|servidor(?:a)?"
-     r"(?: public[oa])?) (?:estatal|del estado)"),
-    ("", "municipal", "Ayuntamiento o alcaldía",
-     r"ayuntamiento|municipio|alcaldia|alcaldes?a?|president[ea] municipal|"
-     r"policias? municipal(?:es)?|regidor(?:a)?|sindic[oa] municipal|"
-     r"cabildo|(?:funcionari[oa]|inspector(?:a)?|servidor(?:a)?"
-     r"(?: public[oa])?|tesoreria|gobierno|obras?) municipal"),
-)
-_INSTITUCIONES = tuple(
-    (*datos, re.compile(rf"\b(?:{patron})\b"))
-    for *datos, patron in _INSTITUCIONES)
-
-
-# "Afuera del IMSS" o "en el municipio de Tala" dicen dónde fue, no quién.
-_SOLO_UBICA = re.compile(
-    r"\b(?:afuera|fuera|enfrente|frente|cerca|junto|atras|detras|al lado|"
-    r"a un lado|a espaldas|a (?:una|dos|tres|\d+) cuadras?) (?:del?|al?|con) "
-    r"(?:(?:el|la|las|los|del?|hospital|clinica|oficinas?|edificio|"
-    r"cuartel) )*$")
-_MUNICIPIO_COMO_LUGAR = re.compile(
-    r"\ben (?:el|la) (?:municipio|alcaldia) de\b")
-
-
-def institucion_nombrada(texto):
-    """{ref, nivel, nombre} de la primera institución que se menciona.
-
-    None si no hay ninguna o si solo sirve para ubicar el lugar.
-    """
-    limpio = _MUNICIPIO_COMO_LUGAR.sub(
-        "en", sin_nombres_de_lugar(norm(texto)))
-    menciones = [
-        (m.start(), {"ref": ref, "nivel": nivel, "nombre": nombre})
-        for ref, nivel, nombre, patron in _INSTITUCIONES
-        for m in patron.finditer(limpio)
-        if not _SOLO_UBICA.search(limpio[:m.start()])]
-    return min(menciones, key=lambda x: x[0])[1] if menciones else None
 
 
 # ---------- nombres de tema ----------

@@ -200,7 +200,7 @@ class TestPublicado(unittest.TestCase):
         for n in NODOS.values():
             c = n["contacto"]
             if c["email_estado"] == "verificado":
-                self.assertIsNone(vd.fuente_vieja(
+                self.assertIsNone(fuentes.fuente_vieja(
                     c["email_fuente_url"], c["email_verificado_en"]), n["id"])
 
     def test_un_encargo_corto_dice_cuando_termina_o_pide_confirmar(self):
@@ -306,9 +306,9 @@ class TestValidador(unittest.TestCase):
         vieja = {"fuente_url": "https://x.gob.mx/2024/a", "titular": "Ana"}
         self.assertIn("parece de 2024",
                       avisos("mun-08037", lambda n: n.update(vieja)))
-        self.assertIsNone(vd.fuente_vieja("https://x.gob.mx/2026/2025", HOY))
+        self.assertIsNone(fuentes.fuente_vieja("https://x.gob.mx/2026/2025", HOY))
         self.assertEqual(
-            vd.fuente_vieja("https://x.gob.mx/periodo-2024-2027", HOY), "2024")
+            fuentes.fuente_vieja("https://x.gob.mx/periodo-2024-2027", HOY), "2024")
         for rol in ("Presidenta, diciembre 2026", "Presidenta (2026-12-17)",
                     "Presidenta, primer periodo ordinario"):
             for hasta, avisa in ((None, True), ("2027-01-31", False)):

@@ -26,6 +26,13 @@ _ORTOGRAFIA = tuple((re.compile(patron), escrito) for patron, escrito in (
     (r"\bas[cf]*[if]+[scx]+i", "asfixi"), (r"\bconvulci", "convulsi"),
     (r"\bin[ck]on[sc]+i", "inconsci"), (r"\bder+u[mn]b", "derrumb"),
     (r"\bde[sz][vb]ord", "desbord"), (r"\bs(?:e|i)[ck]uest", "secuest"),
+    # "Un camión arrolló a mi hijo" es un atropello; "el arrollo", un río.
+    (r"\barro(?:ll|y)(?=aron\b|ando\b|ad[oa]s?\b)", "atropell"),
+    (r"\b(me|nos|l[oae]|carro|coche|camion|camioneta|moto|taxi|tren) "
+     r"arro(?:ll|y)o\b", r"\1 atropello"),
+    (r"\barrollo(?= a (?!(?:una?|dos|tres) (?:cuadras?|calles?|lado)))",
+     "atropello"),
+    (r"\barrollo", "arroyo"),
 ))
 
 # ---------- negación ----------
@@ -57,8 +64,15 @@ _EN_UN_REGISTRO = (
     r"(?:padron|lista|sistema|actas?|curp|registros?|nomina|imss|issste|"
     r"infonavit|plataforma|becas?|pension|derechohabiente|beneficiari[oa]|"
     r"programa|expediente|base de datos)\b)")
+# "No me pega diario", "no me pega pero hoy me ahorcó": a veces sí ocurre.
+_NO_SIEMPRE = (
+    r"(?!(?:me|nos|l[ao]s?) (?:\w+ ){0,2}(?:golpe|peg|mat|viol|amenaz)\w* "
+    r"(?:.*\bpero (?:hoy|ayer|antier|anoche|ahora|ahorita|a veces|esta vez)|"
+    r"(?:\w+ ){0,5}(?:diario|siempre|seguido|todos los dias|cuando no))\b)")
+# "No hay incendio aquí, es en la escuela": sí hay, en otro lugar.
+_EN_OTRO_LADO = r"(?: (?:\w+ ){0,3}(?:es|esta|sino) en\b)"
 _NEGADO = re.compile(
-    rf"\bno (?:{_NIEGA_ACTO}|{_NIEGA_HECHO}|"
+    rf"\bno (?:{_NO_SIEMPRE}{_NIEGA_ACTO}|{_NIEGA_HECHO}(?!{_EN_OTRO_LADO})|"
     rf"aparec\w+(?: (?:mi|su|el|la) \w+)?{_EN_UN_REGISTRO})|"
     rf"\bdesaparec\w+{_EN_UN_REGISTRO}|"
     r"\bsin (?:(?:personas|ningun|ninguna) )?(?:herid|lesionad)[oa]s?\b")
@@ -96,7 +110,7 @@ _DICHOS = re.compile(r"\b(?:" + "|".join((
     r"(?:mat|mor|muer)\w* (?:trabajando|estudiando|chambeando)",
     r"me (?:voy a|puedo) matar en (?:es[ea]|est[ea]|el|un|una|la|los) "
     r"(?:bache|hoyo|coladera|escalon|tope)s?",
-    r"casi (?:me mato|se mata|nos matamos)",
+    r"casi (?:me mato|se mata|nos matamos)",  # salvo _CASI_ME_MATA
     r"(?:casi )?me (?:da|va a dar|dio) (?:un |una )?(?:infarto|embolia) "
     r"(?:con|de|del|por|cuando|al ver)",
     r"(?:me|nos) (?:\w+ )?ahog\w+ (?:en|de) "
@@ -125,7 +139,8 @@ _DICHOS = re.compile(r"\b(?:" + "|".join((
     r"(?:atropell|mat|envenen|secuestr|levant|llev|rob|desaparec)\w+ "
     rf"(?:a )?(?:mis?|un|una|el|la|los|las|sus?|varios|al) {_ANIMAL}",
     rf"{_ANIMAL} (?:\w+ ){{0,2}}(?:atropellad|herid|envenenad|muriendo|"
-    r"ahogand|encerrad|atrapad)\w*",
+    r"ahogand|encerrad|atrapad|vomitando|"
+    r"(?:echando|echa|saca|sacando) espuma|convulsion)\w*",
     r"se (?:esta |estan )?(?:muer|mur)\w* (?:el|la|los|las|mis?) "
     r"(?:arbol|planta|pasto|negocio|comercio|turismo|pueblo|rio|laguna|"
     r"peces|perr|gat)\w*",
@@ -145,6 +160,8 @@ _DICHOS = re.compile(r"\b(?:" + "|".join((
     r"focos? (?:\w+ )?se (?:esta )?quem\w+",
     r"atrapad[oa]s? (?:en|por|con) (?:el|la|un|una|los|las|este|esta) "
     r"(?:trafico|tramite|deudas?|fila|burocracia|contrato|credito)",
+    # pedir cifras no es reportar un caso
+    r"cuant[oa]s (?:personas )?(?:desaparecid|secuestrad)[oa]s",
 )) + r")\b")
 
 # ---------- piezas de las señales ----------
@@ -190,6 +207,11 @@ _ATACAR = (r"(?:matar|golpear|pegar|ahorcar|violar|asaltar|robar|apunalar|"
 _ATACARME = (r"(?:golpe|peg|mat|ahorc|patea|persigui|lastim|maltrat|amenaz|"
              r"agred|viol)(?:[ai]r|[ai]?e?ndo)(?:me|nos)\b")
 _ARMA = r"(?:cuchillo|pistola|machete|navaja|rifle|escopeta|armas?|picahielo)"
+# Quien ataca y no es una persona.
+_FIERA = (r"(?:perr[oa]s?|pit ?bulls?|jauria|toros?|cocodrilos?|"
+          r"enjambres?(?: de \w+)?|abejas|avispas|viboras?|serpientes?)")
+_VEHICULO = (r"(?:carro|coche|camion|camioneta|combi|autobus|moto|trailer|"
+             r"taxi|tren|metrobus)")
 _AUTORIDAD = (r"(?:polic|soldad|milita|guardia|marin|ejercit|agente|"
               r"custodi|transito)")
 # Yo quiero, pienso en, ganas de... / Ella o él quiere, va a...
@@ -224,342 +246,465 @@ _ARDE = (r"(?:casas?|departamento|edificio|bodega|fabrica|mercado|escuela|"
 _CABLE = (r"cables?\b(?! (?:del?|para) (?:la |el )?"
           r"(?:internet|tele\w*|fibra|cargador|audio))")
 
-# (Tipo, expresiones) sobre el texto sin acentos, signos, negaciones ni
-# dichos. Gana la primera; un tipo puede aparecer dos veces.
-_SENALES = (
-    # "Mi esposo me quería matar" es agresión; "me quería matar", crisis.
-    ("violencia_familiar", (
-        rf"{_AGRESOR} .{{0,25}}\b(?:{_LE} {_QUIERE} {_ATACAR}\b|"
-        rf"{_QUIERE} {_ATACAR}(?:me|nos|l[ea])\b)",
-    )),
-    ("crisis_emocional", (
-        r"\bsuicid",
-        rf"\bme (?:\w+ )?{_YO} {_MATARSE}",
-        rf"\bse (?:\w+ )?{_ELLA} {_MATARSE}",
-        rf"\b{_YO} {_MATARME}",
-        rf"\b{_ELLA} {_MATARSELE}",
-        r"(?<!\bno )\b(?:quier[oe]|quisiera|preferiria|prefiero|deseo|desea) "
-        r"morir",
-        r"(?<!\bno )\b[ms]e (?:quier[oe]|quisiera|queria|dan ganas de) "
-        r"morir\b|\bme mato\b",
-        r"\b(?:me|se) (?:quit[oe]|intent[oe] quitar) la vida\b",
-        r"\b(?:se|me) (?:\w+ ){0,2}cort\w+ (?:las|sus|los) "
-        r"(?:venas|munecas|brazos)",
-        r"\bse (?:dio|pego) un tiro\b|\bnos queremos (?:matar|morir)\b|"
-        r"\bqueremos (?:matar|morir)nos\b",
-        r"\bse (?:esta )?ahorc(?:o|a|ando)\b",
-        rf"\b{_PERSONA} se colgo\b(?! del? (?:la )?(?:luz|poste|cable))",
-        r"\b(?:estar|estuviera|mejor) muert[oa]\b",
-        r"\bojala (?:me|no) (?:muriera|muera|despert\w+)",
-        r"\bdormir\w* y (?:ya )?no despertar\b",
-        r"\bdesaparecer de (?:este|el) mundo\b|\bquiero desaparecer\b(?! "
-        r"(?:el|la|los|las|un)\b)",
-        r"\b(?:nadie|todos|mejor)\b.{0,30}\bsi me (?:muero|mato|muriera)\b",
-        r"\bsentido a (?:la|mi) vida\b|\bvida (?:ya )?no tiene sentido\b",
-        # "No quiero vivir junto a una cantina" es una queja, no una crisis.
-        r"\bno (?:quier[oe]|tengo ganas de|tiene ganas de) "
-        r"(?:seguir viviendo|vivir|existir|despertar|"
-        r"(?:seguir|estar) viv[oa])\b"
-        r"(?! (?:aqui|junto|cerca|al lado|con ruido|"
-        r"en (?:esta|este|la|el) (?:casa|colonia|calle|barrio|edificio|"
-        r"zona)))",
-        r"\b(?:para|quier[eo]) morirse\b",
-        rf"\b{_ALTURA}\b.{{0,30}}\b[ms]e quier[eo] (?:aventar|tirar|lanzar)\b",
-        r"\b(?:acabar|terminar) con (?:mi|su) vida\b|\bacabar con todo\b|"
-        r"\bterminar con todo(?: esto)?$",
-    )),
-    ("gas", (
-        r"\b(?:huelen?|huelo|olia|oler|olor(?:es)?|escapes?|"
-        r"fugas?(?! de agua)|tirando|goteando|"
-        r"saliendo|escapando)\b.{0,20}\bgas\b",
-        r"\bgas\b.{0,20}\b(?:fugando|escapando|goteando|tirando|saliendo|"
-        r"explot\w+|volco|volcad\w+|choco|abiert[oa])\b",
-        r"\b(?:explot|estall|volc|volt[ei]o|choc|abiert)\w* .{0,20}\bgas\b",
-        r"\bse (?:sale|salio) el gas\b|\bolor\b.{0,35}\bgas\b",
-    )),
-    ("incendio", (
-        r"\b(?:hay|se) .{0,12}\b(?:incendi|fuego)",
-        r"\bincendi(?:os?|ando\w*|aron)\b",
-        r"\bse (?:me |nos |le )?(?:estan? )?(?:queman?|quemando|"
-        r"incendian?)\b",
-        r"\b(?:quemandose|en llamas)\b|\bprendi\w+ fuego a\b",
-        r"\bardiendo\b(?! (?:en|de) |.{0,8}(?:ojos|piel|garganta))",
-        r"\bse (?:me |nos |le )?(?:quemo|quemaron|prendio|"
-        r"prendieron) "
-        rf"(?:{_UNA} )?(?:fuego|{_ARDE})\b",
-        rf"\b{_ARDE} (?:\w+ ){{0,3}}se (?:quemo|quemaron|"
-        r"prendio|prendieron|estan? prendiendo)\b",
-        r"\b(?:hay|metio|agarro|agarraron) (?:mucha )?"
-        r"(?:lumbre|fuego|llamas|flamas)\b",
-        r"\b(?:sal\w+ (?:mucho )?humo|humo (?:\w+ )?sal\w+) "
-        rf"(?:del?|por) (?:\w+ ){{0,2}}{_ARDE}",
-        r"\b(?:hubo|hay|oimos|escuch\w+) (?:un|una)? ?(?:\w+ )?explosion\b",
-        r"\bexplot(?:o|aron) (?:un|una|el|la|unos|los) (?!transformador|"
-        r"poste|cable|medidor|llanta|foco|cohete|cuete)",
-    )),
-    ("medica", (
-        r"\bno (?:respiran?|estan? respirando|despiertan?|reaccionan?|"
-        r"(?:pued(?:o|en?)|podemos) respirar)\b",
-        r"\b(?:me|les?|nos) falta (?:el aire|la respiracion)\b",
-        rf"\b(?:cayo|cai|tirad[oa]|{_PERSONA})\b.{{0,25}}"
-        r"\bno se (?:mueve|levanta|puede mover)\b",
-        r"\b(?:cayo|tirad[oa])\b.{0,25}\bno (?:contesta|responde|habla)\b",
-        r"\bno (?:(?:puede|puedo) mover[sm]e|[sm]e pued[eo] mover)\b|"
-        r"\bdejo de respirar\b|\bboca (?:de lado|"
-        r"chueca|torcida)\b|\bponiendo (?:morad|azul)",
-        r"\b(?:se|me) (?:esta |estoy )?(?:desmay|ahogando|ahoga\b|ahogo\b|"
-        r"asfixi|desangr|convulsion|intoxic|envenen)",
-        r"\b(?:ahogandose|desmayad[oa]|envenenaron|sobredosis|desangr\w+)\b",
-        r"\b(?:esta|estoy|sigue) (?:\w+ )?sangrando\b|\bsangra(?:ndo)? much|"
-        r"\bmucha sangre\b|\bhemorragia\b",
-        r"\b(?:choque|accidente|cho(?:co|caron|car)|volc\w+|atropell\w*)\b"
-        r".{0,40}\b(?:herid|lesionad|atrapad|prensad|muert)",
-        r"\b(?:hay|acaba de haber|acaba de pasar) (?:un|una) (?:\w+ )?"
-        r"(?:choque|accidente|volcadura|atropellad[oa])\b(?! de horario)",
-        r"\b(?:carro|coche|camion|camioneta|combi|autobus|moto|trailer|taxi) "
-        r"(?:\w+ ){0,2}volc|\bse volc(?:o|aron) (?:un|una|el|la) (?!pipa)",
-        r"\batrapad[oa]s? (?:\w+ ){1,3}(?:carro|coche|camion|camioneta|"
-        r"elevador|vehiculo|fierros)\b",
-        r"\batropell(?:aron|ando)\b|\b(?:me|nos|l[oae]) atropello\b|"
-        rf"\batropello (?:{_UNA} \w+ )?a {_UNA}\b|"
-        rf"\b{_PERSONA} atropellad[oa]s?\b",
-        rf"\b(?:{_PERSONA}|estoy|estamos|esta|estan|quedo|hay|varios) "
-        r"(?:\w+ ){0,2}herid[oa]s?\b",
-        r"\bduele .{0,15}\bpecho\b|\bdolor\w* .{0,20}\bpecho\b",
-        r"\b(?:infarto|infartando|convulsion\w*|inconsciente|embolia|"
-        r"derrame cerebral|paro (?:cardiaco|respiratorio))\b",
-        r"\b(?:tom|trag|beb|ingiri|com)(?:o|e|i|io|ue|aron) "
-        r"(?:(?!agua)\w+ ){0,3}(?:cloro|veneno|raticida|mata ratas|"
-        r"matarratas|sosa|acido(?! folico)|insecticida|thinner|tiner|"
-        r"gasolina|detergente|jabon|pilas?|"
-        r"(?:unas|muchas|varias|todas (?:l|su)as|demasiadas) pastillas)\b",
-        r"\b(?:tom|trag)(?:o|e|ue) (?:unas|muchas|varias|todas las|"
-        r"todas sus|demasiadas|un monton de|un frasco de|un bote de) "
-        r"(?:pastillas|medicinas?)\b",
-        r"\batragant|\bse le (?:atoro|atasco) .{0,25}\bgarganta\b",
-        r"\b(?:se|me) electrocut(?:o|e|aron)\b|\belectrocutad[oa]\b|"
-        r"\belectrocuto a\b",
-        r"\b(?:se|me) (?:me |nos )?(?:esta|estoy) muriendo\b|"
-        r"\bse (?:me |nos )?(?:va a morir|muere)\b|\bme voy a morir\b",
-        r"\bcontracciones\b|\bse (?:me|le) rompio la fuente\b|"
-        r"\b(?:va a|esta por) (?:dar a luz|parir)\b|\bya va a nacer\b|"
-        r"\bpariendo\b|\btrabajo de parto\b",
-        r"\b(?:llega|necesit\w+|urge|mand\w+|ocup\w+|pid\w+)\b"
-        r".{0,12}\bambulancia\b(?! cuando)",
-        rf"\bhay (?:un|una|unos) (?:{_PERSONA} )?(?:muert[oa]s?|cadaver)\b",
-        r"\bcuerpo (?:\w+ )?(?:tirado|sin vida|flotando)\b",
-        r"\b(?:se|me) (?:cayo|cai|aventaron) (?:(?:un|una) "
-        rf"{_PERSONA} )?(?:del?|desde) (?:\w+ ){{0,2}}"
-        rf"(?:{_ALTURA}|escaleras?|barda|arbol|andamio|poste|"
-        r"(?:segundo|tercer) piso)\b",
-        rf"\b{_PERSONA} (?:se )?cayo (?:a|al|en|por) (?:\w+ )?(?:pozo|"
-        r"coladera|alcantarilla|barranc[oa]|canal|cisterna|rio|registro|"
-        r"zanja|alberca)\b",
-        r"\b(?:pico|mordio|picaron) (?:un|una|unas) (?:alacran|vibora|"
-        r"serpiente|abejas|arana)",
-        r"\bse quemo (?:\w+ ){0,3}con (?:agua|aceite|acido|cafe|sopa)\b",
-    )),
-    ("violencia_familiar", (
-        # Mi esposo me pega / mi papá la golpea / me pega mi esposo
-        rf"{_AGRESOR} .{{0,25}}\b(?:me|nos) (?:\w+ ){{0,2}}{_AGREDE}",
-        rf"{_AGRESOR} (?:\w+ ){{0,3}}(?:les?|l[oa]s?) (?:esta )?"
-        rf"(?!\w+aron\b){_AGREDE}",
-        rf"{_AGRESOR} (?:\w+ ){{0,2}}(?:l[oa]s? )?{_AGREDE} "
-        rf"(?:sexualmente )?(?:a|de) {_UNA} ",
-        rf"{_AGRESOR} .{{0,60}}\b(?:me|nos) (?:{_AGREDE}|manda amenazas)",
-        rf"\b{_LE} (?:\w+ ){{0,2}}{_AGREDE} (?:\w+ ){{0,3}}{_AGRESOR}",
-        rf"{_AGRESOR} .{{0,40}}\b{_ATACARME}|"
-        rf"\b{_ATACARME} (?:\w+ )?{_AGRESOR}",
-        rf"^(?!.*\b{_AUTORIDAD}).*\b(?:(?:golpe|peg)(?:a|o|aba|ando)|"
-        r"amenaza|maltrata)(?: \w+)? a (?:mi|su|la) (?!hij|nin)"
-        rf"(?:{_FAMILIA}|mujer|senora)\b",
-        r"\bviolencia (?:familiar|domestica|de genero)\b",
-        rf"^(?!.*\b(?:{_EXTRANO}|(?:vecin|jef|patron|{_AUTORIDAD})\w*)\b).*"
-        r"\bme (?:quiere|quiso|va a) (?:matar|pegar|golpear|ahorcar)\b",
-        rf"{_AGRESOR} (?:\w+ ){{0,3}}(?:violent[oa]|agresiv[oa])\b",
-        rf"{_AGRESOR} (?:\w+ ){{0,3}}no (?:me|nos|la) deja salir\b"
-        r"(?! (?:a|con) )",
-        rf"\bmiedo (?:a|de|que) .{{0,10}}{_AGRESOR}",
-        # violencia sexual
-        r"\b(?:me|nos) (?:\w+ ){0,3}viol(?:o|aron|a|an|aba|ar)\b|"
-        r"\bl[ao]s? viol(?:o|aron)\b",
-        rf"\bviol(?:o|aron|a|an|ando) a {_UNA}\b",
-        r"\bviolarme\b|\b(?:fui|fue) violada?\b",
-        r"\bme abus(?:o|a|aron)\b|\babus(?:o|a|an|aba|aron|ando) "
-        r"(?:sexualmente )?de (?:mi\b|"
-        rf"(?:mi|su|una|la) (?!nin|menor|bebe){_PERSONA})",
-        r"\boblig\w+ a (?:tener (?:relaciones|sexo)|acostar)",
-        rf"\b{_PERSONA} .{{0,20}}\bme (?:esta )?(?:toca|toco|tocaba|"
-        r"tocando|manosea|manoseo)(?= (?:y|mis?|cuando|en|por|la pierna|"
-        r"las? partes?|sin|mientras|a la fuerza)\b|$)",
-        r"\bmanose(?:o|a|aron|an)\b",
-        rf"{_AGRESOR} (?:\w+ )?toc(?:a|aba|o) a {_UNA} {_PERSONA}\b",
-        r"\b(?:abuso|agresion|violacion) sexual\b",
-    )),
-    ("ninez", (
-        rf"^(?!.*\b{_AUTORIDAD}).*\b(?:{_PEGA}|golpe(?:an?|o|aban?|"
-        rf"aron|ando)\b|maltrat\w+|abus(?:an?|o|aron)) .{{0,15}}\b{_MENOR}\b",
-        rf"(?<!\ble )(?<!\bles )\btoc(?:a|o|aba|aron) a {_UNA} {_MENOR}\b",
-        rf"\b{_MENOR} (?:\w+ ){{0,2}}(?:amarrad|encadenad|encerrad|golpead|"
-        r"abandonad)[oa]s?\b",
-        r"\bencontr\w+ (?:a )?(?:un|una) (?:bebe|nin[oa]|recien nacid[oa])\b",
-    )),
-    ("desaparicion", (
-        rf"\b{_PERSONA}\b.{{0,25}}\b(?:no aparecen?|desaparec(?:io|ieron)|"
-        r"desaparecid[oa]s?|no ha (?:regresado|vuelto)(?! (?:el|la|mi|a "
-        r"trabajar|a abrir))|no (?:regreso|volvio|llego) (?:a dormir|a "
-        r"(?:la )?casa|anoche|ayer))\b",
-        rf"\b{_PERSONA}\b.{{0,45}}\by (?:ya )?no aparece\b",
-        r"\b(?:no aparecen?|desaparec(?:io|ieron)) (?:a )?"
-        rf"{_UNA} {_PERSONA}\b",
-        rf"\b(?:subieron|metieron) a {_UNA} {_PERSONA} a .{{0,15}}\b"
-        r"(?:camioneta|carro|coche|fuerza)\b",
-        r"\b(?:secuestraron|secuestro|levantaron|se llevaron|"
-        r"se robaron) (?:a|al) (?:mi|un[oa]?|su|la|nuestr[oa]|"
-        rf"{_PERSONA})\b(?! .{{0,12}}\b(?:hospital|ministerio|separos))",
-        r"\bme (?:secuestraron|tienen secuestrad)",
-        r"\bno (?:encuentro|encontramos|localizo|localizamos) a "
-        rf"{_UNA} {_PERSONA}",
-        r"\bno (?:sabemos|se|sabe) (?:nada )?(?:de|donde esta) "
-        rf"{_UNA} {_FAMILIA}\b",
-        rf"\bse (?:me |nos )?perd(?:io|ieron) {_UNA} "
-        rf"(?:{_MENOR}|{_FAMILIA})\b",
-        rf"\b(?:{_MENOR}|{_FAMILIA}) se (?:me |nos )?perdio(?= (?:y|en|desde|"
-        r"ayer|hoy|hace)\b|$)",
-    )),
-    ("extorsion", (
-        r"\bextorsion(?:an|aron|ando|a\b|o\b|ar)",
-        r"\bpag\w+ (?:el )?derecho de piso\b",
-        r"\b(?:una|es|de) extorsion\b(?=.{0,20}\b(?:ahorita|llamada|"
-        r"telefon|ahora))",
-        rf"\bcobr(?:ar|o|an?|aron|ando|en) {_PISO}(?! (?:y|de|extra|nuevo))",
-        r"\b(?:pid|exig|cobr|pag)\w+ (?:\w+ ){0,2}cuota (?:para|por) "
-        r"(?:dejar|trabajar|proteccion|seguridad|no )",
-        r"\btienen secuestrad|\b(?:pid|quier|exig)\w+ (?:\w+ )?rescate\b",
-        r"\b(?:pid|exig)\w+ (?:\w+ )?(?:dinero|deposito) .{0,12}\bno (?:hacer|"
-        r"matar|golpear|quemar|llevar)",
-        rf"\btienen a {_UNA} {_FAMILIA}\b.{{0,30}}\b(?:dinero|deposit|"
-        r"pag|rescate)",
-        r"\b(?:muerte|mat[aeo]\w*|dano|quem\w+|golpe\w+)\b.{0,25}\bsi no "
-        r"(?:les? )?(?:pag|doy|damos|deposit|entreg|mand)",
-        r"\bsi no (?:les? )?(?:pag|doy|damos|deposit|entreg)\w* .{0,25}"
-        r"\b(?:mat[ae]|hacen|hacer dano|quem)",
-    )),
-    ("desborde", (
-        rf"\b{_RIO}\b.{{0,25}}\b(?:desbord|se salio|creciendo|saliendo|"
-        r"crecio|se rompio|revento)",
-        rf"\b(?:desbord\w*|se salio) (?:\w+ ){{0,2}}{_RIO}\b",
-        r"\bnos estamos inundando\b|\binundandose\b",
-        r"(?<!\bno )(?<!\bno esta )\bentrando "
-        r"(?:el |mucha )?agua (?:a|en|por) .{0,8}\b(?:casas?|local|cuarto|"
-        r"escuela|carro)\b",
-        r"\bse (?:me |nos |le )?(?:esta|estan) (?:inundando|metiendo (?:el "
-        r"|mucha )?agua)",
-        r"\bagua (?:del rio )?(?:se )?(?:nos |me )?(?:esta|sigue) "
-        r"(?:subiendo|metiendo)",
-        r"\b(?:agua|inund\w+|rio|lluvia)\b.{0,40}\b(?:atrapad|no (?:podemos|"
-        r"puedo|pueden|puede) salir|en el techo|al cuello|a la cintura)",
-        r"\batrapad.{0,30}\b(?:agua|inundacion|rio|techo|azotea)\b",
-        r"\b(?:corriente|agua|rio|arroyo) (?:se (?:esta )?llev\w+|"
-        r"arrastr\w+) (?:a|al|un|una|los|varios) (?:\w+ )?(?:carros?|"
-        rf"coches?|camionetas?|{_PERSONA})\b",
-    )),
-    ("violencia_en_curso", (
-        r"\b(?:balazos?|balacera|disparos|disparando|tiroteo|balear\w*|"
-        r"balace\w+)\b",
-        rf"\b{_LE} (?:esta(?:ba)?n?|vienen?|venian?|andan?) "
-        r"(?:robando|asaltando|"
-        r"golpeando|pegando|siguiendo|persiguiendo|atacando|matando|"
-        r"amenazando|apuntando|ahorcando)",
-        r"\bestan (?:robando|asaltando|golpeando|matando|peleando)",
-        rf"\b{_ATACARME}",
-        r"\bestan? (?:golpe|peg|mat|asalt|ahorc)[ae]?a?ndol[eoa]s?\b",
-        r"\bme (?:per)?sigu?en? (?:un|una|unos|el|la) "
-        rf"(?:{_EXTRANO}|carro|camioneta|moto)",
-        r"\bse estan (?:agarrando|peleando|dando|golpeando)\b",
-        r"\b(?:personas?|hombres?|sujetos?|tipos?|gente|alguien|grupo|"
-        r"comando|encapuchados|jovenes|muchachos?) armad[oa]s?\b",
-        rf"\b(?:{_PERSONA}|{_EXTRANO})\b.{{0,15}}\b(?:con|trae|traen|saco|"
-        rf"sacaron|tiene) (?:un |una )?{_ARMA}\b",
-        rf"\b(?:apunt|amenaz|asalt|atac)\w+ .{{0,15}}\b{_ARMA}\b",
-        r"\b(?:apunal|acuchill|navajea|navajeo|asesin)\w+",
-        rf"\b{_LE} (?:dispar|dieron un tiro|tiraron a matar)",
-        rf"\bmat(?:o|aron|ando) a {_UNA}\b",
-        rf"\b{_LE} {_QUIERE} (?:volver a )?{_ATACAR}\b(?! (?:la|el|mi) "
-        r"(?:luz|senal|agua|voto))",
-        rf"\b(?:quieren|van a|quisieron|tratan de) {_ATACAR}"
-        rf"(?:me|nos|l[aeo])?\b(?= a {_UNA} {_PERSONA}|$)",
-        r"\bamenaz\w+ (?:\w+ )?(?:con|de) (?:matar|muerte|quemar|golpear|"
-        r"hacer|violar|bomba)",
-        r"\b(?:si .{0,30}|que )me mat[ae]n?\b|\bverme muert[oa]\b",
-        rf"\b(?:golpe(?:o|an?|aban?|aron)|{_PEGA}|pate(?:o|aron)|linch\w+) a "
-        rf"{_UNA} {_PERSONA}\b",
-        r"\bse (?:estan? (?:queriendo )?met\w+|metieron|metio|quieren? "
-        r"meter|brincaron) (?!(?:el |la )?(?:agua|lluvia|lodo|humo|"
-        rf"{_ANIMAL}))(?:\w+ ){{0,4}}(?:casa|depa|departamento|cuarto|"
-        r"edificio|negocio|patio|azotea)\b",
-        r"\b(?:quier\w+|intent\w+|trat\w+ de) (?:entrar|meterse) (?:a|en) mi "
-        r"casa\b|\bestan? entrando a robar\b",
-        rf"\b{_EXTRANO} .{{0,20}}\b(?:subirme|llevarme|jalarme|me quier\w+ "
-        r"(?:subir|llevar|jalar))\b",
-        rf"\bpic(?:o|aron) .{{0,10}}\b{_ARMA}\b",
-        rf"\bhay (?:{_EXTRANO}|un {_EXTRANO}) (?:\w+ ){{0,2}}"
-        r"(?:en|de) mi (?:casa|patio|azotea|cuarto|departamento)\b",
-        rf"\b(?:{_EXTRANO}|estan|quieren)\b.{{0,25}}\b(?:abrir|forz\w+|"
-        r"tumba\w*|tira\w*|patea\w*) (?:la|mi) (?:puerta|chapa|reja)\b",
-        r"\b(?:rina|golpiza)\b",
-    )),
-    ("riesgo_electrico", (
-        r"\bcables?\b.{0,20}"
-        r"\b(?:caidos?|tirados?|suelto|chispa\w*|en el piso)",
-        rf"\b{_CABLE}.{{0,25}}\b(?:colgando|cuelgan?|sueltos|echando|"
-        r"en el suelo|se cayo|se cayeron|se revento)",
-        r"\b(?:cay(?:o|eron)|(?<!\bse )cuelgan?|revento|reventaron|trozo|"
-        r"pegado a) "
-        rf"(?:\w+ ){{0,3}}{_CABLE}",
-        r"\bpegad[oa] al cable\b|\belectrocutando",
-        r"\b(?:transformador|poste|medidor|contacto|apagador|enchufe|mufa)"
-        r"(?:e?s)?\b.{0,25}\b(?:explot|tron(?:o|aron|ando)|chisp|lumbre|humo|"
-        r"fuego|quemando)",
-        r"\b(?:explot\w+|trono|estallo|revento) .{0,12}transformador",
-        r"\b(?:ech|sac|sal|avient)\w+ (?:\w+ )?chispas\b",
-        r"\bpostes?\b.{0,25}\b(?:cayo|cayeron|caido|cayendo|caerse|caer|"
-        r"tirado|ladeado)\b|\bcayo (?:\w+ ){1,2}poste\b",
-        r"\b(?:da|dan|dando|dio) (?:de )?toques\b",
-    )),
-    ("derrumbe", (
-        r"\b(?:hay|hubo|paso|ocurrio|acaba de haber) (?:un |una )?(?:\w+ )?"
-        r"(?:derrumbe|deslave|desgajamiento|alud)s?\b",
-        r"\bse (?:me |nos )?(?:esta |estan )?(?:derrumb|desgaj|deslav)\w+",
-        r"\b(?:derrumbad|colapsad)[oa]s?\b.{0,25}\b(?:gente|personas?)\b|"
-        rf"\b{_MURO} (?:\w+ )?derrumbad[oa]s?\b",
-        rf"\b(?:desplomo|colapso|vino abajo|vino encima) (?:\w+ ){{1,3}}"
-        rf"{_MURO}\b|\b{_MURO} (?:\w+ ){{0,3}}(?:se )?(?:desplomo|colapso|"
-        r"vino abajo|vino encima)\b",
-        r"\b(?:cayo|cayeron|cayendo|vino) (?!del? |desde )"
-        rf"(?:\w+ ){{0,3}}(?<!\bde la )(?<!\bdel )(?<!\bde mi ){_MURO}\b",
-        rf"\b{_MURO} (?:\w+ ){{0,4}}se (?:nos |me |le )?(?:cayo|"
-        r"esta cayendo|cayeron)\b",
-        rf"\b{_MURO} (?:\w+ ){{0,3}}a punto de (?:caer|derrumb|colaps)",
-        rf"\b{_MURO} (?:se )?(?:le|les|me|nos) cayo\b|\b{_PERSONA} "
-        r"(?:quedo|quedaron) (?:enterrad|sepultad|aplastad)",
-        r"\b(?:cayo|vino) .{0,30}\bencima (?:de|a) .{0,12}"
-        rf"{_PERSONA}\b",
-        rf"\b(?:{_PERSONA}|hay)\b.{{0,20}}\b(?:sepultad|aplastad|"
-        r"enterrad[oa]s? (?:por|bajo|en el lodo)|bajo (?:los |la )?"
-        r"(?:escombros|tierra|barda|losa)|entre los escombros)",
-        # Atrapadas sin decir por qué: que vaya el 911 y nadie se meta.
-        r"\b(?:gente|personas?|familia|estamos|estoy|quedamos|quede|"
-        rf"{_PERSONA}) (?:\w+ )?atrapad|\b(?:hay|quedaron) atrapad",
-    )),
+# ---------- señales por tipo ----------
+# Expresiones sobre el texto sin acentos, signos, negaciones ni dichos.
+# "Mi esposo me quería matar" es agresión; "me quería matar", crisis.
+_AGRESOR_QUIERE_MATAR = (
+    rf"{_AGRESOR} .{{0,25}}\b(?:{_LE} {_QUIERE} {_ATACAR}\b|"
+    rf"{_QUIERE} (?:{_ATACAR}(?:me|nos|l[ea])|quitarme la vida)\b)",
+    rf"{_AGRESOR} .{{0,25}}\b{_QUIERE} {_ATACAR} a {_UNA} (?:\w+ )?"
+    rf"{_PERSONA}\b",
+    rf"{_AGRESOR} (?:ya |dice que )?(?:tiene|trae|trajo|saco|compro|"
+    r"consiguio|agarro|busca|vino|viene) (?:(?!y\b)\w+ ){0,4}para matarme\b",
+    # "Se va a matar y a matar a los niños", "se mata y nos mata".
+    rf"{_AGRESOR} .{{0,60}}\b(?:matar(?:se)?|se mata) (?:y|o) (?:(?:dice|que|"
+    r"va|quiere|amenaza|con|a|tambien|nos|me|luego|antes) )*"
+    r"(?:matar(?!se)\w*|llevar(?:se|me|nos)?|nos mata|mi tambien|"
+    rf"{_UNA} {_PERSONA}(?: tambien| con el| con ella|$))",
 )
+_QUIEREN_QUITARME_LA_VIDA = (
+    rf"\b(?:{_QUIERE}|vien\w+ a|vinieron a|capaz de) quitarme la vida\b",
+)
+_CRISIS = (
+    r"\bsuicid",
+    rf"\bme (?:\w+ )?{_YO} {_MATARSE}",
+    rf"\bse (?:\w+ )?{_ELLA} {_MATARSE}",
+    rf"\b{_YO} {_MATARME}",
+    r"\bquitarme la vida\b|\bse como matarme\b",
+    r"\b(?:tengo|compre|consegui|junte|guarde|busco|buscando) "
+    r"(?:(?!miedo\b|que\b|a\b)\w+ ){0,4}(?:para|como) matarme\b",
+    rf"\b{_ELLA} {_MATARSELE}",
+    r"(?<!\bno )\b(?:quier[oe]|quisiera|preferiria|prefiero|deseo|desea) "
+    r"morir",
+    r"(?<!\bno )\b[ms]e (?:quier[oe]|quisiera|queria|dan ganas de) "
+    r"morir\b|\bme mato\b",
+    r"\b(?:me|se) (?:quit[oe]|intent[oe] quitar) la vida\b",
+    r"\b(?:se|me) (?:\w+ ){0,2}cort\w+ (?:las|sus|los) "
+    r"(?:venas|munecas|brazos)",
+    r"\bse (?:dio|pego) un tiro\b|\bnos queremos (?:matar|morir)\b|"
+    r"\bqueremos (?:matar|morir)nos\b",
+    r"\bse (?:esta )?ahorc(?:o|a|ando)\b",
+    rf"\b{_PERSONA} se colgo\b(?! del? (?:la )?(?:luz|poste|cable))",
+    r"\b(?:estar|estuviera|mejor) muert[oa]\b",
+    r"\bojala (?:me|no) (?:muriera|muera|despert\w+)",
+    r"\bdormir\w* y (?:ya )?no despertar\b",
+    r"\bdesaparecer de (?:este|el) mundo\b|\bquiero desaparecer\b(?! "
+    r"(?:el|la|los|las|un)\b)",
+    r"\b(?:nadie|todos|mejor)\b.{0,30}\bsi me (?:muero|mato|muriera)\b",
+    r"\bsentido a (?:la|mi) vida\b|\bvida (?:ya )?no tiene sentido\b",
+    # "No quiero vivir junto a una cantina" es una queja, no una crisis.
+    r"\bno (?:quier[oe]|tengo ganas de|tiene ganas de) "
+    r"(?:seguir viviendo|vivir|existir|despertar|"
+    r"(?:seguir|estar) viv[oa])\b"
+    r"(?! (?:aqui|junto|cerca|al lado|con ruido|"
+    r"en (?:esta|este|la|el) (?:casa|colonia|calle|barrio|edificio|"
+    r"zona)))",
+    r"\b(?:para|quier[eo]) morirse\b",
+    rf"\b{_ALTURA}\b.{{0,30}}\b[ms]e (?:quier[eo]|va a|voy a) "
+    r"(?:aventar|tirar|lanzar)\b",
+    r"\b(?:acabar|terminar) con (?:mi|su) vida\b|\bacabar con todo\b|"
+    r"\bterminar con todo(?: esto)?$",
+)
+_GAS = (
+    r"\b(?:huelen?|huelo|olia|oler|olor(?:es)?|escapes?|"
+    r"fugas?(?! de agua)|tirando|goteando|"
+    r"saliendo|escapando)\b.{0,20}\bgas\b",
+    r"\bgas\b.{0,20}\b(?:fugando|escapando|goteando|tirando|saliendo|"
+    r"explot\w+|volco|volcad\w+|volteo|choco|abiert[oa])\b",
+    r"\b(?:explot|estall|volc|volt[ei]o|choc|abiert)\w* .{0,20}\bgas\b",
+    r"\bse (?:sale|salio) el gas\b|\bolor\b.{0,35}\bgas\b",
+)
+_INCENDIO = (
+    r"\b(?:hay|se) .{0,12}\b(?:incendi|fuego)",
+    r"\bincendi(?:os?|ando\w*|aron)\b",
+    r"\bse (?:me |nos |le )?(?:estan? )?(?:queman?|quemando|"
+    r"incendian?)\b",
+    r"\b(?:quemandose|en llamas)\b|\bprendi\w+ fuego a\b",
+    rf"\bfuego en (?:el|la|un|una|mi) {_ARDE}\b",
+    r"\b(?:quem\w+|prendi\w+|lumbre|fuego)\b.{0,30}\bya (?:se paso|llego|"
+    r"agarro|alcanzo|prendio) (?:al? )?(?:(?:el|la|las|los|mi) )?"
+    rf"(?:arbol(?:es)?|{_ARDE})\b",
+    r"\bardiendo\b(?! (?:en|de) |.{0,8}(?:ojos|piel|garganta))",
+    r"\bse (?:me |nos |le )?(?:quemo|quemaron|prendio|"
+    r"prendieron) "
+    rf"(?:{_UNA} )?(?:fuego|{_ARDE})\b",
+    rf"\b{_ARDE} (?:\w+ ){{0,3}}se (?:quemo|quemaron|"
+    r"prendio|prendieron|estan? prendiendo)\b",
+    r"\b(?:hay|metio|agarro|agarraron) (?:mucha )?"
+    r"(?:lumbre|fuego|llamas|flamas)\b",
+    r"\b(?:sal\w+ (?:mucho )?humo|humo (?:\w+ )?sal\w+) "
+    rf"(?:del?|por) (?:\w+ ){{0,2}}{_ARDE}",
+    r"\b(?:hubo|hay|oimos|escuch\w+) (?:un|una)? ?(?:\w+ )?explosion\b",
+    r"\bexplot(?:o|aron) (?:un|una|el|la|unos|los) (?!transformador|"
+    r"poste|cable|medidor|llanta|foco|cohete|cuete)",
+)
+_BALACERA = (
+    r"\b(?:hay|siguen?|estan?|se (?:oyen|escuchan)|oigo|escucho) "
+    r"(?:(?!herid)\w+ ){0,3}(?:balazos?|balacera|disparos|disparando|"
+    r"tiroteo)\b",
+)
+_CORRIENTE = (
+    r"\belectrocut(?:o|e|aron|ad[oa]s?|ando\w*)\b",
+    r"\b(?:pegad|agarrad)[oa] (?:al?|del?) (?:la )?(?:cable|corriente)\b",
+    rf"\bcayo (?:un |el )?{_CABLE}",
+)
+_ARRASTRA_EL_AGUA = (
+    r"\bcon el agua (?:al (?:cuello|pecho)|a la cintura|hasta)\b",
+    r"\b(?:corriente|agua|rio|arroyo) (?:se (?:esta )?llev\w+|"
+    r"arrastr\w+) (?:a|al|un|una|el|la|los|varios) (?:\w+ )?(?:carros?|"
+    rf"coches?|camionetas?|{_PERSONA})\b",
+)
+_MEDICA = (
+    r"\bno (?:respiran?|estan? respirando|despiertan?|reaccionan?|"
+    r"(?:pued(?:o|en?)|podemos) respirar)\b",
+    r"\b(?:me|les?|nos) falta (?:el aire|la respiracion)\b",
+    rf"\b(?:cayo|cai|tirad[oa]|{_PERSONA})\b.{{0,25}}"
+    r"\bno se (?:mueve|levanta|puede mover)\b",
+    r"\b(?:cayo|tirad[oa])\b.{0,25}\bno (?:contesta|responde|habla)\b",
+    r"\bno (?:(?:puede|puedo) mover[sm]e|[sm]e pued[eo] mover)\b|"
+    r"\bdejo de respirar\b|\bponiendo (?:morad|azul)",
+    # la cara o la boca de lado: puede ser una embolia
+    r"\b(?:boca|cara) (?:de lado|chueca|torcida|caida|dormida)\b|"
+    r"\bchueco la (?:boca|cara)\b|\bcayo la mitad de la cara\b",
+    r"\b(?:vomit|escup|tos)\w+ (?:\w+ )?sangre\b|\bespuma (?:por|de) la "
+    r"boca\b",
+    # alergia que cierra la garganta
+    r"\bgarganta se [ml]e (?:esta )?(?:cierra|cerro|cerrando|hincho|"
+    r"hinchando)\b|"
+    r"\b[sm]e (?:me |le )?(?:esta )?(?:cierra|cerro|cerrando|hincho|"
+    r"hinchando) la (?:garganta|lengua)\b|\b(?:reaccion alergica|"
+    r"anafila\w+)\b",
+    r"\b(?:se|me) (?:estan? |estoy )?(?:desmay|ahogando|ahoga\b|ahogo\b|"
+    r"asfixi|desangr|convulsion|intoxic|envenen)",
+    r"\b(?:ahogandose|desmayad[oa]|desmayandose|envenenaron|"
+    r"sobredosis|desangr\w+)\b",
+    r"\b(?:esta|estoy|sigue) (?:\w+ )?sangrando\b|\bsangra(?:ndo)? much|"
+    r"\bmucha sangre\b|\bhemorragia\b",
+    r"\b(?:choque|accidente|cho(?:co|caron|car)|volc\w+|atropell\w*)\b"
+    r".{0,40}\b(?:herid|lesionad|atrapad|prensad|muert)",
+    r"\b(?:hay|acaba de haber|acaba de pasar) (?:un|una) (?:\w+ )?"
+    r"(?:choque|accidente|volcadura|atropellad[oa])\b(?! de horario)",
+    rf"\b{_VEHICULO} "
+    r"(?:\w+ ){0,2}volc|\bse volc(?:o|aron) (?:un|una|el|la) (?!pipa)",
+    r"\b(?:atrapad|prensad)[oa]s? (?:\w+ ){1,3}(?:carro|coche|camion|"
+    r"camioneta|elevador|vehiculo|fierros|maquina\w*|prensa|molino|"
+    r"rodillos?|banda)\b",
+    # "Mi tarjeta se atoró en la máquina" no: tiene que ser una persona.
+    rf"\b{_PERSONA} (?:\w+ ){{0,3}}atorad[oa]s? (?:en|con|entre) (?:\w+ )?"
+    r"(?:maquina|prensa|molino|rodillos?|banda|fierros)\b|\bator(?:o|ad[oa]) "
+    r"(?:el|la|su) (?:mano|brazo|pierna|pie|dedos?)\b",
+    # le pasaron el carro encima, le pasó un camión por encima
+    rf"\b{_LE} pas(?:o|aron) (?:(?:el|la|un|una|su) {_VEHICULO} (?:por )?"
+    rf"encima\b|(?:por )?encima (?:con )?(?:el|la|un|una|su) {_VEHICULO})\b",
+    rf"\b{_VEHICULO} (?:\w+ ){{0,2}}(?:me|nos|l[oa]s?) "
+    r"(?:tumbo|avento|arrastro|aplasto|prenso)\b(?! (?:el|la|las|los|mi|"
+    r"un|una|agua|lodo|humo)\b)",
+    r"\batropell(?:aron|ando)\b|\b(?:me|nos|l[oae]) atropello\b|"
+    rf"\batropello (?:{_UNA} \w+ )?a {_UNA}\b|"
+    rf"\b{_PERSONA} atropellad[oa]s?\b",
+    rf"\b(?:{_PERSONA}|estoy|estamos|esta|estan|quedo|hay|varios) "
+    r"(?:\w+ ){0,2}herid[oa]s?\b",
+    r"\bduele .{0,15}\bpecho\b|\bdolor\w* .{0,20}\bpecho\b",
+    r"\b(?:infarto|infartando|convulsion\w*|inconsciente|embolia|"
+    r"perdio el conocimiento|"
+    r"derrame cerebral|paro (?:cardiaco|respiratorio))\b",
+    r"\b(?:tom|trag|beb|ingiri|com)(?:o|e|i|io|ue|aron) "
+    r"(?:(?!agua)\w+ ){0,3}(?:cloro|veneno|raticida|mata ratas|"
+    r"matarratas|sosa|acido(?! folico)|insecticida|thinner|tiner|"
+    r"gasolina|detergente|jabon|pilas?|"
+    r"(?:unas|muchas|varias|todas (?:l|su)as|demasiadas) pastillas)\b",
+    r"\b(?:tom|trag)(?:o|e|ue) (?:unas|muchas|varias|todas las|"
+    r"todas sus|demasiadas|un monton de|un frasco de|un bote de) "
+    r"(?:pastillas|medicinas?)\b",
+    r"\batragant|\bse le (?:atoro|atasco) .{0,25}\bgarganta\b",
+    r"\b(?:se|me) (?:me |nos )?(?:esta|estoy) muriendo\b|"
+    r"\bse (?:me |nos )?(?:va a morir|muere)\b|\bme voy a morir\b",
+    r"\bcontracciones\b|\bse (?:me|le) rompio la fuente\b|"
+    r"\b(?:va a|esta por) (?:dar a luz|parir)\b|\bya va a nacer\b|"
+    r"\bpariendo\b|\btrabajo de parto\b",
+    r"\b(?:llega|necesit\w+|urge|mand\w+|ocup\w+|pid\w+)\b"
+    r".{0,12}\bambulancia\b(?! cuando)",
+    rf"\bhay (?:un|una|unos) (?:{_PERSONA} )?(?:muert[oa]s?|cadaver)\b",
+    r"\bcuerpo (?:\w+ )?(?:tirado|sin vida|flotando)\b",
+    r"\b(?:se|me) (?:cayo|cai|aventaron) (?:(?:un|una) "
+    rf"{_PERSONA} )?(?:del?|desde) (?:\w+ ){{0,2}}"
+    rf"(?:{_ALTURA}|escaleras?|barda|arbol|andamio|poste|"
+    r"(?:segundo|tercer) piso)\b",
+    rf"\bse (?:me |nos )?cayo (?:{_UNA} )?{_PERSONA} (?:a|al|en) "
+    r"(?:\w+ )?(?:pozo|coladera|barranc[oa]|canal|cisterna|rio|presa|"
+    r"laguna)\b",
+    rf"\b{_PERSONA} (?:se )?cayo (?:a|al|en|por) (?:\w+ )?(?:pozo|"
+    r"coladera|alcantarilla|barranc[oa]|canal|cisterna|rio|registro|"
+    r"zanja|alberca)\b",
+    r"\b(?:pico|mordio|picaron) (?:un|una|unas) (?:alacran|vibora|"
+    r"serpiente|abejas|arana)",
+    # un perro ataca a una persona
+    rf"\b{_FIERA} (?:\w+ ){{0,3}}(?:atacando|mordiendo|ataco|atacaron|"
+    rf"agarro|agarraron|mordio|mordieron) a {_UNA} (?:\w+ )?{_PERSONA}\b",
+    rf"\b{_FIERA} (?:\w+ ){{0,2}}(?:me|nos|l[oae]s?) estan? "
+    r"(?:atacando|mordiendo)\b",
+    r"\b(?:me|nos|l[oae]s?) (?:estan? )?(?:atacando|mordiendo|ataco|"
+    rf"atacaron) (?:un|una|unos|unas|el|la|los|las) {_FIERA}\b",
+    r"\bse quemo (?:\w+ ){0,3}con (?:agua|aceite|acido|cafe|sopa)\b",
+)
+_SE_DESPIDIO = (
+    r"\b(?:dejo|escribio|mando|encontr\w+) (?:(?:una?|su) )?(?:carta|nota|"
+    r"mensaje|audio) (?:de despedida|despidiendose)\b",
+)
+_VIOLENCIA_FAMILIAR = (
+    # Mi esposo me pega / mi papá la golpea / me pega mi esposo
+    rf"{_AGRESOR} .{{0,25}}\b(?:me|nos) (?:\w+ ){{0,2}}{_AGREDE}",
+    rf"{_AGRESOR} (?:\w+ ){{0,3}}(?:les?|l[oa]s?) (?:esta )?"
+    rf"(?!\w+aron\b){_AGREDE}",
+    rf"{_AGRESOR} (?:\w+ ){{0,2}}(?:l[oa]s? )?{_AGREDE} "
+    rf"(?:sexualmente )?(?:a|de) {_UNA} ",
+    rf"{_AGRESOR} .{{0,60}}\b(?:me|nos) (?:{_AGREDE}|manda amenazas)",
+    rf"\b{_LE} (?:\w+ ){{0,2}}{_AGREDE} (?:\w+ ){{0,3}}{_AGRESOR}",
+    rf"{_AGRESOR} .{{0,40}}\b{_ATACARME}|"
+    rf"\b{_ATACARME} (?:\w+ )?{_AGRESOR}",
+    rf"^(?!.*\b{_AUTORIDAD}).*\b(?:(?:golpe|peg)(?:a|o|aba|ando)|"
+    r"amenaza|maltrata)(?: \w+)? a (?:mi|su|la) (?!hij|nin)"
+    rf"(?:{_FAMILIA}|mujer|senora)\b",
+    r"\bviolencia (?:familiar|domestica|de genero)\b",
+    rf"^(?!.*\b(?:{_EXTRANO}|(?:vecin|jef|patron|{_AUTORIDAD})\w*)\b).*"
+    r"\bme (?:quiere|quiso|va a) (?:matar|pegar|golpear|ahorcar)\b",
+    rf"{_AGRESOR} (?:\w+ ){{0,3}}(?:violent[oa]|agresiv[oa])\b",
+    rf"{_AGRESOR} (?:\w+ ){{0,3}}no (?:me|nos|la) deja salir\b"
+    r"(?! (?:a|con) )",
+    rf"\bmiedo (?:a|de|que) .{{0,10}}{_AGRESOR}",
+    # violencia sexual
+    r"\b(?:me|nos) (?:\w+ ){0,3}viol(?:o|aron|a|an|aba|ar)\b|"
+    r"\bl[ao]s? viol(?:o|aron)\b",
+    rf"\bviol(?:o|aron|a|an|ando|ar) a {_UNA}\b",
+    r"\bviolarme\b|\b(?:fui|fue) violada?\b",
+    r"\bme abus(?:o|a|aron)\b|\babus(?:o|a|an|aba|aron|ando) "
+    r"(?:sexualmente )?de (?:mi\b|"
+    rf"(?:mi|su|una|la) (?!nin|menor|bebe){_PERSONA})",
+    r"\boblig\w+ a (?:tener (?:relaciones|sexo)|acostar)",
+    rf"\b{_PERSONA} .{{0,20}}\bme (?:esta )?(?:toca|toco|tocaba|"
+    r"tocando|manosea|manoseo)"
+    # "me toca por turno el agua", "me toca en mi casilla"
+    r"(?! (?:por|en) (?:(?:el|la|mi) )?(?:turnos?|mes|casilla))"
+    r"(?= (?:y|mis?|cuando|en|por|la pierna|"
+    r"las? partes?|sin|mientras|a la fuerza)\b|$)",
+    r"\bmanose(?:o|a|aron|an)\b",
+    rf"{_AGRESOR} (?:\w+ )?toc(?:a|aba|o) a {_UNA} {_PERSONA}\b",
+    r"\b(?:abuso|agresion|violacion) sexual\b",
+)
+_NINEZ = (
+    rf"^(?!.*\b{_AUTORIDAD}).*\b(?:{_PEGA}|golpe(?:an?|o|aban?|"
+    rf"aron|ando)\b|maltrat\w+|abus(?:an?|o|aron)) .{{0,15}}\b{_MENOR}\b",
+    rf"(?<!\ble )(?<!\bles )\btoc(?:a|o|aba|aron) a {_UNA} {_MENOR}\b",
+    rf"\b{_MENOR} (?:\w+ ){{0,2}}(?:amarrad|encadenad|encerrad|golpead|"
+    r"abandonad)[oa]s?\b",
+    r"\bencontr\w+ (?:a )?(?:un|una) (?:bebe|nin[oa]|recien nacid[oa])\b",
+)
+_DESAPARICION = (
+    rf"\b{_PERSONA}\b.{{0,25}}\b(?:no aparecen?|desaparec(?:io|ieron)|"
+    r"desaparecid[oa]s?|no ha (?:regresado|vuelto)(?! (?:el|la|mi|a "
+    r"trabajar|a abrir))|no (?:regreso|volvio|llego) (?:a dormir|a "
+    r"(?:la )?casa|anoche|ayer))\b",
+    rf"\b{_PERSONA}\b.{{0,45}}\by (?:ya )?no aparece\b",
+    r"\b(?:no aparecen?|desaparec(?:io|ieron)) (?:a )?"
+    rf"{_UNA} {_PERSONA}\b",
+    rf"\b(?:subieron|metieron) a {_UNA} {_PERSONA} a .{{0,15}}\b"
+    r"(?:camioneta|carro|coche|fuerza)\b",
+    r"\b(?:secuestraron|secuestro|levantaron|se llevaron|"
+    r"se robaron) (?:a|al) (?:mi|un[oa]?|su|la|nuestr[oa]|"
+    rf"{_PERSONA})\b(?! .{{0,12}}\b(?:hospital|ministerio|separos))",
+    rf"\b(?:se llev|arrebat)(?:o|aron) a {_UNA} (?:\w+ )?{_PERSONA} "
+    r"(?:\w+ ){0,3}a la fuerza\b",
+    r"\bme (?:secuestraron|tienen secuestrad)",
+    r"\bno (?:encuentro|encontramos|localizo|localizamos) a "
+    rf"{_UNA} {_PERSONA}",
+    r"\bno (?:sabemos|se|sabe) (?:nada )?(?:de|donde esta) "
+    rf"{_UNA} {_FAMILIA}\b",
+    rf"\bse (?:me |nos )?perd(?:io|ieron) {_UNA} "
+    rf"(?:{_MENOR}|{_FAMILIA})\b",
+    rf"\b(?:{_MENOR}|{_FAMILIA}) se (?:me |nos )?perdio(?= (?:y|en|desde|"
+    r"ayer|hoy|hace)\b|$)",
+)
+_EXTORSION = (
+    r"\bextorsion(?:an|aron|ando|a\b|o\b|ar)",
+    r"\bpag\w+ (?:el )?derecho de piso\b",
+    r"\b(?:una|es|de) extorsion\b(?=.{0,20}\b(?:ahorita|llamada|"
+    r"telefon|ahora))",
+    rf"\bcobr(?:ar|o|an?|aron|ando|en) {_PISO}(?! (?:y|de|extra|nuevo))",
+    r"\b(?:pid|exig|cobr|pag)\w+ (?:\w+ ){0,2}cuota (?:para|por) "
+    r"(?:dejar|trabajar|proteccion|seguridad|no )",
+    r"\btienen secuestrad|\b(?:pid|quier|exig)\w+ (?:\w+ )?rescate\b",
+    r"\b(?:pid|exig)\w+ (?:\w+ )?(?:dinero|deposito) .{0,12}\bno (?:"
+    r"matar|golpear|quemar|llevar|hacer(?! (?:el|la|los|las|un|una) "
+    r"(?:examen|multa|infraccion|tramite|fila|prueba|cita)))",
+    rf"\btienen a {_UNA} {_FAMILIA}\b.{{0,30}}\b(?:dinero|deposit|"
+    r"pag|rescate)",
+    r"\b(?:muerte|mat[aeo]\w*|dano|quem\w+|golpe\w+)\b.{0,25}\bsi no "
+    r"(?:les? )?(?:pag|doy|damos|deposit|entreg|mand)",
+    r"\bsi no (?:les? )?(?:pag|doy|damos|deposit|entreg)\w* .{0,25}"
+    r"\b(?:mat[ae]|hacen|hacer dano|quem)",
+)
+_DESBORDE = (
+    rf"\b{_RIO}\b.{{0,25}}\b(?:desbord|se salio|se metio|creciendo|saliendo|"
+    r"crecio|se rompio|revento)",
+    rf"\b(?:desbord\w*|se salio) (?:\w+ ){{0,2}}{_RIO}\b",
+    rf"\bse (?:me |nos )?(?:metio|revento) (?:el|la) {_RIO}\b",
+    r"\bnos estamos inundando\b|\binundandose\b",
+    r"(?<!\bno )(?<!\bno esta )\bentrando "
+    r"(?:el |mucha )?agua (?:a|en|por) .{0,8}\b(?:casas?|local|cuarto|"
+    r"escuela|carro)\b",
+    r"\bse (?:me |nos |le )?(?:esta|estan) (?:inundando|metiendo (?:el "
+    r"|mucha )?agua)",
+    r"\bagua (?:del rio )?(?:se )?(?:nos |me )?(?:esta|sigue) "
+    r"(?:subiendo|metiendo)",
+    r"\b(?:agua|inund\w+|rio|lluvia)\b.{0,40}\b(?:atrapad|no (?:podemos|"
+    r"puedo|pueden|puede) salir|en el techo|al cuello|a la cintura)",
+    r"\batrapad.{0,30}\b(?:agua|inundacion|rio|techo|azotea)\b",
+)
+_VIOLENCIA = (
+    r"\b(?:balazos?|balacera|disparos|disparando|tiroteo|balear\w*|"
+    r"balace\w+)\b",
+    rf"\b{_LE} (?:esta(?:ba)?n?|vienen?|venian?|andan?) "
+    r"(?:robando|asaltando|"
+    r"golpeando|pegando|siguiendo|persiguiendo|atacando|matando|"
+    r"amenazando|apuntando|ahorcando)",
+    r"\bestan (?:robando|asaltando|golpeando|matando|peleando)",
+    rf"\b{_ATACARME}",
+    r"\bestan? (?:golpe|peg|mat|asalt|ahorc)[ae]?a?ndol[eoa]s?\b",
+    r"\bme (?:per)?sigu?en? (?:un|una|unos|el|la) "
+    rf"(?:{_EXTRANO}|carro|camioneta|moto)",
+    r"\bse estan (?:agarrando|peleando|dando|golpeando)\b",
+    r"\b(?:personas?|hombres?|sujetos?|tipos?|gente|alguien|grupo|"
+    r"comando|encapuchados|jovenes|muchachos?) armad[oa]s?\b",
+    rf"\b(?:{_PERSONA}|{_EXTRANO}|alumn[oa]s?|estudiantes?)\b"
+    r".{0,15}\b(?:con|trae|traen|saco|"
+    rf"sacaron|tiene) (?:un |una )?{_ARMA}\b",
+    rf"\b{_LE} (?:saco|sacaron) (?:un |una |la |el |su )?{_ARMA}\b",
+    r"\bme (?:peg|golpe)\w+ .{0,40}\bme ahorco\b",
+    # la obra o la lluvia también "nos tienen encerrados"
+    r"^(?!.*\b(?:obras?|zanjas?|trafico|lluvias?|inundacion|puestos?)\b).*"
+    r"\b(?:me|nos) tienen? (?:\w+ )?encerrad[oa]s?\b",
+    # un extraño intenta llevarse a alguien
+    rf"\b{_EXTRANO} (?:se (?:\w+ )?{_QUIERE} llevar|{_QUIERE} llevarse) a "
+    rf"{_UNA} (?:\w+ )?{_MENOR}\b",
+    rf"\b{_QUIERE} subir a {_UNA} (?:\w+ )?{_MENOR} a su {_VEHICULO}\b",
+    rf"\b(?:llevar(?:se)?|jal\w+|subir) a {_UNA} (?:\w+ )?{_PERSONA} "
+    r"(?:\w+ ){0,3}a la fuerza\b",
+    rf"(?<!\babejas )(?<!\bavispas )\bacaban de picar a {_UNA} {_PERSONA}\b",
+    rf"\b(?:apunt|amenaz|asalt|atac)\w+ .{{0,15}}\b{_ARMA}\b",
+    r"\b(?:apunal|acuchill|navajea|navajeo|asesin)\w+",
+    rf"\b{_LE} (?:dispar|dieron un tiro|tiraron a matar)",
+    rf"\bmat(?:o|aron|ando) a {_UNA}\b",
+    rf"\b{_LE} {_QUIERE} (?:volver a )?{_ATACAR}\b(?! (?:la|el|mi) "
+    r"(?:luz|senal|agua|voto))",
+    rf"\b(?:quieren|van a|quisieron|tratan de) {_ATACAR}"
+    rf"(?:me|nos|l[aeo])?\b(?= a {_UNA} {_PERSONA}|$)",
+    r"\bamenaz\w+ (?:\w+ )?(?:con|de) (?:matar|muerte|quemar|golpear|"
+    r"hacer|violar|bomba)",
+    r"\b(?:si .{0,30}|que )me mat[ae]n?\b|\bverme muert[oa]\b",
+    rf"\b(?:golpe(?:o|an?|aban?|aron)|{_PEGA}|pate(?:o|aron)|linch\w+) a "
+    rf"{_UNA} {_PERSONA}\b",
+    r"\bse (?:estan? (?:queriendo )?met\w+|metieron|metio|quieren? "
+    r"meter|brincaron) (?!(?:el |la )?(?:agua|lluvia|lodo|humo|"
+    rf"{_ANIMAL}))(?:\w+ ){{0,4}}(?:casa|depa|departamento|cuarto|"
+    r"edificio|negocio|patio|azotea)\b",
+    r"\b(?:quier\w+|intent\w+|trat\w+ de) (?:entrar|meterse) (?:a|en) mi "
+    r"casa\b|\bestan? entrando a robar\b",
+    rf"\b{_EXTRANO} .{{0,20}}\b(?:subirme|llevarme|jalarme|me quier\w+ "
+    r"(?:subir|llevar|jalar))\b",
+    rf"\bpic(?:o|aron) .{{0,10}}\b{_ARMA}\b",
+    rf"\bhay (?:{_EXTRANO}|un {_EXTRANO}) (?:\w+ ){{0,2}}"
+    r"(?:en|de) mi (?:casa|patio|azotea|cuarto|departamento)\b",
+    rf"\b(?:{_EXTRANO}|estan|quieren)\b.{{0,25}}\b(?:abrir|forz\w+|"
+    r"tumba\w*|tira\w*|patea\w*) (?:la|mi) (?:puerta|chapa|reja)\b",
+    r"\b(?:rina|golpiza)\b",
+)
+_ELECTRICO = (
+    r"\bcables?\b.{0,25}"
+    r"\b(?:caidos?|tirados?|suelto|chispa\w*|en el piso)",
+    rf"\b{_CABLE}.{{0,25}}\b(?:colgando|cuelgan?|sueltos|echando|"
+    r"en el suelo|se cayo|se cayeron|se revento)",
+    r"\b(?:cay(?:o|eron)|(?<!\bse )cuelgan?|revento|reventaron|trozo|"
+    r"pegado a) "
+    rf"(?:\w+ ){{0,3}}{_CABLE}",
+    r"\b(?:transformador|poste|medidor|contacto|apagador|enchufe|mufa)"
+    r"(?:e?s)?\b.{0,25}\b(?:explot|tron(?:o|aron|ando)|chisp|lumbre|humo|"
+    r"fuego|quemando)",
+    r"\b(?:explot\w+|trono|estallo|revento) .{0,12}transformador",
+    r"\b(?:ech|sac|sal|avient)\w+ (?:\w+ )?chispas\b",
+    r"\bpostes?\b.{0,25}\b(?:cayo|cayeron|caido|cayendo|caerse|caer|"
+    r"tirado|ladeado)\b|\bcayo (?:\w+ ){1,2}poste\b",
+    r"\b(?:da|dan|dando|dio) (?:de )?toques\b",
+)
+_DERRUMBE = (
+    r"\b(?:socavon|hoyo|hundimiento|tierra)\b.{0,15}\bse trago\b",
+    r"\b(?:hay|hubo|paso|ocurrio|acaba de haber) (?:un |una )?(?:\w+ )?"
+    r"(?:derrumbe|deslave|desgajamiento|alud)s?\b",
+    r"\bse (?:me |nos )?(?:esta |estan )?(?:derrumb|desgaj|deslav)\w+",
+    r"\b(?:derrumbad|colapsad)[oa]s?\b.{0,25}\b(?:gente|personas?)\b|"
+    rf"\b{_MURO} (?:\w+ )?derrumbad[oa]s?\b",
+    rf"\b(?:desplomo|colapso|vino abajo|vino encima) (?:\w+ ){{1,3}}"
+    rf"{_MURO}\b|\b{_MURO} (?:\w+ ){{0,3}}(?:se )?(?:desplomo|colapso|"
+    r"vino abajo|vino encima)\b",
+    r"\b(?:cayo|cayeron|cayendo|vino) (?!del? |desde )"
+    rf"(?:\w+ ){{0,3}}(?<!\bde la )(?<!\bdel )(?<!\bde mi ){_MURO}\b",
+    rf"\b{_MURO} (?:\w+ ){{0,4}}se (?:nos |me |le )?(?:cayo|"
+    r"esta cayendo|cayeron)\b",
+    rf"\b{_MURO} (?:\w+ ){{0,3}}a punto de (?:caer|derrumb|colaps)",
+    rf"\b{_MURO} (?:se )?(?:le|les|me|nos) cayo\b|\b{_PERSONA} "
+    r"(?:quedo|quedaron) (?:enterrad|sepultad|aplastad)",
+    r"\b(?:cayo|vino) .{0,30}\bencima (?:de|a) .{0,12}"
+    rf"{_PERSONA}\b",
+    rf"\b(?:{_PERSONA}|hay)\b.{{0,20}}\b(?:sepultad|aplastad|"
+    r"enterrad[oa]s? (?:por|bajo|en el lodo)|bajo (?:los |la )?"
+    r"(?:escombros|tierra|barda|losa)|entre los escombros)",
+    # Atrapadas sin decir por qué: que vaya el 911 y nadie se meta.
+    r"\b(?:gente|personas?|familia|estamos|estoy|quedamos|quede|"
+    rf"{_PERSONA}) (?:\w+ )?atrapad|\b(?:hay|quedaron) atrapad",
+)
+
+# De arriba abajo gana la primera, así que el orden decide qué se aconseja.
+# Un tipo puede aparecer más de una vez: lo más grave o específico va arriba.
+_SENALES = (
+    # 1. Agresión o crisis. "Mi esposo me quería matar" es agresión; "me
+    #    quería matar", crisis. Quien amenaza con matarse y matar a otros es
+    #    un agresor: no se pide que alguien se quede con él.
+    ("violencia_familiar", _AGRESOR_QUIERE_MATAR),
+    ("violencia_en_curso", _QUIEREN_QUITARME_LA_VIDA),
+    ("crisis_emocional", _CRISIS),
+    # 2. El lugar sigue siendo peligroso, también para quien auxilia. Va antes
+    #    que las personas heridas o atrapadas.
+    ("gas", _GAS),
+    ("incendio", _INCENDIO),
+    ("violencia_en_curso", _BALACERA),
+    ("riesgo_electrico", _CORRIENTE),
+    ("desborde", _ARRASTRA_EL_AGUA),
+    # 3. Alguien necesita atención médica ya, o se despidió.
+    ("medica", _MEDICA),
+    ("crisis_emocional", _SE_DESPIDIO),
+    # 4. Violencia y amenazas, de la más específica a la más general.
+    ("violencia_familiar", _VIOLENCIA_FAMILIAR),
+    ("ninez", _NINEZ),
+    ("desaparicion", _DESAPARICION),
+    ("extorsion", _EXTORSION),
+    # 5. Las demás señales de un lugar inseguro.
+    ("desborde", _DESBORDE),
+    ("violencia_en_curso", _VIOLENCIA),
+    ("riesgo_electrico", _ELECTRICO),
+    ("derrumbe", _DERRUMBE),
+)
+# "Mi esposo casi me mata" no es un dicho; "casi me mato en un bache", sí.
+_CASI_ME_MATA = re.compile(
+    rf"{_AGRESOR} casi (?:me|nos) mat[oa]\b(?! del? | (?:en|con) (?:el|la|su|"
+    rf"un|una) (?:{_VEHICULO}|carretera|avenida|bache|choque)\b)|"
+    rf"\bcasi (?:me|nos) mat[oa] (?:a golpes\b|{_AGRESOR})")
 _COMPILADAS = [(tipo, [re.compile(p) for p in patrones])
                for tipo, patrones in _SENALES]
 
 _ACCION = {
     "crisis_emocional": (
-        "Llama al 911 si hay peligro ahora. Quédate con la persona, o pide a "
-        "alguien de confianza que te acompañe, y aleja lo que pueda hacer "
+        "Llama al 911 si hay peligro ahora. Quédate con la persona, salvo que "
+        "esté armada o te amenace: entonces aléjate. Si eres tú, pide a "
+        "alguien de confianza que te acompañe. Pon lejos lo que pueda hacer "
         "daño. La Línea de la Vida escucha gratis, de día y de noche."),
     "gas": (
         "Sal ya y llama al 911 desde afuera. No enciendas fuego ni muevas "
@@ -644,7 +789,10 @@ _OTROS_TELEFONOS = {
 
 def tipo_emergencia(texto):
     """Tipo de peligro que describe el texto, o None."""
-    limpio = " ".join(_DICHOS.sub(" ", sin_negar(texto)).split())
+    claro = sin_negar(texto)
+    if _CASI_ME_MATA.search(claro):
+        return "violencia_familiar"
+    limpio = " ".join(_DICHOS.sub(" ", claro).split())
     return next((tipo for tipo, patrones in _COMPILADAS
                  if any(p.search(limpio) for p in patrones)), None)
 

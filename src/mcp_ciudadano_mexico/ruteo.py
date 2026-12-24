@@ -9,14 +9,15 @@ import re
 
 from .catalogo import de_estado
 from .competencia import (
-    TEMAS, institucion_nombrada, sin_nombres_de_lugar)
+    TEMAS, institucion_nombrada, sin_nombres_de_lugar,
+    trabaja_para_gobierno_local)
 from .territorio import ESTADOS, norm
 
 TEMAS_FEDERALES = {
     "electricidad": "cfe", "agua_federal": "conagua",
     "carreteras_federales": "sict", "consumo": "profeco",
     "servicios_financieros": "condusef", "elecciones": "ine",
-    "telecom": "profeco", "hidrocarburos": "pemex", "laboral": "profedet",
+    "telecom": "profeco", "hidrocarburos": "pemex",
     "impuestos_federales": "sat", "programas_sociales": "bienestar",
     "pasaporte": "sre", "correos": "correos", "curp": "renapo",
 }
@@ -38,19 +39,35 @@ AREAS_POR_TEMA = {
     "predial": "tesoreria", "corrupcion": "contraloria",
     "transparencia": "transparencia",
 }
-# Servicios locales que en esa entidad no presta el municipio.
+# Temas en los que importa la institución de la propia persona.
+_TEMAS_DE_AFILIACION = {"salud", "seguridad_social"}
+# Servicios locales que en esa entidad no presta el municipio, o no consta.
 EXCEPCIONES = {
     ("09", "agua_municipal"): "agua", ("09", "drenaje"): "agua",
     ("09", "predial"): "finanzas", ("09", "seguridad_local"): "seguridad",
     ("09", "vialidad"): "",
     ("19", "agua_municipal"): "agua", ("19", "drenaje"): "agua",
+    ("02", "agua_municipal"): "agua", ("02", "drenaje"): "agua",
+    ("22", "agua_municipal"): "agua", ("22", "drenaje"): "agua",
 }
+# Donde el organismo conocido solo atiende algunos municipios; en los demás de
+# esa entidad no consta quién da el servicio y se pide el dato.
+_SOLO_ATIENDE = {"02": {"mun-02004", "mun-02005"}}
 _FUNDAMENTO_EXCEPCION = {
     "09": "En la Ciudad de México este servicio está a cargo del Gobierno "
           "de la Ciudad, no de la alcaldía.",
     "19": "En Monterrey y su zona metropolitana el agua y el drenaje los "
           "presta un organismo del estado, no el ayuntamiento. En otro "
           "municipio, confirma en tu recibo quién da el servicio.",
+    "02": "En Tijuana y Playas de Rosarito atiende la Comisión Estatal de "
+          "Servicios Públicos de Tijuana, según fuentes no oficiales: "
+          "confírmalo en tu recibo. En los demás municipios de Baja "
+          "California no consta si el servicio es estatal o municipal: "
+          "tu recibo trae el nombre del organismo.",
+    "22": "La ley de Querétaro encarga los servicios de agua a la Comisión "
+          "Estatal de Aguas, salvo en San Juan del Río, que tiene su propio "
+          "organismo. Confirma en tu recibo quién te da el servicio, también "
+          "el de drenaje.",
 }
 
 ORGANOS_ESTATALES = {
@@ -70,6 +87,13 @@ _AREAS_POR_ROL = {
                     "Órgano Interno de Control en la Alcaldía {}"),
 }
 _SEGIAGUA = "https://segiagua.cdmx.gob.mx"
+_LEY_AGUA_QRO = {
+    "fuente_url": "https://aguaysaneamiento.cndh.org.mx/Content/doc/"
+                  "Normatividad/Ley_RPSAPASE_Qro.pdf",
+    "nota": "Consta en la ley estatal de servicios de agua, vista en "
+            "resultados de búsqueda el 2026-12-24; falta abrir el documento. "
+            "Confirma el nombre en tu recibo, y la persona titular y el "
+            "canal en el sitio oficial."}
 # Organismos con nombre propio conocido.
 _ORGANOS_CONOCIDOS = {
     "ent-09-agua": {
@@ -79,7 +103,26 @@ _ORGANOS_CONOCIDOS = {
         "fuente_url": _SEGIAGUA, "verificado_en": "2026-12-24",
         "nota": "Falta confirmar quién es titular."},
     "ent-19-agua": {"nombre": "Servicios de Agua y Drenaje de Monterrey"},
+    "ent-02-agua": {
+        "nombre": "Comisión Estatal de Servicios Públicos de Tijuana "
+                  "(CESPT)",
+        "nota": "Por confirmar: solo consta en fuentes no oficiales que "
+                "atiende Tijuana y Playas de Rosarito. Revisa el nombre en "
+                "tu recibo."},
+    "ent-22-agua": {
+        "nombre": "Comisión Estatal de Aguas (CEA) de Querétaro",
+        **_LEY_AGUA_QRO},
+    "mun-22016-area-odapas": {
+        "nombre": "Junta de Agua Potable y Alcantarillado Municipal (JAPAM) "
+                  "de San Juan del Río",
+        **_LEY_AGUA_QRO},
 }
+_QUEMA_BASURA = re.compile(
+    r"\bquem\w* (?:\w+ ){0,3}(?:basura|llantas?|plasticos?|cables?)\b")
+_HUMO = re.compile(r"\b(?:humo|humareda|hollin|el aire en)\b")
+_DANO_NATURAL = re.compile(
+    r"\b(?:tir[aeo]|descarg|desech|viert|verti|tala|desmont|quem)\w*|"
+    r"\bcontamin\w+ (?:el|la|los|las) (?:rio|arroyo|laguna|bosque)")
 _NOTA_POR_ROL = ("Oficina identificada por su función. Confirma el nombre "
                  "oficial, la persona titular y el canal en el sitio de la "
                  "institución.")
@@ -105,11 +148,14 @@ def organo_por_rol(id_, catalogo):
             "estatal", clave, ESTADOS[clave], _ORGANOS_CONOCIDOS.get(id_))
     area = re.fullmatch(r"(mun-\d{5})-area-(.+)", id_ or "")
     municipio = area and catalogo.nodo(area[1])
-    if municipio and area[2] in _AREAS_POR_ROL:
+    conocido = _ORGANOS_CONOCIDOS.get(id_)
+    if municipio and (conocido or area[2] in _AREAS_POR_ROL):
         clave = municipio["clave_entidad"]
-        nombre = _AREAS_POR_ROL[area[2]][clave == "09"]
-        return _por_rol(id_, nombre.format(municipio["nombre"]), "municipal",
-                        clave, municipio["territorio"])
+        nombre = conocido["nombre"] if conocido else (
+            _AREAS_POR_ROL[area[2]][clave == "09"].format(
+                municipio["nombre"]))
+        return _por_rol(id_, nombre, "municipal", clave,
+                        municipio["territorio"], conocido)
     return None
 
 
@@ -138,7 +184,8 @@ class Ruteador:
             return None
         area = AREAS_POR_TEMA.get(tema)
         id_ = f"{municipio['id']}-area-{area}"
-        if id_ in self.ids_de_areas or area in _AREAS_POR_ROL:
+        if (id_ in self.ids_de_areas or area in _AREAS_POR_ROL
+                or id_ in _ORGANOS_CONOCIDOS):
             return id_
         return municipio["id"]
 
@@ -149,15 +196,16 @@ class Ruteador:
         """
         regla = getattr(self, f"_{tema}", None)
         if regla:
-            return regla(institucion_nombrada(descripcion),
-                         sin_nombres_de_lugar(norm(descripcion)),
+            inst = institucion_nombrada(
+                descripcion, la_propia=tema in _TEMAS_DE_AFILIACION)
+            return regla(inst, sin_nombres_de_lugar(norm(descripcion)),
                          clave, municipio)
         if tema in TEMAS_FEDERALES:
             return {"id": TEMAS_FEDERALES[tema], "nivel": "federal"}
         if tema in TEMAS_ESTATALES:
             return self._en_estado(clave, TEMAS_ESTATALES[tema])
         if (clave, tema) in EXCEPCIONES:
-            return {**self._en_estado(clave, EXCEPCIONES[clave, tema]),
+            return {**self._excepcion(clave, tema, municipio),
                     "fundamento": _FUNDAMENTO_EXCEPCION[clave]}
         if TEMAS[tema]["nivel"] == "municipal":
             return {"id": self.municipal(municipio, tema),
@@ -166,6 +214,39 @@ class Ruteador:
 
     def _en_estado(self, clave, organo):
         return {"id": self.estatal(clave, organo), "nivel": "estatal"}
+
+    def _excepcion(self, clave, tema, municipio):
+        """Quién da el servicio donde no lo da el ayuntamiento."""
+        local = self.municipal(municipio, tema)
+        if local in _ORGANOS_CONOCIDOS:
+            return {"id": local, "nivel": "municipal"}
+        atiende = _SOLO_ATIENDE.get(clave)
+        if atiende and (not municipio or municipio["id"] not in atiende):
+            return {"id": None, "nivel": "por_confirmar",
+                    "institucion": "El organismo que aparece en tu recibo de "
+                                   "agua",
+                    "falta": "el nombre del organismo que aparece en tu "
+                             "recibo de agua",
+                    "opciones": {"si el recibo es del ayuntamiento": local}}
+        return self._en_estado(clave, EXCEPCIONES[clave, tema])
+
+    def _laboral(self, _inst, texto, _clave, _municipio):
+        """PROFEDET, salvo si el patrón es un gobierno estatal o municipal."""
+        if not trabaja_para_gobierno_local(texto):
+            return {"id": "profedet", "nivel": "federal"}
+        return {"id": None, "nivel": "por_confirmar",
+                "institucion": "La autoridad laboral para servidores "
+                               "públicos de tu estado, por confirmar",
+                "rol": "Atiende los conflictos de trabajo con un gobierno "
+                       "estatal o municipal",
+                "falta": TEMAS["laboral"]["datos_faltan"][0],
+                "opciones": {
+                    "si trabajas para una empresa (orientación)": "profedet"},
+                "fundamento": "Si tu patrón es un gobierno estatal o "
+                              "municipal, no consta en fuente oficial "
+                              "qué autoridad atiende tu caso: pregúntalo en "
+                              "tu estado cuanto antes. PROFEDET puede "
+                              "orientarte si trabajas para una empresa."}
 
     def _salud(self, inst, _texto, clave, _municipio):
         if inst and inst["ref"] in ("imss", "issste"):
@@ -186,7 +267,8 @@ class Ruteador:
 
     def _corrupcion(self, inst, _texto, clave, municipio):
         """Al órgano de control; nunca a la oficina de la persona acusada."""
-        nivel = inst and inst["nivel"]
+        # "En el municipio de Tala" no dice para quién trabaja quien pidió.
+        nivel = inst and not inst["solo_lugar"] and inst["nivel"]
         if nivel == "federal":
             return {"id": "anticorrupcion", "nivel": "federal"}
         if nivel == "autonomo_federal":
@@ -241,15 +323,21 @@ class Ruteador:
         return self._en_estado(clave, "fiscalia")
 
     def _medio_ambiente(self, _inst, texto, _clave, municipio):
-        if re.search(r"\b(?:rios?|arroyos?|lagunas?|descargas?)\b", texto):
-            return {"id": "conagua", "nivel": "federal"}
-        if re.search(r"\b(?:tala\w*|bosques?|silvestres?|manglar\w*|"
-                     r"trafico de animales|profepa|forestal\w*|desmont\w*|"
-                     r"deforest\w*)\b", texto):
-            return {"id": "profepa", "nivel": "federal"}
+        al_municipio = {"id": self.municipal(municipio, "ruido"),
+                        "nivel": "municipal"}
+        if _QUEMA_BASURA.search(texto):
+            return al_municipio
+        # Si el daño es humo, un río o un bosque quizá solo dice dónde es.
+        if not _HUMO.search(texto) or _DANO_NATURAL.search(texto):
+            if re.search(r"\b(?:rios?|arroyos?|lagunas?|descargas?)\b",
+                         texto):
+                return {"id": "conagua", "nivel": "federal"}
+            if re.search(r"\b(?:tala\w*|bosques?|silvestres?|manglar\w*|"
+                         r"trafico de animales|profepa|forestal\w*|"
+                         r"desmont\w*|deforest\w*)\b", texto):
+                return {"id": "profepa", "nivel": "federal"}
         if re.search(r"\bquem", texto):
-            return {"id": self.municipal(municipio, "ruido"),
-                    "nivel": "municipal"}
+            return al_municipio
         return {"id": None, "nivel": "por_confirmar",
                 "falta": "qué contamina: fábrica, quema, tala o descarga",
                 "opciones": {
@@ -257,4 +345,4 @@ class Ruteador:
                         "profepa",
                     "ríos y descargas": "conagua",
                     "quema de basura o humo de un comercio":
-                        self.municipal(municipio, "ruido")}}
+                        al_municipio["id"]}}

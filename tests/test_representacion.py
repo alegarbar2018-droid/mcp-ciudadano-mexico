@@ -190,6 +190,22 @@ class TestEnHerramientas(unittest.TestCase):
                     self.assertEqual(
                         r["municipios_posibles"][0]["id"], "mun-15058")
 
+    def test_dos_lugares_en_los_datos_no_identifican_a_nadie(self):
+        for frase, lugar in (
+                ("bache en Nezahualcóyotl, Estado de México",
+                 {"estado": "CDMX"}),
+                ("bache", {"estado": "CDMX",
+                           "municipio": "Benito Juárez, Quintana Roo"}),
+                ("bache en Tonalá, Jalisco",
+                 {"estado": "Jalisco", "municipio": "Zapopan"})):
+            with self.subTest(frase=frase):
+                r = self.a.identificar_competencia(
+                    frase, seccion_electoral="100", **lugar)
+                self.assertEqual(r["representantes"].get("estado"),
+                                 "falta_ubicacion")
+                self.assertIn("confirma",
+                              r["representantes"]["como_precisar"])
+
     def test_reconoce_a_quien_pregunta_por_su_representante(self):
         for consulta in ("quién es mi concejal", "concejales", "concejalías",
                          "concejo", "quién me representa", "sindicaturas",

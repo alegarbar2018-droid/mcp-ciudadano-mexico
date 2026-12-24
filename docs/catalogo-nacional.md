@@ -102,7 +102,9 @@ Reglas al editar:
 - Una clave con `null` **borra** el dato; una clave ausente lo conserva.
 - Si cambia la persona titular, se borran el correo, el teléfono, la foto y la
   nota de la anterior. Solo quedan el sitio y el formulario. El registro debe
-  traer su `rol`; si falta, el proceso se detiene.
+  traer su `rol`; si falta, el proceso se detiene. Para el proceso, un nombre
+  escrito distinto es otra persona: si es la misma, no lo cambies sin volver a
+  poner su contacto.
 - Si el encargo es corto, como una mesa directiva, anota `vigente_hasta`. Si no
   se publicó la fecha, no la deduzcas: pide confirmarla en la `nota` y, si el
   periodo puede haber terminado, usa `pendiente_confirmacion_oficial`.

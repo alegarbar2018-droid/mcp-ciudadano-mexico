@@ -37,6 +37,8 @@ recibe 5 registros (`por_agente` lo cambia): con más, deja de abrir páginas.
    python3 -m unittest discover -s tests
    ```
 
+   `--fecha` es el día en que se abrieron las páginas, no el de este paso.
+
    Las pruebas de cobertura comparan conteos exactos: si entran titulares
    nuevos, hay que actualizarlos a propósito.
 
@@ -44,12 +46,21 @@ recibe 5 registros (`por_agente` lo cambia): con más, deja de abrir páginas.
 
 - **Titular:** confirmado al abrir una página oficial cuya cita trae el nombre
   completo y seguido, sin fuentes en conflicto. Si cambia la persona, también
-  debe venir su rol.
+  debe venir su rol. En los congresos debe constar cuándo termina el encargo,
+  porque la mesa directiva rota.
 - **Correo:** aparece literal y completo en una página oficial, y es de un
   dominio oficial.
+- **Fin del encargo (`vigente_hasta`):** solo si la cita muestra la fecha
+  completa. No se calcula.
 - **Lo demás** va al reporte para que lo revise una persona. Por ejemplo:
   - nombres de una sola palabra, en orden «Apellidos Nombre» o que son un
     cargo («Vacante», «Presidente Municipal»);
+  - datos de un documento de un año anterior al de `--fecha`, según la fecha
+    que vio el verificador o la dirección de la página;
+  - el mismo titular con el nombre escrito distinto (por ejemplo, sin su
+    segundo nombre): si es la misma persona, deja el nombre del catálogo para
+    no perder su correo y su teléfono;
+  - titulares de un congreso sin fecha de fin publicada;
   - titulares con una suplencia registrada: hay que ver si ya terminó;
   - correos que reemplazarían a otro sin decir para qué sirven, o uno de
     transparencia, quejas o denuncias en lugar del de atención;
