@@ -333,6 +333,8 @@ def main():
     out = os.path.join(SRC, "catalogo_nacional.json.gz")
     with gzip.open(out, "wt", encoding="utf-8") as f:
         json.dump(doc, f, ensure_ascii=False, separators=(",", ":"))
+    with open(os.path.join(SRC, "catalogo_nacional.json"), "w", encoding="utf-8") as f:
+        json.dump(doc, f, ensure_ascii=False, separators=(",", ":"))
     print(json.dumps(cobertura, ensure_ascii=False, indent=2))
     print("bytes", os.path.getsize(out))
 

@@ -9,7 +9,9 @@ def norm(t):
 
 class CatalogoNacional:
     def __init__(self, ruta=None):
-        ruta = ruta or os.path.join(os.path.dirname(__file__), "catalogo_nacional.json.gz")
+        if ruta is None:
+            base = os.path.join(os.path.dirname(__file__), "catalogo_nacional.json")
+            ruta = base + ".gz" if os.path.exists(base + ".gz") else base
         try:
             opener = gzip.open if ruta.endswith(".gz") else open
             with opener(ruta, "rt", encoding="utf-8") as f:

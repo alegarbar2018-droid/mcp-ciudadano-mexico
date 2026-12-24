@@ -1,1 +1,17 @@
-{"rewrites": [{"source": "/mcp", "destination": "/api/mcp"}, {"source": "/", "destination": "/api/mcp"}]}
+{
+  "rewrites": [
+    {
+      "source": "/mcp",
+      "destination": "/api/mcp"
+    },
+    {
+      "source": "/",
+      "destination": "/api/mcp"
+    }
+  ],
+  "functions": {
+    "api/mcp.py": {
+      "includeFiles": "src/**"
+    }
+  }
+}
