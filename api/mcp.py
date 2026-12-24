@@ -20,6 +20,20 @@ class handler(BaseHTTPRequestHandler):
     def do_OPTIONS(self):
         self._json(204, {})
     def do_GET(self):
+        # Raíz: sitio Mapa completo de México (site/index.html en el repo).
+        # /mcp GET: info del servidor MCP.
+        path = (self.path or "/").split("?")[0]
+        if "vista=sitio" in (self.path or "") or path in ("/", "/site", "/site/", "/site/index.html", "/index.html"):
+            try:
+                with open(os.path.join(os.path.dirname(__file__), "..", "site", "index.html"), "rb") as f:
+                    body = f.read()
+                self.send_response(200)
+                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.end_headers()
+                self.wfile.write(body)
+                return
+            except OSError:
+                pass
         self._json(200, {"name": "mcp-ciudadano-mexico", "transport": "streamable-http", "endpoint": "/mcp", "remote_tools": sorted(PERMITIDAS), "note": "Casos persistentes: usa el servidor local stdio. No envía mensajes a autoridades."})
     def do_POST(self):
         try:
