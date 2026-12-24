@@ -18,6 +18,18 @@ con `cobertura_catalogo`.
 - Usa documentos que casi nadie consulta: si el ayuntamiento publicó un
   compromiso o la obligación de tener algo en su página, lo ofrece junto a la
   carta con cita y enlace. Empieza con tres de Nezahualcóyotl.
+- Herramienta nueva `investigar_sitio_oficial`: para revisar a fondo el sitio
+  de un municipio, alcaldía, estado, congreso o dependencia. Da las secciones
+  que hay que abrir, qué anotar y lo que ya se encontró. Empieza con
+  Nezahualcóyotl.
+- Nezahualcóyotl: el directorio se cotejó con su página oficial. Se agregaron
+  doce áreas y los correos de la presidencia, de ODAPAS y de la Secretaría del
+  Ayuntamiento.
+- Cabildo de Nezahualcóyotl: sus dos sindicaturas y doce regidurías con correo
+  oficial. Se ofrecen aparte de las copias, todas o ninguna y sin decir su
+  partido. No aparecen en delitos ni asuntos delicados.
+- `scripts/recorrer_sitio.py` recorre un sitio oficial, despacio y sin evadir
+  bloqueos, y guarda la lista de sus páginas y documentos.
 - Al investigar un cargo, pide abrir los PDF oficiales: organigrama, gaceta,
   reglamento y programa de obra.
 - Periódico oficial de las 32 entidades, según la Cámara de Diputados y

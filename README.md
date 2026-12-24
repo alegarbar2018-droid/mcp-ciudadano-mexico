@@ -139,6 +139,7 @@ La misma consulta, como la envía un programa:
 | `cobertura_catalogo` | Ver qué tan completo está el catálogo | sí | sí |
 | `crear_borrador` | Redactar una petición, reporte, propuesta o solicitud, y saber a quién mandarla y copiarla | sí | sí |
 | `solicitar_directorio` | Averiguar quién atiende y su correo: primero, cómo investigarlo; si no aparece, la solicitud de transparencia | sí | sí |
+| `investigar_sitio_oficial` | Revisar a fondo el sitio oficial: qué secciones abrir, qué anotar y lo que ya se encontró | sí | sí |
 | `catalogo_jev` | Clasificar un problema; para integradores | sí | sí |
 | `estadisticas_publicas` | Contar casos enviados, respondidos, resueltos y vencidos | solo avisa que no hay casos | sí |
 | `crear_caso` | Guardar un caso y recibir su escrito | no | sí |
@@ -182,7 +183,8 @@ La misma consulta, como la envía un programa:
   comprobado y 332 diputaciones federales, uno por confirmar: se vio en el
   buscador, en la página de la Cámara, pero no se pudo abrir. El escrito da el
   enlace para comprobarlo y no lo pone solo en «Para» ni en «CC». También trae los 679 distritos locales, pero
-  sin nombres: faltan los de los congresos locales y los cabildos
+  sin nombres: faltan los de los congresos locales y casi todos los
+  cabildos (ya está el de Nezahualcóyotl)
   ([cómo se arma](docs/padron-representantes.md)). Si tu municipio tiene varios
   distritos, hace falta la sección electoral: la colonia no basta. Puede haber
   suplencias recientes: confirma en la fuente.

@@ -34,11 +34,11 @@ Corte: 2026-12-24. Una prueba compara estas cifras con `catalogo_jev.json`.
 | Dato | Cantidad |
 |---|---|
 | Temas | 47 |
-| Roles | 295 |
+| Roles | 307 |
 | Palabras clave | 1,598 |
 | Ejemplos ciudadanos | 107 |
 | Anti-ejemplos | 141 |
-| Funcionarios enlazados | 243 |
+| Funcionarios enlazados | 255 |
 | Nodos sin titular confirmado | 2,550 |
 
 Cada funcionario trae `titular_estado`, y su contacto trae `email_estado` y

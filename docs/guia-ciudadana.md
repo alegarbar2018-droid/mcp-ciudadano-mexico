@@ -30,7 +30,7 @@ los **3 poderes** de ese territorio, no solo el ejecutivo:
     listado/perfiles de la Cámara de Diputados, directorio y datos abiertos
     del Senado, cartografía INE (SIGE8). Ya están 500 diputaciones
     federales, 128 senadurías y los 679 distritos locales; faltan los nombres
-    de los congresos locales y de los cabildos.
+    de los congresos locales y de los cabildos, salvo Nezahualcóyotl.
   - Primero la autoridad responsable, luego quien representa al lugar. Según
     su cargo puede gestionar, supervisar, exhortar, presupuestar o legislar;
     no ejecuta obras ni da órdenes. El MCP explica eso y redacta la petición de apoyo, con el folio
@@ -68,6 +68,10 @@ Además del responsable directo, el MCP sugiere la instancia competente:
     los tres niveles de gobierno (artículo 65, fracción VI, de la Ley General
     de Transparencia). Solo se piden datos del cargo, nunca los personales, y
     la carta de la persona no espera la respuesta: va dirigida al cargo.
+  - **Antes de pedir algo por transparencia, se revisa el sitio oficial
+    completo**: `investigar_sitio_oficial` da las secciones que hay que abrir
+    según sea municipio, alcaldía, estado, congreso o dependencia federal, y
+    qué sacar de cada una. Más en [investigar-un-sitio.md](investigar-un-sitio.md).
 - **Contralorías / ASF / Anticorrupción:** corrupción y gasto público.
 - **Fiscalías:** delitos. **Defensorías:** PRODECON (contribuyente), IFDP
   (defensa pública federal), PROFEDET (laboral), CONAMED (queja médica).
@@ -299,7 +303,8 @@ Estructura nacional completa no es lo mismo que catálogo completo:
 ## 10. Qué falta
 
 - Cuenta pública y calificaciones compartidas entre personas (§6 y §7).
-- Nombres de las diputaciones locales y de los cabildos, y 168
+- Nombres de las diputaciones locales y de los cabildos (salvo
+  Nezahualcóyotl), y 168
   correos de diputaciones federales (§1); los otros 332 están por confirmar.
   Los distritos locales ya están.
 - Titulares y correos de la mayoría de los municipios (§9): se completan con

@@ -44,9 +44,11 @@ _REGLAS = {
                   "nombramientos, programa de obra, código o decálogo de "
                   "ética y formatos. Anota la página que lo dice. Si es una "
                   "imagen, míralo. No cites uno que no abriste.",
-    "hasta_donde": "Revisa las páginas de la lista y haz unas seis "
-                   "búsquedas. Si sigue sin quedar claro, no insistas. Si un "
-                   "sitio no te deja entrar, dale el enlace a la persona.",
+    "hasta_donde": "Recorre el sitio oficial completo, no solo la portada: "
+                   "investigar_sitio_oficial, con el mismo id, da la lista "
+                   "de secciones. Para cuando ya no salgan páginas nuevas "
+                   "que toquen al cargo. Si un sitio no te deja entrar, no "
+                   "lo evadas: dale el enlace a la persona.",
     "si_lo_encuentras": "Dale a la persona nombre, puesto, correo, enlace y "
                         "fecha, y dile que lo encontraste tú, no el "
                         "catálogo. Con su visto bueno, dirige ahí su carta. "

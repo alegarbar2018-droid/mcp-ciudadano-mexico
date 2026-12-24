@@ -305,6 +305,18 @@ TOOLS = [
            "nombre_solicitante": _texto(
                "Nombre de quien la pide. No es requisito: solo si la persona "
                "quiere incluirlo.")}),
+    _tool("investigar_sitio_oficial", "Revisar a fondo el sitio oficial",
+          "Úsala para averiguar qué ha publicado la autoridad sobre el "
+          "problema: obras programadas, presupuesto, reglamentos, metas, "
+          "trámites, actas y quién atiende. Da la lista de secciones que hay "
+          "que abrir según sea municipio, alcaldía, estado, congreso o "
+          "dependencia federal, qué anotar de cada una y lo que ya se "
+          "encontró ahí. El servidor no navega: abre tú todas las "
+          "subpáginas y sus PDF.",
+          {"responsable_id": RESPONSABLE_ID,
+           "estado": ESTADO,
+           "municipio": MUNICIPIO,
+           "tema": TEMA}),
     _tool("crear_caso", "Guardar un caso",
           "Guarda un caso como borrador en la base local de la persona y "
           "devuelve su escrito, con a quién va y a quién se copia. No envía "
@@ -492,21 +504,21 @@ HERRAMIENTAS = {t["name"]: t for t in TOOLS}
 HERRAMIENTAS_REMOTAS = (
     "identificar_competencia", "buscar_responsable", "cobertura_catalogo",
     "catalogo_jev", "crear_borrador", "solicitar_directorio",
-    "estadisticas_publicas")
+    "investigar_sitio_oficial", "estadisticas_publicas")
 
 
 # --- Instrucciones y prompts ----------------------------------------------
 
 _INSTRUCCIONES = """\
 Ayudas a personas en México a saber qué autoridad atiende un \
-problema, escribirle y darle seguimiento.
+problema y a escribirle.
 - Emergencia primero: si hay peligro, llamar al 911. Si tú lo \
 notas, indícalo en «peligro». Comunica la acción de emergencia y no \
 repitas la consulta.
 - «delicado»: true si alguien le hace algo a otra persona o teme \
 represalias, aunque use rodeos, o si dudas. Pregunta si lo cuenta o \
 solo pide el trámite.
-- La persona cuenta como pueda, por voz o con faltas. Nunca le pidas leyes \
+- Que cuente como pueda, por voz o con faltas. Nunca le pidas leyes \
 ni redacción. Pregunta de una en una.
 - Tema: si es claro, dalo en «tema» desde la primera llamada. Repite solo si \
 falta o es otro (temas_disponibles). Si dudas, no elijas: pregunta. Si \
@@ -527,7 +539,8 @@ todo el texto. Ella decide.
 sección; no elijas.
 - No inventes nombres, correos ni leyes. Si un dato no está verificado \
 (pendiente_verificacion, fuente_secundaria, por_reverificar), dilo. Si \
-faltan, investígalos con solicitar_directorio.
+faltan: solicitar_directorio. Lo publicado: \
+investigar_sitio_oficial.
 - No prometas resultados ni plazos. Un acuse no es respuesta. No es asesoría \
 legal.
 - Privacidad: evita INE, domicilio exacto, teléfono y datos de otras personas.

@@ -1,0 +1,102 @@
+{
+ "nota": "Sitios oficiales que alguien ya recorrió. Solo entra lo que se abrió; «de» es el responsable del catálogo y vale para sus áreas.",
+ "sitios": [
+  {
+   "de": "mun-15058",
+   "sitio": "https://www.neza.gob.mx/",
+   "revisado_en": "2026-12-24",
+   "alcance": "Revisión en curso: van las secciones principales. El sitio pide pausas largas y faltan páginas por abrir.",
+   "encontrado": [
+    {
+     "seccion": "directorio",
+     "que": "Directorio de direcciones, con titular, teléfono y correo",
+     "sirve_para": "Saber quién atiende y escribirle a su correo oficial.",
+     "url": "https://www.neza.gob.mx/direcciones.php"
+    },
+    {
+     "seccion": "directorio",
+     "que": "Organismos descentralizados: ODAPAS (agua y drenaje) y DIF",
+     "sirve_para": "Reportar agua, fugas y drenaje, o pedir apoyo para la familia.",
+     "url": "https://www.neza.gob.mx/organismos.php"
+    },
+    {
+     "seccion": "directorio",
+     "que": "Unidades: Transparencia, Simplificación y Unidad Administrativa",
+     "sirve_para": "Pedir información o ir a una oficina fuera del palacio.",
+     "url": "https://www.neza.gob.mx/unidades.php"
+    },
+    {
+     "seccion": "gobierno",
+     "que": "Directorio de cabildo: 2 sindicaturas y 12 regidurías, con correo",
+     "sirve_para": "Pedir que lleven tu petición a sesión.",
+     "url": "https://www.neza.gob.mx/cabildo.php"
+    },
+    {
+     "seccion": "gobierno",
+     "que": "Órdenes del día de cabildo desde 2025, con sesiones abiertas",
+     "sirve_para": "Ver si tu tema ya se trató y cada cuánto hay sesión abierta. Son la lista de asuntos, no el acta con lo que se votó.",
+     "url": "https://www.neza.gob.mx/ordendeldia.php"
+    },
+    {
+     "seccion": "normas",
+     "que": "Bandos municipales de 2019 a 2026",
+     "sirve_para": "Citar la regla vigente. El de 2026 tiene una reforma del 18 de mayo.",
+     "url": "https://www.neza.gob.mx/bando_municipal.php"
+    },
+    {
+     "seccion": "normas",
+     "que": "Catálogo de regulaciones, con el Reglamento Orgánico 2025-2027",
+     "sirve_para": "Confirmar qué dirección está obligada a atender cada asunto.",
+     "url": "https://www.neza.gob.mx/catalogo_regulaciones.php"
+    },
+    {
+     "seccion": "tramites",
+     "que": "App TransformaNeza",
+     "sirve_para": "Reportar baches, fugas y pedir pipas de agua. Guarda el folio.",
+     "url": "https://www.neza.gob.mx/TransformaNeza.php"
+    },
+    {
+     "seccion": "contraloria",
+     "que": "Formulario de queja o sugerencia",
+     "sirve_para": "Quejarte por internet. Pide nombre, correo y teléfono.",
+     "url": "https://www.neza.gob.mx/contacto/"
+    },
+    {
+     "seccion": "contraloria",
+     "que": "Archivos de la Contraloría: contraloría social 2021-2026, comité de ética y control interno",
+     "sirve_para": "Conocer los formatos para vigilar una obra o un programa entre vecinos.",
+     "url": "https://www.neza.gob.mx/contraloria/"
+    },
+    {
+     "seccion": "contraloria",
+     "que": "Decálogo del Servidor Público",
+     "sirve_para": "Recordar con respeto lo que el propio ayuntamiento pide a su personal.",
+     "url": "https://www.neza.gob.mx/contraloria/archivos/Decalogo%202026/DECALOGO%2006%2005%202026.pdf",
+     "fecha": "2026-05-06"
+    },
+    {
+     "seccion": "metas",
+     "que": "Archivos de Planeación: programas de evaluación y evaluaciones de 2016 a 2026",
+     "sirve_para": "Ver qué programas se evaluaron, qué falló y qué prometieron mejorar.",
+     "url": "https://www.neza.gob.mx/Planeacion/"
+    },
+    {
+     "seccion": "metas",
+     "que": "Lineamientos para la evaluación de programas 2026",
+     "sirve_para": "Pedir metas y resultados: ahí dice qué deben publicar.",
+     "url": "https://www.neza.gob.mx/Planeacion/archivos/2026/01%20Lineamientos%20de%20evaluaci%C3%B3n%202026.pdf",
+     "fecha": "2026-04-28"
+    },
+    {
+     "seccion": "tramites",
+     "que": "Quién puede verificar, notificar o ejecutar a nombre del ayuntamiento",
+     "sirve_para": "Comprobar si quien te visita está autorizado.",
+     "url": "https://www.neza.gob.mx/notificadores.php"
+    }
+   ],
+   "no_se_pudo_abrir": [
+    "Gacetas: el sitio pidió parar. Ábrelas en tu navegador: https://www.neza.gob.mx/gacetas.php"
+   ]
+  }
+ ]
+}

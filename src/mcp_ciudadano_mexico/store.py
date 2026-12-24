@@ -19,6 +19,7 @@ from .catalogo import catalogo_compartido, leer_json
 from .destinatarios import DestinatariosMixin
 from .directorio import DirectorioMixin
 from .errores import ErrorDominio  # noqa: F401  (se importa desde aquí)
+from .investigar import InvestigarMixin
 from .responsables import ResponsablesMixin
 from .seed import nodos_semilla
 
@@ -59,7 +60,7 @@ def ruta_db_por_defecto():
 
 
 class Almacen(ResponsablesMixin, DestinatariosMixin, DirectorioMixin,
-              CasosMixin):
+              InvestigarMixin, CasosMixin):
     def __init__(self, ruta=None):
         self.ruta = ruta or ruta_db_por_defecto()
         self.catalogo_nacional = catalogo_compartido()

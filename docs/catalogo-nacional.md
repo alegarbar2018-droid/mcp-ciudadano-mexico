@@ -15,18 +15,18 @@ Corte: 2026-12-24. Una prueba compara estas cifras con los datos.
 | Nodos de nivel estatal | 102 |
 | Nodos de nivel municipal | 2,478 |
 | Nodos de nivel colonia | 97 |
-| Personas en personas.json | 243 |
-| Titular `verificado` | 162 |
+| Personas en personas.json | 255 |
+| Titular `verificado` | 174 |
 | Titular `fuente_secundaria` | 71 |
 | Titular `pendiente_confirmacion_oficial` | 10 |
 | Municipios y alcaldías sin titular confirmado | 2,404 |
-| Correos institucionales | 107 |
-| Correo `verificado` | 68 |
+| Correos institucionales | 122 |
+| Correo `verificado` | 83 |
 | Correo `por_reverificar` | 29 |
 | Correo `publicado_sin_url` | 10 |
 | Fotos con imagen, crédito y página | 27 |
 
-Un nodo es una institución o un territorio. `personas.json` tiene además 16
+Un nodo es una institución o un territorio. `personas.json` tiene además 28
 áreas del ayuntamiento de Nezahualcóyotl que no son nodos. Las colonias son
 solo un piloto de Nezahualcóyotl.
 

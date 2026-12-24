@@ -27,7 +27,7 @@ p{margin:0 0 12px;max-width:68ch}
 ul,ol{margin:0 0 12px;padding-left:22px}
 li{margin:4px 0}
 a{color:var(--tinta);text-underline-offset:3px;overflow-wrap:anywhere}
-code,.envio,#escrito li{overflow-wrap:anywhere}
+code,.envio,#escrito li,#escrito p{overflow-wrap:anywhere}
 .mut{color:var(--suave);font-size:15px}
 .err{color:var(--alerta);font-weight:700}
 .pend{color:#7a4a00;font-weight:600;font-size:15px}
@@ -649,6 +649,8 @@ function mostrarCarta(c, d0){
     ${(d.sin_correo || []).length || (d.por_confirmar || []).length ? `<details><summary>También puedes avisarles a estas personas</summary>${
       lista('', [...(d.por_confirmar || []).map(p => `${quien(p)}: ${esc(p.correo)} <span class="pend">por confirmar</span>${enlace(p.fuente_url, 'en su página')}`),
         ...(d.sin_correo || []).map(p => `${quien(p)}. ${esc(p.canal)}`)])}</details>` : ''}
+    ${d.cabildo ? `<details><summary>Escribirle al cabildo</summary><p>${esc(d.cabildo.por_que)} ${esc(d.cabildo.como)}</p>
+      <p>${esc(d.cabildo.linea)}</p>${lista('', d.cabildo.integrantes.map(esc))}<p class="mut">Datos del ${esc(d.cabildo.verificado_en)}.${enlace(d.cabildo.fuente_url, 'Su página oficial')}</p></details>` : ''}
     ${(c.por_que_estas_leyes || []).length ? `<details><summary>Qué leyes te respaldan</summary>${
       lista('', c.por_que_estas_leyes.map(l => `<b>${esc(l.norma)}.</b> ${esc(l.que_dice)} ${esc(l.cuidado || '')}${enlace(l.fuente_url, 'Leer la ley')}`))}<p class="mut">${esc(c.aviso_leyes || '')}</p></details>` : ''}
     ${publicados(c)}

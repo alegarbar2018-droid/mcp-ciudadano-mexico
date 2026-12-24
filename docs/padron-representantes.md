@@ -5,7 +5,9 @@ lugar del problema: cabildo, diputación local, diputación federal y senaduría
 La lógica está en `src/mcp_ciudadano_mexico/representacion.py`; los datos van en
 dos archivos junto a ella. Ya están los 300 distritos federales, los 679
 locales, las 500 diputaciones federales y las 128 senadurías. Faltan los nombres
-de los congresos locales y de los cabildos: mientras falten, da el distrito,
+de los congresos locales y de los cabildos, salvo el de Nezahualcóyotl
+(`cabildos.json`: todas las personas, su correo oficial y nunca su partido).
+Mientras falten, da el distrito,
 dice una vez que los nombres están pendientes y no inventa. Con
 `solicitar_directorio` se investigan y, si no aparecen, se piden al congreso.
 
