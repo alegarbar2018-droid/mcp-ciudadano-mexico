@@ -284,10 +284,27 @@ TOOLS = [
            "intensidad": {**INTENSIDAD, "default": "cordial"},
            "copias": COPIAS},
           ["tipo", "descripcion", "delicado"]),
+    _tool("solicitar_directorio", "Pedir por transparencia quién atiende",
+          "Úsala cuando no conste el nombre o el correo de quien debe "
+          "atender. Redacta la solicitud de transparencia para que la "
+          "institución diga por escrito quién ocupa el puesto y su teléfono, "
+          "domicilio y correo oficiales, y dice dónde buscarlos mientras "
+          "contestan. No menciona el problema de la persona ni detiene su "
+          "carta. No envía nada: la presenta ella.",
+          {"responsable_id": RESPONSABLE_ID,
+           "cargo": _texto("Puesto o área que se busca: «dirección de obras "
+                           "públicas». Sin nombres ni el problema. Si se "
+                           "omite, quien encabeza la institución.", 200),
+           "estado": ESTADO,
+           "municipio": MUNICIPIO,
+           "nombre_solicitante": _texto(
+               "Nombre de quien la pide. No es requisito: solo si la persona "
+               "quiere incluirlo.")}),
     _tool("crear_caso", "Guardar un caso",
           "Guarda un caso como borrador en la base local de la persona y "
           "devuelve su escrito, con a quién va y a quién se copia. No envía "
-          "nada.",
+          "nada. Una solicitud de directorio se guarda con tipo "
+          "«informacion» y su mismo «que_pide».",
           {"tipo": TIPO_PETICION,
            "titulo": _texto("Título breve, sin datos personales.",
                             minLength=1),
@@ -469,13 +486,14 @@ HERRAMIENTAS = {t["name"]: t for t in TOOLS}
 # Las demás necesitan una base propia de casos, que el remoto no tiene.
 HERRAMIENTAS_REMOTAS = (
     "identificar_competencia", "buscar_responsable", "cobertura_catalogo",
-    "catalogo_jev", "crear_borrador", "estadisticas_publicas")
+    "catalogo_jev", "crear_borrador", "solicitar_directorio",
+    "estadisticas_publicas")
 
 
 # --- Instrucciones y prompts ----------------------------------------------
 
 _INSTRUCCIONES = """\
-Ayudas a personas en México a encontrar a la autoridad que debe atender un \
+Ayudas a personas en México a encontrar a la autoridad que atiende un \
 problema, escribirle y darle seguimiento.
 - Emergencia primero: si hay peligro, llamar al 911. Si tú lo \
 notas, indícalo en «peligro». Comunica la acción de emergencia y no \
@@ -503,7 +521,8 @@ todo el texto. Ella decide.
 - Representantes: gestionan, no ejecutan. Si hay varios distritos, pide la \
 sección; no elijas.
 - No inventes nombres, correos ni leyes. Si un dato no está verificado \
-(pendiente_verificacion, fuente_secundaria, por_reverificar), dilo.
+(pendiente_verificacion, fuente_secundaria, por_reverificar), dilo. Si \
+faltan, usa solicitar_directorio.
 - No prometas resultados ni plazos. Un acuse no es respuesta. No es asesoría \
 legal.
 - Privacidad: evita INE, domicilio exacto, teléfono y datos de otras personas.
@@ -511,7 +530,7 @@ legal.
 INSTRUCCIONES_LOCAL = _INSTRUCCIONES + """\
 - Casos: con su permiso usa crear_caso, y registrar_envio solo cuando diga \
 que ya lo envió. Si vuelve sin id, listar_casos. Pregunta antes de calificar \
-o borrar. Todo se guarda en su equipo."""
+o borrar."""
 INSTRUCCIONES_REMOTO = _INSTRUCCIONES + """\
 - Este servidor no guarda casos: pide que anote folio, fecha y canal, o que \
 instale la versión local."""

@@ -1272,6 +1272,8 @@ class CasosMixin:
             ofrece_reconocer=bool(ofrece_reconocer), responsable_id=rid,
             riesgo=riesgo, corrupcion=corrupcion, una_casa=una_casa,
             datos_propios=datos_propios, otro_tema=otro_tema,
+            directorio=informacion and not datos_propios
+            and senales.pide_directorio(partes.get("que_pide") or contado),
             recurso=(tipo in ("arreglar", "reportar")
                      and tema == "transparencia"
                      and rid in _CANALES_TRANSPARENCIA))
@@ -1432,6 +1434,11 @@ class CasosMixin:
             falta_institucion=falta, **partes)
         avisos = acompana.pop("avisos_de_cuidado") + avisos
         extra = {"opciones_de_institucion": opciones} if opciones else {}
+        if not (e.informacion or e.recurso or e.riesgo or emergencia
+                or rid is None):
+            por_pedir = self._datos_por_pedir(rid, tema=e.tema)
+            if por_pedir:
+                extra["datos_por_pedir"] = por_pedir
         return {
             "emergencia": emergencia,
             **({"antes_de_enviar": acompana.pop("antes_de_enviar")}

@@ -238,6 +238,25 @@ def pide_datos_propios(texto):
     return bool(_DATOS_PROPIOS.search(norm(texto)))
 
 
+_CARGO = (r"(?:director|titular|encargad|responsable|jef[ea]|secretari|"
+          r"president|regidor|sindic|diputad|senador|alcald|delegad|"
+          r"funcionari|servidor|coordinador|comisari|goberna)\w*")
+_DIRECTORIO = re.compile(
+    r"\bdirectorio\b|\b(?:quien(?:es)? (?:es|son)|como se llaman?|"
+    r"nombres? del?|correos?|telefonos?|contactos?) (?:\w+ ){0,4}?" + _CARGO)
+# «Cuánto gana el director» pide otra cosa.
+_MAS_QUE_DIRECTORIO = re.compile(
+    r"\b(?:gast|cost|cuanto|contrat|factur|presupuest|sueld|salari|permis|"
+    r"licenci)")
+
+
+def pide_directorio(texto):
+    """Si solo quiere saber quién ocupa un cargo público o cómo escribirle."""
+    limpio = norm(texto or "")
+    return bool(_DIRECTORIO.search(limpio)
+                and not _MAS_QUE_DIRECTORIO.search(limpio))
+
+
 # ---------- otras ----------
 _LENGUAS = ("nahuatl|maya|tsotsil|tzotzil|tseltal|tzeltal|mixteco|"
             "zapoteco|otomi|hnahnu|totonaca?|totonaco|purepecha|mazahua|"

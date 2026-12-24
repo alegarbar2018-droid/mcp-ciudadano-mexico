@@ -6,7 +6,8 @@ La lógica está en `src/mcp_ciudadano_mexico/representacion.py`; los datos van 
 dos archivos junto a ella. Ya están los 300 distritos federales, los 679
 locales, las 500 diputaciones federales y las 128 senadurías. Faltan los nombres
 de los congresos locales y de los cabildos: mientras falten, da el distrito,
-dice una vez que los nombres están pendientes y no inventa.
+dice una vez que los nombres están pendientes y no inventa. Con
+`solicitar_directorio` la persona puede pedirlos al congreso de su estado.
 
 ## 1. `distritos_ine.json`: qué distrito le toca a cada lugar
 

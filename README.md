@@ -138,6 +138,7 @@ La misma consulta, como la envía un programa:
 | `buscar_responsable` | Buscar instituciones, cargos y titulares | sí | sí |
 | `cobertura_catalogo` | Ver qué tan completo está el catálogo | sí | sí |
 | `crear_borrador` | Redactar una petición, reporte, propuesta o solicitud, y saber a quién mandarla y copiarla | sí | sí |
+| `solicitar_directorio` | Si no consta quién atiende o su correo, redactar la solicitud de transparencia para pedirlo | sí | sí |
 | `catalogo_jev` | Clasificar un problema; para integradores | sí | sí |
 | `estadisticas_publicas` | Contar casos enviados, respondidos, resueltos y vencidos | solo avisa que no hay casos | sí |
 | `crear_caso` | Guardar un caso y recibir su escrito | no | sí |
@@ -167,7 +168,9 @@ La misma consulta, como la envía un programa:
   hay dudas, se muestra la fecha más temprana. En transparencia federal, una
   prórroga justificada dura hasta 10 días hábiles más (artículo 134).
 - **Casi ningún municipio tiene un correo útil todavía.** El escrito dice
-  entonces por qué otro canal entregarlo; nunca se deduce un correo.
+  entonces por qué otro canal entregarlo; nunca se deduce un correo. Con
+  `solicitar_directorio` puedes pedirlo por transparencia: la solicitud la
+  presentas tú y la respuesta no llega sola al catálogo.
 - **Un escrito no es una denuncia penal** ni detiene ningún plazo. Reconoce
   muchas formas de contar un delito, no todas: léelo antes de enviarlo.
 - **Las leyes cambian.** Las citas se cotejaron con el texto oficial de la
@@ -228,5 +231,15 @@ dice además qué tan firme es su evidencia, con fuente y fecha.
 - **Sitio:** `site/index.html`, estático; ver [docs/sitio.md](docs/sitio.md).
 - **Colaborar:** [CONTRIBUTING.md](CONTRIBUTING.md). Las reglas del proyecto
   están en la [guía ciudadana](docs/guia-ciudadana.md).
+
+## Otros proyectos
+
+- [legismex](https://github.com/lehcimhdz/legismex) (Michel Cano, licencia MIT):
+  se comparó su lista de fuentes con la de la Cámara de Diputados para reunir el
+  periódico oficial de las 32 entidades. No se copió su código. No trae nombres
+  ni correos de quienes atienden.
+- [QuienEsQuien.wiki](https://github.com/ProjectPODER/quienesquien) (PODER): se
+  revisó y no se usa. Su repositorio no declara licencia y solo trae datos de
+  prueba de 2018.
 
 Licencia Apache-2.0; ver [LICENSE](LICENSE).

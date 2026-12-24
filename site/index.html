@@ -370,6 +370,9 @@ function persona(o, fuente, sinNombres){
     ${o.email?`<br><a href="mailto:${esc(o.email)}">${esc(o.email)}</a>${sinConfirmar(o)}`:''}${enlace(o.fuente_url||fuente,'fuente')}</li>`;
 }
 const enlace = (u, texto) => /^https?:\/\//.test(u||'') ? ` <a href="${esc(u)}" rel="noopener">${esc(texto)}</a>` : '';
+// Lo que no consta se puede pedir por transparencia: {id: 'nombre y correo'}.
+let faltan = {};
+const botonPedir = id => faltan[id] ? `<button type="button" class="chip" data-pedir="${esc(id)}">Pedir su ${esc(faltan[id])} por transparencia</button>` : '';
 function representantes(r){
   if(!r) return '';
   const tarjetas = NIVELES_REP.filter(([k])=>r[k]).map(([k,titulo])=>{ const n=r[k];
@@ -379,6 +382,7 @@ function representantes(r){
         : `<ul class="gente">${n.opciones.map(o=>persona(o, n.fuente_url, n.nombres)).join('')}</ul>` : ''}
       ${n.nombres||(n.estado==='pendiente'&&!n.como_precisar)?'<p class="pend">Nombres por confirmar</p>':''}
       ${n.como_precisar?`<p>${esc(n.como_precisar)}</p>`:''}
+      ${n.opciones?.length === 1 ? botonPedir(n.opciones[0].id) : ''}
       ${lista('Qué puede hacer', (n.pueden||[]).map(esc))}</div>`; }).join('');
   return `<p>${esc(r.nota||'')}</p>
     ${r.como_precisar?`<p>${esc(r.como_precisar)}</p>`:''}
@@ -388,6 +392,7 @@ function representantes(r){
 function renderResult(t, tema){
   const r = t.responsable_directo_optimo || t.responsable || {};
   const tp = t.tres_poderes || {};
+  faltan = t.datos_por_pedir?.no_consta || {};
   let org = '';
   if(tp.ejecutivo) org += row('Ejecutivo',
     [node(tp.ejecutivo.municipal), node(tp.ejecutivo.estatal), node(tp.ejecutivo.federal)]);
@@ -408,7 +413,7 @@ function renderResult(t, tema){
   const correo = (r.contacto || r.canal_contacto || {}).email;  // ya se ve arriba
   const dato = (titulo, texto) => texto ? `<div><p><b>${titulo}</b></p><p>${esc(texto)}</p></div>` : '';
   $('result').innerHTML = `${emergencia(t.emergencia)}
-    <div class="principal">${node(r, `<h2><span>Le toca a</span> ${esc(r.nombre||r.rol||'la autoridad de tu localidad')}</h2>`)}</div>
+    <div class="principal">${node(r, `<h2><span>Le toca a</span> ${esc(r.nombre||r.rol||'la autoridad de tu localidad')}</h2>`)}${botonPedir(r.id)}</div>
     ${otras.length?`<p><b>No estamos seguros. También podría ser:</b></p>
       <div class="chips" id="otras">${otras.map((o,i)=>
         `<button type="button" class="chip" data-i="${i}">${esc(o.rol)}</button>`
@@ -554,6 +559,22 @@ $('g').onsubmit = async e => {
     if(n === turnoCarta) $('escrito').innerHTML = `<p class="err">${falla(err)}</p>`;
   }
 };
+// Solo viaja a qué oficina se le pregunta: nada de lo que contó la persona.
+async function pedirDatos(e){
+  const id = e.target.dataset?.pedir;
+  if(!id || $('escrito').innerHTML.includes('id="carta"') && !confirm('Se va a cerrar la carta que tienes abierta. ¿Ya la guardaste o la mandaste?')) return;
+  const n = ++turnoCarta;
+  $('pedir').hidden = false;
+  $('escrito').innerHTML = '<p class="mut">Escribiendo…</p>';
+  try{
+    const c = await mcpCall('solicitar_directorio', {responsable_id: id});
+    if(n === turnoCarta) mostrarCarta(c, 'no');
+  }catch(err){
+    if(n === turnoCarta) $('escrito').innerHTML = `<p class="err">${falla(err)}</p>`;
+  }
+  if(n === turnoCarta) $('escrito').scrollIntoView?.({block: 'start'});
+}
+$('result').onclick = $('org').onclick = pedirDatos;
 const lista = (titulo, cosas) => cosas?.length ? `${titulo ? `<p><b>${titulo}</b></p>` : ''}<ul>${cosas.map(x=>`<li>${x}</li>`).join('')}</ul>` : '';
 const quien = p => `${esc(p.nombre ? `${p.nombre}, ${p.cargo}` : p.cargo)}`;
 function mostrarCarta(c, d0){
@@ -567,9 +588,12 @@ function mostrarCarta(c, d0){
   const d = c.destinatarios || {}, para = d.para || {}, cc = d.linea_cc || '';
   const dudoso = !d.linea_para && para.correo && para.estado_correo === 'por_reverificar' && /^https?:/.test(para.fuente_url || '');
   const impresa = 'Imprímela y entrégala en la oficialía de partes, la ventanilla que recibe documentos. Pide que sellen tu copia con fecha y te den un folio.';
+  const espera = c.mientras_contestan;
+  const plataforma = `Preséntala en la ${enlace('https://www.plataformadetransparencia.org.mx', 'Plataforma Nacional de Transparencia')}, o imprímela y llévala a la Unidad de Transparencia. Pide el folio.`;
   const copias = d.con_copia || [], tinte = i => `c${i % 5 + 1}`;
   $('escrito').innerHTML = `${emergencia(c.emergencia)}
-    <h2>Revísala y mándala</h2>
+    <h2>${espera ? 'Tu solicitud de transparencia' : 'Revísala y mándala'}</h2>
+    ${espera ? `<p>${esc(c.estrategia)}</p>` : ''}
     <p>Puedes cambiar lo que quieras aquí mismo. Llena lo que está entre [corchetes]: tu nombre se queda en tu aparato, no lo recibimos.</p>
     <div class="mesa-carta">
     <div class="pliego">${copias.slice(0, 5).map((_, i) => `<div class="capa ${tinte(i)}" style="--n:${i + 1}"></div>`).reverse().join('')}
@@ -577,10 +601,10 @@ function mostrarCarta(c, d0){
     <div class="envio">
     <h3>Va para</h3>
     <p><b>${quien(para)}</b><br>${d.linea_para ? esc(d.linea_para)
-      : dudoso ? `${esc(para.correo)} <span class="pend">por confirmar</span>` : esc(para.canal || '')}</p>
+      : dudoso ? `${esc(para.correo)} <span class="pend">por confirmar</span>` : esc(c.tipo === 'informacion' ? 'Unidad de Transparencia' : para.canal || '')}</p>
     ${dudoso ? `<label class="marca" for="comprobado"><input type="checkbox" id="comprobado"><span>Abrí ${enlace(para.fuente_url, 'su página oficial')} y dice el mismo correo.</span></label>
       <p class="mut">Si no coincide o no abre: ${impresa}</p>`
-      : d.linea_para ? '' : `<p>No tenemos un correo comprobado que sirva para esto. ${impresa}</p>`}
+      : c.tipo === 'informacion' ? `<p>${plataforma}</p>` : d.linea_para ? '' : `<p>No tenemos un correo comprobado que sirva para esto. ${impresa}</p>`}
     ${copias.length ? `<h3 style="margin-top:28px">Con copia a</h3><ul class="copias">${copias.map((p, i) => `<li class="${tinte(i)}"><span>${quien(p)}<br><span class="mut">${esc(p.correo)}</span></span></li>`).join('')}</ul>` : ''}
     ${cc ? '<p class="mut">Quienes reciben copia ven tu nombre, tu correo y todo el texto.</p>'
       : d.sin_copias_porque ? `<p class="mut">${c.tono === 'sobrio' ? 'Va sin copias para no exponerte.' : esc(d.sin_copias_porque)}</p>` : ''}
@@ -590,6 +614,7 @@ function mostrarCarta(c, d0){
       <button type="button" id="imprimir" class="boton otro">Imprimir</button></div>
     <p id="listo" class="pend" role="status"></p>
     </div></div>
+    ${espera ? `<h3>Mientras contestan</h3><p>${esc(espera.tu_carta)}</p>${lista('', espera.donde_buscar.map(p => `${esc(p.que)}${enlace(p.url, 'Abrir')}`))}` : ''}
     ${avisos(c.avisos)}
     <div class="lista" style="margin-top:40px">
     ${(c.preguntas || []).length ? `<div>${lista('Queda mejor si agregas', c.preguntas.map(esc))}</div>` : ''}

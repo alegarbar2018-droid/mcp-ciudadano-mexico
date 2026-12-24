@@ -277,6 +277,40 @@ class ConductaTest(unittest.TestCase):
         self.assertIn("corchetes", salida["aviso"])
         self.assertIs(salida["delicado"], False)
 
+    def test_pide_por_transparencia_sin_mandar_lo_que_conto(self):
+        salida = self.correr("""
+          const vistas = [];
+          contestar = (args, url, busca) => { vistas.push(args); return busca ? {
+            responsable: {id: 'mun-1', nombre: 'Ayuntamiento'},
+            datos_por_pedir: {no_consta: {'mun-1': 'nombre y correo', 'loc-1-2': 'nombre'}},
+            representantes: {diputacion_local: {opciones: [{id: 'loc-1-2', distrito: 2}]}},
+          } : {tipo: 'informacion', texto: 'Directorio', estrategia: 'Son públicos',
+               destinatarios: {para: {cargo: 'Ayuntamiento'}},
+               mientras_contestan: {tu_carta: 'No detengas tu carta',
+                 donde_buscar: [{que: 'Periódico oficial', url: 'https://po.gob.mx/'}]}}; };
+          await enviar('mi problema secreto');
+          salida.resultado = resultado(); salida.org = elemento('org').innerHTML;
+          let preguntas = 0;
+          globalThis.confirm = () => { preguntas++; return false; };
+          const pedir = id => elemento('result').onclick({target: {dataset: {pedir: id}}});
+          await pedir(undefined);
+          vistas.length = 0;
+          await pedir('mun-1');
+          salida.vistas = [...vistas]; salida.carta = elemento('escrito').innerHTML;
+          await pedir('loc-1-2');
+          salida.preguntas = preguntas; salida.total = vistas.length;
+        """)
+        self.assertIn("Pedir su nombre y correo por transparencia",
+                      salida["resultado"])
+        self.assertIn('data-pedir="loc-1-2"', salida["org"])
+        self.assertEqual(salida["vistas"], [{"responsable_id": "mun-1"}])
+        for texto in ("Tu solicitud de transparencia", "No detengas tu carta",
+                      "https://po.gob.mx/",
+                      "https://www.plataformadetransparencia.org.mx"):
+            self.assertIn(texto, salida["carta"])
+        # Con una carta abierta pregunta antes de cerrarla.
+        self.assertEqual((salida["preguntas"], salida["total"]), (1, 1))
+
     def test_usa_el_mcp_publico_solo_si_no_hay_uno_propio(self):
         salida = self.correr("""
           const casos = {

@@ -626,6 +626,31 @@
     "quiero entrar"
    ],
    "ultima_reforma": "2026-01-15"
+  },
+  {
+   "id": "lgtaip-65-vi",
+   "norma": "Ley General de Transparencia y Acceso a la Información Pública",
+   "articulo": "Artículo 65, fracción VI",
+   "que_dice": "Cada institución pública debe publicar su directorio: nombre, cargo, teléfono, domicilio y correo oficiales de quienes atienden al público o tienen un puesto de jefatura.",
+   "en_la_carta": "el artículo 65, fracción VI, de la Ley General de Transparencia y Acceso a la Información Pública",
+   "cita": "El directorio de todas las personas servidoras públicas, a partir del nivel de jefe de departamento o su equivalente, o de menor nivel, cuando se brinde atención al público [...] El directorio deberá incluir, al menos el nombre, cargo o nombramiento asignado, nivel del puesto en la estructura orgánica, fecha de alta en el cargo, número telefónico, domicilio para recibir correspondencia y dirección de correo electrónico oficiales",
+   "fuente_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LGTAIP.pdf",
+   "consultado_en": "2026-12-24",
+   "temas": [
+    "*"
+   ],
+   "niveles": [
+    "federal",
+    "estatal",
+    "municipal"
+   ],
+   "solo_tipos": [
+    "informacion"
+   ],
+   "solo_directorio": true,
+   "cuidado": "Son datos del cargo, no de la persona: no alcanza a su domicilio, teléfono o correo particulares.",
+   "nota_interna": "Obliga a los poderes de los tres niveles de gobierno (artículos 1 y 3, fracción XIX).",
+   "ultima_reforma": "2025-03-20"
   }
  ]
 }

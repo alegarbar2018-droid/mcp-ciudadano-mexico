@@ -7,6 +7,13 @@ con `cobertura_catalogo`.
 
 ### Para la persona que lo usa
 
+- Herramienta nueva `solicitar_directorio`: si no consta quién atiende o su
+  correo, redacta la solicitud de transparencia para pedirlo, con la ley que
+  hace público ese directorio, y dice dónde buscarlo mientras contestan. Los
+  resultados y las cartas avisan cuándo conviene, salvo en una emergencia o un
+  asunto delicado. En la página es un botón.
+- Periódico oficial de las 32 entidades, según la Cámara de Diputados y
+  comparado con legismex.
 - Escritos: ya no hace falta saber redactar ni conocer leyes. El escrito se
   arma con lo que contó la persona, pide lo que toca en ese tema, cita una o
   dos normas explicadas en una frase y omite lo que no se sabe, en lugar de
@@ -27,7 +34,7 @@ con `cobertura_catalogo`.
   solo el trámite, lo delicado no va en la carta ni se guarda en el caso.
 - En un asunto delicado, avisa si el texto deja saber quién dio la información
   («según mi cuñado, que trabaja ahí») y pide quitarlo antes de enviar.
-- Las 26 citas de leyes se cotejaron con el PDF oficial de la Cámara de
+- Las 27 citas de leyes se cotejaron con el PDF oficial de la Cámara de
   Diputados; `scripts/cotejar_leyes.py` lo repite y avisa si una ley cambió.
 - Transparencia federal: una prórroga dura hasta 10 días hábiles más (artículo
   134). Si la autoridad avisa más, se dice que se pasa del máximo.
