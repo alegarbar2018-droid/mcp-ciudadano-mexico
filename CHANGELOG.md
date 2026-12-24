@@ -32,10 +32,22 @@ con `cobertura_catalogo`.
   sobre a quién acudir menciona el 911.
 - El nombre de una calle o colonia ya no cambia a la autoridad, ni tampoco la
   institución donde trabaja o se atiende la persona.
-- Agua en Querétaro y Baja California: se nombra al organismo que da el
-  servicio o, si no consta, se pide verlo en el recibo.
-- A quien trabaja para un gobierno estatal o municipal ya no se le nombra a
-  PROFEDET como responsable.
+- El asistente puede indicar el `tema` y el `peligro` que entendió (hasta tres
+  peligros). Nunca borra una advertencia ya detectada: se dan todas, primero la
+  que protege a quien ayuda. `emergencia.tambien` es una lista de tipos.
+- Tipos nuevos de peligro: humo en un lugar cerrado, derrame químico y
+  secuestro. Una desaparición se reporta ya, sin esperar 72 horas.
+- En una emergencia no se pide aclarar el tema ni se ofrece un trámite dudoso.
+- Agua: si no consta quién da el servicio, se empieza por el ayuntamiento con
+  confianza baja y se pide ver el recibo. Querétaro, Tijuana y Playas de
+  Rosarito nombran a su organismo.
+- Un robo o una amenaza ya ocurridos van a la fiscalía; un desalojo sin orden
+  de juez, a la defensoría.
+- Trabajo: PROFEDET para empresas, IMSS, Pemex, INFONAVIT, Correos y CFE. Para
+  gobiernos, la autoridad laboral queda por confirmar.
+- Si el texto nombra otro municipio se conserva el indicado y se pide
+  confirmarlo. Se reconocen 13 ciudades cuyo municipio se llama distinto.
+- Un correo por confirmar ya no se sugiere si hay teléfono.
 - Un daño de hace tiempo se trata como reparación, no como emergencia.
 - Las fechas del recurso de revisión se calculan por respuesta y ante la duda se
   da la más temprana. Con una prórroga avisada se dan las dos posibles.

@@ -105,14 +105,15 @@ _CARGO_PUBLICO = (r"(?:funcionari[oa]|servidor(?:a)?(?: public[oa])?|"
                   r"medic[oa]|doctor(?:a)?)")
 _INSTITUCIONES = (
     (None, "federal", "IMSS-Bienestar", r"imss bienestar"),
-    ("imss", "federal", "IMSS", r"imss|seguro social"),
+    ("imss", "federal", "IMSS",
+     r"imss|(?:instituto mexicano del )?seguro social"),
     ("issste", "federal", "ISSSTE", r"issste"),
     (None, "federal", "INFONAVIT", r"infonavit"),
     (None, "federal", "FOVISSSTE", r"fovissste"),
     ("sat", "federal", "SAT", r"sat"),
-    ("cfe", "federal", "CFE", r"cfe"),
+    ("cfe", "federal", "CFE", r"cfe|comision federal de electricidad"),
     ("conagua", "federal", "CONAGUA", r"conagua"),
-    ("pemex", "federal", "Pemex", r"pemex"),
+    ("pemex", "federal", "Pemex", r"pemex|petroleos mexicanos"),
     ("profeco", "federal", "PROFECO", r"profeco"),
     ("condusef", "federal", "CONDUSEF", r"condusef"),
     # "Mi INE" es la credencial, no el instituto.
@@ -131,7 +132,8 @@ _INSTITUCIONES = (
     ("sre", "federal", "SRE", r"sre|relaciones exteriores"),
     ("bienestar", "federal", "Secretaría de Bienestar",
      r"secretaria del? bienestar|servidor(?:es)? de la nacion"),
-    ("correos", "federal", "Correos de México", r"correos de mexico"),
+    ("correos", "federal", "Correos de México",
+     r"correos de mexico|servicio postal(?: mexicano)?"),
     (None, "federal", "Gobierno federal",
      r"gobierno (?:federal|de mexico|de la republica)|"
      r"presidencia de la republica|(?:dependencia|funcionari[oa]|servidor"
@@ -155,6 +157,18 @@ _INSTITUCIONES = (
      r"obras?) municipal"),
 )
 _NOMBRES = "|".join(patron for *_, patron in _INSTITUCIONES)
+# Quien trabaja aquí sí va a PROFEDET. Su página de preguntas frecuentes
+# (profedet.gob.mx/micrositio/index.php/preguntas-frecuentes, vista en
+# búsqueda el 2026-12-24) nombra a IMSS, Pemex, INFONAVIT y Servicio Postal
+# como competencia federal; profedet.gob.mx/profedet/info/manual_1.pdf pone a
+# CFE como ejemplo de la industria eléctrica.
+_CON_PROFEDET = {"IMSS", "Pemex", "INFONAVIT", "Correos de México", "CFE"}
+_NOMBRES_CON_PROFEDET = "|".join(
+    patron for _, _, nombre, patron in _INSTITUCIONES
+    if nombre in _CON_PROFEDET)
+_NOMBRES_DE_GOBIERNO = "|".join(
+    patron for _, _, nombre, patron in _INSTITUCIONES
+    if nombre not in _CON_PROFEDET)
 _INSTITUCIONES = tuple(
     (*datos, re.compile(rf"\b(?:{patron})\b"))
     for *datos, patron in _INSTITUCIONES)
@@ -171,6 +185,14 @@ _NOMBRE_DE_LUGAR = re.compile(
     r" (?:rios?|arroyos?|lagunas?|bosques?|marina|ejercito|militar|"
     r"gobernador|congreso|municipio)\b|"
     r"\b(?:ejercito|marina) nacional\b")
+# Tala, Jalisco: "vecinos de Tala" es un lugar; "tala de árboles", no.
+_MUNICIPIO_DE_TALA = re.compile(
+    r"\b(en|(?:municipio|ayuntamiento|gobierno|alcaldes?a?|policias?|"
+    r"president[ea](?: municipal)?|municipal|centro|pueblo|calles?|"
+    r"vecin[oa]s?|habitantes?|gente|soy|somos|vivo|vivimos|hospital|"
+    r"escuela|clinica) de) tala\b"
+    r"(?! (?:de|ilegal|clandestina|inmoderada|excesiva|forestal)\b)|"
+    r"\btala(?= jalisco\b)")
 # Palabras que van entre la frase y la institución: "la clínica 25 del IMSS".
 _OFICINA = (r"(?:(?:el|la|los|las|un|una|del?|hospital|clinica|escuela|"
             r"oficinas?|edificio|cuartel|area|direccion|secretaria|"
@@ -194,6 +216,8 @@ _MUNICIPIO_COMO_LUGAR = re.compile(
 
 def sin_nombres_de_lugar(limpio):
     """Quita de un texto normalizado los nombres de calles y colonias."""
+    limpio = _MUNICIPIO_DE_TALA.sub(
+        lambda m: f"{m[1] or ''} aqui".strip(), limpio)
     return _NOMBRE_DE_LUGAR.sub(r"\1", limpio)
 
 
@@ -206,6 +230,30 @@ def _quitar(patron, texto, queda=""):
 
 def _sin_institucion_que_ubica(texto):
     return _quitar(_INSTITUCION_QUE_UBICA, texto, queda=r"\1")
+
+
+# "En el Seguro no hay medicinas" es el IMSS; el seguro del coche, no.
+_EL_SEGURO = re.compile(
+    r"\b(el|al|del) seguro\b(?! (?:social|popular|del?|contra|escolar|"
+    r"facultativo|m[eé]dico|bienestar|para|que)\b)", re.IGNORECASE)
+_ATIENDE_LA_SALUD = re.compile(
+    r"\b(?:citas?|consultas?|clinicas?|doctor(?:a|es)?|medic\w+|enferm\w+|"
+    r"especialistas?|receta\w*|cirugias?|oper(?:ar|aron|acion)|vacunas?|"
+    r"farmacia|incapacidad|derechohabiente|atend\w+|atiend\w+|embaraz\w+)\b")
+_SEGURO_PRIVADO = re.compile(
+    r"\b(?:coches?|carros?|autos?|motos?|camionetas?|choque|poliza|"
+    r"aseguradora|deducible|siniestro|reembols\w+|gastos medicos|banco|"
+    r"tarjeta|cobertura|robo|ajustador|privad[oa])\b|"
+    r"^(?!.*\bincapacidad\b).*\bpag(?:a|an|ar|aron|o|ue)\b")
+
+
+def _nombrar_al_seguro(texto):
+    """«El Seguro» -> «el seguro social», si se habla de atención médica."""
+    texto, limpio = str(texto or ""), norm(texto)
+    if _ATIENDE_LA_SALUD.search(limpio) and not (
+            _SEGURO_PRIVADO.search(limpio)):
+        return _EL_SEGURO.sub(r"\1 seguro social", texto)
+    return texto
 
 
 # ---------- quién hizo qué ----------
@@ -231,7 +279,8 @@ _AGENTE = re.compile(
 
 def _menciones(texto):
     """Instituciones del texto, en orden, con lo que va antes y después."""
-    limpio = sin_nombres_de_lugar(norm(_sin_institucion_que_ubica(texto)))
+    limpio = sin_nombres_de_lugar(norm(_sin_institucion_que_ubica(
+        _nombrar_al_seguro(texto))))
     lugares = {m.end() for m in _MUNICIPIO_COMO_LUGAR.finditer(limpio)}
     return sorted((
         {"ref": ref, "nivel": nivel, "nombre": nombre,
@@ -266,7 +315,7 @@ def institucion_nombrada(texto, la_propia=False):
 
 # ---------- para quién trabaja ----------
 _PUBLICO = (
-    rf"(?:{_NOMBRES}|gobierno|municipal(?:es)?|estatal(?:es)?|"
+    rf"(?:{_NOMBRES_DE_GOBIERNO}|gobierno|municipal(?:es)?|estatal(?:es)?|"
     r"(?<!distrito )federal(?:es)?|del estado(?! de\b)|dif|burocrat\w+|"
     r"policias?|bomber[oa]s?|(?:la|en|de) secretaria del? (?:la )?"
     r"(?!una?\b|mi\b)\w+|presidencia|palacio de (?:gobierno|justicia)|"
@@ -279,11 +328,20 @@ _COSA_DE_EMPRESA = (
     r"(?<!secretari[oa] )particular(?:es)?|domestic[oa]s?|"
     r"(?!tesor|consej|enferm|ingeni)\w+eria)")
 _EMPRESA = re.compile(rf"\b{_COSA_DE_EMPRESA}\b")
-# "El taller municipal" y "la tienda del ISSSTE" no son de una empresa.
+# "El taller municipal" y "la tienda del ISSSTE" no son de una empresa. "Una
+# tienda de la alcaldía Tlalpan" sí: ahí la alcaldía solo dice dónde está.
 _EMPRESA_DEL_GOBIERNO = re.compile(
     rf"\b{_COSA_DE_EMPRESA} (?:public[oa]|municipal|estatal|federal|"
-    r"del? (?:la )?(?:ayuntamiento|alcaldia|gobierno|dif|imss|issste))\b")
-_JUNTO_A_ALGO_PUBLICO = re.compile(rf"\b{_JUNTO_A}{_PUBLICO}\b")
+    r"del? (?:la )?(?:ayuntamiento|alcaldia(?! (?!y\b)\w)|gobierno|dif|"
+    r"issste))\b")
+_JUNTO_A_ALGO_PUBLICO = re.compile(
+    rf"\b{_JUNTO_A}(?:{_PUBLICO}|{_NOMBRES_CON_PROFEDET})\b")
+# "El hospital general del IMSS" es el IMSS.
+_TRABAJO_CON_PROFEDET = re.compile(
+    r"\b(?:(?:hospital|clinica|oficinas?|escuela|centro)(?: (?!y )\w+){0,4}? "
+    rf"(?:del?|en) (?:la |el )?)?(?:{_NOMBRES_CON_PROFEDET})\b"
+    r"(?! bienestar)")
+_CON_PROFEDET_O_PUBLICO = re.compile(rf"\b(?:{_PUBLICO}|paraestatal)\b")
 # "Soy vecina del municipio" o "soy pensionado del IMSS" no es un empleo.
 _NO_ES_OFICIO = (
     r"(?:al?|del?|en|con|vecin\w+|habitante|residente|originari\w+|"
@@ -294,7 +352,8 @@ _DICE_SU_EMPLEO = re.compile(
     rf"\b(?:(?:trabaj|labor|emplead|burocrat)\w*|patron es\b|{_SOY_OFICIO}|"
     r"(?:despid\w+|corri\w+|renunci\w+|de baja) (?:del?|al?|en)\b)")
 _AQUI_ACABA = re.compile(
-    r"\b(?:pero|porque|que|donde|cuando|me|nos|les?|y (?:no|ya|se|el|la|los|"
+    r"\b(?:pero|porque|por (?!contrato|honorarios|hora|obra|tiempo)|que|"
+    r"donde|cuando|me|nos|les?|y (?:no|ya|se|el|la|los|"
     r"las|mis?|en|a|hace|hay|una?|quiero|desde|ni|nunca|nadie|tampoco|"
     r"viv[oe]))\b")
 LETRAS_DEL_EMPLEO = 150
@@ -303,19 +362,27 @@ _TRABAJA_EN_UN = re.compile(r"\b(?:en|para|con|de) una? ")
 _EL_GOBIERNO_NO_PAGA = re.compile(
     rf"\b{_PUBLICO}(?: de(?: (?!y )\w+){{1,3}}?)? (?:ya |todavia )?(?:no )?"
     r"(?:me|nos|les?) (?:han? |quieren? )?(?:pag|deb|despid|corri)")
+# "Me despidieron por embarazarme en la alcaldía", sin decir cuál, es de ahí.
+_DESPIDO_EN_LO_PUBLICO = re.compile(
+    rf"\b(?:despid|corrieron|rescind)\w*\b.*\ben (?:el|la) {_PUBLICO}$|"
+    r"\b(?:sueldos?|salarios?|quincenas?|aguinaldo) en (?:el |la )??"
+    rf"(?!(?:la )?alcaldia \w)(?:\w+ )?{_PUBLICO}\b")
 # "Trabajo en la CFE y me despidieron" trata del despido, no de la luz.
 _DONDE_TRABAJA = re.compile(
-    rf"\b(?:trabaj\w+ |{_SOY_OFICIO})(?:(?!y |que |no |me )\w+ ){{0,5}}?"
-    rf"{_PUBLICO}(?: (?:municipal|estatal|federal|del estado))?\b")
+    rf"\b(?:trabaj\w+ |{_SOY_OFICIO})(?:(?!y |que |no |me )\w+ ){{0,6}}?"
+    rf"(?:{_PUBLICO}|{_NOMBRES_CON_PROFEDET})"
+    r"(?: (?:municipal|estatal|federal|del estado|de tala))?\b")
 
 
 def empleo_publico(texto):
     """Si quien emplea a la persona parece ser un gobierno o algo público.
 
     Solo mira las palabras que dicen dónde trabaja. Una fábrica, tienda o
-    taller gana sobre el municipio, que entonces solo dice dónde está.
+    taller gana sobre el municipio, que entonces solo dice dónde está. No
+    cuentan las instituciones que PROFEDET sí atiende (_CON_PROFEDET).
     """
-    frases = [_JUNTO_A_ALGO_PUBLICO.sub("", norm(t))
+    frases = [_TRABAJO_CON_PROFEDET.sub(
+                  "paraestatal", _JUNTO_A_ALGO_PUBLICO.sub("", norm(t)))
               for t in _SIGNOS.split(str(texto or ""))[::2]]
     empleos = []
     for frase in frases:
@@ -328,12 +395,17 @@ def empleo_publico(texto):
         return False
     hay_patron = any(_HAY_PATRON.search(f) for f in frases)
     for empleo in empleos:
-        if hay_patron or _TRABAJA_EN_UN.search(empleo):
+        if (hay_patron or "paraestatal" in empleo
+                or _TRABAJA_EN_UN.search(empleo)):
             empleo = _MUNICIPIO_COMO_LUGAR.sub("", empleo)
-        if re.search(rf"\b{_PUBLICO}\b", empleo):
-            return True
+        # Si nombra varias, trabaja en la primera.
+        primera = _CON_PROFEDET_O_PUBLICO.search(empleo)
+        if primera:
+            return primera[0] != "paraestatal"
     return not hay_patron and any(
-        _EL_GOBIERNO_NO_PAGA.search(f) for f in frases)
+        _EL_GOBIERNO_NO_PAGA.search(f) or (
+            _DESPIDO_EN_LO_PUBLICO.search(f) and not _EMPRESA.search(f))
+        for f in frases)
 
 
 # ---------- puntaje ----------
@@ -349,6 +421,12 @@ _TEMA_DE_EMERGENCIA = {
     "violencia_en_curso": ("seguridad_local", 8),
     "riesgo_electrico": ("electricidad", 10),
     "derrumbe": ("proteccion_civil", 9),
+    "humo_encerrado": ("proteccion_civil", 14),
+    # Con 8, una presa que se desborda sigue siendo de agua_federal (12).
+    "desborde": ("proteccion_civil", 8),
+    "quimico": ("proteccion_civil", 9),
+    # Va a la misma fiscalía que «extorsion», sin su consejo de colgar.
+    "secuestro": ("justicia", 14),
 }
 # "Mi esposo quiere quitarme la vida" es una agresión, no una crisis propia.
 _AGRESIONES = {"violencia_familiar", "violencia_en_curso"}
@@ -363,6 +441,63 @@ _SIGUE_AHI = re.compile(
     r"\b(?:ahi siguen?|siguen? (?:ahi|asi|tirad|caid)|"
     r"(?:no|nadie) (?:l[oa]s? |han? |vienen a )+"
     r"(?:quit|recog|levant|retir)\w+)")
+# "Estar al corriente" y la corriente de un río no son electricidad.
+_OTRA_CORRIENTE = re.compile(
+    r"\b(?:al|agua|cuenta|mes) corriente\b|"
+    r"\bcorriente (?:de agua|del rio)\b|"
+    r"\b(?:se (?:me |nos |l[oa]s? )?llev\w+|(?:me |nos |l[oa]s? )?arrastr\w+) "
+    r"la corriente\b(?! electrica)|"
+    r"\bla corriente (?=(?:me |nos |se |l[oa]s? |esta )*(?:llev|arrastr))")
+# ---------- asuntos que mandan sobre el lugar ----------
+# "Trabajo en Pemex y me rescindieron" trata del trabajo, no del petróleo.
+_ASUNTO_DE_TRABAJO = re.compile(
+    r"\b(?:me|nos|l[oa]s?) (?:quieren |van a )?despid\w+|"
+    r"\bdespid\w+ a mis? |\b(?:fui|fuimos|mi \w+ fue) despedid|"
+    r"\b(?:mi|por|un) despido\b|\bdespido injust|\bfiniquito\b|"
+    r"\b(?:corri(?:eron|o)|echaron) (?:de(?:l| mi| la)?) (?:trabajo|empleo|"
+    r"chamba)\b|"
+    r"\b(?:pag|deb|adeud|descont|descuent|baja)\w* (?:\w+ ){0,5}?"
+    r"(?:sueldos?|salarios?|quincenas?|aguinaldo)\b|\bmi aguinaldo\b|"
+    r"\bsin (?:sueldo|salario|aguinaldo)\b|"
+    r"\b(?:empresa|patrona?|jef[ea]) (?:me |nos |le )?debe\w* (?:\w+ ){1,2}"
+    r"(?:dias|semanas|mes(?:es)?)\b")
+# Esto solo cuenta si la persona dice dónde trabaja.
+_FALTA_EL_EMPLEADOR = re.compile(
+    r"\brescind\w+\b|\b(?:no (?:me |nos |le )?renov\w+|terminaron) (?:el |mi |"
+    r"su )?contrato\b|\bme (?:corrieron|dieron de baja)\b|"
+    r"\bno (?:me|nos) (?:pagan|han pagado)\b")
+_ME_CORRIO = re.compile(
+    rf"\bme corrieron del? (?:la |el )?(?:{_NOMBRES})\b")
+# Aquí el dinero no lo debe quien emplea.
+_NO_ES_DEL_EMPLEO = re.compile(
+    r"\b(?:robaron|asaltaron|asalto|banco|embarg\w+)\b|"
+    r"\b(?:pension\w*|jubila\w*|infonavit me descuent\w*|credito)\b")
+_CEDEN_ANTE_EL_TRABAJO = {
+    "basura", "ninez", "escuela", "salud", "seguridad_social",
+    "electricidad", "hidrocarburos", "correos", "consumo",
+    "discriminacion"}
+# La cuota de una escuela no es un cobro de piso, salvo que haya amenaza.
+_CUOTA_ESCOLAR = re.compile(
+    r"^(?=.*\bcuotas?\b)(?=.*\b(?:escuela|primaria|secundaria|kinder|"
+    r"preescolar|prepa\w*|colegio|guarderia|inscri\w+|sociedad de padres|"
+    r"padres de familia)\b)")
+_HAY_AMENAZA = re.compile(
+    r"\b(?:amenaz\w+|extorsi\w+|piso|matar\w*|dano|encapuchad\w+|"
+    r"sicarios?|cartel|maleantes?|delincuentes?|(?:un[oa]s|esos) (?:tipos|"
+    r"sujetos|hombres|senores)|dejar(?:me|nos)? (?:trabajar|vender))\b")
+_FOTOS = r"(?:fotos?|fotografias?|videos?|imagenes|pack)"
+_MIS_FOTOS = rf"(?:\w+ ){{0,3}}{_FOTOS}"
+_PUBLICAR = r"(?:public|sub|difund|compart|mostr|envi|mand|exhib|pas)\w+"
+# Amenazar con publicar fotos es un delito, no una mordida.
+_AMENAZA_CON_FOTOS = re.compile(
+    rf"\b(?:amenaz|chantaj|extorsion)\w+ .{{0,40}}\b{_PUBLICAR} "
+    rf"{_MIS_FOTOS}\b|"
+    r"\b(?:dinero|deposit\w+|pag\w+|transf\w+) .{0,20}\b(?:o|no) "
+    rf"(?:\w+ ){{0,3}}{_PUBLICAR} {_MIS_FOTOS}\b|"
+    rf"\b{_PUBLICAR} {_MIS_FOTOS}\b.{{0,60}}"
+    r"\b(?:si no|dinero|a cambio)\b|"
+    rf"\b{_FOTOS} (?:\w+ ){{0,2}}(?:intim|desnud|sexual)\w*\b.{{0,60}}"
+    r"\b(?:si no|dinero|amenaz\w+|chantaj\w+)\b")
 _MARCA_TEMA = re.compile(r"\btema\s*:", re.IGNORECASE)
 PALABRAS_DE_UN_TEMA = 4
 PUNTOS_TEMA_INDICADO = 40
@@ -448,6 +583,49 @@ def _orienta(por_tema, menos=None):
                for a in aciertos)
 
 
+def _senalar(por_tema, tema, puntos, senal):
+    """Da al tema al menos esos puntos, con el motivo a la vista."""
+    if sum(a["puntos"] for a in por_tema[tema]) < puntos:
+        por_tema[tema] = [{"palabra_clave": senal, "puntos": puntos,
+                           "negada": False}]
+
+
+def _ceder(por_tema, temas):
+    """Los deja como alternativa, sin competir con el tema principal."""
+    for tema in temas:
+        por_tema[tema] = [{**a, "puntos": PUNTOS_MINIMOS}
+                          for a in por_tema[tema][:1]]
+
+
+def _aplicar_asuntos(por_tema, limpio, hay_peligro):
+    """Lo que pasó manda sobre el lugar o la institución que se nombra."""
+    del_trabajo = (
+        _ASUNTO_DE_TRABAJO.search(limpio) or _ME_CORRIO.search(limpio)
+        or (_FALTA_EL_EMPLEADOR.search(limpio)
+            and _DONDE_TRABAJA.search(limpio)))
+    if del_trabajo and not (hay_peligro or _NO_ES_DEL_EMPLEO.search(limpio)):
+        _senalar(por_tema, "laboral", 10, "asunto de trabajo")
+        _ceder(por_tema, _CEDEN_ANTE_EL_TRABAJO)
+    if _CUOTA_ESCOLAR.search(limpio):
+        if _HAY_AMENAZA.search(limpio):
+            _senalar(por_tema, "extorsion", 11, "cuota con amenaza")
+            _ceder(por_tema, {"escuela"})
+        else:
+            _senalar(por_tema, "escuela", 10, "cuota escolar")
+            por_tema["extorsion"] = []
+    if _AMENAZA_CON_FOTOS.search(limpio):
+        por_tema["corrupcion"] = []
+        if por_tema["violencia_familiar"]:
+            por_tema["extorsion"] = []
+        else:
+            _senalar(por_tema, "extorsion", 12, "amenaza con publicar fotos")
+    # En una clínica del IMSS o ISSSTE, «salud» es el mismo asunto.
+    social, salud = (sum(a["puntos"] for a in por_tema[t])
+                     for t in ("seguridad_social", "salud"))
+    if social >= salud:
+        _ceder(por_tema, {"salud"})
+
+
 def puntuar(descripcion, tema_indicado=None):
     """Temas reconocidos, del más probable al menos.
 
@@ -456,6 +634,7 @@ def puntuar(descripcion, tema_indicado=None):
 
     [{tema, score, peso_mayor, palabras_clave_detectadas}]
     """
+    descripcion = _nombrar_al_seguro(descripcion)
     limpio = norm(descripcion)
     sigue = bool(_SIGUE.search(limpio))
     # "Bache en la avenida IMSS" trata del bache, y "trabajo en la CFE y me
@@ -465,7 +644,8 @@ def puntuar(descripcion, tema_indicado=None):
             descripcion)), descripcion):
         # Un peligro que se niega no cuenta: "no huele a gas, huele a caño".
         por_tema = _reconocidos(
-            sin_nombres_de_lugar(sin_negar(texto)), sigue)
+            _OTRA_CORRIENTE.sub("", sin_nombres_de_lugar(sin_negar(texto))),
+            sigue)
         if _orienta(por_tema):
             break
     tipo = tipo_emergencia(descripcion)
@@ -475,9 +655,8 @@ def puntuar(descripcion, tema_indicado=None):
                 and not (_SIGUE_AHI.search(limpio)
                          and not _orienta(por_tema, menos=tema))):
             puntos = PUNTOS_MINIMOS
-        if sum(a["puntos"] for a in por_tema[tema]) < puntos:
-            por_tema[tema] = [{"palabra_clave": f"señal de peligro: {tipo}",
-                               "puntos": puntos, "negada": False}]
+        _senalar(por_tema, tema, puntos, f"señal de peligro: {tipo}")
+    _aplicar_asuntos(por_tema, limpio, bool(tipo))
     if tipo in _AGRESIONES:
         por_tema["salud_mental"] = [
             a for a in por_tema["salud_mental"]

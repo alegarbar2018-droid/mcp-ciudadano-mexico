@@ -209,6 +209,16 @@ class TestPublicado(unittest.TestCase):
                     vd.avisos_evidencia(n, n.get("titular"))):
                 self.assertRegex(n["nota"], "(?i)conf[ií]rma", n["id"])
 
+    def test_el_sitio_no_es_una_nota_de_prensa(self):
+        for n in NODOS.values():
+            self.assertNotRegex(n["contacto"].get("sitio") or "",
+                                r"/(?:noticias?|boletin\w*|prensa)/.", n["id"])
+        # La nota sigue como fuente de quien ocupa el cargo.
+        monterrey = NODOS["mun-19039"]
+        self.assertEqual(monterrey["contacto"]["sitio"],
+                         "https://www.monterrey.gob.mx/")
+        self.assertIn("/noticias/", monterrey["fuente_url"])
+
     def test_correo_dudoso_del_imss(self):
         self.assertEqual(NODOS["imss"]["contacto"]["email_estado"], "por_reverificar")
         self.assertIn("800 623 2323", NODOS["imss"]["nota"])

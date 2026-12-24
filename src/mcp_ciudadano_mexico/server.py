@@ -13,7 +13,7 @@ import sys
 import traceback
 
 from . import __version__
-from .emergencias import TIPOS_EMERGENCIA
+from .emergencias import MAX_INDICADOS, TIPOS_EMERGENCIA
 from .errores import ErrorDominio
 from .store import Almacen
 from .temas import TEMAS
@@ -82,6 +82,13 @@ TEMA = _texto("Tema del problema, si ya se conoce. "
 RESPONSABLE_ID = _texto("Id de la institución responsable, tal como lo "
                         "devuelven identificar_competencia o "
                         "buscar_responsable. No lo inventes.")
+_UN_PELIGRO = {"type": "string", "enum": list(TIPOS_EMERGENCIA)}
+PELIGRO = {
+    "description": "Peligro que tú notas para alguien, aunque no lo diga con "
+                   "esas palabras: un tipo, o una lista si hay varios. Se "
+                   "suma a lo que ya reconoce el texto. Omítelo si no hay.",
+    "anyOf": [_UN_PELIGRO, {"type": "array", "items": _UN_PELIGRO,
+                            "minItems": 1, "maxItems": MAX_INDICADOS}]}
 CASO_ID = _texto("Id del caso (caso-…). Si la persona no lo tiene, "
                  "búscalo con listar_casos.")
 FOLIO = _texto("Folio o número de reporte que dio la autoridad, tal cual.")
@@ -105,17 +112,14 @@ TOOLS = [
           "datos faltan. También dice quién representa a ese lugar (cabildo, "
           "diputaciones y senadurías) y para qué pedirle ayuda. Úsala "
           "primero. Si la respuesta trae una emergencia, comunícala antes que "
-          "todo lo demás. Lo marcado pendiente_verificacion no se conoce: "
-          "dilo así.",
+          "todo lo demás y no repitas la consulta. Lo marcado "
+          "pendiente_verificacion no se conoce: dilo así.",
           {"descripcion": _texto("El problema, con palabras de la persona.",
                                  5000, minLength=1),
-           "peligro": _opciones(
-               "Tipo de peligro que tú notas para alguien, aunque no lo diga "
-               "con esas palabras. Omítelo si no hay.", *TIPOS_EMERGENCIA),
+           "peligro": PELIGRO,
            "tema": _opciones(
-               "Tema que tú entendiste, si la primera respuesta no acertó o "
-               "no trae confianza_tema alta. Si dudas, pregunta a la persona "
-               "y omítelo.", *sorted(TEMAS)),
+               "Tema que tú entendiste. Dalo desde la primera llamada si es "
+               "claro. Si dudas o ninguno es, omítelo.", *sorted(TEMAS)),
            "estado": ESTADO,
            "municipio": MUNICIPIO,
            "colonia": COLONIA,
@@ -192,6 +196,7 @@ TOOLS = [
            "descripcion": _texto("Hechos y petición concreta, sin datos "
                                  "personales innecesarios.", 5000,
                                  minLength=1),
+           "peligro": PELIGRO,
            "responsable_id": RESPONSABLE_ID,
            "nombre_solicitante": _texto("Nombre de quien firma, solo si la "
                                         "persona quiere incluirlo."),
@@ -206,6 +211,7 @@ TOOLS = [
                             minLength=1),
            "descripcion": _texto("Hechos y petición concreta.", 5000,
                                  minLength=1),
+           "peligro": PELIGRO,
            "tema": TEMA,
            "responsable_id": RESPONSABLE_ID,
            "estado": ESTADO,
@@ -368,11 +374,12 @@ _INSTRUCCIONES = """\
 Ayudas a personas en México a encontrar a la autoridad que debe atender un \
 problema, escribirle y darle seguimiento.
 - Emergencia primero: si hay peligro para alguien, lo primero es llamar al \
-911. El trámite va después. El campo emergencia reconoce frases comunes, no \
-todas: si tú notas peligro, dilo aunque venga vacío e indícalo en «peligro».
-- Tema: si confianza_tema no es alta o el tema no es lo que cuenta la \
-persona, elige tú de temas_disponibles y repite con «tema». Si dudas, no \
-elijas: pregúntale.
+911. Si tú notas peligro, indícalo en «peligro». Comunica la acción de \
+emergencia y no repitas la consulta; el trámite va después.
+- Tema: si es claro, dalo en «tema» desde la primera llamada. Repite solo si \
+el tema devuelto es otro o falta (temas_disponibles). Si dudas, no elijas: \
+pregúntale. Si ninguno es, usa buscar_responsable con el nombre de la \
+institución.
 - Ubicación: pide municipio (o alcaldía) y estado si faltan. Pide permiso \
 antes de usar la ubicación exacta y no la publiques.
 - Pasos: identificar_competencia, luego crear_borrador, y muestra el texto \
@@ -540,6 +547,23 @@ def _validar_numero(nombre, valor, regla):
     return valor
 
 
+def _validar_enum(nombre, valor, regla):
+    if "enum" in regla and valor not in regla["enum"]:
+        raise ErrorDominio(f"{nombre} no es válido. Usa uno de estos: "
+                           f"{', '.join(regla['enum'])}.")
+    return valor
+
+
+def _validar_uno_o_varios(nombre, valor, regla):
+    uno, varios = regla["anyOf"]
+    if not isinstance(valor, list):
+        return _validar(nombre, valor, uno)
+    if not 1 <= len(valor) <= varios["maxItems"]:
+        raise ErrorDominio(f"{nombre} acepta de 1 a {varios['maxItems']} "
+                           "valores.")
+    return [_validar(nombre, v, uno) for v in valor]
+
+
 def _validar_booleano(nombre, valor, _regla):
     # Nunca se convierte "true" ni 1: aquí viajan consentimientos.
     if not isinstance(valor, bool):
@@ -549,6 +573,13 @@ def _validar_booleano(nombre, valor, _regla):
 
 _VALIDADORES = {"string": _validar_texto, "integer": _validar_numero,
                 "number": _validar_numero, "boolean": _validar_booleano}
+
+
+def _validar(nombre, valor, regla):
+    if "anyOf" in regla:
+        return _validar_uno_o_varios(nombre, valor, regla)
+    valor = _VALIDADORES[regla["type"]](nombre, valor, regla)
+    return _validar_enum(nombre, valor, regla)
 
 
 def _vacio(valor):
@@ -570,15 +601,8 @@ def validar_argumentos(esquema, argumentos):
     faltantes = [n for n in esquema["required"] if n not in dados]
     if faltantes:
         raise ErrorDominio(f"Falta: {', '.join(faltantes)}.")
-    limpios = {}
-    for nombre, valor in dados.items():
-        regla = propiedades[nombre]
-        valor = _VALIDADORES[regla["type"]](nombre, valor, regla)
-        if "enum" in regla and valor not in regla["enum"]:
-            raise ErrorDominio(f"{nombre} no es válido. Usa uno de estos: "
-                               f"{', '.join(regla['enum'])}.")
-        limpios[nombre] = valor
-    return limpios
+    return {n: _validar(n, valor, propiedades[n])
+            for n, valor in dados.items()}
 
 
 # --- Protocolo -------------------------------------------------------------

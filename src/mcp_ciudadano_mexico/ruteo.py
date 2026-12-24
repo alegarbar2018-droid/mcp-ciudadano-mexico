@@ -157,6 +157,30 @@ _DESALOJO = re.compile(
     r"\bdesaloj|\b(?:sacar|sacarme|sacarnos|echar|echarme|echarnos|correr|"
     r"correrme|corrernos) de (?:la|mi|nuestra|esta) (?:casa|vivienda)\b|"
     r"\bsin orden (?:de|del) (?:un )?juez")
+# ---------- quien denuncia una obra o un negocio, no quien pide permiso ----
+_SIN_PERMISO = re.compile(
+    r"\b(?:sin|no (?:tienen?|cuentan? con)) (?:\w+ )?(?:permisos?|licencias?)|"
+    r"\b(?:obra|construccion) (?:ilegal|irregular)|"
+    r"\bque l[oa]s? clausuren\b|\bvecin[oa] constru|"
+    r"\b(?:levant|constru)\w+ (?:\w+ ){0,4}pisos\b")
+_ES_MI_PERMISO = re.compile(
+    r"\bmi (?:negocio|local|tienda|obra|construccion|puesto)\b|"
+    r"\b(?:me|nos) (?:quieren |van a )?(?:clausur|mult|cerr|neg)|"
+    r"\b(?:puedo|podemos|necesito|necesitamos|quiero (?:abrir|poner|"
+    r"constru\w+|vender|sacar|tramitar))\b")
+_PASO_INSPECCION = (
+    "Pide por escrito al ayuntamiento o alcaldía una verificación o "
+    "inspección, con folio. Di dónde es y qué viste; no hace falta que "
+    "enfrentes a nadie.")
+_PASO_CLINICA = (
+    "Si es una urgencia médica, ve a urgencias o llama al 911. Si no, "
+    "presenta tu queja en atención a derechohabientes y pide folio.")
+# No están en el catálogo: solo consta el nombre.
+_VIVIENDA = {
+    "fed-infonavit": "Instituto del Fondo Nacional de la Vivienda para los "
+                     "Trabajadores (INFONAVIT)",
+    "fed-fovissste": "Fondo de la Vivienda del ISSSTE (FOVISSSTE)",
+}
 _NOTA_POR_ROL = ("Oficina identificada por su función. Confirma el nombre "
                  "oficial, la persona titular y el canal en el sitio de la "
                  "institución.")
@@ -173,7 +197,9 @@ def _por_rol(id_, nombre, nivel, clave, territorio, conocido=None):
 
 
 def organo_por_rol(id_, catalogo):
-    """Órgano estatal o área municipal que no está en el catálogo, o None."""
+    """Oficina que no está en el catálogo, o None."""
+    if id_ in _VIVIENDA:
+        return _por_rol(id_, _VIVIENDA[id_], "federal", None, "México")
     estatal = re.fullmatch(r"ent-(\d\d)-(.+)", id_ or "")
     if estatal and estatal[1] in ESTADOS and estatal[2] in ORGANOS_ESTATALES:
         clave, organo = estatal.groups()
@@ -226,7 +252,8 @@ class Ruteador:
     # ---------- reglas ----------
     def rutear(self, tema, descripcion, clave=None, municipio=None):
         """{id, nivel} y, si hace falta: institucion, rol, falta, opciones,
-        fundamento. id None: no basta lo dicho para saber a quién dirigirse.
+        fundamento, siguiente_paso. id None: no basta lo dicho para saber a
+        quién dirigirse.
         """
         if tema == "laboral":
             return self._laboral(descripcion)
@@ -256,6 +283,14 @@ class Ruteador:
                 destino["id"] not in self.ids_de_areas):
             destino.update(falta=_FALTA_EL_ORGANISMO,
                            fundamento=_FUNDAMENTO_AGUA)
+        return destino
+
+    def _licencias_locales(self, _inst, texto, clave, municipio):
+        """La misma oficina, pero denunciar no es lo mismo que tramitar."""
+        destino = self._en_lo_local(
+            "licencias_locales", clave, municipio, texto)
+        if _SIN_PERMISO.search(texto) and not _ES_MI_PERMISO.search(texto):
+            destino["siguiente_paso"] = _PASO_INSPECCION
         return destino
 
     def _en_estado(self, clave, organo):
@@ -327,10 +362,13 @@ class Ruteador:
         return self._en_estado(clave, "salud")
 
     def _seguridad_social(self, inst, _texto, _clave, _municipio):
-        if inst and inst["nombre"] in ("IMSS", "ISSSTE", "INFONAVIT",
-                                       "FOVISSSTE", "IMSS-Bienestar"):
+        nombre = inst and inst["nombre"]
+        if nombre in ("IMSS", "ISSSTE", "IMSS-Bienestar"):
             return {"id": inst["ref"], "nivel": "federal",
-                    "institucion": inst["nombre"]}
+                    "institucion": nombre, "siguiente_paso": _PASO_CLINICA}
+        if nombre in ("INFONAVIT", "FOVISSSTE"):
+            return {"id": f"fed-{nombre.lower()}", "nivel": "federal",
+                    "rol": "Atiende créditos de vivienda"}
         return {"id": None, "nivel": "federal",
                 "falta": "si es IMSS, ISSSTE, INFONAVIT o FOVISSSTE",
                 "opciones": {"IMSS": "imss", "ISSSTE": "issste"}}

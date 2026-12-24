@@ -165,15 +165,50 @@ def ficha_breve(nodo):
                                     or nodo.get("fuente_url")})}
 
 
+# ---------- ciudades cuyo municipio se llama distinto ----------
+# Valen solo con su estado: en Chiapas hay otra Ciudad Hidalgo, y un municipio
+# llamado Ixtapa. Parte de Puerto Escondido (Zicatela) es de Santa María
+# Colotepec; por eso el aviso dice qué municipio se tomó.
+_CIUDADES = {
+    "ciudad victoria": "28041", "ciudad mante": "28021",   # Tamaulipas
+    "villahermosa": "27004",                               # Tabasco
+    "ciudad obregon": "26018",                             # Sonora
+    "los mochis": "25001",                                 # Sinaloa
+    "chetumal": "23004",                                   # Quintana Roo
+    "puerto escondido": "20318",                           # Oaxaca
+    "ciudad hidalgo": "16034",                             # Michoacán
+    "ciudad guzman": "14023",                              # Jalisco
+    "ixtapa": "12038",                                     # Guerrero
+    "ciudad cuauhtemoc": "08017",                          # Chihuahua
+    "ciudad acuna": "05002",                               # Coahuila
+    "ciudad del carmen": "04003",                          # Campeche
+}
+
+
 # ---------- catálogo ----------
 _PREFIJO_MUNICIPIO = re.compile(
     r"^(?:(?:la )?(?:alcaldia|delegacion)(?: de)?|(?:el )?municipio de|"
     r"(?:el )?ayuntamiento de) ")
 _LUGAR_EN_TEXTO = re.compile(
-    r"\b(?:en|alcaldia|municipio de|ayuntamiento de|alcaldia de) (?=(\w.*))")
+    r"\b(en|alcaldia(?: de)?|municipio de|ayuntamiento de) (?=(\w.*))")
 _ANTES_DEL_ESTADO = {"de", "del", "en"}
 # Palabras comunes que también son nombre de municipio.
 _AMBIGUOS_EN_TEXTO = {"centro", "progreso", "la paz", "reforma", "general"}
+# «Bache en Tlalpan» nombra un municipio sin su estado. Se toma en cuenta si
+# hay uno solo con ese nombre y es muy conocido; si no, puede ser una calle.
+_POBLACION_CONOCIDA = 100_000
+# Grandes, pero con nombre de persona, calle o cosa común.
+_TAMBIEN_ES_CALLE = _AMBIGUOS_EN_TEXTO | {
+    "altamira", "carmen", "cordoba", "corregidora", "delicias", "el carmen",
+    "el marques", "el salto", "garcia", "general escobedo", "la piedad",
+    "las margaritas", "lerdo", "lerma", "miguel hidalgo", "nicolas romero",
+    "san pedro", "solidaridad", "villa victoria"}
+# Hay otras ciudades con ese nombre.
+_OTRA_IGUAL = {"ciudad cuauhtemoc", "ciudad hidalgo", "puerto escondido"}
+# «En Tlalpan 120», «en Tlalpan esquina…», «en Tlalpan y Ermita»: una calle.
+_SIGUE_UNA_CALLE = re.compile(
+    r"(?:\d|(?:esq|esquina|casi|entre|numero|num|no \d|"
+    r"y (?!(?:no|ya|nadie|nunca|me|nos|se|el|la|los|las|hay)\b))\b)")
 
 
 def _estado_al_inicio(partes):
@@ -186,6 +221,14 @@ def _estado_al_inicio(partes):
     dichos = (" ".join(partes[:n]) for n in range(len(partes), 0, -1))
     return next((clave for dicho in dichos if len(dicho) > 3
                  for clave in [canon_estado(dicho)] if clave), None)
+
+
+def _como_se_escribio(texto, nombre):
+    """«cancun» -> «Cancún», tal como está en el texto."""
+    dichas, n = re.findall(r"\w+", str(texto)), len(nombre.split())
+    return next((junto for i in range(len(dichas))
+                 for junto in [" ".join(dichas[i:i + n])]
+                 if norm(junto) == nombre), nombre)
 
 
 def _ordenados(municipios):
@@ -249,6 +292,8 @@ class CatalogoNacional:
             nodo = self.nodo(f"mun-{clave[1]}")
             return [nodo] if nodo else []
         hallados = list(self._por_nombre.get(q, []))
+        if q in _CIUDADES:
+            hallados.append(self.nodo(f"mun-{_CIUDADES[q]}"))
         entidad, oficial = ALIAS_MUNICIPIO.get(q, (None, None))
         return hallados + [
             m for m in self._por_nombre.get(norm(oficial), [])
@@ -264,11 +309,19 @@ class CatalogoNacional:
         """(municipio o None, opciones). Ante la duda no elige."""
         iguales = self.municipios_llamados(nombre)
         opciones = [m for m in iguales if clave in (None, m["clave_entidad"])]
-        if len(opciones) == 1 and not estado_dudoso:
+        ciudad = _CIUDADES.get(re.sub(r"^cd ", "ciudad ", norm(nombre)))
+        if len(opciones) == 1 and not estado_dudoso and (clave or not ciudad):
+            if opciones[0]["cvegeo"] == ciudad:
+                avisos.append(f"{nombre} pertenece al municipio de "
+                              f"{opciones[0]['territorio']}.")
             if not clave:
                 avisos.append(f"Entendí {opciones[0]['territorio']}. Si no es "
                               "ahí, dime el estado.")
             return opciones[0], []
+        if len(opciones) == 1:
+            avisos.append(f"¿Hablas de {nombre}, que pertenece al municipio "
+                          f"de {opciones[0]['territorio']}? Dime el estado.")
+            return None, opciones
         if opciones:
             avisos.append(f"Hay más de un lugar posible para «{nombre}»: "
                           "confirma cuál es antes de escribir a alguien.")
@@ -294,21 +347,22 @@ class CatalogoNacional:
         return (por_nombre[0] if por_nombre else None), False
 
     def _nombrados(self, texto):
-        """Por cada «en ...»: [(nombre, municipios, palabras que siguen)].
+        """Por cada «en ...»: (dicho así, [(nombre, municipios, resto)]).
 
         Del nombre más largo al más corto.
         """
         for lugar in _LUGAR_EN_TEXTO.finditer(norm(texto)):
-            partes = lugar[1].split()
+            partes = lugar[2].split()
             nombres = [(" ".join(partes[:n]), partes[n:n + 6])
                        for n in range(min(6, len(partes)), 0, -1)]
-            yield [(nombre, self.municipios_llamados(nombre), siguen)
-                   for nombre, siguen in nombres]
+            yield lugar[1], [
+                (nombre, self.municipios_llamados(nombre), siguen)
+                for nombre, siguen in nombres]
 
     def municipios_en_texto(self, texto, clave=None):
         """Municipios que la descripción menciona. Solo para preguntar."""
         hallados = []
-        for opciones in self._nombrados(texto):
+        for _, opciones in self._nombrados(texto):
             for nombre, municipios, _ in opciones:
                 iguales = [m for m in municipios
                            if nombre not in _AMBIGUOS_EN_TEXTO
@@ -318,29 +372,46 @@ class CatalogoNacional:
                     break
         return hallados
 
-    def _municipios_con_estado(self, texto):
-        """Municipios escritos junto a su estado: «en Ecatepec, Edomex».
+    @staticmethod
+    def _inequivoco(marca, nombre, municipios, siguen):
+        """Si ese nombre, sin estado, solo puede ser ese municipio."""
+        # «En Querétaro» puede ser el estado.
+        if (len(municipios) != 1 or canon_estado(nombre)
+                or nombre in _OTRA_IGUAL):
+            return False
+        if marca != "en":
+            return True
+        return (nombre not in _TAMBIEN_ES_CALLE
+                and (municipios[0].get("poblacion") or 0)
+                >= _POBLACION_CONOCIDA
+                and not _SIGUE_UNA_CALLE.match(" ".join(siguen)))
 
-        Nombrar los dos es claro; un municipio solo puede ser una calle.
+    def _municipios_claros(self, texto):
+        """[(municipio, como se le nombró)], si no cabe duda de cuál es.
+
+        O viene con su estado, «en Ecatepec, Edomex», o es inequívoco.
         """
         hallados = []
-        for opciones in self._nombrados(texto):
-            for _, municipios, siguen in opciones:
+        for marca, opciones in self._nombrados(texto):
+            for nombre, municipios, siguen in opciones:
                 clave = municipios and _estado_al_inicio(siguen)
                 iguales = [m for m in municipios
                            if m["clave_entidad"] == clave]
+                if not iguales and self._inequivoco(
+                        marca, nombre, municipios, siguen):
+                    iguales = municipios
                 if iguales:
-                    hallados += [m for m in iguales if m not in hallados]
+                    hallados += [(m, nombre) for m in iguales]
                     break
         return hallados
 
     def _otro_lugar_en_texto(self, texto, clave, mun):
-        """Municipios que la descripción nombra fuera del lugar indicado."""
+        """Lo que la descripción nombra fuera del lugar indicado."""
         if not clave:
             return []
-        dichos = self._municipios_con_estado(texto)
-        coincide = (mun in dichos if mun else
-                    clave in {m["clave_entidad"] for m in dichos})
+        dichos = self._municipios_claros(texto)
+        coincide = any(m is mun if mun else m["clave_entidad"] == clave
+                       for m, _ in dichos)
         return [] if coincide else dichos
 
     def ubicar(self, estado=None, municipio=None, colonia=None,
@@ -410,11 +481,18 @@ class CatalogoNacional:
             otros = self._otro_lugar_en_texto(texto, clave, mun)
         if otros:
             indicado = mun["territorio"] if mun else ESTADOS[clave]
+            otro, dicho = otros[0]
+            # «Cancún» no se llama igual que su municipio.
+            mencionas = otro["territorio"] + (
+                "" if set(dicho.split()) & set(norm(otro["nombre"]).split())
+                else f" ({_como_se_escribio(texto, dicho)})")
             avisos.insert(0, f"Indicaste {indicado}, pero mencionas "
-                          f"{otros[0]['territorio']}. Confirma dónde está el "
+                          f"{mencionas}. Confirma dónde está el "
                           f"problema: por ahora uso {indicado}.")
             posibles = [mun] if mun else posibles
-            posibles = posibles + [m for m in otros if m not in posibles]
+            for m, _ in otros:
+                if m not in posibles:
+                    posibles = [*posibles, m]
         return {"clave": clave, "municipio": mun, "colonia": col,
                 "avisos": avisos, "contradice": contradice,
                 "dudoso": bool(otros),

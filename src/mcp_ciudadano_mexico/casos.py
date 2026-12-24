@@ -1028,7 +1028,8 @@ class CasosMixin:
 
     # ---------- borradores ----------
     def crear_borrador(self, tipo, descripcion, responsable_id=None,
-                       nombre_solicitante=None, ubicacion=None):
+                       nombre_solicitante=None, ubicacion=None,
+                       peligro=None):
         _opcion(tipo, "tipo", TIPOS_CASO)
         descripcion = _texto(descripcion, "descripcion", obligatorio=True)
         nombre = _texto(nombre_solicitante, "nombre_solicitante")
@@ -1059,7 +1060,7 @@ class CasosMixin:
             texto = _redactar_peticion(
                 tipo, institucion, descripcion, lugar, nombre, gestion)
         return {
-            "emergencia": detectar_emergencia(descripcion),
+            "emergencia": detectar_emergencia(descripcion, peligro),
             "tipo": tipo, "institucion": institucion, "texto": texto,
             "contacto_institucional": (recibe or {}).get("contacto"),
             "avisos": avisos,
@@ -1079,7 +1080,7 @@ class CasosMixin:
     # ---------- casos ----------
     def crear_caso(self, tipo, titulo, descripcion, tema=None,
                    responsable_id=None, estado=None, municipio=None,
-                   seccion=None, idempotency_key=None):
+                   seccion=None, idempotency_key=None, peligro=None):
         _opcion(tipo, "tipo", TIPOS_CASO)
         datos = {
             "tipo": tipo,
@@ -1122,8 +1123,9 @@ class CasosMixin:
         _, avisos = self._quien_responde(
             tipo, self.resolver_responsable(datos["responsable_id"]))
         caso["avisos"] = avisos + self._avisos_caso(caso)
-        return {"emergencia": detectar_emergencia(f"{titulo}. {descripcion}"),
-                **caso}
+        # El peligro solo cambia el aviso: no se guarda en el caso.
+        return {"emergencia": detectar_emergencia(
+                    f"{titulo}. {descripcion}", peligro), **caso}
 
     def _avisos_caso(self, caso):
         avisos = avisos_privacidad(caso["titulo"], caso["descripcion"])

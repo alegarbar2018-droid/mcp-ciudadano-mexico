@@ -21,7 +21,8 @@ personales.
 - Búsqueda por problema + estado/municipio/alcaldía/colonia/CP. No pide la
   ubicación del navegador: el servidor no convierte coordenadas en municipio.
 - Si el tema no es seguro (`confianza_tema` distinta de `alta`), ofrece las
-  `alternativas` como botones que repiten la búsqueda con «tema: …».
+  `alternativas` como botones que repiten la búsqueda con el parámetro
+  `tema`; el texto de la persona va igual. En una emergencia no se ofrecen.
 - Organigrama horizontal: Ejecutivo, Legislativo,
   Judicial e instancias (PROFECO, CONDUSEF, CNDH, INE, transparencia…) en
   filas que bajan un nivel, con titular/correo institucional verificado o

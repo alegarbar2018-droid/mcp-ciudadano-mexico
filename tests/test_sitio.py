@@ -160,24 +160,33 @@ class ConductaTest(unittest.TestCase):
           await enviar('me cobraron de mas'); salida.duda = resultado();
           elemento('otras').onclick({target: {dataset: {i: '0'}}});
           await pausa(5);
-          salida.repite = peticiones.at(-1).args.descripcion;
+          salida.repite = peticiones.at(-1).args;
           salida.enfocado = enfocado;
           elemento('posibles').onclick({target: {dataset: {i: '0'}}});
           await pausa(5);
           salida.con_lugar = peticiones.at(-1).args;
           confianza_tema = 'alta';
           await enviar('luminaria apagada'); salida.segura = resultado();
+          salida.nueva = peticiones.at(-1).args;
+          contestar = () => ({confianza_tema: 'baja', alternativas: [otra],
+            emergencia: {accion_inmediata: 'Llama al 911'}});
+          await enviar('me siento mal'); salida.peligro = resultado();
         """)
         self.assertIn("También podría ser", salida["duda"])
         self.assertIn("&lt;CONDUSEF&gt;", salida["duda"])
-        self.assertEqual(salida["repite"],
-                         "me cobraron de mas\ntema: servicios_financieros")
+        # El tema va como parámetro; el texto de la persona no se toca.
+        self.assertEqual(salida["repite"]["descripcion"],
+                         "me cobraron de mas")
+        self.assertEqual(salida["repite"]["tema"], "servicios_financieros")
+        self.assertNotIn("tema", salida["nueva"])
         self.assertEqual(salida["enfocado"], "result")
         # Al elegir después el lugar, el tema elegido se conserva.
-        self.assertEqual(salida["con_lugar"]["descripcion"],
-                         salida["repite"])
+        self.assertEqual(salida["con_lugar"]["tema"],
+                         "servicios_financieros")
         self.assertEqual(salida["con_lugar"]["estado"], "Quintana Roo")
         self.assertNotIn("También podría ser", salida["segura"])
+        self.assertIn("Llama al 911", salida["peligro"])
+        self.assertNotIn("También podría ser", salida["peligro"])
 
     def test_el_organigrama_muestra_los_avisos_de_cada_cargo(self):
         salida = self.correr("""

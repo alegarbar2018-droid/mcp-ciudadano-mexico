@@ -41,7 +41,7 @@ TEMAS = {
                 "fuga de agua", "no cae agua", "no llega el agua",
                 "recibo del agua", "m3 de agua", "no sale agua",
                 "sin gota de agua", "llave no echa", "no tenemos agua",
-                "no tengo agua",
+                "no tengo agua", "cortaron agua",
             ],
             9: [
                 "no hay agua", "tuberia rota", "no hubo agua", "falta de agua",
@@ -467,7 +467,7 @@ TEMAS = {
             "derechohabientes; el estado o IMSS-Bienestar si es para "
             "población abierta."),
         "datos_faltan": [
-            "hospital o clínica", "si es IMSS, ISSSTE o estatal", "urgencia",
+            "hospital o clínica y qué institución lo administra", "urgencia",
             "folio o referencia",
         ],
         "siguiente_paso": (
@@ -664,8 +664,11 @@ TEMAS = {
             "si es apertura, renovación o clausura",
         ],
         "siguiente_paso": (
-            "Pedir requisitos por escrito en ventanilla municipal y folio; "
-            "no pagar gestores sin recibo oficial."),
+            "Para un permiso, pide los requisitos por escrito en la "
+            "ventanilla municipal, con folio, y no pagues a gestores sin "
+            "recibo oficial. Para denunciar una obra o un negocio sin "
+            "permiso, pide una verificación o inspección, también con "
+            "folio."),
         "competencias": [
             "licencias de funcionamiento", "uso de suelo y construcción local",
             "comercio en vía pública", "inspección y clausura local",
@@ -685,6 +688,9 @@ TEMAS = {
                 "uso de suelo", "permiso de construccion", "vecino construyó",
                 "cerraron mi local", "cerraron mi negocio", "constru* pisos",
                 "letrero de permiso", "constru* sin licencia",
+                "levantando edificio", "abri* sin licencia",
+                "negocio sin permiso", "bar sin permiso", "taller sin permiso",
+                "negocio sin licencia", "bar sin licencia",
             ],
             8: ["clausur*", "qué permiso", "necesito permiso"],
             7: ["puesto de comida"],
@@ -981,7 +987,7 @@ TEMAS = {
             ],
             9: [
                 "cable suelto", "transformador", "recibo de luz",
-                "medidor de luz", "días sin luz",
+                "medidor de luz", "días sin luz", "cortaron luz",
             ],
             8: [
                 "no hay luz", "alto voltaje", "electricidad", "cables cuelgan",
@@ -1915,13 +1921,12 @@ TEMAS = {
             "derechohabientes dependen de la institución federal que da el "
             "servicio."),
         "datos_faltan": [
-            "si es IMSS, ISSSTE, INFONAVIT o FOVISSSTE", "clínica o trámite",
+            "oficina, clínica o trámite",
             "folio o número de queja, si ya tienes",
         ],
         "siguiente_paso": (
-            "Si es una urgencia médica, ve a urgencias o llama al 911. Si "
-            "no, presenta tu queja en atención a derechohabientes y pide "
-            "folio."),
+            "Presenta tu queja o aclaración en la institución que te da el "
+            "servicio y pide folio."),
         "competencias": [
             "atención médica a derechohabientes",
             "incapacidades, pensiones y guarderías", "semanas cotizadas",
@@ -1964,8 +1969,8 @@ TEMAS = {
         "coadyuvante": "Centro de conciliación laboral federal o del estado",
         "control": "Órgano interno de control de la institución",
         "fundamento": (
-            "Según el giro de la empresa, el caso es federal o local. "
-            "PROFEDET orienta gratis y canaliza a la procuraduría del "
+            "Según el giro de la empresa, el caso es federal o local. IMSS, "
+            "Pemex, INFONAVIT, Correos y CFE son federales. PROFEDET orienta gratis y canaliza a la procuraduría del "
             "trabajo del estado cuando corresponde."),
         "datos_faltan": [
             "para quién trabajas: una empresa y su giro, o qué gobierno",

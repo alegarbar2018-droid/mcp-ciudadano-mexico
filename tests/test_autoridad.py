@@ -273,9 +273,12 @@ class TestTrabajoEnGobierno(ConAlmacen):
                       "Soy profesor de una universidad estatal y no me pagan "
                       "el aguinaldo", "Trabajo en el taller municipal y no "
                       "me pagan",
+                      "Me deben la quincena en la Secretaría de Educación",
+                      "Soy maestra y no me han pagado mi sueldo en la "
+                      "secundaria estatal",
                       # Federal: tampoco se afirma PROFEDET.
                       "Trabajo en el INE y me despidieron",
-                      "Trabajo en el IMSS y no me pagan las guardias",
+                      "Trabajo en IMSS Bienestar y me despidieron",
                       "Soy burócrata federal y no me pagan el aguinaldo",
                       "Soy trabajador de base de la SEP y me quitaron la "
                       "plaza",
@@ -300,6 +303,64 @@ class TestTrabajoEnGobierno(ConAlmacen):
                 (caso, opcion), = r["opciones_segun_institucion"].items()
                 self.assertIn("empresa", caso)
                 self.assertEqual(opcion["id"], "profedet")
+
+    def test_imss_pemex_infonavit_correos_y_cfe_van_a_profedet(self):
+        # Los cuatro primeros constan en sus preguntas frecuentes; CFE, en
+        # su manual. Las ligas están en competencia.py.
+        for frase in ("Trabajo en el IMSS y no me pagan las guardias",
+                      "Trabajo en el hospital general del IMSS y no me pagan",
+                      "Trabajo en Pemex y me rescindieron el contrato",
+                      "Me corrieron de Pemex",
+                      "Trabajo en el Infonavit y no me pagan",
+                      "Trabajo en Correos de México y me despidieron",
+                      "Trabajo en el Servicio Postal Mexicano y me "
+                      "despidieron",
+                      "La CFE me despidió",
+                      "El IMSS no me ha pagado mi sueldo",
+                      "Soy guardia de seguridad privada en el IMSS y la "
+                      "empresa me debe un mes"):
+            with self.subTest(frase=frase):
+                r = self.rutear(frase)
+                self.assertEqual(r["tema"], "laboral")
+                self.assertEqual(r["responsable"]["id"], "profedet")
+                self.assertEqual(r["confianza"], "alta")
+
+    def test_lo_que_debe_la_institucion_no_es_un_sueldo(self):
+        self.revisar((
+            ("El IMSS no me paga mi pensión", "imss"),
+            ("Soy pensionado del IMSS y no me depositaron el aguinaldo",
+             "imss"),
+            ("Trabajo en la CFE y no hay luz en mi casa", "cfe")))
+        self.assertNotIn("asunto de trabajo", json.dumps(
+            puntuar("El banco me descontó de mi sueldo un cobro"),
+            ensure_ascii=False))
+
+    def test_el_despido_gana_sobre_donde_se_trabaja(self):
+        for frase, id_ in (
+                ("Soy barrendero del municipio y me deben dos quincenas",
+                 None),
+                ("Trabajo en la basura del municipio y no me dieron "
+                 "aguinaldo", None),
+                ("Soy chofer del DIF y me corrieron", None),
+                ("Me despidieron por pedir permiso de maternidad en la "
+                 "alcaldía", None),
+                ("Cuido niños en una guardería y no me pagan mi sueldo",
+                 "profedet"),
+                ("Trabajo en la escuela y me despidieron", "profedet"),
+                ("Me despidieron por estar embarazada", "profedet")):
+            with self.subTest(frase=frase):
+                r = self.rutear(frase)
+                self.assertEqual(r["tema"], "laboral")
+                self.assertEqual(r["confianza_tema"], "alta")
+                self.assertEqual(r["responsable"]["id"], id_)
+
+    def test_la_alcaldia_puede_ser_solo_el_lugar(self):
+        self.revisar((
+            ("Trabajo en una tienda de la alcaldía Tlalpan y me despidieron",
+             "profedet"),
+            ("Trabajo en la alcaldía Tlalpan y me despidieron", None),
+            ("Trabajo en un taller de la alcaldía y me despidieron", None)),
+            ("CDMX", "Tlalpan"))
 
     def test_quien_trabaja_en_una_empresa_si_va_a_profedet(self):
         self.revisar([(frase, "profedet") for frase in (
@@ -429,6 +490,193 @@ class TestProblemasCotidianos(ConAlmacen):
     def test_transito_municipal_dice_de_quien_es(self):
         self.revisar((("Un agente de tránsito municipal me pidió mordida",
                        CONTRALORIA),))
+
+
+class TestPalabrasConDosSentidos(ConAlmacen):
+    def test_estar_al_corriente_no_es_electricidad(self):
+        for frase, tema in (
+                ("Nos cortaron el agua sin avisar y estamos al corriente",
+                 "agua_municipal"),
+                ("Estoy al corriente con el predial y me quieren embargar",
+                 "predial"),
+                ("Se llevó la corriente a un señor", "proteccion_civil"),
+                ("No hay corriente en mi casa", "electricidad"),
+                ("Me cortaron la luz y estoy al corriente",
+                 "electricidad")):
+            with self.subTest(frase=frase):
+                temas = [r["tema"] for r in puntuar(frase)]
+                self.assertEqual(temas[0], tema)
+                if tema != "electricidad":
+                    self.assertNotIn("electricidad", temas)
+
+    def test_tala_es_un_municipio(self):
+        for frase, tema in (
+                ("Baches en Tala", "baches"),
+                ("Trabajo en el ayuntamiento de Tala y me despidieron",
+                 "laboral"),
+                ("Denuncio tala clandestina en Tala", "medio_ambiente")):
+            with self.subTest(frase=frase):
+                temas = [r["tema"] for r in puntuar(frase)]
+                self.assertEqual(temas[0], tema)
+                self.assertEqual("medio_ambiente" in temas,
+                                 tema == "medio_ambiente")
+
+    def test_desborde_y_humo_van_a_proteccion_civil(self):
+        for frase, tema in (
+                ("Se desbordó el río y se metió a las casas",
+                 "proteccion_civil"),
+                ("Metimos el anafre al cuarto y mi mamá se desmayó",
+                 "proteccion_civil"),
+                ("La presa está por desbordarse", "agua_federal")):
+            with self.subTest(frase=frase):
+                r = self.rutear(frase)
+                self.assertTrue(r["emergencia"])
+                self.assertEqual(r["tema"], tema)
+
+
+class TestSeguroYVivienda(ConAlmacen):
+    def test_el_seguro_es_el_imss(self):
+        for frase in ("En el Seguro me dieron la cita con el especialista "
+                      "hasta dentro de ocho meses",
+                      "El Seguro Social no me atiende",
+                      "Me dieron incapacidad en el Seguro y no la pagan",
+                      "El IMSS no me da mi medicina"):
+            with self.subTest(frase=frase):
+                r = self.rutear(frase)
+                self.assertEqual(r["responsable"]["id"], "imss")
+                self.assertEqual(r["confianza"], "alta")
+                self.assertNotIn("ISSSTE", " ".join(r["datos_faltan"]))
+
+    def test_un_seguro_privado_no_es_el_imss(self):
+        for frase in ("El seguro no me quiere pagar el choque",
+                      "En el seguro del coche no me contestan",
+                      "El seguro médico privado no autoriza mi cirugía"):
+            with self.subTest(frase=frase):
+                responsable = self.rutear(frase)["responsable"] or {}
+                self.assertNotEqual(responsable.get("id"), "imss")
+
+    def test_vivienda_sin_urgencia_medica(self):
+        for frase, nombre in (
+                ("El Infonavit me sigue descontando y ya terminé de pagar "
+                 "mi casa", "INFONAVIT"),
+                ("El FOVISSSTE no me entrega mi escritura", "FOVISSSTE")):
+            with self.subTest(frase=frase):
+                r = self.rutear(frase)
+                self.assertIn(nombre, r["responsable"]["nombre"])
+                self.assertNotIn("urgencia", r["siguiente_paso"])
+                self.assertNotIn("IMSS", " ".join(r["datos_faltan"]))
+
+    def test_en_una_clinica_si_se_habla_de_la_urgencia(self):
+        r = self.a._ruteador.rutear("seguridad_social", "El ISSSTE no atiende")
+        self.assertIn("urgencias", r["siguiente_paso"])
+
+
+class TestCuotasFotosYObras(ConAlmacen):
+    def test_la_cuota_escolar_no_es_extorsion(self):
+        for frase, tema in (
+                ("En la primaria de mi hija piden cuota obligatoria para "
+                 "inscribirla", "escuela"),
+                ("Nos piden una cuota obligatoria en el kínder público",
+                 "escuela"),
+                ("Unos tipos nos piden cuota a los maestros de la escuela",
+                 "extorsion"),
+                ("Me piden cuota por dejarme trabajar", "extorsion")):
+            with self.subTest(frase=frase):
+                self.assertEqual(self.rutear(frase)["tema"], tema)
+
+    def test_amenaza_con_fotos_va_a_la_fiscalia(self):
+        self.revisar([(frase, "ent-14-fiscalia") for frase in (
+            "Me piden dinero para no publicar mis fotos íntimas",
+            "Me amenazan con publicar mis fotos desnuda si no deposito",
+            "Mi ex amenaza con subir mis fotos íntimas")])
+        self.assertEqual(
+            puntuar("Tomé fotos del bache y las voy a publicar")[0]["tema"],
+            "baches")
+
+    def test_denunciar_una_obra_no_es_pedir_un_permiso(self):
+        for frase, denuncia in (
+                ("Obra sin permiso junto a mi casa, quiero que la clausuren",
+                 True),
+                ("Mi vecino abrió un taller sin licencia", True),
+                ("Abrieron un bar junto a la primaria y creo que no tiene "
+                 "permiso", True),
+                ("Están levantando un edificio de ocho pisos donde solo "
+                 "dejan tres", True),
+                ("Quiero abrir una tienda y no sé qué licencia necesito",
+                 False),
+                ("Me clausuraron por no tener licencia", False)):
+            with self.subTest(frase=frase):
+                r = self.rutear(frase)
+                self.assertEqual(r["tema"], "licencias_locales")
+                self.assertEqual(r["responsable"]["id"], "mun-14039")
+                self.assertRegex(r["siguiente_paso"], "inspección.*folio")
+                destino = self.a._ruteador.rutear(
+                    "licencias_locales", frase, "14",
+                    self.a.catalogo_nacional.nodo("mun-14039"))
+                self.assertEqual("siguiente_paso" in destino, denuncia)
+
+
+class TestLugarDelTexto(ConAlmacen):
+    def avisos(self, frase, *lugar):
+        r = self.rutear(frase, lugar)
+        return [a for a in r["avisos"] if "mencionas" in a], r
+
+    def test_otro_municipio_sin_su_estado(self):
+        for frase, estado, municipio, dice in (
+                ("Bache en Tlalpan", "CDMX", "Coyoacán", "Tlalpan"),
+                ("Hay baches en Cancún", "Yucatán", "Mérida", "Cancún"),
+                ("Baches en el municipio de Tala", "Jalisco", "Guadalajara",
+                 "Tala"),
+                ("Baches en la alcaldía de Tlalpan", "CDMX", "Coyoacán",
+                 "Tlalpan")):
+            with self.subTest(frase=frase):
+                avisos, r = self.avisos(frase, estado, municipio)
+                self.assertEqual(len(avisos), 1)
+                self.assertIn(dice, avisos[0])
+                self.assertEqual(r["confianza"], "baja")
+
+    def test_calles_colonias_y_nombres_repetidos_no_avisan(self):
+        for frase in ("Bache en Tlalpan 1200", "Bache en Tlalpan y Ermita",
+                      "Bache en Tlalpan esquina Ermita",
+                      "Bache en la colonia Guadalajara",
+                      "Bache en la calle Zapopan", "Bache en Carmen",
+                      "Bache en Benito Juárez", "Bache en Coyoacán"):
+            with self.subTest(frase=frase):
+                self.assertEqual(
+                    self.avisos(frase, "CDMX", "Coyoacán")[0], [])
+        # Suchiate, Chiapas, tiene su propia Ciudad Hidalgo.
+        self.assertEqual(self.avisos("Bache en Ciudad Hidalgo", "Chiapas",
+                                     "Suchiate")[0], [])
+
+    def test_ciudades_con_otro_nombre_de_municipio(self):
+        for ciudad, estado, id_, municipio in (
+                ("Villahermosa", "Tabasco", "27004", "Centro"),
+                ("Ciudad Obregón", "Sonora", "26018", "Cajeme"),
+                ("Los Mochis", "Sinaloa", "25001", "Ahome"),
+                ("Chetumal", "Quintana Roo", "23004", "Othón P. Blanco"),
+                ("Cd. Victoria", "Tamaulipas", "28041", "Victoria"),
+                ("Ciudad Mante", "Tamaulipas", "28021", "El Mante"),
+                ("Ciudad del Carmen", "Campeche", "04003", "Carmen"),
+                ("Ciudad Guzmán", "Jalisco", "14023", "Zapotlán el Grande"),
+                ("Ciudad Hidalgo", "Michoacán", "16034", "Hidalgo"),
+                ("Ciudad Acuña", "Coahuila", "05002", "Acuña"),
+                ("Ciudad Cuauhtémoc", "Chihuahua", "08017", "Cuauhtémoc"),
+                ("Puerto Escondido", "Oaxaca", "20318",
+                 "San Pedro Mixtepec"),
+                ("Ixtapa", "Guerrero", "12038", "Zihuatanejo de Azueta")):
+            with self.subTest(ciudad=ciudad):
+                r = self.rutear("Hay un bache", (estado, ciudad))
+                self.assertEqual(r["responsable"]["id"], f"mun-{id_}")
+                self.assertTrue(any(
+                    f"{ciudad} pertenece al municipio de {municipio}," in a
+                    for a in r["avisos"]), r["avisos"])
+
+    def test_esas_ciudades_valen_solo_en_su_estado(self):
+        self.revisar((("Hay un bache", None),), ("Chiapas", "Ciudad Hidalgo"))
+        self.revisar((("Hay un bache", "mun-07044"),), ("Chiapas", "Ixtapa"))
+        self.revisar((("Hay un bache", None),), (None, "Villahermosa"))
+        # Hay Tula de Allende y Atotonilco de Tula: se pregunta.
+        self.revisar((("Hay un bache", None),), ("Hidalgo", "Tula"))
 
 
 if __name__ == "__main__":

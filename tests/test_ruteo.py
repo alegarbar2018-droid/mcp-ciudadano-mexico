@@ -5,6 +5,7 @@ miden qué tan bien generaliza. Para eso está RESERVA.
 """
 
 import copy
+import itertools
 import json
 import os
 import re
@@ -20,7 +21,7 @@ from mcp_ciudadano_mexico import catalogo, store  # noqa: E402
 from mcp_ciudadano_mexico.competencia import (  # noqa: E402
     TEMAS, canon_tema, confianza_tema, detectar_emergencia, puntuar)
 from mcp_ciudadano_mexico.emergencias import (  # noqa: E402
-    TIPOS_EMERGENCIA)
+    TEMA_DEL_PELIGRO, TIPOS_EMERGENCIA)
 from mcp_ciudadano_mexico.errores import ErrorDominio  # noqa: E402
 from mcp_ciudadano_mexico.jev import fallback_palabras_clave  # noqa: E402
 from mcp_ciudadano_mexico.store import Almacen  # noqa: E402
@@ -907,6 +908,105 @@ mi hermano quedó enterrado
 hay gente enterrada por el deslave
 hay trabajadores atrapados en la obra
 se abrio un socavon y se trago un carro
+[medica]
+mi papá se llevó la mano al pecho y está sudando frío
+mi mamá tiene sudor frío y se agarra el pecho
+siento presión en el pecho y sudo frío
+se cortó con la sierra y no para de salir sangre
+mi hijo se cortó y no deja de sangrar
+no le para la sangre a mi esposo
+la herida no para de sangrar
+se cortó la pierna y el sangrado no se detiene
+le cayó aceite hirviendo a mi niña en las piernas
+mi hijo se echó encima la olla de agua hirviendo
+me quemé con el aceite de la cocina
+se volteó la olla y le cayó agua caliente a mi bebé
+mi mamá respira muy rápido y tiene los labios azules
+mi niño tiene los labios morados
+mi bebé está morado y no llora
+a mi abuelo le cuesta respirar
+mi papá se cayó en la regadera y se pegó en la cabeza, está confundido
+mi abuela se golpeó la cabeza y no sabe dónde está
+mi hijo se cayó de cabeza y está vomitando
+a mi papá se le enchuecó la boca y no puede hablar
+mi mamá tiene la boca chueca
+a mi abuela se le durmió medio cuerpo
+mi papá tiene un lado de la cara caído y no puede hablar bien
+no la podemos despertar, es diabética
+mi hermana se tomó como veinte pastillas
+el mes pasado operaron a mi mamá y se desmayó
+hace dos semanas se cayó mi papá y no se mueve
+el año pasado murió mi abuelo y ahora mi papá no respira
+[riesgo_electrico]
+sale humo del enchufe y huele a plástico quemado
+está saliendo humo del contacto de la sala
+el enchufe está sacando humo
+huele a quemado el apagador
+los cables de alta tensión cayeron encima de un coche con gente adentro
+hace un mes se cayó un poste de luz y nadie lo ha quitado
+[humo_encerrado]
+prendimos el generador dentro de la casa por el apagón
+metimos el carbón al cuarto por el frío
+tenemos la planta de luz prendida adentro de la casa
+dejamos el anafre en la recámara y me duele la cabeza
+[quimico]
+se derramó un químico en la fábrica y todos tosemos
+hay una fuga de amoniaco en la planta de hielo
+hay un derrame químico en la calle
+estamos tosiendo y nos arden los ojos porque se derramó un ácido
+[gas]
+el tanque de gas está silbando y sale como neblina
+el cilindro está chiflando y no le puedo cerrar
+la pipa que reparte gas tiene una fuga frente al kínder
+huele a huevo podrido junto al tanque estacionario
+hace una semana que huele a gas
+desde hace un mes huele a gas
+[desborde]
+quedamos atrapados en el coche con el agua subiendo
+el agua está subiendo y hay gente en los techos
+se está metiendo el río a las casas y hay gente en los techos
+el río ya se está metiendo a las casas de abajo
+estamos en la azotea y el agua sigue subiendo
+hay un carro con una señora y el agua está subiendo
+[violencia_familiar]
+mi ex está afuera de mi casa pateando la puerta
+mi exesposo está golpeando la puerta y grita
+mi expareja quiere tumbar la puerta
+mi ex novio está tratando de forzar la puerta
+mi esposo me golpeó la semana pasada
+[desaparicion]
+mi hija de quince no regresó de la escuela y su celular está apagado
+mi hijo no regresó de la prepa
+mi hijo de 14 no llegó de la escuela, son las 11 de la noche
+mi hija no ha regresado de la fiesta y tiene el celular apagado
+mi papá con alzheimer salió en la mañana y no lo encontramos
+mi abuelita tiene demencia y se salió de la casa
+se salió mi abuelo que tiene alzheimer
+mi hermano fue a una entrevista de trabajo y desde ayer no sabemos nada
+se subieron a la fuerza a mi primo en una camioneta
+subieron a alguien a la fuerza a un coche
+metieron a una muchacha a una camioneta a la fuerza
+un tipo subió a la niña de la tienda a un coche blanco y arrancó
+mi hija desapareció hace dos semanas
+[secuestro]
+unos maleantes tienen secuestrada a mi hija y piden rescate
+secuestraron a mi hermano y piden rescate
+se llevaron a mi papá y nos piden dinero para soltarlo
+tienen secuestrado a mi tío y quieren dinero
+piden rescate por mi primo
+[extorsion]
+me hablan diciendo que tienen secuestrada a mi hija y quieren dinero
+me llamaron y dicen que tienen secuestrado a mi hijo y piden rescate
+me amenazan con publicar mis fotos desnuda si no deposito
+me piden dinero para no publicar mis fotos íntimas
+[incendio]
+están quemando la casa de enfrente
+desde hace una semana se está quemando el cerro
+[derrumbe]
+después del temblor el edificio quedó inclinado y truena
+se cayó la barda y mi tío no respira
+se venció el techo del salón y hay niños abajo
+el mes pasado revisaron el edificio y hoy se está derrumbando
 """
 
 SIN_PELIGRO = """
@@ -1196,6 +1296,62 @@ mi hijo casi me mato del susto
 no hay incendio en el cerro
 """
 
+# Se escriben parecido a un peligro, o cuentan algo viejo que ya terminó.
+SIN_PELIGRO += """
+el año pasado hubo un incendio en el mercado y no nos han apoyado
+hace dos semanas hubo una balacera en mi calle
+hubo balazos hace un mes y quiero cámaras
+mi papá tuvo un infarto el año pasado y no le dan su pensión
+mi papá ya tuvo un infarto hace un año
+el choque ya ocurrió y el seguro no paga
+se inundó mi casa hace dos semanas y no llega el apoyo
+la semana pasada se cayó la barda de la escuela
+se derrumbó mi casa en el sismo del año pasado y pido el apoyo
+se metieron a robar a mi casa mientras estábamos de vacaciones
+se me perdió mi hijo en los trámites de la beca
+mi hijo no llegó a tiempo al examen
+mi hijo no regresó a la escuela porque le hacen burla
+el doctor no llegó a la consulta
+mi esposo no llegó de acuerdo con el banco
+no llegó el profesor a la escuela
+el agua no sube a la azotea
+el agua no está subiendo al tinaco de la azotea
+en la escuela no hay agua caliente
+la regadera no tiene agua caliente
+compramos un generador para la casa
+la planta de luz de la colonia hace ruido
+la fábrica tira químicos al río
+el puesto de carbón está en la casa de junto
+hay una fuga de agua
+me da sudor frío pensar en el trámite
+me duele la cabeza con tanto ruido
+me pegué en la cabeza con un letrero de la banqueta
+sangran al pueblo con los impuestos
+mi hijo tiene los ojos azules y su pasaporte dice café
+el camión no para en la esquina
+el humo de los camiones no deja respirar
+mi mamá salió del hospital y no le dan su medicina
+mi hermano se fue a Estados Unidos y necesita su acta
+mi ex no deja que vea a mi hijo
+mi hijo rompió la ventana de la escuela
+no regresaron mis papeles de la escuela
+el maestro se llevó a los niños al museo
+mi mamá subió a mi hijo al camión
+el chofer subió a la señora al camión
+quiero pedir dinero para una beca
+publicaron mis datos en internet
+el edificio de gobierno no tiene rampa
+la policía forzó la puerta del local vacío
+se hundió la banqueta
+huele a huevo podrido el drenaje
+la llanta del camión de gas está ponchada
+el camión del gas trae una bocina muy fuerte
+el cloro de la alberca me irrita los ojos
+el banco se quedó con mi dinero y mi tarjeta
+me cuesta trabajo pagar la renta
+subieron a la tarifa a la fuerza
+"""
+
 
 def lineas(texto):
     return [x for x in texto.strip().splitlines() if x]
@@ -1319,6 +1475,25 @@ class TestTemaIndicado(ConAlmacen):
                     self.assertEqual(r["tema"], tema)
                     self.assertEqual(r["confianza_tema"], "alta")
 
+    def test_se_marca_como_indicado_y_avisa_si_el_texto_dice_otra_cosa(self):
+        frase = "no hay luz en la calle"
+        r = self.rutear(frase, *self.LUGAR, tema="pasaporte")
+        self.assertIs(r["tema_indicado"], True)
+        self.assertRegex(" ".join(r["avisos"]), "«pasaporte».*«alumbrado»")
+        for frase, extra in ((frase, {"tema": "alumbrado"}),
+                             ("algo raro", {"tema": "pasaporte"}),
+                             ("huele a gas", {"tema": "pasaporte"})):
+            r = self.rutear(frase, *self.LUGAR, **extra)
+            self.assertIs(r["tema_indicado"], True)
+            self.assertNotIn("Se indicó", " ".join(r["avisos"]), frase)
+        for extra in ({}, {"tema": "inventado"}):
+            self.assertNotIn("tema_indicado",
+                             self.rutear("hay un bache", **extra))
+
+    def test_si_ningun_tema_es_se_puede_buscar_la_institucion(self):
+        self.assertIn("buscar_responsable",
+                      self.rutear("asdf")["como_indicar_tema"])
+
     def test_no_sube_la_confianza_en_el_lugar(self):
         r = self.rutear("algo raro", tema="baches")
         self.assertEqual(r["confianza"], "baja")
@@ -1339,6 +1514,8 @@ class TestTemaIndicado(ConAlmacen):
 
 
 class TestEmergencias(ConAlmacen):
+    LUGAR = ("Jalisco", "Guadalajara")
+
     def test_reconoce_el_peligro_y_pone_primero_el_911(self):
         for frase, tipo in por_seccion(PELIGRO):
             with self.subTest(frase=frase):
@@ -1425,20 +1602,139 @@ class TestEmergencias(ConAlmacen):
                     e["accion_inmediata"]))
 
     def test_un_peligro_indicado_no_quita_el_detectado(self):
-        frase = "huele a gas y mi hermano se quiere matar"
-        solo = detectar_emergencia(frase)
-        ambos = self.rutear(frase, peligro="violencia_familiar")["emergencia"]
-        self.assertEqual(ambos["tipo"], "violencia_familiar")
-        self.assertEqual(ambos["tambien"], {
-            c: solo[c] for c in ("tipo", "accion_inmediata")})
-        numeros = [t["numero"] for t in ambos["telefonos"]]
-        self.assertEqual(numeros[0], "911")
-        self.assertEqual(len(numeros), len(set(numeros)))
-        self.assertIn("079, opción 1", numeros)
-        self.assertLessEqual({t["numero"] for t in solo["telefonos"]},
-                             set(numeros))
+        """Antes «medica» borraba el aviso que protege a quien ayuda."""
+        for frase, tipo, aviso in (
+                ("hay un cable tirado y le dio la descarga a mi hermano",
+                 "riesgo_electrico", "ni a quien recibió la descarga"),
+                ("huele a gas y mi mamá se desmayó", "gas", "Sal ya"),
+                ("metimos el anafre al cuarto y mi mamá se desmayó",
+                 "humo_encerrado", "Sal ya al aire libre"),
+                ("se cayó la barda y le cayó encima a mi tío", "derrumbe",
+                 "No entres ni muevas escombros"),
+                ("hay balazos y le dieron a mi primo", "violencia_en_curso",
+                 "Resguárdate"),
+                ("se incendió la casa y mi abuela no puede respirar",
+                 "incendio", "Aléjate"),
+                ("se desbordó el río y se llevó a un señor", "desborde",
+                 "No cruces")):
+            with self.subTest(frase=frase):
+                solo = detectar_emergencia(frase)
+                self.assertEqual(solo["tipo"], tipo)
+                r = self.rutear(frase, *self.LUGAR, peligro="medica")
+                e = r["emergencia"]
+                self.assertEqual((e["tipo"], e["tambien"]),
+                                 (tipo, ["medica"]))
+                self.assertIn(aviso, e["accion_inmediata"])
+                self.assertTrue(e["accion_inmediata"].startswith(
+                    solo["accion_inmediata"]))
+                self.assertIn("herido o enfermo", e["accion_inmediata"])
+                self.assertTrue(r["siguiente_paso"].startswith(
+                    e["accion_inmediata"]))
+                # Indicar el mismo que ya se detectó no cambia nada.
+                self.assertEqual(detectar_emergencia(frase, tipo), solo)
+
+    def test_todo_par_de_peligros_se_suma_sin_repetir(self):
+        for uno, otro in itertools.permutations(TIPOS_EMERGENCIA, 2):
+            with self.subTest(uno=uno, otro=otro):
+                e = detectar_emergencia("ayuda", [uno, otro])
+                self.assertEqual(e, detectar_emergencia("ayuda", [otro, uno]))
+                accion = e["accion_inmediata"]
+                self.assertEqual(accion.count("911"), 1)
+                self.assertLessEqual(accion.count("071"), 1)
+                numeros = [t["numero"] for t in e["telefonos"]]
+                self.assertEqual(numeros[0], "911")
+                self.assertEqual(len(numeros), len(set(numeros)))
+                for tipo in (uno, otro):
+                    solo = detectar_emergencia("ayuda", tipo)
+                    self.assertLessEqual(
+                        {t["numero"] for t in solo["telefonos"]},
+                        set(numeros))
+                if {uno, otro} != {"secuestro", "extorsion"}:
+                    self.assertEqual({e["tipo"], *e["tambien"]}, {uno, otro})
+
+    def test_tres_peligros_y_uno_mas_en_el_texto(self):
+        e = detectar_emergencia("huele a gas", [
+            "medica", "violencia_familiar", "crisis_emocional"])
+        self.assertEqual(e["tipo"], "gas")
+        self.assertEqual(e["tambien"], [
+            "violencia_familiar", "medica", "crisis_emocional"])
+        self.assertLessEqual({"079, opción 1", "800 911 2000"},
+                             {t["numero"] for t in e["telefonos"]})
+
+    def test_el_texto_solo_tambien_avisa_del_lugar(self):
+        e = detectar_emergencia("huele a gas y mi hermano se quiere matar")
+        self.assertEqual((e["tipo"], e["tambien"]),
+                         ("gas", ["crisis_emocional"]))
+
+    def test_en_una_emergencia_no_se_pide_tema(self):
+        for frase, peligro in (
+                ("a mi bebé se le atoró una uva y está morado", None),
+                ("se le fue chueca", "medica"),
+                ("un enjambre atacó a los niños", "medica"),
+                ("mi hijo está bien raro", "crisis_emocional")):
+            for lugar, faltan in ((self.LUGAR, []), ((), True)):
+                with self.subTest(frase=frase, lugar=lugar):
+                    r = self.rutear(frase, *lugar, peligro=peligro)
+                    for campo in ("temas_disponibles", "como_indicar_tema"):
+                        self.assertNotIn(campo, r)
+                    pedidos = " ".join(r["datos_faltan"])
+                    self.assertNotIn("problema", pedidos)
+                    self.assertEqual(bool(pedidos), bool(faltan))
+                    self.assertNotIn("dime qué pasó", r["siguiente_paso"])
+
+    def test_un_tema_dudoso_no_manda_en_una_emergencia(self):
+        """Antes mandaba a PROFECO por una niña que se llevaron."""
+        for frase, peligro, tema in (
+                ("alguien agarró a la niña de la tienda y arrancó",
+                 "desaparicion", "personas_desaparecidas"),
+                ("algo le hacen a la cortina de mi negocio",
+                 "violencia_en_curso", "seguridad_local"),
+                ("la pipa trae algo raro frente al kínder", "gas", "gas")):
+            with self.subTest(frase=frase):
+                self.assertNotEqual(
+                    self.rutear(frase, *self.LUGAR)["tema"], tema)
+                r = self.rutear(frase, *self.LUGAR, peligro=peligro)
+                self.assertEqual(r["tema"], tema)
+                self.assertEqual(r["confianza_tema"], "media")
+                for ajeno in ("PROFECO", "ventanilla", "autoridad educativa",
+                              "área de agua"):
+                    self.assertNotIn(ajeno, r["siguiente_paso"])
+        # Sin un trámite propio, solo se dice la acción.
+        r = self.rutear("hay un bache y no pasa la basura", *self.LUGAR,
+                        peligro="medica")
+        self.assertNotEqual(r["confianza_tema"], "alta")
+        self.assertEqual(r["siguiente_paso"],
+                         r["emergencia"]["accion_inmediata"])
+
+    def test_todo_peligro_con_tramite_usa_un_tema_que_existe(self):
+        self.assertLessEqual(set(TEMA_DEL_PELIGRO), set(TIPOS_EMERGENCIA))
+        self.assertLessEqual(set(TEMA_DEL_PELIGRO.values()), set(TEMAS))
+
+    def test_en_un_secuestro_solo_se_dan_los_telefonos(self):
+        for frase, peligro in (
+                ("tienen secuestrada a mi hija y piden rescate", None),
+                ("me hablaron que tienen a mi hijo y quieren dinero",
+                 "secuestro"),
+                ("tienen secuestrada a mi hija y piden rescate",
+                 "extorsion")):
+            with self.subTest(frase=frase, peligro=peligro):
+                r = self.rutear(frase, *self.LUGAR, peligro=peligro)
+                e = r["emergencia"]
+                self.assertEqual(e["tipo"], "secuestro")
+                self.assertEqual([t["numero"] for t in e["telefonos"]],
+                                 ["911", "089"])
+                self.assertEqual(r["siguiente_paso"], e["accion_inmediata"])
+                self.assertNotRegex(r["siguiente_paso"].lower(),
+                                    "cuelg|pagu|negoci")
+
+    def test_una_desaparicion_se_reporta_ya(self):
+        r = self.rutear("mi hija no regresó de la escuela", *self.LUGAR)
+        self.assertEqual(r["tema"], "personas_desaparecidas")
+        self.assertIn("Repórtalo ya; no hace falta esperar 72 horas",
+                      r["siguiente_paso"])
         self.assertEqual(
-            self.rutear(frase, peligro=solo["tipo"])["emergencia"], solo)
+            [t["numero"] for t in r["emergencia"]["telefonos"]],
+            ["911", "800 028 7783"])
 
     def test_va_primero_en_todas_las_respuestas(self):
         frase = "huele a gas en mi casa"
@@ -1607,6 +1903,7 @@ class TestTerritorio(ConAlmacen):
                 r = self.rutear(frase, *lugar)
                 self.assertEqual(r["responsable"]["id"], id_)
                 self.assertEqual(r["confianza"], "baja")
+                self.assertEqual(r["confianza_responsable"], "baja")
                 self.assertIn("Confirma dónde", r["avisos"][0])
                 self.assertEqual(
                     {m["id"] for m in r["municipios_posibles"]}, posibles)
@@ -1844,6 +2141,50 @@ class TestInstituciones(ConAlmacen):
         for id_ in ("mun-99999", "ent-99-fiscalia", "ent-14-inventado",
                     "mun-99999-area-baches", "", None):
             self.assertIsNone(self.a.resolver_responsable(id_))
+
+
+class TestConsejosQueNoSePierden(ConAlmacen):
+    LUGAR = ("Jalisco", "Guadalajara")
+
+    def test_la_queja_en_una_clinica_dice_cuando_ir_a_urgencias(self):
+        for frase in ("En el IMSS no me dan cita",
+                      "Mi mamá necesita diálisis y el IMSS no la recibe",
+                      "No hay medicinas en el ISSSTE"):
+            with self.subTest(frase=frase):
+                paso = self.rutear(frase, *self.LUGAR)["siguiente_paso"]
+                self.assertIn("ve a urgencias", paso)
+                self.assertIn("911", paso)
+
+    def test_denunciar_una_obra_pide_inspeccion(self):
+        paso = self.rutear("Mi vecino construye sin permiso",
+                           *self.LUGAR)["siguiente_paso"]
+        self.assertIn("inspección", paso)
+        self.assertIn("no hace falta que enfrentes a nadie", paso)
+
+    def test_nadie_entra_al_agua_ni_a_una_cisterna_por_otra_persona(self):
+        for frase in ("Mi primo se está ahogando en la presa",
+                      "Mi papá bajó a la fosa séptica y ya no contesta"):
+            with self.subTest(frase=frase):
+                r = self.rutear(frase, *self.LUGAR, peligro="medica")
+                for texto in (r["siguiente_paso"],
+                              r["emergencia"]["accion_inmediata"]):
+                    self.assertIn("no te metas al agua, a un pozo", texto)
+
+    def test_un_secuestro_contado_por_llamada_se_comprueba(self):
+        for frase, tipo in (
+                ("Me llamaron diciendo que secuestraron a mi hija y piden "
+                 "dinero", "extorsion"),
+                ("Me hablaron que tienen a mi hermana y que si cuelgo la "
+                 "matan", "extorsion"),
+                ("Secuestraron a mi hija y piden rescate", "secuestro")):
+            with self.subTest(frase=frase):
+                emergencia = self.rutear(frase, *self.LUGAR)["emergencia"]
+                self.assertEqual(emergencia["tipo"], tipo)
+                self.assertIn("911", emergencia["accion_inmediata"])
+
+    def test_un_correo_por_confirmar_no_va_antes_que_el_telefono(self):
+        r = self.rutear("En el IMSS no me dan cita", *self.LUGAR)
+        self.assertEqual(r["canal_sugerido"], "Teléfono: 800 623 2323")
 
 
 class TestVigencia(ConAlmacen):

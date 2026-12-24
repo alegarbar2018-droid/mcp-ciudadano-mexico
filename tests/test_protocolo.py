@@ -22,7 +22,7 @@ sys.path.insert(0, os.path.join(RAIZ, "src"))
 
 from mcp_ciudadano_mexico import __version__, casos  # noqa: E402
 from mcp_ciudadano_mexico.emergencias import (  # noqa: E402
-    TIPOS_EMERGENCIA)
+    MAX_INDICADOS, TIPOS_EMERGENCIA)
 from mcp_ciudadano_mexico.errores import ErrorDominio  # noqa: E402
 from mcp_ciudadano_mexico.server import (  # noqa: E402
     HERRAMIENTAS, HERRAMIENTAS_REMOTAS, PROMPTS, TOOLS, VERSIONES_PROTOCOLO,
@@ -133,7 +133,9 @@ class TestMensajes(unittest.TestCase):
             for regla in ("911", "permiso", "texto exacto",
                           "pendiente_verificacion", "No prometas",
                           "Sin insultos", "«peligro»", "«tema»",
-                          "temas_disponibles", "no elijas"):
+                          "temas_disponibles", "no elijas",
+                          "desde la primera llamada",
+                          "no repitas la consulta", "buscar_responsable"):
                 self.assertIn(regla, texto)
             self.assertLess(len(texto), 2000)
             self.assertLess(texto.index("911"), texto.index("municipio"))
@@ -252,10 +254,24 @@ class TestIndicaciones(unittest.TestCase):
         self.assertEqual(r["confianza_tema"], "alta")
         self.assertEqual(r["emergencia"]["tipo"], "medica")
 
-    def test_solo_identificar_competencia_los_recibe(self):
-        for nombre in ("crear_borrador", "crear_caso"):
-            self.assertNotIn("peligro", HERRAMIENTAS[nombre]["inputSchema"]
-                             ["properties"])
+    def test_peligro_acepta_uno_o_varios_en_todas(self):
+        """Antes el borrador y el caso perdían el peligro ya señalado."""
+        servidor = ServidorMCP(Almacen(":memory:"))
+        self.addCleanup(servidor.cerrar)
+        texto = "se le fue chueca"
+        for nombre, datos in (
+                ("identificar_competencia", {}),
+                ("crear_borrador", {"tipo": "reportar"}),
+                ("crear_caso", {"tipo": "reportar", "titulo": "Aviso"})):
+            for peligro, tipo, tambien in (
+                    ("gas", "gas", None),
+                    (["medica", "gas"], "gas", ["medica"])):
+                with self.subTest(nombre=nombre, peligro=peligro):
+                    r = servidor.procesar(llamar(nombre, {
+                        "descripcion": texto, "peligro": peligro, **datos}))
+                    e = r["result"]["structuredContent"]["emergencia"]
+                    self.assertEqual(e["tipo"], tipo)
+                    self.assertEqual(e.get("tambien"), tambien)
 
 
 class TestValidacion(unittest.TestCase):
@@ -274,7 +290,11 @@ class TestValidacion(unittest.TestCase):
                 ({"estado": True}, "estado debe ser texto"),
                 ({"detalle": "todo"}, "resumen, completo"),
                 ({"tema": "inventado"}, "agua_federal, agua_municipal"),
-                ({"peligro": "susto"}, "crisis_emocional, gas"),
+                ({"peligro": "susto"}, "gas, humo_encerrado"),
+                ({"peligro": ["gas", "susto"]}, "gas, humo_encerrado"),
+                ({"peligro": ["gas", 5]}, "peligro no es válido"),
+                ({"peligro": []}, "de 1 a 3"),
+                ({"peligro": ["gas"] * 4}, "de 1 a 3"),
                 ({"latitud": 91}, "entre -90 y 90"),
                 ({"latitud": float("nan")}, "debe ser un número"),
                 ({"latitud": "19.4"}, "debe ser un número"),
@@ -322,9 +342,11 @@ class TestContrato(unittest.TestCase):
                                      set(esquema["properties"]))
                 for nombre, regla in esquema["properties"].items():
                     self.assertTrue(regla.get("description"), nombre)
-                    if regla["type"] == "string":
-                        self.assertTrue("enum" in regla
-                                        or "maxLength" in regla, nombre)
+                    for forma in regla.get("anyOf", [regla]):
+                        forma = forma.get("items", forma)
+                        if forma["type"] == "string":
+                            self.assertTrue("enum" in forma
+                                            or "maxLength" in forma, nombre)
 
     def test_solo_eliminar_borra_y_solo_catalogo_jev_sale_a_la_red(self):
         def con(pista):
@@ -343,7 +365,6 @@ class TestContrato(unittest.TestCase):
 
         for tool, campo, dominio in (
                 ("identificar_competencia", "tema", TEMAS),
-                ("identificar_competencia", "peligro", TIPOS_EMERGENCIA),
                 ("crear_caso", "tipo", casos.TIPOS_CASO),
                 ("registrar_respuesta", "tipo_respuesta",
                  casos.TIPOS_RESPUESTA),
@@ -353,6 +374,15 @@ class TestContrato(unittest.TestCase):
                 ("estadisticas_publicas", "nivel", casos.NIVELES)):
             with self.subTest(tool=tool):
                 self.assertEqual(opciones(tool, campo), set(dominio))
+
+    def test_el_esquema_de_peligro_es_el_mismo_en_todas(self):
+        for tool in ("identificar_competencia", "crear_borrador",
+                     "crear_caso"):
+            uno, varios = HERRAMIENTAS[tool]["inputSchema"]["properties"][
+                "peligro"]["anyOf"]
+            self.assertEqual(uno["enum"], list(TIPOS_EMERGENCIA))
+            self.assertEqual(varios["items"], uno)
+            self.assertEqual(varios["maxItems"], MAX_INDICADOS)
 
     def test_para_publicar_advierte_de_comparar_versiones(self):
         campos = next(h for h in TOOLS if h["name"] == "estadisticas_publicas"

@@ -216,7 +216,8 @@ function renderResult(t, tema){
   $('org').innerHTML = org || '<p class="mut">Sin cadena territorial: agrega estado y municipio.</p>';
 
   const posibles = t.municipios_posibles || [];
-  const otras = t.confianza_tema === 'alta' ? [] : t.alternativas || [];
+  // En una emergencia no se pide elegir tema.
+  const otras = t.emergencia || t.confianza_tema === 'alta' ? [] : t.alternativas || [];
   $('result').innerHTML = `${emergencia(t.emergencia)}
     <h3>A quién le toca</h3>
     <div class="org">${node(r)}</div>
@@ -259,7 +260,7 @@ async function buscar(tema){
   const desc = $('desc').value.trim();
   if(!desc){ $('result').innerHTML='<p class="err">Describe el problema.</p>'; return; }
   $('result').innerHTML='<p class="mut">Consultando el MCP…</p>';
-  const args = {descripcion: tema ? `${desc}\ntema: ${tema}` : desc,
+  const args = {descripcion: desc, tema,
     estado:$('estado').value.trim()||undefined,
     municipio:$('municipio').value.trim()||undefined, colonia:$('colonia').value.trim()||undefined,
     codigo_postal:$('cp').value.trim()||undefined};
