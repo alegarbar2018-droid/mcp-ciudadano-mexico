@@ -5,15 +5,7 @@ Solo se incluyen canales institucionales públicos ampliamente conocidos
 verificación. Nunca datos personales privados.
 """
 
-ENTIDADES = [
-    "Aguascalientes", "Baja California", "Baja California Sur", "Campeche",
-    "Chiapas", "Chihuahua", "Ciudad de México", "Coahuila", "Colima",
-    "Durango", "Estado de México", "Guanajuato", "Guerrero", "Hidalgo",
-    "Jalisco", "Michoacán", "Morelos", "Nayarit", "Nuevo León", "Oaxaca",
-    "Puebla", "Querétaro", "Quintana Roo", "San Luis Potosí", "Sinaloa",
-    "Sonora", "Tabasco", "Tamaulipas", "Tlaxcala", "Veracruz", "Yucatán",
-    "Zacatecas",
-]
+from .territorio import ESTADOS, norm
 
 
 def _nodo(id_, nombre, nivel, poder, temas, sitio=None, estado=None,
@@ -120,11 +112,8 @@ FEDERALES = [
 
 def nodos_semilla():
     nodos = list(FEDERALES)
-    for entidad in ENTIDADES:
-        slug = (entidad.lower()
-                .replace("á", "a").replace("é", "e").replace("í", "i")
-                .replace("ó", "o").replace("ú", "u").replace("ñ", "n")
-                .replace(" ", "-"))
+    for entidad in sorted(ESTADOS.values(), key=norm):
+        slug = norm(entidad).replace(" ", "-")
         nodos.append(_nodo(
             f"est-{slug}-ejecutivo", f"Gobierno de {entidad}", "estatal",
             "ejecutivo",
@@ -159,63 +148,3 @@ def nodos_semilla():
         None,
         competencia="Reglamentos municipales y decisiones del cabildo."))
     return nodos
-
-
-# Reglas de competencia: palabras clave -> (nivel, tema, nodo sugerido, fundamento)
-REGLAS = [
-    (["alumbrado", "luminaria", "farola"], "municipal", "alumbrado",
-     "mun-ayuntamiento-generico",
-     "El alumbrado público local es un servicio municipal."),
-    (["bache", "calle", "pavimento", "banqueta"], "municipal", "baches",
-     "mun-ayuntamiento-generico",
-     "Las calles locales y su mantenimiento corresponden al municipio; "
-     "si es carretera federal, corresponde a la SICT."),
-    (["basura", "recoleccion", "residuos"], "municipal", "basura",
-     "mun-ayuntamiento-generico",
-     "La recolección de residuos sólidos urbanos es municipal."),
-    (["fuga de agua", "drenaje", "alcantarillado"], "municipal",
-     "agua_municipal", "mun-ayuntamiento-generico",
-     "Agua potable y drenaje local suelen ser municipales o del organismo "
-     "operador local; ríos y presas son federales (CONAGUA)."),
-    (["rio", "presa", "concesion de agua"], "federal", "agua", "fed-conagua",
-     "Las aguas nacionales son competencia federal (CONAGUA)."),
-    (["carretera federal", "autopista federal"], "federal",
-     "carreteras_federales", "fed-sict",
-     "Las carreteras federales corresponden a la SICT."),
-    (["apagon", "electricidad", "luz electrica", "cfe"], "federal",
-     "electricidad", "fed-cfe",
-     "El suministro eléctrico público lo opera la CFE."),
-    (["hospital", "medicamento", "clinica", "salud"], "federal", "salud",
-     "fed-salud",
-     "Salud tiene competencias compartidas: política nacional federal, "
-     "operación estatal y seguridad social (IMSS/ISSSTE). Verificar el "
-     "establecimiento concreto."),
-    (["escuela", "educacion", "maestro"], "federal", "educacion", "fed-sep",
-     "Educación tiene competencias compartidas federal/estatal; verificar "
-     "el plantel y su sostenimiento."),
-    (["credencial para votar", "eleccion", "casilla", "partido politico"],
-     "federal", "elecciones", "fed-ine",
-     "Las elecciones federales y la credencial para votar son del INE."),
-    (["derechos humanos", "abuso de autoridad", "detencion arbitraria"],
-     "federal", "derechos_humanos", "fed-cndh",
-     "Quejas por violaciones de derechos humanos de autoridades federales: "
-     "CNDH; si la autoridad es estatal/municipal, la comisión estatal."),
-    (["informacion publica", "transparencia", "documentos de la dependencia"],
-     "federal", "transparencia", "fed-transparencia",
-     "El acceso a información pública se ejerce ante el sujeto obligado, "
-     "también vía Plataforma Nacional de Transparencia."),
-    (["ley federal", "reforma legal", "iniciativa de ley"], "federal",
-     "leyes", "fed-diputados",
-     "Las leyes federales las aprueba el Congreso de la Unión."),
-    (["contaminacion", "medio ambiente", "tala"], "federal",
-     "medio_ambiente", "fed-semarnat",
-     "La política ambiental federal es de SEMARNAT; hay competencias "
-     "estatales y municipales según la fuente de contaminación."),
-    (["parque", "mercado municipal", "licencia de funcionamiento"],
-     "municipal", "parques", "mun-ayuntamiento-generico",
-     "Parques, mercados y licencias locales son municipales."),
-    (["seguridad", "robo", "policia"], "municipal", "seguridad_local",
-     "mun-ayuntamiento-generico",
-     "La policía preventiva local es municipal/estatal; delitos federales "
-     "y seguridad nacional son federales. En emergencia, 911."),
-]

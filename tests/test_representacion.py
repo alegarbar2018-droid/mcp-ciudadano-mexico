@@ -4,6 +4,7 @@ RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 sys.path[:0] = [os.path.join(RAIZ, "src"), os.path.join(RAIZ, "scripts")]
 import importar_distritos
 from mcp_ciudadano_mexico.representacion import representantes
+from mcp_ciudadano_mexico.store import Almacen
 from validar_padron import validar
 
 F = {"fuente_url": "https://web.diputados.gob.mx/x", "verificado_en": "2026-12-24"}
@@ -72,6 +73,39 @@ class TestRepresentantes(unittest.TestCase):
         with self.assertRaises(SystemExit) as e:
             importar_distritos.main([ruta, "--corte", "x", "--fuente", "y", "--salida", ruta + ".json"])
         self.assertIn("15|NO EXISTE", str(e.exception))
+
+
+class TestEnHerramientas(unittest.TestCase):
+    def setUp(self):
+        self.a = Almacen(":memory:"); self.addCleanup(self.a.conn.close)
+
+    def test_competencia_y_busqueda_dicen_quien_representa(self):
+        r = self.a.identificar_competencia(
+            "bache en mi calle", estado="Estado de México", municipio="Nezahualcóyotl",
+            distrito_federal="29")
+        opcion = r["representantes"]["diputacion_federal"]["opciones"][0]
+        self.assertEqual(opcion["id"], "dip-15-29")
+        self.assertTrue(r["responsable"]["id"].startswith("mun-15058"))
+        self.assertEqual(self.a.buscar_responsable("¿Quiénes son mis senadores?")
+                         ["representantes"]["estado"], "falta_ubicacion")
+        self.assertNotIn("representantes", self.a.buscar_responsable("bache"))
+
+    def test_borrador_a_representante_pide_gestion_y_folio(self):
+        b = self.a.crear_borrador("arreglar", "El bache sigue abierto", "dip-15-29")
+        self.assertTrue(b["texto"].startswith("Diputación federal del distrito 29"))
+        self.assertIn("gestione este asunto", b["texto"])
+        self.assertIn("Folio de mi reporte", b["texto"])
+        self.assertNotIn("reparación o atención de lo descrito", b["texto"])
+
+    def test_ids_imposibles_no_se_resuelven(self):
+        for id_ in ("dip-99-1", "dip-15-0", "dip-15-99", "loc-15-x", "sen-15-1", "dip-"):
+            self.assertIsNone(self.a.resolver_responsable(id_), id_)
+
+    def test_emergencia_va_primero_en_borrador_y_caso(self):
+        for r in (self.a.crear_borrador("reportar", "huele a gas en mi casa"),
+                  self.a.crear_caso("reportar", "Fuga", "huele a gas en mi casa")):
+            self.assertEqual(next(iter(r)), "emergencia")
+            self.assertEqual(r["emergencia"]["telefonos"][0]["numero"], "911")
 
 
 class TestValidar(unittest.TestCase):

@@ -4,6 +4,15 @@ Este documento anota, bien redactado, cómo debe funcionar el MCP Ciudadano
 de México. Es la memoria del proyecto: justo, transparente, imparcial y
 open source. Sin datos personales ni secretos.
 
+Es la meta, no un inventario de lo que ya existe. Lo que falta está al final,
+en «Qué falta».
+
+## 0. La emergencia va primero
+
+Si alguien corre peligro, lo primero que se dice es que **llame al 911**. El
+trámite va después. Otros teléfonos de ayuda se muestran solo si constan en una
+fuente oficial con fecha.
+
 ## 1. Los 3 poderes del lugar
 
 Al hablar de un lugar (colonia, municipio/alcaldía, estado), el MCP muestra
@@ -20,6 +29,10 @@ los **3 poderes** de ese territorio, no solo el ejecutivo:
     listado/perfiles de la Cámara de Diputados, directorio y datos abiertos
     del Senado, cartografía INE (SIGE8). Padrón completo 500 diputados +
     128 senadores y distritos locales: extracción por fases, pendiente.
+  - Primero la autoridad responsable, luego quien representa al lugar. Puede
+    gestionar, exhortar, presupuestar y legislar; no ejecuta obras ni da
+    órdenes. El MCP explica eso y redacta la petición de apoyo, con el folio
+    del reporte previo. Sin partido ni preferencias.
 - **Judicial:** poder judicial/tribunal superior estatal → Suprema Corte.
   Delitos se denuncian en fiscalía; defensa gratuita en defensoría pública.
 
@@ -96,16 +109,23 @@ Instrucciones sensatas, coherentes y profesionales. Nada de insultar.
   mensaje claro, solo cuentas institucionales verificadas, nunca cuentas
   personales ni handles adivinados.
 
-## 6. Comunidad Muse que califica, preguntando al usuario
+## 6. Comunidad que califica, preguntando al usuario
 
-El Muse de cada ciudadano puede calificar ideas, propuestas, casos y
+El asistente de cada persona puede calificar ideas, propuestas, casos y
 resultados **a nombre de su usuario, preguntándole antes**:
 
-- El Muse detecta algo calificable y pregunta: “¿Quieres calificar esto?”.
-- La persona aprueba la calificación/texto exacto antes de publicar.
+- Detecta algo calificable y pregunta: “¿Quieres calificar esto?”.
+- La persona aprueba el puntaje y el texto exacto antes de guardarlos o
+  publicarlos.
 - Se publica agregado, sin datos personales, mismas reglas para todos.
 - Cuenta pública: ideas mejor calificadas, instituciones que mejor/peor
   responden, resultados validados por ciudadanos.
+
+**Hoy** solo existe la primera parte: `calificar_caso` guarda la calificación
+en la base local de cada persona. Publicarla y compararla entre personas
+requiere una base compartida, una forma de evitar cuentas falsas y control de
+abuso. Mientras no existan, no se presenta ninguna calificación como opinión
+de la comunidad.
 
 ## 7. Seguridad del ciudadano y cuenta pública
 
@@ -116,6 +136,10 @@ resultados **a nombre de su usuario, preguntándole antes**:
 - **Cuenta pública y transparente:** enviados, con folio, respondidos,
   resueltos y vencidos, por institución/nivel/tema/territorio agregado.
   Un acuse automático o acuse con folio **no** cuenta como respuesta.
+- Que la autoridad emita una resolución no significa que el problema se haya
+  resuelto: eso lo confirma la persona.
+- La cuenta abarca solo los casos de cada instalación. El servidor público no
+  guarda casos y debe decirlo, en lugar de mostrar ceros.
 - Mismas definiciones y métricas para todas las instituciones y partidos.
 
 ## 8. Jev / OpenRouter con catálogo
@@ -125,7 +149,8 @@ urgencia y riesgo con preguntas Choice/Score/Noul acotadas. El catálogo
 verificado pone funcionario, rol, contacto y fuente: **Jev no inventa
 personas ni correos**. Sin llave, con error o baja confianza, fallback por
 palabras clave. La llave vive solo en variable de entorno; nunca en repo
-o chat.
+o chat. El servidor público no la usa aunque exista, salvo que quien lo opera lo
+autorice aparte (`MCP_JEV_REMOTO=1`), porque cualquiera podría gastar su saldo.
 
 ## 9. Cobertura nacional honesta por fases
 
@@ -140,3 +165,13 @@ Estructura nacional completa no es lo mismo que catálogo completo:
   judiciarios estatales, secretarías estatales por tema, instancias
   federales, representantes legislativos por territorio y correos
   institucionales verificados.
+
+## 10. Qué falta
+
+- Cuenta pública y calificaciones compartidas entre personas (§6 y §7).
+- Padrón de diputaciones por distrito y sección electoral (§1).
+- Titulares y correos de la mayoría de los municipios (§9): se completan con
+  [verificacion-por-estado.md](verificacion-por-estado.md).
+- Autoridad garante y plazos de transparencia de cada entidad (§2): mientras no
+  consten en fuente oficial, se dicen pendientes.
+- Réplica del piloto de Prados de Aragón en otras colonias (§4).

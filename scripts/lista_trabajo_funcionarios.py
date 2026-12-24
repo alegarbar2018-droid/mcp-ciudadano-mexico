@@ -7,10 +7,13 @@ los agentes de .claude/workflows/funcionarios-por-estado.js. No usa la red.
 Uso: python3 scripts/lista_trabajo_funcionarios.py --salida DIR
          [--por-lote 14] [--pendientes 12] [--poblacion 100000]
 """
-import argparse, json, os
+import argparse
+import json
+import os
 
-RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-CATALOGO = os.path.join(RAIZ, "src", "mcp_ciudadano_mexico", "catalogo_nacional.json")
+from fuentes import SRC
+
+CATALOGO = os.path.join(SRC, "catalogo_nacional.json")
 DEPENDENCIAS = {
     "salud": "Secretaría de Salud estatal",
     "educacion": "Secretaría de Educación estatal",
@@ -24,12 +27,20 @@ DEPENDENCIAS = {
 
 
 def ficha(n):
-    c = n.get("contacto") or {}
-    return {k: v for k, v in {
+    """Lo que hoy dice el catálogo, con su evidencia: así quien verifica sabe
+    qué nombres solo constan en prensa y qué correos no tienen página."""
+    c, titular = n["contacto"], n.get("titular")
+    datos = {
         "id": n["id"], "nombre": n["nombre"], "rol": n.get("rol"),
-        "titular_catalogo": n.get("titular"), "email_catalogo": c.get("email"),
-        "sitio": c.get("sitio"), "fuente_url": n.get("fuente_url") if n.get("titular") else None,
-        "poblacion": n.get("poblacion")}.items() if v}
+        "titular_catalogo": titular,
+        "titular_estado": n["titular_estado"] if titular else None,
+        "fuente_url": n.get("fuente_url") if titular else None,
+        "vigente_hasta": n.get("vigente_hasta"),
+        "en_funciones": n.get("en_funciones"),
+        "email_catalogo": c.get("email"),
+        "email_estado": c["email_estado"] if c.get("email") else None,
+        "sitio": c.get("sitio"), "poblacion": n.get("poblacion")}
+    return {k: v for k, v in datos.items() if v}
 
 
 def main():

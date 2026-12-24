@@ -17,7 +17,7 @@ personales.
 - Búsqueda por problema + estado/municipio/alcaldía/colonia/CP y ubicación
   del navegador solo con permiso; público agregado por colonia/municipio,
   nunca domicilio exacto sin consentimiento.
-- Organigrama horizontal: Ejecutivo, Legislativo (representación por lugar),
+- Organigrama horizontal: Ejecutivo, Legislativo,
   Judicial e instancias (PROFECO, CONDUSEF, CNDH, INE, transparencia…) en
   filas que bajan un nivel, con titular/correo institucional verificado o
   `pendiente_verificacion`. Nada inventado ni personal.
@@ -28,6 +28,9 @@ personales.
 - Tono ciudadano firme y profesional, sin insultos: hechos, petición
   concreta, folio/plazo, respuesta o solución esperada y escalamiento
   institucional. El sitio/MCP no envía mensajes a autoridades.
+
+- Quién representa al lugar y qué puede hacer cada cargo, con la sección
+  electoral como dato opcional. Las señales de peligro van antes que todo.
 
 Límites: cobertura de titulares/correos por fases (ver
 `docs/catalogo-nacional.md`), sin padrón legislativo completo por distrito

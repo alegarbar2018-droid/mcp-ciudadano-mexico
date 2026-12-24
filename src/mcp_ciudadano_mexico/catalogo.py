@@ -1,155 +1,368 @@
-"""Catálogo nacional por fases: federal, 32 estados, 2,478 municipios/
-alcaldías INEGI y colonias piloto. Sin titulares/correos/fotos/cuentas
-inventadas: pendiente_verificacion cuando no consta en fuente oficial."""
-import gzip, json, os, unicodedata
+"""Catálogo nacional: instituciones, 32 entidades, 2,478 municipios y alcaldías.
 
-def norm(t):
-    t = unicodedata.normalize("NFKD", (t or "").lower())
-    return "".join(c for c in t if not unicodedata.combining(c)).strip()
+Aquí se cargan los datos, se ubica el lugar del que habla la persona y se
+prepara lo que se muestra de cada registro, con su vigencia al día de hoy.
+Los registros del catálogo se comparten: nunca se modifican.
+"""
+
+import json
+import os
+import re
+from datetime import date, datetime, timedelta, timezone
+from functools import lru_cache
+
+from .errores import ErrorDominio
+from .territorio import ALIAS_MUNICIPIO, ESTADOS, canon_estado, norm
+
+BASE = os.path.dirname(os.path.abspath(__file__))
+# Criterio propio: pasado este tiempo se pide confirmar el dato.
+DIAS_DATO_RECIENTE = 180
+MAX_POSIBLES = 12
+
+
+@lru_cache(maxsize=None)
+def leer_json(nombre):
+    """Un archivo de datos del paquete. Sin él no hay respuesta honesta."""
+    ruta = os.path.join(BASE, nombre)
+    try:
+        with open(ruta, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError) as e:
+        raise ErrorDominio(
+            f"No se pudo leer {nombre} ({type(e).__name__}). Reinstala el "
+            "servidor o corre scripts/pipeline.py --sin-red.") from e
+
+
+# ---------- lo que se muestra de un registro ----------
+def hoy():
+    """Fecha en el centro de México, para comparar vigencias."""
+    return datetime.now(timezone(timedelta(hours=-6))).date()
+
+
+def _fecha(texto):
+    try:
+        return date.fromisoformat(texto or "")
+    except ValueError:
+        return None
+
+
+def nombre_institucion(nodo):
+    if nodo["nivel"] == "municipal" and nodo["id"].count("-") == 1:
+        prefijo = ("Alcaldía " if nodo["clave_entidad"] == "09"
+                   else "Ayuntamiento de ")
+        return prefijo + nodo["nombre"]
+    if re.fullmatch(r"ent-\d\d", nodo["id"]):
+        return f"Gobierno {de_estado(nodo['clave_entidad'])}"
+    return nodo["nombre"]
+
+
+def de_estado(clave):
+    """'de Jalisco', 'del Estado de México', 'de la Ciudad de México'."""
+    articulo = {"09": "de la", "15": "del"}.get(clave, "de")
+    return f"{articulo} {ESTADOS[clave]}"
+
+
+def titularidad(registro):
+    """Quién es titular hoy, con qué evidencia y qué conviene confirmar."""
+    titular = registro.get("titular")
+    estado = registro.get("titular_estado") or "pendiente_verificacion"
+    datos, avisos = {}, []
+    vence = _fecha(registro.get("vigente_hasta"))
+    if titular and vence and vence < hoy():
+        datos["ultimo_titular_registrado"] = titular
+        titular, estado = None, "periodo_vencido"
+        avisos.append(f"El periodo registrado terminó el {vence}: confirma "
+                      "quién ocupa hoy el cargo.")
+    elif titular and estado == "pendiente_confirmacion_oficial":
+        datos["titular_por_confirmar"] = titular
+        titular = None
+        avisos.append("Hay un nombre probable, sin confirmar en una fuente "
+                      "oficial vigente.")
+    elif titular and estado == "fuente_secundaria":
+        avisos.append("El nombre consta en una fuente no oficial: confírmalo "
+                      "en el sitio de la institución.")
+    datos.update(titular=titular, titular_estado=estado)
+
+    suplente = registro.get("en_funciones")
+    if suplente:
+        hasta = _fecha(suplente.get("hasta"))
+        if hasta and hasta < hoy():
+            avisos.append(f"La suplencia registrada terminó el {hasta}: "
+                          "confirma quién despacha.")
+        else:
+            datos["en_funciones"] = sin_vacios(suplente)
+            avisos.append(f"{suplente['nombre']} está en funciones: dirige "
+                          "el escrito al cargo, no a una persona.")
+    visto = _fecha(registro.get("verificado_en"))
+    if titular and visto and (hoy() - visto).days > DIAS_DATO_RECIENTE:
+        avisos.append(f"Dato consultado el {visto}: confirma que siga "
+                      "vigente.")
+    if avisos:
+        datos["avisos"] = avisos
+    return datos
+
+
+def sin_vacios(datos):
+    return {k: v for k, v in datos.items() if v not in (None, "", [], {})}
+
+
+_SIN_CONTACTO = {"email": None, "telefono": None, "sitio": None,
+                 "formulario": None, "email_estado": "pendiente_verificacion"}
+# Correos que no sirven para una petición general.
+USOS_RESTRINGIDOS = {
+    "transparencia": "solicitudes de información",
+    "quejas_oic": "quejas contra personas servidoras públicas",
+    "denuncia": "denuncias", "tema_especifico": "un tema específico"}
+
+
+def contacto_visible(contacto):
+    """Los canales de una institución, con el uso real del correo."""
+    contacto = contacto or {}
+    visible = {**_SIN_CONTACTO,
+               **{k: v for k, v in sin_vacios(contacto).items()
+                  if k not in ("cuenta_estado", "estado", "nota")}}
+    uso = contacto.get("email_uso")
+    if contacto.get("email") and uso in USOS_RESTRINGIDOS:
+        visible["aviso_correo"] = ("Este correo es solo para "
+                                   f"{USOS_RESTRINGIDOS[uso]}.")
+    return visible
+
+
+def ficha(nodo):
+    """Registro listo para responder: institución, titular, canal y fuente."""
+    return {
+        "id": nodo["id"], "nombre": nombre_institucion(nodo),
+        **titularidad(nodo),
+        **sin_vacios({k: nodo.get(k) for k in (
+            "rol", "nivel", "poder", "territorio", "cabecera")}),
+        "contacto": contacto_visible(nodo.get("contacto")),
+        **sin_vacios({k: nodo.get(k) for k in (
+            "fuente", "fuente_url", "verificado_en", "nota")}),
+    }
+
+
+def ficha_breve(nodo):
+    """Lo mínimo para mostrar a quién ocupa un poder y dónde confirmarlo."""
+    if not nodo:
+        return None
+    datos = titularidad(nodo)
+    datos.pop("avisos", None)
+    contacto = nodo.get("contacto") or {}
+    return {"id": nodo["id"], "nombre": nombre_institucion(nodo), **datos,
+            "contacto": sin_vacios({"sitio": contacto.get("sitio")
+                                    or nodo.get("fuente_url")})}
+
+
+# ---------- catálogo ----------
+_PREFIJO_MUNICIPIO = re.compile(
+    r"^(?:(?:la )?(?:alcaldia|delegacion)(?: de)?|(?:el )?municipio de|"
+    r"(?:el )?ayuntamiento de) ")
+_LUGAR_EN_TEXTO = re.compile(
+    r"\b(?:en|alcaldia|municipio de|ayuntamiento de|alcaldia de) (?=(\w.*))")
+# Palabras comunes que también son nombre de municipio.
+_AMBIGUOS_EN_TEXTO = {"centro", "progreso", "la paz", "reforma", "general"}
+
+
+def _ordenados(municipios):
+    return sorted(municipios,
+                  key=lambda m: (-(m.get("poblacion") or 0), m["cvegeo"]))
+
 
 class CatalogoNacional:
-    def __init__(self, ruta=None):
-        if ruta is None:
-            base = os.path.join(os.path.dirname(__file__), "catalogo_nacional.json")
-            ruta = base + ".gz" if os.path.exists(base + ".gz") else base
-        try:
-            opener = gzip.open if ruta.endswith(".gz") else open
-            with opener(ruta, "rt", encoding="utf-8") as f:
-                self.doc = json.load(f)
-        except Exception:
-            self.doc = {"cobertura": {"total_nodos": 0, "por_nivel": {},
-                                      "municipios_por_estado": {},
-                                      "faltantes_por_fase": {}},
-                        "entidades": {}, "nodos_federales_estatales": [],
-                        "municipios": [], "colonias": []}
-        def normalizar(r):
-            for _k in ("titular","poder","rol","territorio","estado","clave_entidad","cvegeo","cabecera","poblacion","fuente","fuente_url","verificado_en","fase","prioridad","nota"):
-                r.setdefault(_k, None)
-            r.setdefault("titular_estado", "pendiente_verificacion")
-            r.setdefault("temas", ["agua_municipal","drenaje","alumbrado","baches","basura","seguridad_local","licencias_locales","ruido","poda","predial","parques_mercados","corrupcion","transparencia"] if r.get("nivel") in ("municipal","colonia") else [])
-            r.setdefault("foto", {"verificada": False, "estado": "pendiente_verificacion"})
-            c=r.setdefault("contacto", {})
-            for k in ("email","telefono","sitio","formulario","cuenta_publica_institucional"):
-                c.setdefault(k, None)
-            c.setdefault("email_estado", "verificado" if c["email"] else "pendiente_verificacion")
-            c.setdefault("cuenta_estado", "pendiente_verificacion")
-            if r.get("nivel")=="municipal" and not r["titular"]:
-                r.setdefault("fuente", "INEGI — Catálogo Único de Claves Geoestadísticas (API gaia); población Censo 2020")
-                r.setdefault("fuente_url", "https://inegi.org.mx/servicios/catalogounico.html")
-                r.setdefault("nota", "Nodo territorial INEGI. Titular, correo, foto y cuenta pública se verifican por fases en sitio oficial; mientras tanto ruta: oficialía de partes del ayuntamiento/alcaldía y gobierno estatal como coadyuvante.")
-            return r
-        self.municipios = [normalizar(r) for r in self.doc.get("municipios", [])]
-        self.colonias = [normalizar(r) for r in self.doc.get("colonias", [])]
-        self.nodos = [normalizar(r) for r in self.doc.get("nodos_federales_estatales", [])]
-        self.entidades = self.doc.get("entidades", {})
-
-    def cobertura(self, estado=None, nivel=None):
-        cob = dict(self.doc.get("cobertura", {}))
-        if estado:
-            clave = norm(estado)
-            cob["estado_consultado"] = {
-                nombre: datos for nombre, datos in
-                cob.get("municipios_por_estado", {}).items()
-                if norm(nombre) == clave or datos.get("clave") == estado}
-        if nivel:
-            cob["nivel_consultado"] = {nivel: cob.get("por_nivel", {}).get(nivel)}
-        cob["nota"] = ("Conteos reales cargados vs pendientes. Titular/correo/"
-                       "foto/cuenta solo si verificados en fuente oficial; "
-                       "el resto es pendiente_verificacion, nunca inventado.")
-        return cob
-
-    def buscar_municipio(self, municipio=None, estado=None, colonia=None,
-                         codigo_postal=None):
-        if colonia or codigo_postal:
-            for c in self.colonias:
-                if (colonia and norm(colonia) == norm(c["nombre"])) or \
-                   (codigo_postal and str(codigo_postal) == str(c.get("codigo_postal"))):
-                    mun = next((m for m in self.municipios
-                                if m["id"] == c.get("municipio_id")), None)
-                    return mun, c
-        if not municipio:
-            return None, None
-        q = norm(municipio)
-        candidatos = [m for m in self.municipios if norm(m["nombre"]) == q]
-        if estado:
-            e = norm(estado)
-            filtrados = [m for m in candidatos
-                         if norm(m["estado"]) == e or m["clave_entidad"] == estado
-                         or (e in ("cdmx", "ciudad de mexico") and m["clave_entidad"] == "09")
-                         or (e in ("edomex", "estado de mexico", "mexico") and m["clave_entidad"] == "15")]
-            if filtrados:
-                candidatos = filtrados
-        if len(candidatos) == 1:
-            return candidatos[0], None
-        if candidatos:  # homónimos: el de mayor población, declarado
-            return sorted(candidatos, key=lambda m: -(m.get("poblacion") or 0))[0], None
-        parciales = [m for m in self.municipios if q in norm(m["nombre"])]
-        if estado:
-            parciales = [m for m in parciales if norm(m["estado"]) == norm(estado)]
-        return (parciales[0], None) if len(parciales) == 1 else (None, None)
-
-    def gobierno_estatal(self, clave_entidad):
-        return next((n for n in self.nodos
-                     if n["id"] == f"ent-{clave_entidad}"), None)
-
-    def congreso_estatal(self, clave_entidad):
-        return next((n for n in self.nodos
-                     if n["id"] == f"ent-{clave_entidad}-congreso"), None)
-
-    def judicial_estatal(self, clave_entidad):
-        return next((n for n in self.nodos
-                     if n["id"] == f"ent-{clave_entidad}-judicial"), None)
+    def __init__(self):
+        self.doc = leer_json("catalogo_nacional.json")
+        self.municipios = self.doc["municipios"]
+        self.colonias = self.doc["colonias"]
+        self.nodos = self.doc["nodos_federales_estatales"]
+        self.entidades = self.doc["entidades"]
+        self._por_id = {n["id"]: n for n in (
+            *self.nodos, *self.municipios, *self.colonias)}
+        self.indice_busqueda = None  # lo llena responsables.py una vez
+        self._por_nombre = {}
+        for m in self.municipios:
+            self._por_nombre.setdefault(norm(m["nombre"]), []).append(m)
 
     def nodo(self, nodo_id):
-        return next((n for n in self.nodos if n["id"] == nodo_id), None)
+        return self._por_id.get(nodo_id)
 
-    def buscar(self, consulta="", estado=None, limite=10):
-        q = norm(consulta)
-        if not q:
-            return []
-        out = []
-        for m in self.municipios:
-            if estado and norm(m["estado"]) != norm(estado) and m["clave_entidad"] != estado:
-                continue
-            texto = norm(" ".join(str(m.get(k) or "") for k in
-                                  ("nombre", "titular", "rol", "territorio", "cvegeo")))
-            if q in texto:
-                out.append({**m, "score": 12 if norm(m["nombre"]) == q else 8})
-        out.sort(key=lambda x: (-x["score"], -(x.get("poblacion") or 0)))
-        return out[:max(1, min(limite, 50))]
+    def gobierno_estatal(self, clave):
+        return self.nodo(f"ent-{clave}")
 
-def etiquetas_institucionales(*nodos):
-    """Solo cuentas públicas institucionales verificadas. Nunca personales.
-    Hoy el catálogo no trae cuentas verificadas: lista vacía honesta."""
-    etiquetas = []
-    for n in nodos:
-        if not n:
-            continue
-        cuenta = (n.get("contacto") or {}).get("cuenta_publica_institucional")
-        if cuenta:
-            etiquetas.append({"institucion": n.get("nombre"),
-                              "cuenta_publica_institucional": cuenta,
-                              "verificada_en": n.get("verificado_en")})
-    return etiquetas
+    def congreso_estatal(self, clave):
+        return self.nodo(f"ent-{clave}-congreso")
+
+    def judicial_estatal(self, clave):
+        return self.nodo(f"ent-{clave}-judicial")
+
+    def cobertura(self, estado=None, nivel=None):
+        """Cuánto hay cargado y cuánto falta, en total o por entidad."""
+        cob = dict(self.doc["cobertura"])
+        if estado:
+            clave = canon_estado(estado)
+            por_estado = cob.pop("municipios_por_estado")
+            cob["estado_consultado"] = {
+                nombre: datos for nombre, datos in por_estado.items()
+                if clave and datos.get("clave") == clave}
+            if not clave:
+                cob["aviso"] = (f"No reconozco el estado «{estado}». Escribe "
+                                "su nombre completo, por ejemplo Jalisco.")
+        if nivel:
+            cob["nivel_consultado"] = {nivel: cob["por_nivel"].get(nivel)}
+        cob["nota"] = (
+            "«verificado» consta en una página oficial; «fuente_secundaria» "
+            "consta en prensa u otro sitio y hay que confirmarlo; lo demás "
+            "está pendiente. Nada se inventa.")
+        return cob
+
+    # ---------- ubicación ----------
+    def municipios_llamados(self, nombre):
+        """Municipios con ese nombre, alias o clave INEGI, en todo el país."""
+        q = _PREFIJO_MUNICIPIO.sub("", norm(nombre))
+        q = re.sub(r"^cd ", "ciudad ", q)
+        clave = re.fullmatch(r"(?:mun )?(\d{5})", q)
+        if clave:
+            nodo = self.nodo(f"mun-{clave[1]}")
+            return [nodo] if nodo else []
+        hallados = list(self._por_nombre.get(q, []))
+        entidad, oficial = ALIAS_MUNICIPIO.get(q, (None, None))
+        return hallados + [
+            m for m in self._por_nombre.get(norm(oficial), [])
+            if m["clave_entidad"] == entidad and m not in hallados]
+
+    def _parecidos(self, nombre, clave=None):
+        buscadas = set(_PREFIJO_MUNICIPIO.sub("", norm(nombre)).split())
+        return [m for m in self.municipios
+                if buscadas and buscadas <= set(norm(m["nombre"]).split())
+                and clave in (None, m["clave_entidad"])]
+
+    def _elegir_municipio(self, nombre, clave, estado_dudoso, avisos):
+        """(municipio o None, opciones). Ante la duda no elige."""
+        iguales = self.municipios_llamados(nombre)
+        opciones = [m for m in iguales if clave in (None, m["clave_entidad"])]
+        if len(opciones) == 1 and not estado_dudoso:
+            if not clave:
+                avisos.append(f"Entendí {opciones[0]['territorio']}. Si no es "
+                              "ahí, dime el estado.")
+            return opciones[0], []
+        if opciones:
+            avisos.append(f"Hay más de un lugar posible para «{nombre}»: "
+                          "confirma cuál es antes de escribir a alguien.")
+            return None, opciones
+        parecidos = self._parecidos(nombre, clave)
+        if clave and len(parecidos) == 1:
+            avisos.append(f"Entendí {parecidos[0]['territorio']}. Confirma "
+                          "que sea ese municipio.")
+            return parecidos[0], []
+        lugar = f" en {ESTADOS[clave]}" if clave else ""
+        avisos.append(f"No encontré el municipio «{nombre}»{lugar}. Revisa "
+                      "el nombre o el estado.")
+        return None, parecidos or iguales
+
+    def _colonia_piloto(self, colonia, codigo_postal):
+        """(colonia, segura). Solo hay colonias de Nezahualcóyotl."""
+        q, cp = norm(colonia), norm(codigo_postal)
+        por_nombre = [c for c in self.colonias if q and norm(c["nombre"]) == q]
+        por_cp = [c for c in self.colonias if cp and c["codigo_postal"] == cp]
+        ambas = [c for c in por_nombre if c in por_cp]
+        if ambas or por_cp:
+            return (ambas or [por_cp[0]])[0], True
+        return (por_nombre[0] if por_nombre else None), False
+
+    def municipios_en_texto(self, texto, clave=None):
+        """Municipios que la descripción menciona. Solo para preguntar."""
+        limpio, hallados = norm(texto), []
+        for lugar in _LUGAR_EN_TEXTO.finditer(limpio):
+            partes = lugar[1].split()
+            for n in range(min(6, len(partes)), 0, -1):
+                nombre = " ".join(partes[:n])
+                if nombre in _AMBIGUOS_EN_TEXTO:
+                    continue
+                iguales = [m for m in self.municipios_llamados(nombre)
+                           if clave in (None, m["clave_entidad"])]
+                if iguales:
+                    hallados += [m for m in iguales if m not in hallados]
+                    break
+        return hallados
+
+    def ubicar(self, estado=None, municipio=None, colonia=None,
+               codigo_postal=None, texto=None):
+        """Lugar del problema por clave INEGI, sin suponer lo que no consta.
+
+        {clave, municipio, colonia, avisos, municipios_posibles}
+        """
+        avisos, posibles, mun = [], [], None
+        nombre, _, resto = str(municipio or "").partition(",")
+        clave = canon_estado(estado) or canon_estado(resto)
+        estado_dudoso = bool(norm(estado)) and not clave
+        if estado_dudoso:
+            avisos.append(f"No reconozco el estado «{estado}». Escribe su "
+                          "nombre completo.")
+        if norm(nombre):
+            mun, posibles = self._elegir_municipio(
+                nombre.strip(), clave, estado_dudoso, avisos)
+        col, segura = self._colonia_piloto(colonia, codigo_postal)
+        if col:
+            neza = self.nodo(col["municipio_id"])
+            if mun and mun is not neza:
+                if segura:
+                    avisos.append(
+                        f"El código postal {codigo_postal} es de "
+                        f"{neza['territorio']}, no de {mun['territorio']}: "
+                        "confirma el lugar.")
+                col = None
+            elif not mun and clave in (None, neza["clave_entidad"]):
+                if segura and not norm(nombre) and not estado_dudoso:
+                    mun = neza
+                else:
+                    posibles, col = posibles or [neza], None
+            elif not mun:
+                col = None
+        elif norm(codigo_postal) and not mun:
+            avisos.append("Todavía no puedo ubicar ese código postal: dime "
+                          "municipio o alcaldía y estado.")
+        if not mun and not posibles:
+            posibles = self.municipios_en_texto(texto, clave)
+        if mun:
+            clave = mun["clave_entidad"]
+        return {"clave": clave, "municipio": mun, "colonia": col,
+                "avisos": avisos,
+                "municipios_posibles": [
+                    sin_vacios({"id": m["id"], "municipio": m["nombre"],
+                                "estado": m["estado"], "cvegeo": m["cvegeo"],
+                                "cabecera": m.get("cabecera")})
+                    for m in _ordenados(posibles)[:MAX_POSIBLES]]}
+
+
+@lru_cache(maxsize=None)
+def catalogo_compartido():
+    """Un solo catálogo por proceso: leerlo en cada petición es lento."""
+    return CatalogoNacional()
+
+
+# ---------- ruta de seguimiento ----------
+REGLAS_SEGUIMIENTO = [
+    "Un solo mensaje claro: hecho, lugar general, petición, folio y plazo.",
+    "Tono firme y respetuoso, sin insultos, amenazas ni envíos masivos.",
+    "Solo canales institucionales; nunca cuentas personales.",
+    "Sin datos personales tuyos en público.",
+    "Si no responden en el plazo, escala con el mismo folio.",
+    "Un acuse automático no cuenta como respuesta.",
+]
+
 
 def ruta_presion(directo, coadyuvante, control, tema=None):
-    """Presión segura: directo -> coadyuvante -> control, un mensaje con
-    folio, solo etiquetas institucionales verificadas, sin spam ni acoso."""
+    """A quién acudir y en qué orden, con cuentas públicas verificadas."""
+    cuentas = [
+        {"institucion": n["nombre"], "cuenta_publica_institucional": cuenta,
+         "verificada_en": n.get("verificado_en")}
+        for n in (directo, coadyuvante, control) if isinstance(n, dict)
+        for cuenta in [(n.get("contacto") or {}).get(
+            "cuenta_publica_institucional")] if cuenta]
     return {
-        "directo": directo,
-        "coadyuvante": coadyuvante,
+        "directo": directo, "coadyuvante": coadyuvante,
         "control_escalamiento": control,
-        "etiquetas_institucionales_verificadas": etiquetas_institucionales(
-            directo if isinstance(directo, dict) else None,
-            coadyuvante if isinstance(coadyuvante, dict) else None,
-            control if isinstance(control, dict) else None),
-        "etiquetas_estado": "verificadas" if etiquetas_institucionales(
-            directo if isinstance(directo, dict) else None) else
-            "pendiente_verificacion: no etiquetar cuentas personales ni adivinar handles",
-        "reglas": ["Tono firme y respetuoso: inconformidad con hechos, sin insultos ni amenazas; esperar respuesta o solución",
-                   "Un solo mensaje claro con folio, hecho, ubicación general, petición concreta y plazo esperado",
-                   "Solo cuentas institucionales verificadas en sitio oficial",
-                   "Sin spam masivo, insultos, amenazas ni datos personales del ciudadano",
-                   "Si no responden en el plazo de medición, escalar a control citando el mismo folio",
-                   "Acuse automático no cuenta como respuesta"],
-        "tema": tema}
+        "etiquetas_institucionales_verificadas": cuentas,
+        "etiquetas_estado": "verificadas" if cuentas else (
+            "pendiente_verificacion: no etiquetes cuentas personales ni "
+            "adivines usuarios"),
+        "reglas": REGLAS_SEGUIMIENTO, "tema": tema}

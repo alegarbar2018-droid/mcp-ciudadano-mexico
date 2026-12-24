@@ -27,38 +27,44 @@ export OPENROUTER_API_KEY="…"   # en tu terminal, no en archivos del repo
 export MCP_JEV_ENABLED=1
 ```
 
-## Catálogo
+## Estado actual
 
-`src/mcp_ciudadano_mexico/catalogo_jev.json` (v0.4.0, generado
-2026-12-24) es reproducible:
+Corte: 2026-12-24. Una prueba compara estas cifras con `catalogo_jev.json`.
+
+| Dato | Cantidad |
+|---|---|
+| Temas | 47 |
+| Roles | 294 |
+| Palabras clave | 1,540 |
+| Ejemplos ciudadanos | 107 |
+| Anti-ejemplos | 141 |
+| Funcionarios enlazados | 240 |
+| Nodos sin titular confirmado | 2,546 |
+
+Cada funcionario trae `titular_estado`, y su contacto trae `email_estado` y
+`email_uso`: dicen con qué evidencia consta el nombre y para qué sirve el
+correo. El significado está en [catalogo-nacional.md](catalogo-nacional.md).
+Los nodos no se repiten aquí: viven en `catalogo_nacional.json`.
+
+El archivo se genera junto con los demás:
 
 ```bash
-python3 scripts/build_catalogo_jev.py
-python3 scripts/validate_catalogo_jev.py
-python3 -m unittest discover -s tests -v
+python3 scripts/pipeline.py --sin-red
+python3 -m unittest discover -s tests
 ```
 
-Contenido: 22 temas, 143 roles, 492 palabras clave/sinónimos es-MX, 58
-ejemplos ciudadano, 66 anti-ejemplos, 102 funcionarios enlazados por id
-(98 de `personas.json` + 4 titulares verificados solo en nodo nacional:
-Guadalajara, Monterrey, Mérida, Tijuana), 2,753 nodos nacionales con
-territorio/temas/contacto o `pendiente_verificacion`, y preguntas Jev
-Choice/Score/Noul listas.
-
-Cobertura honesta: 86 nodos con titular, 2,667 con titular pendiente
-(2,457 municipales, 64 estatales, 49 federales, 97 colonias piloto).
-Correos institucionales de funcionarios: 15. Cuentas públicas
-institucionales verificadas: 0. Nada inventado.
+Si cambias `TEMAS` en `temas.py`, vuelve a correr el proceso: el
+validador falla mientras `catalogo_jev.json` esté desactualizado.
 
 ## Preguntas y dos etapas
 
-Etapa 1 (`preguntas_jev.etapa1.questions`): Choice `tema` (23 opciones
-incl. `otro_no_claro`), Choice `nivel`, Choice `tipo_caso`, Score
+Etapa 1 (`preguntas_jev.etapa1.questions`): Choice `tema` (los temas
+más `otro_no_claro`), Choice `nivel`, Choice `tipo_caso`, Score
 `urgencia` (5 niveles), Noul `riesgo_inmediato`, `falta_territorio`,
 `hay_corrupcion`. Todas ≤255 opciones.
 
 Etapa 2: Choice de funcionario/rol generado filtrando el catálogo por
-tema y territorio, opciones = id verificado + `sin_candidato_verificado`,
+tema y territorio, opciones = id del catálogo + `sin_candidato_verificado`,
 máximo 255. Si los candidatos exceden 255 (ej. 570 municipios de Oaxaca),
 se filtra primero por estado/municipio declarado y luego por bloques
 ≤255. Nunca se mandan los 2,478 municipios en un solo Choice.
@@ -66,7 +72,7 @@ se filtra primero por estado/municipio declarado y luego por bloques
 ## Fallback
 
 Sin llave, con `MCP_JEV_ENABLED` apagado, error de red/HTTP, respuesta
-inválida o confianza Jev < 0.60: fallback determinista por las 492
+inválida o confianza Jev < 0.60: fallback determinista por las
 palabras clave del catálogo (`jev.fallback_palabras_clave`), con score y
 alternativas. Si el tema es `otro_no_claro`, se pide el dato faltante en
 vez de adivinar responsable.
@@ -76,8 +82,8 @@ vez de adivinar responsable.
 `catalogo_jev` devuelve resumen, endpoints/modelo, request etapa 1 listo
 sin llave, clasificación (Jev solo si llave + habilitado; si no,
 fallback) y candidatos etapa 2. Disponible en local y en el remoto
-público; el remoto no gasta mientras `MCP_JEV_ENABLED` no esté en 1 en
-Vercel.
+público; el remoto quita la llave al arrancar y no gasta, salvo que quien
+lo opera ponga además `MCP_JEV_REMOTO=1`.
 
 ## Prueba real verificada
 

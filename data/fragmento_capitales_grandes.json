@@ -27,12 +27,14 @@
       "oficialia": null,
       "contacto": {
         "email": "nabustamante@mexicali.gob.mx",
-        "email_estado": "verificado",
+        "email_estado": "por_reverificar",
         "telefono": "(686) 558-1600 ext. 1602/1603",
         "sitio": "https://www.mexicali.gob.mx",
         "formulario": null,
         "cuenta_publica_institucional": null,
-        "cuenta_estado": "pendiente_verificacion"
+        "cuenta_estado": "pendiente_verificacion",
+        "email_uso": "titular",
+        "email_fuente_url": "https://www.mexicali.gob.mx/cdn/api/recurso?sistema=portal&archivo=/micrositio/portal-mxli/directorio.pdf"
       },
       "foto": null,
       "fuente": "Ayuntamiento de Mexicali (mexicali.gob.mx), directorio oficial y comunicado 2026-11-18",
@@ -47,12 +49,13 @@
       "oficialia": "Luz Estela Morales Limon, Oficialía Mayor (oficialiamayor@lapaz.gob.mx)",
       "contacto": {
         "email": "milenaquiroga@lapaz.gob.mx",
-        "email_estado": "verificado",
+        "email_estado": "publicado_sin_url",
         "telefono": "(612) 123-7900 ext. 1118",
         "sitio": "https://lapaz.gob.mx",
         "formulario": null,
         "cuenta_publica_institucional": null,
-        "cuenta_estado": "pendiente_verificacion"
+        "cuenta_estado": "pendiente_verificacion",
+        "email_uso": "titular"
       },
       "foto": null,
       "fuente": "Ayuntamiento de La Paz (lapaz.gob.mx), cabildo/directorio presidencia",
@@ -127,12 +130,13 @@
       "oficialia": null,
       "contacto": {
         "email": "presidencia@tuxtla.gob.mx",
-        "email_estado": "verificado",
+        "email_estado": "publicado_sin_url",
         "telefono": "(961) 612-5511 ext. 2005",
         "sitio": "https://tuxtla.gob.mx",
         "formulario": null,
         "cuenta_publica_institucional": null,
-        "cuenta_estado": "pendiente_verificacion"
+        "cuenta_estado": "pendiente_verificacion",
+        "email_uso": "titular"
       },
       "foto": null,
       "fuente": "Ayuntamiento de Tuxtla Gutiérrez (tuxtla.gob.mx), directorio de servidores públicos",
@@ -147,12 +151,13 @@
       "oficialia": null,
       "contacto": {
         "email": "rene.chavira@mpiochih.gob.mx",
-        "email_estado": "verificado",
+        "email_estado": "publicado_sin_url",
         "telefono": "(614) 200-48-00 ext. 5802",
         "sitio": "https://www.municipiochihuahua.gob.mx",
         "formulario": null,
         "cuenta_publica_institucional": null,
-        "cuenta_estado": "pendiente_verificacion"
+        "cuenta_estado": "pendiente_verificacion",
+        "email_uso": "titular"
       },
       "foto": null,
       "fuente": "Ayuntamiento de Chihuahua (municipiochihuahua.gob.mx), directorio y toma de protesta oficial",
@@ -187,12 +192,13 @@
       "oficialia": null,
       "contacto": {
         "email": "contacto@guanajuatocapital.gob.mx",
-        "email_estado": "verificado",
+        "email_estado": "publicado_sin_url",
         "telefono": "4731022400",
         "sitio": "https://www.guanajuatocapital.gob.mx",
         "formulario": null,
         "cuenta_publica_institucional": null,
-        "cuenta_estado": "pendiente_verificacion"
+        "cuenta_estado": "pendiente_verificacion",
+        "email_uso": "general"
       },
       "foto": null,
       "fuente": "Ayuntamiento de Guanajuato capital (guanajuatocapital.gob.mx)",
@@ -207,12 +213,13 @@
       "oficialia": null,
       "contacto": {
         "email": "presidencia@chilpancingo.gob.mx",
-        "email_estado": "verificado",
+        "email_estado": "publicado_sin_url",
         "telefono": null,
         "sitio": "https://chilpancingo.gob.mx",
         "formulario": null,
         "cuenta_publica_institucional": null,
-        "cuenta_estado": "pendiente_verificacion"
+        "cuenta_estado": "pendiente_verificacion",
+        "email_uso": "titular"
       },
       "foto": null,
       "fuente": "Ayuntamiento de Chilpancingo (chilpancingo.gob.mx), Guía de Archivo Documental 2025, transparencia",
@@ -227,12 +234,13 @@
       "oficialia": "Unidad de Correspondencia (unidad.correspondencia@pachucadesoto.gob.mx); atención ciudadana: atencion@pachucadesoto.gob.mx",
       "contacto": {
         "email": "jorge.reyes@pachucadesoto.gob.mx",
-        "email_estado": "verificado",
+        "email_estado": "publicado_sin_url",
         "telefono": "771-717-1500 ext. 1255",
         "sitio": "https://datos.pachuca.gob.mx",
         "formulario": null,
         "cuenta_publica_institucional": null,
-        "cuenta_estado": "pendiente_verificacion"
+        "cuenta_estado": "pendiente_verificacion",
+        "email_uso": "titular"
       },
       "foto": null,
       "fuente": "Ayuntamiento de Pachuca de Soto (datos.pachuca.gob.mx), directorio SIPOT",
@@ -267,12 +275,13 @@
       "oficialia": null,
       "contacto": {
         "email": "presidencia@morelia.gob.mx",
-        "email_estado": "verificado",
+        "email_estado": "publicado_sin_url",
         "telefono": "443 322 9511",
         "sitio": "https://atencionciudadana.morelia.gob.mx",
         "formulario": null,
         "cuenta_publica_institucional": null,
-        "cuenta_estado": "pendiente_verificacion"
+        "cuenta_estado": "pendiente_verificacion",
+        "email_uso": "titular"
       },
       "foto": null,
       "fuente": "Ayuntamiento de Morelia (morelia.gob.mx), directorio de atención ciudadana",
@@ -287,12 +296,13 @@
       "oficialia": null,
       "contacto": {
         "email": "pagina@cuernavaca.gob.mx",
-        "email_estado": "verificado",
+        "email_estado": "publicado_sin_url",
         "telefono": "777 329 5500",
         "sitio": "https://cuernavaca.gob.mx",
         "formulario": null,
         "cuenta_publica_institucional": null,
-        "cuenta_estado": "pendiente_verificacion"
+        "cuenta_estado": "pendiente_verificacion",
+        "email_uso": "general"
       },
       "foto": null,
       "fuente": "Ayuntamiento de Cuernavaca (cuernavaca.gob.mx), contacto oficial",
@@ -318,7 +328,8 @@
       "fuente": "Diario Oficial de la Federación (titular electa) + prensa; sin confirmación oficial localizada del relevo",
       "fuente_url": "https://www.diariooficial.gob.mx/nota_detalle.php?codigo=5759635&fecha=10/06/2025",
       "verificado_en": "2026-12-24",
-      "nota": "PENDIENTE confirmación oficial: la electa María Geraldine Ponce Méndez (2024-2027, DOF) pidió licencia el 2026-06-24 y, según prensa (Meganoticias 2026-06-25), asumió su suplente Blanca Patricia Simancas Bueno, quien presentó informe el 2026-11-10. Correo/teléfono pendientes."
+      "nota": "PENDIENTE confirmación oficial: la electa María Geraldine Ponce Méndez (2024-2027, DOF) pidió licencia el 2026-06-24 y, según prensa (Meganoticias 2026-06-25), asumió su suplente Blanca Patricia Simancas Bueno, quien presentó informe el 2026-11-10. Correo/teléfono pendientes.",
+      "titular_estado": "pendiente_confirmacion_oficial"
     },
     "20067": {
       "titular": "Raymundo Chagoya Villanueva",
@@ -372,7 +383,9 @@
         "sitio": "https://www.municipiodequeretaro.gob.mx",
         "formulario": null,
         "cuenta_publica_institucional": null,
-        "cuenta_estado": "pendiente_verificacion"
+        "cuenta_estado": "pendiente_verificacion",
+        "email_uso": "atencion_ciudadana",
+        "email_fuente_url": "https://www.municipiodequeretaro.gob.mx/informes-de-gobierno/"
       },
       "foto": null,
       "fuente": "Municipio de Querétaro (municipiodequeretaro.gob.mx), boletín oficial y pie de contacto",
@@ -427,12 +440,13 @@
       "oficialia": null,
       "contacto": {
         "email": "ana.ramos@culiacan.gob.mx",
-        "email_estado": "verificado",
+        "email_estado": "publicado_sin_url",
         "telefono": "(667) 758-01-01 ext. 1285",
         "sitio": "https://directorio.culiacan.gob.mx",
         "formulario": null,
         "cuenta_publica_institucional": null,
-        "cuenta_estado": "pendiente_verificacion"
+        "cuenta_estado": "pendiente_verificacion",
+        "email_uso": "titular"
       },
       "foto": null,
       "fuente": "Ayuntamiento de Culiacán (culiacan.gob.mx), directorio de Presidencia y Gaceta oficial",
@@ -472,7 +486,9 @@
         "sitio": "https://transparencia.villahermosa.gob.mx",
         "formulario": null,
         "cuenta_publica_institucional": null,
-        "cuenta_estado": "pendiente_verificacion"
+        "cuenta_estado": "pendiente_verificacion",
+        "email_uso": "titular",
+        "email_fuente_url": "https://transparencia.villahermosa.gob.mx/doctos/files/2024/particular/4/Dir_Cabildo.pdf"
       },
       "foto": null,
       "fuente": "Ayuntamiento de Centro (villahermosa.gob.mx), directorio de transparencia 2024",
@@ -496,9 +512,9 @@
       },
       "foto": null,
       "fuente": "Congreso de Tamaulipas, iniciativa oficial 2026-09-02",
-      "fuente_url": "https://congresotamaulipas.gob.mx/Parlamentario/Archivos/Iniciativas/LEG66_INICIATIVA_1716_ 09-09-2026.pdf",
+      "fuente_url": "https://congresotamaulipas.gob.mx/Parlamentario/Archivos/Iniciativas/LEG66_INICIATIVA_1716_%2009-09-2026.pdf",
       "verificado_en": "2026-12-24",
-      "nota": "Correo y teléfono actuales pendientes de verificación en fuente oficial (teléfono 2022 no se contó). URL de fuente con doble espacio tal como la devolvió el buscador."
+      "nota": "Correo y teléfono actuales pendientes de verificación en fuente oficial (teléfono 2022 no se contó)."
     },
     "29033": {
       "titular": "Alfonso Sánchez García",
@@ -612,7 +628,9 @@
         "sitio": "https://www.juarez.gob.mx",
         "formulario": null,
         "cuenta_publica_institucional": null,
-        "cuenta_estado": "pendiente_verificacion"
+        "cuenta_estado": "pendiente_verificacion",
+        "email_uso": "titular",
+        "email_fuente_url": "https://www.juarez.gob.mx/proyecto/transparencia/ico-directorio/"
       },
       "foto": null,
       "fuente": "Ayuntamiento de Juárez (juarez.gob.mx), notas oficiales dic 2026 y directorio de transparencia",
@@ -627,12 +645,13 @@
       "oficialia": null,
       "contacto": {
         "email": "juan.frangie@zapopan.gob.mx",
-        "email_estado": "verificado",
+        "email_estado": "publicado_sin_url",
         "telefono": "3338182200 ext. 1522/1203",
         "sitio": "https://www.zapopan.gob.mx",
         "formulario": null,
         "cuenta_publica_institucional": null,
-        "cuenta_estado": "pendiente_verificacion"
+        "cuenta_estado": "pendiente_verificacion",
+        "email_uso": "titular"
       },
       "foto": null,
       "fuente": "Ayuntamiento de Zapopan (zapopan.gob.mx), gabinete",
@@ -687,12 +706,13 @@
       "oficialia": null,
       "contacto": {
         "email": "oficinavirtual@acapulco.gob.mx",
-        "email_estado": "verificado",
+        "email_estado": "publicado_sin_url",
         "telefono": "744-440-7000",
         "sitio": "https://acapulco.gob.mx",
         "formulario": null,
         "cuenta_publica_institucional": null,
-        "cuenta_estado": "pendiente_verificacion"
+        "cuenta_estado": "pendiente_verificacion",
+        "email_uso": "general"
       },
       "foto": null,
       "fuente": "Ayuntamiento de Acapulco (acapulco.gob.mx), portal oficial y directorio",
@@ -701,8 +721,8 @@
       "nota": "Correo de oficina virtual publicado en documento oficial municipal (directorio/programa 2024); titular confirmada en notas oficiales dic 2026."
     },
     "14097": {
-      "titular": "Luis Javier Gómez Rodríguez",
-      "rol": "Encargado del despacho de la Presidencia Municipal",
+      "titular": "Gerardo Quirino Velázquez Chávez",
+      "rol": "Presidente Municipal",
       "secretario_particular": null,
       "oficialia": null,
       "contacto": {
@@ -718,7 +738,14 @@
       "fuente": "Ayuntamiento de Tlajomulco (tlajomulco.gob.mx), boletín oficial 2026-12-11",
       "fuente_url": "https://tlajomulco.gob.mx/node/13154",
       "verificado_en": "2026-12-24",
-      "nota": "El electo Gerardo Quirino Velázquez Chávez está de licencia 2026-12-13 a 2027-01-21; su correo institucional publicado es gqvelazquez@tlajomulco.gob.mx (declaración de transparencia 2026). Correo del encargado pendiente."
+      "nota": "Titular con licencia temporal del 2026-12-13 al 2027-01-21 según boletín oficial. Correo de quien ejerce pendiente: dirige el escrito al cargo, por oficialía de partes.",
+      "en_funciones": {
+        "nombre": "Luis Javier Gómez Rodríguez",
+        "cargo": "Encargado del despacho de la Presidencia Municipal",
+        "desde": "2026-12-13",
+        "hasta": "2027-01-21",
+        "fuente_url": "https://tlajomulco.gob.mx/node/13154"
+      }
     },
     "05035": {
       "titular": "Miguel Ángel Riquelme Solís",
@@ -772,7 +799,9 @@
         "sitio": "https://www.reynosa.gob.mx",
         "formulario": null,
         "cuenta_publica_institucional": null,
-        "cuenta_estado": "pendiente_verificacion"
+        "cuenta_estado": "pendiente_verificacion",
+        "email_uso": "titular",
+        "email_fuente_url": "https://tamaulipas.gob.mx/cacet/directorio-entes-municipales/"
       },
       "foto": null,
       "fuente": "Gobierno de Tamaulipas, Directorio de Entes Públicos Municipales; Ayuntamiento de Reynosa (reynosa.gob.mx)",
@@ -787,12 +816,13 @@
       "oficialia": null,
       "contacto": {
         "email": "lauraimelda.perez@tlaquepaque.gob.mx",
-        "email_estado": "verificado",
+        "email_estado": "publicado_sin_url",
         "telefono": "3310576000 / 3335627087",
         "sitio": "https://tlaquepaque.gob.mx",
         "formulario": null,
         "cuenta_publica_institucional": null,
-        "cuenta_estado": "pendiente_verificacion"
+        "cuenta_estado": "pendiente_verificacion",
+        "email_uso": "titular"
       },
       "foto": null,
       "fuente": "Ayuntamiento de San Pedro Tlaquepaque (tlaquepaque.gob.mx), directorio telefónico oficial",
@@ -847,12 +877,13 @@
       "oficialia": null,
       "contacto": {
         "email": "hector.garcia@guadalupe.gob.mx",
-        "email_estado": "verificado",
+        "email_estado": "publicado_sin_url",
         "telefono": "(81) 8030-6000",
         "sitio": "https://www.guadalupe.gob.mx",
         "formulario": null,
         "cuenta_publica_institucional": null,
-        "cuenta_estado": "pendiente_verificacion"
+        "cuenta_estado": "pendiente_verificacion",
+        "email_uso": "titular"
       },
       "foto": null,
       "fuente": "Ayuntamiento de Guadalupe NL (guadalupe.gob.mx), gobierno/contacto",
@@ -912,7 +943,9 @@
         "sitio": "https://tonala.gob.mx",
         "formulario": null,
         "cuenta_publica_institucional": null,
-        "cuenta_estado": "pendiente_verificacion"
+        "cuenta_estado": "pendiente_verificacion",
+        "email_uso": "secretaria_particular",
+        "email_fuente_url": "https://tonala.gob.mx/portal/presidente/"
       },
       "foto": null,
       "fuente": "Gobierno de Tonalá (tonala.gob.mx), página del presidente municipal",
@@ -932,7 +965,9 @@
         "sitio": "https://cuautitlanizcalli.gob.mx",
         "formulario": null,
         "cuenta_publica_institucional": null,
-        "cuenta_estado": "pendiente_verificacion"
+        "cuenta_estado": "pendiente_verificacion",
+        "email_uso": "titular",
+        "email_fuente_url": "https://sidof.segob.gob.mx/notas/docFuente/5767991"
       },
       "foto": null,
       "fuente": "Diario Oficial de la Federación (convenio SICT, datos de contacto municipales); Gaceta Municipal Cuautitlán Izcalli oct 2026",
@@ -947,12 +982,13 @@
       "oficialia": null,
       "contacto": {
         "email": "presidenciamunicipal@tecamac.gob.mx",
-        "email_estado": "verificado",
+        "email_estado": "publicado_sin_url",
         "telefono": null,
         "sitio": "https://tecamac.gob.mx",
         "formulario": null,
         "cuenta_publica_institucional": null,
-        "cuenta_estado": "pendiente_verificacion"
+        "cuenta_estado": "pendiente_verificacion",
+        "email_uso": "titular"
       },
       "foto": null,
       "fuente": "Ayuntamiento de Tecámac (tecamac.gob.mx), conoce tu administración",
@@ -967,12 +1003,13 @@
       "oficialia": "Luis Alberto López Hernández, Titular de la Oficina de Presidencia (oficina.presidencia@ixtapaluca.gob.mx)",
       "contacto": {
         "email": "presidencia@ixtapaluca.gob.mx",
-        "email_estado": "verificado",
+        "email_estado": "publicado_sin_url",
         "telefono": null,
         "sitio": "https://www.ixtapaluca.gob.mx",
         "formulario": null,
         "cuenta_publica_institucional": null,
-        "cuenta_estado": "pendiente_verificacion"
+        "cuenta_estado": "pendiente_verificacion",
+        "email_uso": "titular"
       },
       "foto": null,
       "fuente": "Ayuntamiento de Ixtapaluca (ixtapaluca.gob.mx), directorio y cabildo 2025-2027",
@@ -992,7 +1029,9 @@
         "sitio": "https://matamoros.gob.mx",
         "formulario": null,
         "cuenta_publica_institucional": null,
-        "cuenta_estado": "pendiente_verificacion"
+        "cuenta_estado": "pendiente_verificacion",
+        "email_uso": "titular",
+        "email_fuente_url": "https://tamaulipas.gob.mx/cacet/directorio-entes-municipales/"
       },
       "foto": null,
       "fuente": "Gobierno de Tamaulipas, Directorio de Entes Públicos Municipales; Ayuntamiento de Matamoros (matamoros.gob.mx)",
@@ -1018,7 +1057,8 @@
       "fuente": "Sin fuente oficial localizada en la búsqueda; prensa dic 2026 (5º informe) y sitio citado atizapan.gob.mx",
       "fuente_url": "https://atizapan.gob.mx/",
       "verificado_en": "2026-12-24",
-      "nota": "PENDIENTE confirmación en fuente oficial municipal/estatal: el sitio atizapan.gob.mx no devolvió resultados indexados. Correo/teléfono pendientes."
+      "nota": "PENDIENTE confirmación en fuente oficial municipal/estatal: el sitio atizapan.gob.mx no devolvió resultados indexados. Correo/teléfono pendientes.",
+      "titular_estado": "pendiente_confirmacion_oficial"
     },
     "11007": {
       "titular": "Juan Miguel Ramírez Sánchez",
@@ -1027,12 +1067,13 @@
       "oficialia": null,
       "contacto": {
         "email": "atencion.ciudadana@celaya.gob.mx",
-        "email_estado": "verificado",
+        "email_estado": "publicado_sin_url",
         "telefono": "(461) 618 7100",
         "sitio": "https://www.celaya.gob.mx",
         "formulario": null,
         "cuenta_publica_institucional": null,
-        "cuenta_estado": "pendiente_verificacion"
+        "cuenta_estado": "pendiente_verificacion",
+        "email_uso": "atencion_ciudadana"
       },
       "foto": null,
       "fuente": "Ayuntamiento de Celaya (celaya.gob.mx), instalación ayuntamiento 2024-2027 y pie de contacto",
@@ -1052,7 +1093,9 @@
         "sitio": "https://tultitlan.gob.mx",
         "formulario": null,
         "cuenta_publica_institucional": null,
-        "cuenta_estado": "pendiente_verificacion"
+        "cuenta_estado": "pendiente_verificacion",
+        "email_uso": "titular",
+        "email_fuente_url": "https://sidof.segob.gob.mx/notas/docFuente/5767991"
       },
       "foto": null,
       "fuente": "Ayuntamiento de Tultitlán (tultitlan.gob.mx), directorio municipal 2025-2027; DOF convenio SICT",
@@ -1078,15 +1121,14 @@
       "fuente": "Congreso de Sinaloa, orden del día 2026-03-03; Periódico Oficial del Estado de Sinaloa 2025-09-26",
       "fuente_url": "https://www.congresosinaloa.gob.mx/images/stories/orden_dia/20260303.pdf",
       "verificado_en": "2026-12-24",
-      "nota": "Licencia jun-sep 2026 (provisional Minerva Osuna Zavala) y reincorporación el 2026-09-05 según prensa; confirmar en fuente oficial municipal. Correo/teléfono pendientes."
+      "nota": "Licencia jun-sep 2026 (provisional Minerva Osuna Zavala) y reincorporación el 2026-09-05 según prensa; confirmar en fuente oficial municipal. Correo/teléfono pendientes.",
+      "titular_estado": "pendiente_confirmacion_oficial"
     }
   },
   "resumen": {
     "consultados": 54,
-    "verificados": 52,
-    "pendientes": 2,
-    "correos": 25,
-    "cuentas": 0,
-    "fotos": 0
+    "con_titular_confirmado": 51,
+    "por_confirmar": 3,
+    "correos": 25
   }
 }

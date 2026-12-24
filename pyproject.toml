@@ -1,24 +1,31 @@
 [build-system]
-requires = ["setuptools>=61"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "mcp-ciudadano-mexico"
-version = "0.5.0"
 description = "Servidor MCP open source para acción ciudadana en México: responsables, peticiones, seguimiento y cuenta pública de respuestas."
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "Apache-2.0" }
+license = "Apache-2.0"
+license-files = ["LICENSE"]
 dependencies = []
+dynamic = ["version"]
+
+[project.urls]
+Repository = "https://github.com/alegarbar2018-droid/mcp-ciudadano-mexico"
 
 [project.scripts]
 mcp-ciudadano-mexico = "mcp_ciudadano_mexico.server:main"
 
+[tool.setuptools.dynamic]
+version = { attr = "mcp_ciudadano_mexico.__version__" }
+
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+mcp_ciudadano_mexico = ["*.json"]
+
 [tool.vercel]
 entrypoint = "api.mcp:handler"
-
-[tool.setuptools.package-data]
-mcp_ciudadano_mexico = ["*.json", "*.json.gz"]

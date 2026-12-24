@@ -10,12 +10,13 @@
         "oficialia": null,
         "secretaria_general": null,
         "contacto": {
-          "correo": "contacto@congresoags.gob.mx",
-          "correo_fuente_url": "https://congresoags.gob.mx/boletines_de_prensa/boletin/7337",
+          "email": "contacto@congresoags.gob.mx",
+          "email_fuente_url": "https://congresoags.gob.mx/boletines_de_prensa/boletin/7337",
           "sitio": "https://congresoags.gob.mx",
           "telefono": "4499103210",
           "formulario": null,
-          "cuentas_publicas": []
+          "email_uso": "general",
+          "email_estado": "verificado"
         },
         "foto": null,
         "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
@@ -31,12 +32,11 @@
         "oficialia": null,
         "secretaria_general": null,
         "contacto": {
-          "correo": null,
-          "correo_fuente_url": null,
+          "email": null,
+          "email_fuente_url": null,
           "sitio": "https://www.poderjudicialags.gob.mx",
           "telefono": "4499 1035 50 ext. 4401",
-          "formulario": null,
-          "cuentas_publicas": []
+          "formulario": null
         },
         "foto": null,
         "fuente": "CONATRIB Directorio de presidentes de Tribunales (rastreo 2026-12-24) + directorio/transparencia oficial cuando se indica correo",
@@ -55,12 +55,13 @@
         "oficialia": null,
         "secretaria_general": null,
         "contacto": {
-          "correo": "maria.mendez@congresobc.gob.mx",
-          "correo_fuente_url": "https://www.congresobc.gob.mx/Informacion/Directorio",
+          "email": "maria.mendez@congresobc.gob.mx",
+          "email_fuente_url": "https://www.congresobc.gob.mx/Informacion/Directorio",
           "sitio": "https://www.congresobc.gob.mx",
           "telefono": null,
           "formulario": null,
-          "cuentas_publicas": []
+          "email_uso": "titular",
+          "email_estado": "verificado"
         },
         "foto": null,
         "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
@@ -76,14 +77,17 @@
         "oficialia": null,
         "secretaria_general": null,
         "contacto": {
-          "correo": null,
-          "correo_fuente_url": null,
+          "email": null,
+          "email_fuente_url": null,
           "sitio": "https://www.poder-judicial-bc.gob.mx",
           "telefono": "686 900-50-00 / 686 900-90-99 ext. 1001, 1004, 1005",
-          "formulario": null,
-          "cuentas_publicas": []
+          "formulario": null
         },
-        "foto": "https://conatrib.org.mx/wp-content/uploads/2025/10/baja-california-2025.jpeg",
+        "foto": {
+          "url": "https://conatrib.org.mx/wp-content/uploads/2025/10/baja-california-2025.jpeg",
+          "credito": "CONATRIB",
+          "fuente_url": "https://conatrib.org.mx/directorio/"
+        },
         "fuente": "CONATRIB Directorio de presidentes de Tribunales (rastreo 2026-12-24) + directorio/transparencia oficial cuando se indica correo",
         "fuente_url": "https://conatrib.org.mx/directorio/",
         "verificado_en": "2026-12-24",
@@ -100,18 +104,18 @@
         "oficialia": null,
         "secretaria_general": null,
         "contacto": {
-          "correo": null,
-          "correo_fuente_url": null,
+          "email": null,
+          "email_fuente_url": null,
           "sitio": "https://www.cbcs.gob.mx",
           "telefono": null,
-          "formulario": null,
-          "cuentas_publicas": []
+          "formulario": null
         },
         "foto": null,
         "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
         "fuente_url": "https://www.cbcs.gob.mx/index.php/boletines-2026/9562-guadalupe-vazquez-dirigira-el-ultimo-periodo-ordinario-de-sesiones-de-la-xvii-legislatura",
         "verificado_en": "2026-12-24",
-        "nota": "Periodo ordinario anterior: Eduardo Valentín Van Wormer Castro. Correo pendiente."
+        "nota": "Periodo ordinario anterior: Eduardo Valentín Van Wormer Castro. Correo pendiente.",
+        "vigente_hasta": "2027-03-15"
       },
       "judicial": {
         "nombre": "Poder Judicial / Tribunal Superior de Justicia de Baja California Sur",
@@ -121,14 +125,19 @@
         "oficialia": null,
         "secretaria_general": null,
         "contacto": {
-          "correo": "presidencia@tribunalbcs.gob.mx",
-          "correo_fuente_url": "https://www.tribunalbcs.gob.mx/seccion.php?CONTENIDO=Consejo&id=273",
+          "email": "presidencia@tribunalbcs.gob.mx",
+          "email_fuente_url": "https://www.tribunalbcs.gob.mx/seccion.php?CONTENIDO=Consejo&id=273",
           "sitio": "https://www.tribunalbcs.gob.mx",
           "telefono": "6121238900 y 6121238905 ext. 3002",
           "formulario": null,
-          "cuentas_publicas": []
+          "email_uso": "titular",
+          "email_estado": "verificado"
         },
-        "foto": "https://conatrib.org.mx/wp-content/uploads/2024/11/tsjbcs.png",
+        "foto": {
+          "url": "https://conatrib.org.mx/wp-content/uploads/2024/11/tsjbcs.png",
+          "credito": "CONATRIB",
+          "fuente_url": "https://conatrib.org.mx/directorio/"
+        },
         "fuente": "CONATRIB Directorio de presidentes de Tribunales (rastreo 2026-12-24) + directorio/transparencia oficial cuando se indica correo",
         "fuente_url": "https://conatrib.org.mx/directorio/",
         "verificado_en": "2026-12-24",
@@ -145,18 +154,18 @@
         "oficialia": null,
         "secretaria_general": null,
         "contacto": {
-          "correo": null,
-          "correo_fuente_url": null,
+          "email": null,
+          "email_fuente_url": null,
           "sitio": "https://www.congresocam.gob.mx",
           "telefono": null,
-          "formulario": null,
-          "cuentas_publicas": []
+          "formulario": null
         },
         "foto": null,
         "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
         "fuente_url": "https://www.congresocam.gob.mx/primer-periodo-ordinario-1-de-octubre-al-20-de-diciembre-de-2026/",
         "verificado_en": "2026-12-24",
-        "nota": "Pendiente: integración/presidencia de Diputación Permanente posterior al 2026-12-20 no localizada en fuente oficial al corte."
+        "nota": "Pendiente: integración/presidencia de Diputación Permanente posterior al 2026-12-20 no localizada en fuente oficial al corte.",
+        "vigente_hasta": "2026-12-20"
       },
       "judicial": {
         "nombre": "Poder Judicial / Tribunal Superior de Justicia de Campeche",
@@ -166,14 +175,19 @@
         "oficialia": null,
         "secretaria_general": null,
         "contacto": {
-          "correo": "transparencia@poderjudicialcampeche.gob.mx",
-          "correo_fuente_url": "https://poderjudicialcampeche.gob.mx/transparencia/T-formatos.htm",
+          "email": "transparencia@poderjudicialcampeche.gob.mx",
+          "email_fuente_url": "https://poderjudicialcampeche.gob.mx/transparencia/T-formatos.htm",
           "sitio": "https://www.poderjudicialcampeche.gob.mx",
           "telefono": "981 8130664",
           "formulario": null,
-          "cuentas_publicas": []
+          "email_uso": "transparencia",
+          "email_estado": "verificado"
         },
-        "foto": "https://conatrib.org.mx/wp-content/uploads/2025/10/MAG.-JUAN-PEDRO-ALCUDIA-VAZQUEZ-CAMPECHE.jpeg",
+        "foto": {
+          "url": "https://conatrib.org.mx/wp-content/uploads/2025/10/MAG.-JUAN-PEDRO-ALCUDIA-VAZQUEZ-CAMPECHE.jpeg",
+          "credito": "CONATRIB",
+          "fuente_url": "https://conatrib.org.mx/directorio/"
+        },
         "fuente": "CONATRIB Directorio de presidentes de Tribunales (rastreo 2026-12-24) + directorio/transparencia oficial cuando se indica correo",
         "fuente_url": "https://conatrib.org.mx/directorio/",
         "verificado_en": "2026-12-24",
@@ -190,12 +204,13 @@
         "oficialia": null,
         "secretaria_general": null,
         "contacto": {
-          "correo": "maria.trevino@congresocoahuila.gob.mx",
-          "correo_fuente_url": "https://www.congresocoahuila.gob.mx/coahuila/mesa_directiva.html",
+          "email": "maria.trevino@congresocoahuila.gob.mx",
+          "email_fuente_url": "https://www.congresocoahuila.gob.mx/coahuila/mesa_directiva.html",
           "sitio": "https://www.congresocoahuila.gob.mx",
           "telefono": null,
           "formulario": null,
-          "cuentas_publicas": []
+          "email_uso": "titular",
+          "email_estado": "verificado"
         },
         "foto": null,
         "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
@@ -211,14 +226,19 @@
         "oficialia": null,
         "secretaria_general": null,
         "contacto": {
-          "correo": "miguel.mery@coahuila.gob.mx",
-          "correo_fuente_url": "https://www.pjecz.gob.mx/transparencia/articulo-65-ltaip/f06-directorio/",
+          "email": "miguel.mery@coahuila.gob.mx",
+          "email_fuente_url": "https://www.pjecz.gob.mx/transparencia/articulo-65-ltaip/f06-directorio/",
           "sitio": "https://www.pjecz.gob.mx",
           "telefono": "8447774498 ext. 5600 y 5601",
           "formulario": null,
-          "cuentas_publicas": []
+          "email_uso": "titular",
+          "email_estado": "verificado"
         },
-        "foto": "https://conatrib.org.mx/wp-content/uploads/2020/01/coahuil-1.jpg",
+        "foto": {
+          "url": "https://conatrib.org.mx/wp-content/uploads/2020/01/coahuil-1.jpg",
+          "credito": "CONATRIB",
+          "fuente_url": "https://conatrib.org.mx/directorio/"
+        },
         "fuente": "CONATRIB Directorio de presidentes de Tribunales (rastreo 2026-12-24) + directorio/transparencia oficial cuando se indica correo",
         "fuente_url": "https://conatrib.org.mx/directorio/",
         "verificado_en": "2026-12-24",
@@ -235,12 +255,13 @@
         "oficialia": null,
         "secretaria_general": null,
         "contacto": {
-          "correo": "transparencia@congresocol.gob.mx",
-          "correo_fuente_url": "https://congresocol.gob.mx/web/www/index.php",
+          "email": "transparencia@congresocol.gob.mx",
+          "email_fuente_url": "https://congresocol.gob.mx/web/www/index.php",
           "sitio": "https://congresocol.gob.mx",
           "telefono": "(312) 31 2 1159",
           "formulario": null,
-          "cuentas_publicas": []
+          "email_uso": "transparencia",
+          "email_estado": "verificado"
         },
         "foto": null,
         "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
@@ -256,14 +277,17 @@
         "oficialia": null,
         "secretaria_general": null,
         "contacto": {
-          "correo": null,
-          "correo_fuente_url": null,
+          "email": null,
+          "email_fuente_url": null,
           "sitio": "https://www.stjcolima.gob.mx",
           "telefono": "31 2690 6513",
-          "formulario": null,
-          "cuentas_publicas": []
+          "formulario": null
         },
-        "foto": "https://conatrib.org.mx/wp-content/uploads/2023/02/Colima_.png",
+        "foto": {
+          "url": "https://conatrib.org.mx/wp-content/uploads/2023/02/Colima_.png",
+          "credito": "CONATRIB",
+          "fuente_url": "https://conatrib.org.mx/directorio/"
+        },
         "fuente": "CONATRIB Directorio de presidentes de Tribunales (rastreo 2026-12-24) + directorio/transparencia oficial cuando se indica correo",
         "fuente_url": "https://conatrib.org.mx/directorio/",
         "verificado_en": "2026-12-24",
@@ -280,18 +304,20 @@
         "oficialia": null,
         "secretaria_general": null,
         "contacto": {
-          "correo": "marcela.castillo@congresochiapas.gob.mx",
-          "correo_fuente_url": "https://web.congresochiapas.gob.mx/organizacion/directorio-de-funcionarios",
+          "email": "marcela.castillo@congresochiapas.gob.mx",
+          "email_fuente_url": "https://web.congresochiapas.gob.mx/organizacion/directorio-de-funcionarios",
           "sitio": "https://web.congresochiapas.gob.mx",
           "telefono": "(961) 842 7924",
           "formulario": null,
-          "cuentas_publicas": []
+          "email_uso": "titular",
+          "email_estado": "verificado"
         },
         "foto": null,
         "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
         "fuente_url": "https://web.congresochiapas.gob.mx/organizacion/directorio-de-funcionarios",
         "verificado_en": "2026-12-24",
-        "nota": "Correo institucional en directorio oficial de funcionarios."
+        "nota": "Correo institucional en directorio oficial de funcionarios.",
+        "vigente_hasta": "2027-09-30"
       },
       "judicial": {
         "nombre": "Poder Judicial / Tribunal Superior de Justicia de Chiapas",
@@ -301,14 +327,17 @@
         "oficialia": null,
         "secretaria_general": null,
         "contacto": {
-          "correo": null,
-          "correo_fuente_url": null,
+          "email": null,
+          "email_fuente_url": null,
           "sitio": "https://www.poderjudicialchiapas.gob.mx",
           "telefono": "9616178764, directo 961 61 78700 Ext. 8003",
-          "formulario": null,
-          "cuentas_publicas": []
+          "formulario": null
         },
-        "foto": "https://conatrib.org.mx/wp-content/uploads/2025/01/estado-de-chiapas.jpeg",
+        "foto": {
+          "url": "https://conatrib.org.mx/wp-content/uploads/2025/01/estado-de-chiapas.jpeg",
+          "credito": "CONATRIB",
+          "fuente_url": "https://conatrib.org.mx/directorio/"
+        },
         "fuente": "CONATRIB Directorio de presidentes de Tribunales (rastreo 2026-12-24) + directorio/transparencia oficial cuando se indica correo",
         "fuente_url": "https://conatrib.org.mx/directorio/",
         "verificado_en": "2026-12-24",
@@ -325,12 +354,13 @@
         "oficialia": null,
         "secretaria_general": null,
         "contacto": {
-          "correo": "unidaddetransparencia@congresochihuahua.gob.mx",
-          "correo_fuente_url": "https://www.congresochihuahua2.gob.mx/transparencia/archivos/avisosPrivacidad/69.pdf",
+          "email": "unidaddetransparencia@congresochihuahua.gob.mx",
+          "email_fuente_url": "https://www.congresochihuahua2.gob.mx/transparencia/archivos/avisosPrivacidad/69.pdf",
           "sitio": "https://www.congresochihuahua.gob.mx",
           "telefono": "614 412 3200",
           "formulario": null,
-          "cuentas_publicas": []
+          "email_uso": "transparencia",
+          "email_estado": "verificado"
         },
         "foto": null,
         "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
@@ -346,14 +376,17 @@
         "oficialia": null,
         "secretaria_general": null,
         "contacto": {
-          "correo": null,
-          "correo_fuente_url": null,
+          "email": null,
+          "email_fuente_url": null,
           "sitio": "https://www.stj.gob.mx",
           "telefono": "614 180 0700 ext. 29800, 614 416 7400, 614 429 3300 ext. 29297, 29801",
-          "formulario": null,
-          "cuentas_publicas": []
+          "formulario": null
         },
-        "foto": "https://conatrib.org.mx/wp-content/uploads/2025/09/chihuahua.jpeg",
+        "foto": {
+          "url": "https://conatrib.org.mx/wp-content/uploads/2025/09/chihuahua.jpeg",
+          "credito": "CONATRIB",
+          "fuente_url": "https://conatrib.org.mx/directorio/"
+        },
         "fuente": "CONATRIB Directorio de presidentes de Tribunales (rastreo 2026-12-24) + directorio/transparencia oficial cuando se indica correo",
         "fuente_url": "https://conatrib.org.mx/directorio/",
         "verificado_en": "2026-12-24",
@@ -370,12 +403,11 @@
         "oficialia": null,
         "secretaria_general": null,
         "contacto": {
-          "correo": null,
-          "correo_fuente_url": null,
+          "email": null,
+          "email_fuente_url": null,
           "sitio": "https://www.congresocdmx.gob.mx",
           "telefono": null,
-          "formulario": null,
-          "cuentas_publicas": []
+          "formulario": null
         },
         "foto": null,
         "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
@@ -384,19 +416,20 @@
         "nota": "Correo institucional pendiente de verificación."
       },
       "judicial": {
-        "nombre": "Poder Judicial / Tribunal Superior de Justicia de Ciudad de México",
+        "nombre": "Poder Judicial / Tribunal Superior de Justicia de la Ciudad de México",
         "titular": "Rafael Guerra Álvarez",
         "rol": "Presidente del Tribunal Superior de Justicia de la Ciudad de México",
         "secretario_particular": null,
         "oficialia": null,
         "secretaria_general": null,
         "contacto": {
-          "correo": "presidencia.tsjcdmx@tsjcdmx.gob.mx",
-          "correo_fuente_url": "https://directorio.poderjudicialcdmx.gob.mx/DirectorioDemo?idOrgano=1",
+          "email": "presidencia.tsjcdmx@tsjcdmx.gob.mx",
+          "email_fuente_url": "https://directorio.poderjudicialcdmx.gob.mx/DirectorioDemo?idOrgano=1",
           "sitio": "https://www.poderjudicialcdmx.gob.mx",
           "telefono": "91564997 ext. 110003 y 110011",
           "formulario": null,
-          "cuentas_publicas": []
+          "email_uso": "titular",
+          "email_estado": "verificado"
         },
         "foto": null,
         "fuente": "CONATRIB Directorio de presidentes de Tribunales (rastreo 2026-12-24) + directorio/transparencia oficial cuando se indica correo",
@@ -415,18 +448,18 @@
         "oficialia": null,
         "secretaria_general": null,
         "contacto": {
-          "correo": null,
-          "correo_fuente_url": null,
+          "email": null,
+          "email_fuente_url": null,
           "sitio": "https://congresodurango.gob.mx",
           "telefono": null,
-          "formulario": null,
-          "cuentas_publicas": []
+          "formulario": null
         },
         "foto": null,
         "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
         "fuente_url": "https://congresodurango.gob.mx/2026/12/16/clausura-congreso-productivo-periodo-ordinario-de-sesiones/",
         "verificado_en": "2026-12-24",
-        "nota": "Correo pendiente."
+        "nota": "Correo pendiente.",
+        "vigente_hasta": "2027-02-14"
       },
       "judicial": {
         "nombre": "Poder Judicial / Tribunal Superior de Justicia de Durango",
@@ -436,14 +469,17 @@
         "oficialia": null,
         "secretaria_general": null,
         "contacto": {
-          "correo": null,
-          "correo_fuente_url": null,
+          "email": null,
+          "email_fuente_url": null,
           "sitio": "https://www.pjdgo.gob.mx",
           "telefono": "618 811-20-73 ext. 108 / 618 81279 ext. 141",
-          "formulario": null,
-          "cuentas_publicas": []
+          "formulario": null
         },
-        "foto": "https://conatrib.org.mx/wp-content/uploads/2026/10/DURANGO_presidenta_2026.png",
+        "foto": {
+          "url": "https://conatrib.org.mx/wp-content/uploads/2026/10/DURANGO_presidenta_2026.png",
+          "credito": "CONATRIB",
+          "fuente_url": "https://conatrib.org.mx/directorio/"
+        },
         "fuente": "CONATRIB Directorio de presidentes de Tribunales (rastreo 2026-12-24) + directorio/transparencia oficial cuando se indica correo",
         "fuente_url": "https://conatrib.org.mx/directorio/",
         "verificado_en": "2026-12-24",
@@ -460,12 +496,11 @@
         "oficialia": null,
         "secretaria_general": null,
         "contacto": {
-          "correo": null,
-          "correo_fuente_url": null,
+          "email": null,
+          "email_fuente_url": null,
           "sitio": "https://www.congresogto.gob.mx",
           "telefono": "018002372266",
-          "formulario": null,
-          "cuentas_publicas": []
+          "formulario": null
         },
         "foto": null,
         "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
@@ -481,14 +516,17 @@
         "oficialia": null,
         "secretaria_general": null,
         "contacto": {
-          "correo": null,
-          "correo_fuente_url": null,
+          "email": null,
+          "email_fuente_url": null,
           "sitio": "https://www.poderjudicial-gto.gob.mx",
           "telefono": "473 73 5 22 00 ext. 1001, 1007, 1009, 1014",
-          "formulario": null,
-          "cuentas_publicas": []
+          "formulario": null
         },
-        "foto": "https://conatrib.org.mx/wp-content/uploads/2026/01/guanajuato-poder-judicial.png",
+        "foto": {
+          "url": "https://conatrib.org.mx/wp-content/uploads/2026/01/guanajuato-poder-judicial.png",
+          "credito": "CONATRIB",
+          "fuente_url": "https://conatrib.org.mx/directorio/"
+        },
         "fuente": "CONATRIB Directorio de presidentes de Tribunales (rastreo 2026-12-24) + directorio/transparencia oficial cuando se indica correo",
         "fuente_url": "https://conatrib.org.mx/directorio/",
         "verificado_en": "2026-12-24",
@@ -505,12 +543,13 @@
         "oficialia": null,
         "secretaria_general": null,
         "contacto": {
-          "correo": "erikaguillen@congresogro.gob.mx",
-          "correo_fuente_url": "https://congresogro.gob.mx/inicio",
+          "email": "erikaguillen@congresogro.gob.mx",
+          "email_fuente_url": "https://congresogro.gob.mx/inicio",
           "sitio": "https://congresogro.gob.mx",
           "telefono": "7474718400",
           "formulario": null,
-          "cuentas_publicas": []
+          "email_uso": "titular",
+          "email_estado": "verificado"
         },
         "foto": null,
         "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
@@ -526,12 +565,11 @@
         "oficialia": null,
         "secretaria_general": null,
         "contacto": {
-          "correo": null,
-          "correo_fuente_url": null,
+          "email": null,
+          "email_fuente_url": null,
           "sitio": "https://tsj-guerrero.gob.mx",
           "telefono": "747 49 3 32 02 (directo) / 747 49 4 32 00 exts 102, 104, 209",
-          "formulario": null,
-          "cuentas_publicas": []
+          "formulario": null
         },
         "foto": null,
         "fuente": "CONATRIB Directorio de presidentes de Tribunales (rastreo 2026-12-24) + directorio/transparencia oficial cuando se indica correo",
@@ -550,18 +588,20 @@
         "oficialia": null,
         "secretaria_general": null,
         "contacto": {
-          "correo": "unidad.transparencia@congreso-hidalgo.gob.mx",
-          "correo_fuente_url": "https://www.congreso-hidalgo.gob.mx/transparencia/art.69/XIII.%20DATOS%20PARA%20CONTACTO%20DE%20SOLICITUDES.pdf",
+          "email": "unidad.transparencia@congreso-hidalgo.gob.mx",
+          "email_fuente_url": "https://www.congreso-hidalgo.gob.mx/transparencia/art.69/XIII.%20DATOS%20PARA%20CONTACTO%20DE%20SOLICITUDES.pdf",
           "sitio": "https://www.congreso-hidalgo.gob.mx",
           "telefono": null,
           "formulario": null,
-          "cuentas_publicas": []
+          "email_uso": "transparencia",
+          "email_estado": "por_reverificar"
         },
         "foto": null,
         "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
         "fuente_url": "http://sil.gobernacion.gob.mx/Librerias/pp_ReporteSeguimiento.php?Seguimiento=5227416&Asunto=5222453",
         "verificado_en": "2026-12-24",
-        "nota": "Titular vía SIL Gobernación; correo de transparencia publicado en sitio oficial (documento antiguo, reverificar vigencia)."
+        "nota": "Titular vía SIL Gobernación; correo de transparencia publicado en sitio oficial (documento antiguo, reverificar vigencia).",
+        "vigente_hasta": "2026-12-31"
       },
       "judicial": {
         "nombre": "Poder Judicial / Tribunal Superior de Justicia de Hidalgo",
@@ -571,14 +611,17 @@
         "oficialia": null,
         "secretaria_general": null,
         "contacto": {
-          "correo": null,
-          "correo_fuente_url": null,
+          "email": null,
+          "email_fuente_url": null,
           "sitio": "https://pjhidalgo.gob.mx",
           "telefono": "771 79 100 extensión 9100 y 9114",
-          "formulario": null,
-          "cuentas_publicas": []
+          "formulario": null
         },
-        "foto": "https://conatrib.org.mx/wp-content/uploads/2022/09/Hidalgo_Conatrib_.png",
+        "foto": {
+          "url": "https://conatrib.org.mx/wp-content/uploads/2022/09/Hidalgo_Conatrib_.png",
+          "credito": "CONATRIB",
+          "fuente_url": "https://conatrib.org.mx/directorio/"
+        },
         "fuente": "CONATRIB Directorio de presidentes de Tribunales (rastreo 2026-12-24) + directorio/transparencia oficial cuando se indica correo",
         "fuente_url": "https://conatrib.org.mx/directorio/",
         "verificado_en": "2026-12-24",
@@ -595,18 +638,20 @@
         "oficialia": null,
         "secretaria_general": null,
         "contacto": {
-          "correo": "transparencia@congresojal.gob.mx",
-          "correo_fuente_url": "https://transparencia.congresojal.gob.mx/focalizada/avisos/Documentos/OFICIALIA DE PARTES/OFICILIA DE PARTES INTEGRALTODAS.pdf",
+          "email": "transparencia@congresojal.gob.mx",
+          "email_fuente_url": "https://transparencia.congresojal.gob.mx/focalizada/avisos/Documentos/OFICIALIA%20DE%20PARTES/OFICILIA%20DE%20PARTES%20INTEGRALTODAS.pdf",
           "sitio": "https://www.congresojal.gob.mx",
           "telefono": "33 3679 1500",
           "formulario": null,
-          "cuentas_publicas": []
+          "email_uso": "transparencia",
+          "email_estado": "verificado"
         },
         "foto": null,
         "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
         "fuente_url": "https://www.congresojal.gob.mx/node/18090",
         "verificado_en": "2026-12-24",
-        "nota": "Correo de Unidad de Transparencia en aviso oficial de Oficialía de Partes."
+        "nota": "Correo de Unidad de Transparencia en aviso oficial de Oficialía de Partes.",
+        "vigente_hasta": "2027-04-30"
       },
       "judicial": {
         "nombre": "Poder Judicial / Tribunal Superior de Justicia de Jalisco",
@@ -626,12 +671,13 @@
           "fuente_url": "https://stjjalisco.gob.mx/correos-electronicos"
         },
         "contacto": {
-          "correo": "presidencia@stjjalisco.gob.mx",
-          "correo_fuente_url": "https://stjjalisco.gob.mx/correos-electronicos",
+          "email": "presidencia@stjjalisco.gob.mx",
+          "email_fuente_url": "https://stjjalisco.gob.mx/correos-electronicos",
           "sitio": "https://stjjalisco.gob.mx",
           "telefono": "33 36146316, 1200 1400 extensiones 303 y 529",
           "formulario": null,
-          "cuentas_publicas": []
+          "email_uso": "titular",
+          "email_estado": "verificado"
         },
         "foto": null,
         "fuente": "CONATRIB Directorio de presidentes de Tribunales (rastreo 2026-12-24) + directorio/transparencia oficial cuando se indica correo",
@@ -643,19 +689,18 @@
     "15": {
       "estado": "Estado de México",
       "congreso": {
-        "nombre": "Congreso del Estado de Estado de México",
+        "nombre": "Congreso del Estado de México",
         "titular": "Vladimir Hernández Villegas",
         "rol": "Presidente de la Directiva/Mesa Directiva",
         "secretario_particular": null,
         "oficialia": null,
         "secretaria_general": null,
         "contacto": {
-          "correo": null,
-          "correo_fuente_url": null,
+          "email": null,
+          "email_fuente_url": null,
           "sitio": "https://www.congresoedomex.gob.mx",
           "telefono": null,
-          "formulario": null,
-          "cuentas_publicas": []
+          "formulario": null
         },
         "foto": null,
         "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
@@ -664,21 +709,24 @@
         "nota": "Correo y presidencia de Diputación Permanente pendientes de fuente oficial."
       },
       "judicial": {
-        "nombre": "Poder Judicial / Tribunal Superior de Justicia de Estado de México",
+        "nombre": "Poder Judicial / Tribunal Superior de Justicia del Estado de México",
         "titular": "Héctor Macedo García",
         "rol": "Presidente del Tribunal Superior de Justicia",
         "secretario_particular": null,
         "oficialia": null,
         "secretaria_general": null,
         "contacto": {
-          "correo": null,
-          "correo_fuente_url": null,
+          "email": null,
+          "email_fuente_url": null,
           "sitio": "https://www.pjedomex.gob.mx",
           "telefono": "722 167 92 00 ext. 15002, 15005",
-          "formulario": null,
-          "cuentas_publicas": []
+          "formulario": null
         },
-        "foto": "https://conatrib.org.mx/wp-content/uploads/2025/10/MAG.-HECTOR-MACEDO-GARCIA-EDO.-MEX.jpeg",
+        "foto": {
+          "url": "https://conatrib.org.mx/wp-content/uploads/2025/10/MAG.-HECTOR-MACEDO-GARCIA-EDO.-MEX.jpeg",
+          "credito": "CONATRIB",
+          "fuente_url": "https://conatrib.org.mx/directorio/"
+        },
         "fuente": "CONATRIB Directorio de presidentes de Tribunales (rastreo 2026-12-24) + directorio/transparencia oficial cuando se indica correo",
         "fuente_url": "https://conatrib.org.mx/directorio/",
         "verificado_en": "2026-12-24",
@@ -695,18 +743,19 @@
         "oficialia": null,
         "secretaria_general": null,
         "contacto": {
-          "correo": "transparenciayaccesoalainformacion@congresomich.gob.mx",
-          "correo_fuente_url": "http://congresomich.gob.mx/contacto/",
+          "email": "transparenciayaccesoalainformacion@congresomich.gob.mx",
+          "email_fuente_url": "http://congresomich.gob.mx/contacto/",
           "sitio": "https://congresomich.gob.mx",
           "telefono": "(443) 312 04 85",
           "formulario": null,
-          "cuentas_publicas": []
+          "email_uso": "transparencia",
+          "email_estado": "verificado"
         },
         "foto": null,
         "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
         "fuente_url": "https://congresomich.site/76-legislatura-del-congreso-del-estado-define-a-su-nueva-mesa-directiva/",
         "verificado_en": "2026-12-24",
-        "nota": "Correo de Coordinación de Transparencia en página oficial de contacto."
+        "nota": "Correo de Coordinación de Transparencia en página oficial de contacto. La página que nombra a la titular (congresomich.site) no está confirmada como sitio oficial: confirma en congresomich.gob.mx."
       },
       "judicial": {
         "nombre": "Poder Judicial / Tribunal Superior de Justicia de Michoacán",
@@ -716,14 +765,17 @@
         "oficialia": null,
         "secretaria_general": null,
         "contacto": {
-          "correo": null,
-          "correo_fuente_url": null,
+          "email": null,
+          "email_fuente_url": null,
           "sitio": "https://www.poderjudicialmichoacan.gob.mx",
           "telefono": "443 3 22 33 02 y 44 3322 3300",
-          "formulario": null,
-          "cuentas_publicas": []
+          "formulario": null
         },
-        "foto": "https://conatrib.org.mx/wp-content/uploads/2025/10/michoacan-conatrib-2025.jpeg",
+        "foto": {
+          "url": "https://conatrib.org.mx/wp-content/uploads/2025/10/michoacan-conatrib-2025.jpeg",
+          "credito": "CONATRIB",
+          "fuente_url": "https://conatrib.org.mx/directorio/"
+        },
         "fuente": "CONATRIB Directorio de presidentes de Tribunales (rastreo 2026-12-24) + directorio/transparencia oficial cuando se indica correo",
         "fuente_url": "https://conatrib.org.mx/directorio/",
         "verificado_en": "2026-12-24",
@@ -740,12 +792,11 @@
         "oficialia": null,
         "secretaria_general": null,
         "contacto": {
-          "correo": null,
-          "correo_fuente_url": null,
+          "email": null,
+          "email_fuente_url": null,
           "sitio": "https://congresomorelos.gob.mx",
           "telefono": null,
-          "formulario": null,
-          "cuentas_publicas": []
+          "formulario": null
         },
         "foto": null,
         "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
@@ -761,14 +812,17 @@
         "oficialia": null,
         "secretaria_general": null,
         "contacto": {
-          "correo": null,
-          "correo_fuente_url": null,
+          "email": null,
+          "email_fuente_url": null,
           "sitio": "https://tsjmorelos.gob.mx",
           "telefono": "777 3621000 ext. 1052",
-          "formulario": null,
-          "cuentas_publicas": []
+          "formulario": null
         },
-        "foto": "https://conatrib.org.mx/wp-content/uploads/2025/06/MAG.-JUAN-EMILIO-ELIZALDE-FIGUEROA.jpeg",
+        "foto": {
+          "url": "https://conatrib.org.mx/wp-content/uploads/2025/06/MAG.-JUAN-EMILIO-ELIZALDE-FIGUEROA.jpeg",
+          "credito": "CONATRIB",
+          "fuente_url": "https://conatrib.org.mx/directorio/"
+        },
         "fuente": "CONATRIB Directorio de presidentes de Tribunales (rastreo 2026-12-24) + directorio/transparencia oficial cuando se indica correo",
         "fuente_url": "https://conatrib.org.mx/directorio/",
         "verificado_en": "2026-12-24",
@@ -785,12 +839,13 @@
         "oficialia": null,
         "secretaria_general": null,
         "contacto": {
-          "correo": "transparencia@congresonayarit.gob.mx",
-          "correo_fuente_url": "https://congresonayarit.gob.mx/wp-content/uploads/TRANSPARENCIA/informacion_relevante/avisos_privacidad/2024/18_aviso_integral_SER_sitema_de_entrega_recepcion.pdf",
+          "email": "transparencia@congresonayarit.gob.mx",
+          "email_fuente_url": "https://congresonayarit.gob.mx/wp-content/uploads/TRANSPARENCIA/informacion_relevante/avisos_privacidad/2024/18_aviso_integral_SER_sitema_de_entrega_recepcion.pdf",
           "sitio": "https://congresonayarit.gob.mx",
           "telefono": "3112152500 ext. 165",
           "formulario": null,
-          "cuentas_publicas": []
+          "email_uso": "transparencia",
+          "email_estado": "verificado"
         },
         "foto": null,
         "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
@@ -806,14 +861,17 @@
         "oficialia": null,
         "secretaria_general": null,
         "contacto": {
-          "correo": null,
-          "correo_fuente_url": null,
+          "email": null,
+          "email_fuente_url": null,
           "sitio": "https://www.tsjnay.gob.mx",
           "telefono": "311 216 09 73 / 311 216 09 77 / 311 216 09 00 Ext. 2125, 2123, 2127, 2100",
-          "formulario": null,
-          "cuentas_publicas": []
+          "formulario": null
         },
-        "foto": "https://conatrib.org.mx/wp-content/uploads/2025/11/Mag.-Edgar-Roman-Salazar-Carrillo-Presidente-del-Poder-Judicial-de-Nayarit.jpg",
+        "foto": {
+          "url": "https://conatrib.org.mx/wp-content/uploads/2025/11/Mag.-Edgar-Roman-Salazar-Carrillo-Presidente-del-Poder-Judicial-de-Nayarit.jpg",
+          "credito": "CONATRIB",
+          "fuente_url": "https://conatrib.org.mx/directorio/"
+        },
         "fuente": "CONATRIB Directorio de presidentes de Tribunales (rastreo 2026-12-24) + directorio/transparencia oficial cuando se indica correo",
         "fuente_url": "https://conatrib.org.mx/directorio/",
         "verificado_en": "2026-12-24",
@@ -830,12 +888,13 @@
         "oficialia": null,
         "secretaria_general": null,
         "contacto": {
-          "correo": "enlace.transparencia@hcnl.gob.mx",
-          "correo_fuente_url": "https://www.hcnl.gob.mx/aviso_de_privacidad_integral_oficialia_de_partes/",
+          "email": "enlace.transparencia@hcnl.gob.mx",
+          "email_fuente_url": "https://www.hcnl.gob.mx/aviso_de_privacidad_integral_oficialia_de_partes/",
           "sitio": "https://www.hcnl.gob.mx",
           "telefono": "81509500 ext. 1065",
           "formulario": null,
-          "cuentas_publicas": []
+          "email_uso": "transparencia",
+          "email_estado": "verificado"
         },
         "foto": null,
         "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
@@ -851,14 +910,19 @@
         "oficialia": null,
         "secretaria_general": null,
         "contacto": {
-          "correo": "enlace_informacion@pjenl.gob.mx",
-          "correo_fuente_url": "https://www.pjenl.gob.mx/Transparencia/",
+          "email": "enlace_informacion@pjenl.gob.mx",
+          "email_fuente_url": "https://www.pjenl.gob.mx/Transparencia/",
           "sitio": "https://www.pjenl.gob.mx",
           "telefono": "81 20 20 60 02 y 81 20 20 60 03",
           "formulario": null,
-          "cuentas_publicas": []
+          "email_uso": "transparencia",
+          "email_estado": "verificado"
         },
-        "foto": "https://conatrib.org.mx/wp-content/uploads/2025/10/MAG.-LAURA-PERLA-CORDOVA-RODRIUEZ-NUEVO-LEON.jpeg",
+        "foto": {
+          "url": "https://conatrib.org.mx/wp-content/uploads/2025/10/MAG.-LAURA-PERLA-CORDOVA-RODRIUEZ-NUEVO-LEON.jpeg",
+          "credito": "CONATRIB",
+          "fuente_url": "https://conatrib.org.mx/directorio/"
+        },
         "fuente": "CONATRIB Directorio de presidentes de Tribunales (rastreo 2026-12-24) + directorio/transparencia oficial cuando se indica correo",
         "fuente_url": "https://conatrib.org.mx/directorio/",
         "verificado_en": "2026-12-24",
@@ -875,12 +939,13 @@
         "oficialia": null,
         "secretaria_general": null,
         "contacto": {
-          "correo": "unidadtransparencia@congresooaxaca.gob.mx",
-          "correo_fuente_url": "https://www.congresooaxaca.gob.mx/transparencia/unidad/unidad.html",
+          "email": "unidadtransparencia@congresooaxaca.gob.mx",
+          "email_fuente_url": "https://www.congresooaxaca.gob.mx/transparencia/unidad/unidad.html",
           "sitio": "https://www.congresooaxaca.gob.mx",
           "telefono": "951 5020400 / 951 5020200",
           "formulario": null,
-          "cuentas_publicas": []
+          "email_uso": "transparencia",
+          "email_estado": "verificado"
         },
         "foto": null,
         "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
@@ -896,14 +961,17 @@
         "oficialia": null,
         "secretaria_general": null,
         "contacto": {
-          "correo": null,
-          "correo_fuente_url": null,
+          "email": null,
+          "email_fuente_url": null,
           "sitio": "https://www.tribunaloaxaca.gob.mx",
           "telefono": "951 501 66 80 Ext. 30001 y 30002",
-          "formulario": null,
-          "cuentas_publicas": []
+          "formulario": null
         },
-        "foto": "https://conatrib.org.mx/wp-content/uploads/2025/09/foto-de-oaxaca.jpg",
+        "foto": {
+          "url": "https://conatrib.org.mx/wp-content/uploads/2025/09/foto-de-oaxaca.jpg",
+          "credito": "CONATRIB",
+          "fuente_url": "https://conatrib.org.mx/directorio/"
+        },
         "fuente": "CONATRIB Directorio de presidentes de Tribunales (rastreo 2026-12-24) + directorio/transparencia oficial cuando se indica correo",
         "fuente_url": "https://conatrib.org.mx/directorio/",
         "verificado_en": "2026-12-24",
@@ -920,12 +988,13 @@
         "oficialia": null,
         "secretaria_general": null,
         "contacto": {
-          "correo": "atencion.ciudadana@congresopuebla.mx",
-          "correo_fuente_url": "https://www.congresopuebla.gob.mx/index.php?option=com_content&view=article&id=10499",
+          "email": "atencion.ciudadana@congresopuebla.mx",
+          "email_fuente_url": "https://www.congresopuebla.gob.mx/index.php?option=com_content&view=article&id=10499",
           "sitio": "https://www.congresopuebla.gob.mx",
           "telefono": "22-23-72-11-00 Ext. 151",
           "formulario": null,
-          "cuentas_publicas": []
+          "email_uso": "atencion_ciudadana",
+          "email_estado": "verificado"
         },
         "foto": null,
         "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
@@ -941,14 +1010,17 @@
         "oficialia": null,
         "secretaria_general": null,
         "contacto": {
-          "correo": null,
-          "correo_fuente_url": null,
+          "email": null,
+          "email_fuente_url": null,
           "sitio": "https://pjpuebla.gob.mx",
           "telefono": "22 22 13 73 70 exts. 6202 y 6204",
-          "formulario": null,
-          "cuentas_publicas": []
+          "formulario": null
         },
-        "foto": "https://conatrib.org.mx/wp-content/uploads/2025/11/puebla.png",
+        "foto": {
+          "url": "https://conatrib.org.mx/wp-content/uploads/2025/11/puebla.png",
+          "credito": "CONATRIB",
+          "fuente_url": "https://conatrib.org.mx/directorio/"
+        },
         "fuente": "CONATRIB Directorio de presidentes de Tribunales (rastreo 2026-12-24) + directorio/transparencia oficial cuando se indica correo",
         "fuente_url": "https://conatrib.org.mx/directorio/",
         "verificado_en": "2026-12-24",
@@ -965,12 +1037,11 @@
         "oficialia": null,
         "secretaria_general": null,
         "contacto": {
-          "correo": null,
-          "correo_fuente_url": null,
+          "email": null,
+          "email_fuente_url": null,
           "sitio": "http://legislaturaqueretaro.gob.mx",
           "telefono": null,
-          "formulario": null,
-          "cuentas_publicas": []
+          "formulario": null
         },
         "foto": null,
         "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
@@ -986,14 +1057,17 @@
         "oficialia": null,
         "secretaria_general": null,
         "contacto": {
-          "correo": null,
-          "correo_fuente_url": null,
+          "email": null,
+          "email_fuente_url": null,
           "sitio": "https://www.tribunalqro.gob.mx",
           "telefono": "4422356700 ext. 2103",
-          "formulario": null,
-          "cuentas_publicas": []
+          "formulario": null
         },
-        "foto": "https://conatrib.org.mx/wp-content/uploads/2024/11/Magistrado-Braulio-Guerra-Urbiola.png",
+        "foto": {
+          "url": "https://conatrib.org.mx/wp-content/uploads/2024/11/Magistrado-Braulio-Guerra-Urbiola.png",
+          "credito": "CONATRIB",
+          "fuente_url": "https://conatrib.org.mx/directorio/"
+        },
         "fuente": "CONATRIB Directorio de presidentes de Tribunales (rastreo 2026-12-24) + directorio/transparencia oficial cuando se indica correo",
         "fuente_url": "https://conatrib.org.mx/directorio/",
         "verificado_en": "2026-12-24",
@@ -1010,12 +1084,13 @@
         "oficialia": null,
         "secretaria_general": null,
         "contacto": {
-          "correo": "accesoinfopl@congresoqroo.gob.mx",
-          "correo_fuente_url": "https://documentos.congresoqroo.gob.mx/versiones_estenograficas/VE-XVIII-2026-3-30-1266-sesion-no-14_20260401T140601.pdf",
+          "email": "accesoinfopl@congresoqroo.gob.mx",
+          "email_fuente_url": "https://documentos.congresoqroo.gob.mx/versiones_estenograficas/VE-XVIII-2026-3-30-1266-sesion-no-14_20260401T140601.pdf",
           "sitio": "https://www.congresoqroo.gob.mx",
           "telefono": null,
           "formulario": null,
-          "cuentas_publicas": []
+          "email_uso": "transparencia",
+          "email_estado": "verificado"
         },
         "foto": null,
         "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
@@ -1031,14 +1106,17 @@
         "oficialia": null,
         "secretaria_general": null,
         "contacto": {
-          "correo": null,
-          "correo_fuente_url": null,
+          "email": null,
+          "email_fuente_url": null,
           "sitio": "https://www.tsjqroo.gob.mx",
           "telefono": "983 832 1000 Ex. 115",
-          "formulario": null,
-          "cuentas_publicas": []
+          "formulario": null
         },
-        "foto": "https://conatrib.org.mx/wp-content/uploads/2022/09/HaydenQuintRoo.jpg",
+        "foto": {
+          "url": "https://conatrib.org.mx/wp-content/uploads/2022/09/HaydenQuintRoo.jpg",
+          "credito": "CONATRIB",
+          "fuente_url": "https://conatrib.org.mx/directorio/"
+        },
         "fuente": "CONATRIB Directorio de presidentes de Tribunales (rastreo 2026-12-24) + directorio/transparencia oficial cuando se indica correo",
         "fuente_url": "https://conatrib.org.mx/directorio/",
         "verificado_en": "2026-12-24",
@@ -1055,12 +1133,11 @@
         "oficialia": null,
         "secretaria_general": null,
         "contacto": {
-          "correo": null,
-          "correo_fuente_url": null,
+          "email": null,
+          "email_fuente_url": null,
           "sitio": "https://congresosanluis.gob.mx",
           "telefono": "(444) 144-1500 Ext. 1534",
-          "formulario": null,
-          "cuentas_publicas": []
+          "formulario": null
         },
         "foto": null,
         "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
@@ -1076,14 +1153,17 @@
         "oficialia": null,
         "secretaria_general": null,
         "contacto": {
-          "correo": null,
-          "correo_fuente_url": null,
+          "email": null,
+          "email_fuente_url": null,
           "sitio": "https://www.stjslp.gob.mx",
           "telefono": "444 826-85-00 Ext.6308",
-          "formulario": null,
-          "cuentas_publicas": []
+          "formulario": null
         },
-        "foto": "https://conatrib.org.mx/wp-content/uploads/2025/10/MAG.-LOURDES-ANAHI-ZARAZUA-MARTINEZ-SAN-LUIS-POTOSI.jpeg",
+        "foto": {
+          "url": "https://conatrib.org.mx/wp-content/uploads/2025/10/MAG.-LOURDES-ANAHI-ZARAZUA-MARTINEZ-SAN-LUIS-POTOSI.jpeg",
+          "credito": "CONATRIB",
+          "fuente_url": "https://conatrib.org.mx/directorio/"
+        },
         "fuente": "CONATRIB Directorio de presidentes de Tribunales (rastreo 2026-12-24) + directorio/transparencia oficial cuando se indica correo",
         "fuente_url": "https://conatrib.org.mx/directorio/",
         "verificado_en": "2026-12-24",
@@ -1100,12 +1180,13 @@
         "oficialia": null,
         "secretaria_general": null,
         "contacto": {
-          "correo": "informacion@congresosinaloa.gob.mx",
-          "correo_fuente_url": "https://www.congresosinaloa.gob.mx/unidad-de-acceso-a-la-informacion/",
+          "email": "informacion@congresosinaloa.gob.mx",
+          "email_fuente_url": "https://www.congresosinaloa.gob.mx/unidad-de-acceso-a-la-informacion/",
           "sitio": "https://www.congresosinaloa.gob.mx",
           "telefono": "(667)758-15-00 Ext. 1896",
           "formulario": null,
-          "cuentas_publicas": []
+          "email_uso": "transparencia",
+          "email_estado": "verificado"
         },
         "foto": null,
         "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
@@ -1126,14 +1207,19 @@
           "fuente_url": "https://etribunal.stj-sin.gob.mx/citasysolicitudes"
         },
         "contacto": {
-          "correo": "presidencia@stj-sin.gob.mx",
-          "correo_fuente_url": "https://etribunal.stj-sin.gob.mx/citasysolicitudes",
+          "email": "presidencia@stj-sin.gob.mx",
+          "email_fuente_url": "https://etribunal.stj-sin.gob.mx/citasysolicitudes",
           "sitio": "https://www.stj-sin.gob.mx",
           "telefono": "6677141947 y 6677140947",
           "formulario": null,
-          "cuentas_publicas": []
+          "email_uso": "titular",
+          "email_estado": "verificado"
         },
-        "foto": "https://conatrib.org.mx/wp-content/uploads/2022/02/Jesus_Ivan_Chavez_Rangel.jpg",
+        "foto": {
+          "url": "https://conatrib.org.mx/wp-content/uploads/2022/02/Jesus_Ivan_Chavez_Rangel.jpg",
+          "credito": "CONATRIB",
+          "fuente_url": "https://conatrib.org.mx/directorio/"
+        },
         "fuente": "CONATRIB Directorio de presidentes de Tribunales (rastreo 2026-12-24) + directorio/transparencia oficial cuando se indica correo",
         "fuente_url": "https://conatrib.org.mx/directorio/",
         "verificado_en": "2026-12-24",
@@ -1150,12 +1236,11 @@
         "oficialia": null,
         "secretaria_general": null,
         "contacto": {
-          "correo": null,
-          "correo_fuente_url": null,
+          "email": null,
+          "email_fuente_url": null,
           "sitio": "https://congresoson.gob.mx",
           "telefono": "(662) 259 6700",
-          "formulario": null,
-          "cuentas_publicas": []
+          "formulario": null
         },
         "foto": null,
         "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
@@ -1171,14 +1256,17 @@
         "oficialia": null,
         "secretaria_general": null,
         "contacto": {
-          "correo": null,
-          "correo_fuente_url": null,
+          "email": null,
+          "email_fuente_url": null,
           "sitio": "https://www.stjsonora.gob.mx",
           "telefono": "66 2217 3305, 66 2217 5491, 66 2212 0476, ext. 5491",
-          "formulario": null,
-          "cuentas_publicas": []
+          "formulario": null
         },
-        "foto": "https://conatrib.org.mx/wp-content/uploads/2025/10/sonora-conatrib-2025.jpg",
+        "foto": {
+          "url": "https://conatrib.org.mx/wp-content/uploads/2025/10/sonora-conatrib-2025.jpg",
+          "credito": "CONATRIB",
+          "fuente_url": "https://conatrib.org.mx/directorio/"
+        },
         "fuente": "CONATRIB Directorio de presidentes de Tribunales (rastreo 2026-12-24) + directorio/transparencia oficial cuando se indica correo",
         "fuente_url": "https://conatrib.org.mx/directorio/",
         "verificado_en": "2026-12-24",
@@ -1195,12 +1283,13 @@
         "oficialia": null,
         "secretaria_general": null,
         "contacto": {
-          "correo": "transparencia@congresotabasco.gob.mx",
-          "correo_fuente_url": "https://congresotabasco.gob.mx/directorio/",
+          "email": "transparencia@congresotabasco.gob.mx",
+          "email_fuente_url": "https://congresotabasco.gob.mx/directorio/",
           "sitio": "https://congresotabasco.gob.mx",
           "telefono": "993 312 9722 ext. 734",
           "formulario": null,
-          "cuentas_publicas": []
+          "email_uso": "transparencia",
+          "email_estado": "verificado"
         },
         "foto": null,
         "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
@@ -1216,14 +1305,17 @@
         "oficialia": null,
         "secretaria_general": null,
         "contacto": {
-          "correo": null,
-          "correo_fuente_url": null,
+          "email": null,
+          "email_fuente_url": null,
           "sitio": "https://www.tsj-tabasco.gob.mx",
           "telefono": "993 358 2000 Ext. 4500 y 4600",
-          "formulario": null,
-          "cuentas_publicas": []
+          "formulario": null
         },
-        "foto": "https://conatrib.org.mx/wp-content/uploads/2024/11/PRESIDENTE-TABASCO-.jpg",
+        "foto": {
+          "url": "https://conatrib.org.mx/wp-content/uploads/2024/11/PRESIDENTE-TABASCO-.jpg",
+          "credito": "CONATRIB",
+          "fuente_url": "https://conatrib.org.mx/directorio/"
+        },
         "fuente": "CONATRIB Directorio de presidentes de Tribunales (rastreo 2026-12-24) + directorio/transparencia oficial cuando se indica correo",
         "fuente_url": "https://conatrib.org.mx/directorio/",
         "verificado_en": "2026-12-24",
@@ -1240,12 +1332,11 @@
         "oficialia": null,
         "secretaria_general": null,
         "contacto": {
-          "correo": null,
-          "correo_fuente_url": null,
+          "email": null,
+          "email_fuente_url": null,
           "sitio": "https://www.congresotamaulipas.gob.mx",
           "telefono": null,
-          "formulario": null,
-          "cuentas_publicas": []
+          "formulario": null
         },
         "foto": null,
         "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
@@ -1261,14 +1352,19 @@
         "oficialia": null,
         "secretaria_general": null,
         "contacto": {
-          "correo": "tania.contreras@pjetam.gob.mx",
-          "correo_fuente_url": "https://pjetam.gob.mx/supremo-tribunal-de-justicia/",
+          "email": "tania.contreras@pjetam.gob.mx",
+          "email_fuente_url": "https://pjetam.gob.mx/supremo-tribunal-de-justicia/",
           "sitio": "https://pjetam.gob.mx",
           "telefono": "834 3187105 y 834 3187110 Ext. 52801",
           "formulario": null,
-          "cuentas_publicas": []
+          "email_uso": "titular",
+          "email_estado": "verificado"
         },
-        "foto": "https://conatrib.org.mx/wp-content/uploads/2025/10/tamaulipas-conatrib-2025.jpeg",
+        "foto": {
+          "url": "https://conatrib.org.mx/wp-content/uploads/2025/10/tamaulipas-conatrib-2025.jpeg",
+          "credito": "CONATRIB",
+          "fuente_url": "https://conatrib.org.mx/directorio/"
+        },
         "fuente": "CONATRIB Directorio de presidentes de Tribunales (rastreo 2026-12-24) + directorio/transparencia oficial cuando se indica correo",
         "fuente_url": "https://conatrib.org.mx/directorio/",
         "verificado_en": "2026-12-24",
@@ -1285,18 +1381,18 @@
         "oficialia": null,
         "secretaria_general": null,
         "contacto": {
-          "correo": null,
-          "correo_fuente_url": null,
+          "email": null,
+          "email_fuente_url": null,
           "sitio": "https://congresodetlaxcala.gob.mx",
           "telefono": null,
-          "formulario": null,
-          "cuentas_publicas": []
+          "formulario": null
         },
         "foto": null,
         "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
         "fuente_url": "https://congresodetlaxcala.gob.mx/2026/12/15/",
         "verificado_en": "2026-12-24",
-        "nota": "Periodo ordinario: Emilio De la Peña Aponte. Correo pendiente."
+        "nota": "Periodo ordinario: Emilio De la Peña Aponte. Correo pendiente.",
+        "vigente_hasta": "2027-01-14"
       },
       "judicial": {
         "nombre": "Poder Judicial / Tribunal Superior de Justicia de Tlaxcala",
@@ -1306,14 +1402,17 @@
         "oficialia": null,
         "secretaria_general": null,
         "contacto": {
-          "correo": null,
-          "correo_fuente_url": null,
+          "email": null,
+          "email_fuente_url": null,
           "sitio": "https://www.tsjtlaxcala.gob.mx",
           "telefono": "241 4129000 ext. 3104",
-          "formulario": null,
-          "cuentas_publicas": []
+          "formulario": null
         },
-        "foto": "https://conatrib.org.mx/wp-content/uploads/2025/10/MAG.-FANNY-MARGARITA-AMADOR-MONTES-TLAXCALA.jpg",
+        "foto": {
+          "url": "https://conatrib.org.mx/wp-content/uploads/2025/10/MAG.-FANNY-MARGARITA-AMADOR-MONTES-TLAXCALA.jpg",
+          "credito": "CONATRIB",
+          "fuente_url": "https://conatrib.org.mx/directorio/"
+        },
         "fuente": "CONATRIB Directorio de presidentes de Tribunales (rastreo 2026-12-24) + directorio/transparencia oficial cuando se indica correo",
         "fuente_url": "https://conatrib.org.mx/directorio/",
         "verificado_en": "2026-12-24",
@@ -1330,12 +1429,11 @@
         "oficialia": null,
         "secretaria_general": null,
         "contacto": {
-          "correo": null,
-          "correo_fuente_url": null,
+          "email": null,
+          "email_fuente_url": null,
           "sitio": "https://www.legisver.gob.mx",
           "telefono": null,
-          "formulario": null,
-          "cuentas_publicas": []
+          "formulario": null
         },
         "foto": null,
         "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
@@ -1351,14 +1449,17 @@
         "oficialia": null,
         "secretaria_general": null,
         "contacto": {
-          "correo": null,
-          "correo_fuente_url": null,
+          "email": null,
+          "email_fuente_url": null,
           "sitio": "https://www.pjeveracruz.gob.mx",
           "telefono": "228 842 28 00 ext. 17105 y 17107",
-          "formulario": null,
-          "cuentas_publicas": []
+          "formulario": null
         },
-        "foto": "https://conatrib.org.mx/wp-content/uploads/2025/09/foto-veracruz.jpeg",
+        "foto": {
+          "url": "https://conatrib.org.mx/wp-content/uploads/2025/09/foto-veracruz.jpeg",
+          "credito": "CONATRIB",
+          "fuente_url": "https://conatrib.org.mx/directorio/"
+        },
         "fuente": "CONATRIB Directorio de presidentes de Tribunales (rastreo 2026-12-24) + directorio/transparencia oficial cuando se indica correo",
         "fuente_url": "https://conatrib.org.mx/directorio/",
         "verificado_en": "2026-12-24",
@@ -1375,12 +1476,13 @@
         "oficialia": null,
         "secretaria_general": null,
         "contacto": {
-          "correo": "transparencia@congresoyucatan.gob.mx",
-          "correo_fuente_url": "https://congresoyucatan.gob.mx/avisos/Aviso%20de%20privacidad%20Simplificado%20del%20Buz%C3%B3n%20de%20Contacto%20P%C3%A1gina%20Web.pdf",
+          "email": "transparencia@congresoyucatan.gob.mx",
+          "email_fuente_url": "https://congresoyucatan.gob.mx/avisos/Aviso%20de%20privacidad%20Simplificado%20del%20Buz%C3%B3n%20de%20Contacto%20P%C3%A1gina%20Web.pdf",
           "sitio": "https://www.congresoyucatan.gob.mx",
           "telefono": "999 930 3600",
           "formulario": null,
-          "cuentas_publicas": []
+          "email_uso": "transparencia",
+          "email_estado": "verificado"
         },
         "foto": null,
         "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
@@ -1396,14 +1498,19 @@
         "oficialia": null,
         "secretaria_general": null,
         "contacto": {
-          "correo": "unidad.acceso@pjyucatan.gob.mx",
-          "correo_fuente_url": "https://www.pjyucatan.gob.mx/transparencia/organo/tsj",
+          "email": "unidad.acceso@pjyucatan.gob.mx",
+          "email_fuente_url": "https://www.pjyucatan.gob.mx/transparencia/organo/tsj",
           "sitio": "https://www.poderjudicialyucatan.gob.mx",
           "telefono": "999 9300650 Ext. 3002 Y 3005",
           "formulario": null,
-          "cuentas_publicas": []
+          "email_uso": "transparencia",
+          "email_estado": "verificado"
         },
-        "foto": "https://conatrib.org.mx/wp-content/uploads/2025/10/MAG.-ERIKA-BEATRIZ-TORRES-LOPEZ-YUCATAN.jpg",
+        "foto": {
+          "url": "https://conatrib.org.mx/wp-content/uploads/2025/10/MAG.-ERIKA-BEATRIZ-TORRES-LOPEZ-YUCATAN.jpg",
+          "credito": "CONATRIB",
+          "fuente_url": "https://conatrib.org.mx/directorio/"
+        },
         "fuente": "CONATRIB Directorio de presidentes de Tribunales (rastreo 2026-12-24) + directorio/transparencia oficial cuando se indica correo",
         "fuente_url": "https://conatrib.org.mx/directorio/",
         "verificado_en": "2026-12-24",
@@ -1420,12 +1527,11 @@
         "oficialia": null,
         "secretaria_general": null,
         "contacto": {
-          "correo": null,
-          "correo_fuente_url": null,
+          "email": null,
+          "email_fuente_url": null,
           "sitio": "https://www.congresozac.gob.mx",
           "telefono": null,
-          "formulario": null,
-          "cuentas_publicas": []
+          "formulario": null
         },
         "foto": null,
         "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
@@ -1441,12 +1547,11 @@
         "oficialia": null,
         "secretaria_general": null,
         "contacto": {
-          "correo": null,
-          "correo_fuente_url": null,
+          "email": null,
+          "email_fuente_url": null,
           "sitio": "https://www.tsjzac.gob.mx",
           "telefono": "492 922-1025, 922-0075, 922-5921 y 922-1584",
-          "formulario": null,
-          "cuentas_publicas": []
+          "formulario": null
         },
         "foto": null,
         "fuente": "CONATRIB Directorio de presidentes de Tribunales (rastreo 2026-12-24) + directorio/transparencia oficial cuando se indica correo",
@@ -1473,12 +1578,11 @@
       "secretario_particular": null,
       "oficialia": null,
       "contacto": {
-        "correo": null,
-        "correo_fuente_url": null,
+        "email": null,
+        "email_fuente_url": null,
         "sitio": "https://edomex.gob.mx/secretaria-educacion",
         "telefono": "722 1678400 / 722 1678401",
-        "formulario": null,
-        "cuentas_publicas": []
+        "formulario": null
       },
       "foto": null,
       "fuente": "Portal Ciudadano / directorio oficial Gobierno del Estado de México",
@@ -1502,12 +1606,13 @@
       "secretario_particular": null,
       "oficialia": null,
       "contacto": {
-        "correo": "webmastersalud@edomex.gob.mx",
-        "correo_fuente_url": "https://edomex.gob.mx/secretaria-salud",
+        "email": "webmastersalud@edomex.gob.mx",
+        "email_fuente_url": "https://edomex.gob.mx/secretaria-salud",
         "sitio": "https://edomex.gob.mx/secretaria-salud",
         "telefono": "(722) 2262500",
         "formulario": null,
-        "cuentas_publicas": []
+        "email_uso": "buzon_web",
+        "email_estado": "verificado"
       },
       "foto": null,
       "fuente": "Portal Ciudadano / directorio oficial Gobierno del Estado de México",
@@ -1531,12 +1636,13 @@
       "secretario_particular": null,
       "oficialia": null,
       "contacto": {
-        "correo": "denuncialosaqui@ssedomex.gob.mx",
-        "correo_fuente_url": "https://edomex.gob.mx/secretaria-seguridad",
+        "email": "denuncialosaqui@ssedomex.gob.mx",
+        "email_fuente_url": "https://edomex.gob.mx/secretaria-seguridad",
         "sitio": "https://edomex.gob.mx/secretaria-seguridad",
         "telefono": "722 275 83 00",
         "formulario": null,
-        "cuentas_publicas": []
+        "email_uso": "denuncia",
+        "email_estado": "verificado"
       },
       "foto": null,
       "fuente": "Portal Ciudadano / directorio oficial Gobierno del Estado de México",
@@ -1561,12 +1667,13 @@
       "secretario_particular": null,
       "oficialia": null,
       "contacto": {
-        "correo": "juanhugo.garcia@edomex.gob.mx",
-        "correo_fuente_url": "https://portal.secogem.gob.mx:443/sites/default/files/doctos/DirectorioComitesEtica2026.pdf",
+        "email": "juanhugo.garcia@edomex.gob.mx",
+        "email_fuente_url": "https://portal.secogem.gob.mx:443/sites/default/files/doctos/DirectorioComitesEtica2026.pdf",
         "sitio": null,
         "telefono": null,
         "formulario": null,
-        "cuentas_publicas": []
+        "email_uso": "titular",
+        "email_estado": "verificado"
       },
       "foto": null,
       "fuente": "Portal Ciudadano / directorio oficial Gobierno del Estado de México",
@@ -1591,12 +1698,13 @@
       "secretario_particular": null,
       "oficialia": null,
       "contacto": {
-        "correo": "hilda.salazar@secogem.gob.mx",
-        "correo_fuente_url": "https://portal.secogem.gob.mx:443/sites/default/files/doctos/DirectorioComitesEtica2026.pdf",
+        "email": "hilda.salazar@secogem.gob.mx",
+        "email_fuente_url": "https://portal.secogem.gob.mx:443/sites/default/files/doctos/DirectorioComitesEtica2026.pdf",
         "sitio": null,
         "telefono": null,
         "formulario": null,
-        "cuentas_publicas": []
+        "email_uso": "titular",
+        "email_estado": "verificado"
       },
       "foto": null,
       "fuente": "Portal Ciudadano / directorio oficial Gobierno del Estado de México",

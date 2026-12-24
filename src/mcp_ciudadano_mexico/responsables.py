@@ -1,205 +1,573 @@
 """Quién es responsable: búsqueda, competencia y ruta institucional."""
 
-import unicodedata
+import re
+from functools import cached_property
 
-from .competencia import PILOTOS, ALCALDIAS_CDMX, puntuar, confianza, norm as _norm_comp
-from .catalogo import ruta_presion
-from .jev import resumen_catalogo_jev, construir_request, candidatos_etapa2, clasificar_con_jev
+from .catalogo import (USOS_RESTRINGIDOS, contacto_visible, ficha,
+                       ficha_breve, nombre_institucion, ruta_presion,
+                       sin_vacios, titularidad)
+from .competencia import (TEMAS, canon_tema, confianza_tema,
+                          detectar_emergencia, palabras, peor_confianza,
+                          puntuar)
+from .jev import (ENDPOINT, ENDPOINT_ALT, MODELO, candidatos_etapa2,
+                  clasificar_con_jev, construir_request,
+                  resumen_catalogo_jev)
+from .representacion import registro_representante, representantes
+from .ruteo import EXCEPCIONES, Ruteador, organo_por_rol
+from .territorio import canon_estado, norm
+
+NOTA = ("Orientación general, no asesoría legal. Confirma el canal en el "
+        "sitio oficial. Este servidor no envía nada a las autoridades.")
+# A qué otras instituciones acudir, según el tema.
+INSTANCIAS = {
+    "consumo": ["profeco"], "servicios_financieros": ["condusef"],
+    "elecciones": ["ine"], "agua_federal": ["conagua"],
+    "derechos_humanos": ["cndh"], "electricidad": ["cfe", "profeco"],
+    "telecom": ["profeco", "crt"], "gas": ["profeco"],
+    "hidrocarburos": ["pemex", "asea", "fgr"],
+    "salud": ["conamed", "cofepris"], "salubridad": ["cofepris"],
+    "seguridad_social": ["imss", "issste", "profedet"],
+    "justicia": ["fgr", "ifdp"], "laboral": ["profedet"],
+    "corrupcion": ["anticorrupcion", "asf"],
+    "transparencia": ["transparencia-pueblo"],
+    "impuestos_federales": ["sat", "prodecon"],
+    "medio_ambiente": ["profepa", "conagua"],
+    "programas_sociales": ["bienestar", "anticorrupcion"],
+    "violencia_familiar": ["mujeres"], "ninez": ["dif"],
+}
+RUTA_TRANSPARENCIA = [
+    "1. Pide la información a la institución que la tiene, en su unidad de "
+    "transparencia o en la Plataforma Nacional de Transparencia, y guarda el "
+    "folio.",
+    "2. Si no contestan, la niegan o llega incompleta: recurso de revisión "
+    "ante la autoridad garante que corresponda.",
+]
+_PIDE_REPRESENTANTE = {"diputado", "diputada", "diputacion", "senador",
+                       "senadora", "senaduria", "regidor", "regidora",
+                       "sindico", "sindica", "representante", "legislador",
+                       "legisladora", "cabildo"}
+# Temas en los que el control no es la contraloría del municipio o el estado.
+_CONTROL_PROPIO = {"corrupcion", "transparencia"}
 
 
-def _normalizar(texto):
-    texto = unicodedata.normalize("NFKD", (texto or "").lower())
-    return "".join(c for c in texto if not unicodedata.combining(c))
+_CARGO_MUNICIPAL = re.compile(
+    r"(?:el |la )?(?:alcaldes?a?|president[ea] municipal|ayuntamiento|"
+    r"alcaldia|municipio)(?: de(?: la)?)?(?: |$)")
+
+
+def _pide_representante(consulta):
+    sueltas = {p.removesuffix(fin) for p in norm(consulta).split()
+               for fin in ("", "s", "es")}
+    return bool(sueltas & _PIDE_REPRESENTANTE)
+
+
+def _pregunta_un_problema(resultados):
+    return confianza_tema(resultados) in ("alta", "media")
 
 
 class ResponsablesMixin:
+    # ---------- fichas ----------
+    @cached_property
+    def _personas_por_id(self):
+        return {p["id"]: p for p in self.personas}
+
+    @cached_property
+    def _ruteador(self):
+        areas = {id_ for id_ in self._personas_por_id if "-area-" in id_}
+        return Ruteador(self.catalogo_nacional, areas)
+
+    def _registro(self, id_):
+        """Registro de cualquier id que este servidor haya devuelto."""
+        if not id_ or id_.startswith("col-"):
+            return None
+        nodo = self.catalogo_nacional.nodo(id_)
+        if nodo:
+            return nodo
+        area = self._personas_por_id.get(id_)
+        if area:
+            return {**area, "nombre": area["institucion"],
+                    "titular": area["nombre"],
+                    "nota": area["contacto"].get("nota")}
+        representante = registro_representante(id_)
+        if representante:
+            return representante
+        organo = organo_por_rol(id_, self.catalogo_nacional)
+        if organo:
+            return organo
+        # Versiones anteriores daban ids por tema: mun-15058-area-baches.
+        anterior = re.fullmatch(r"(mun-\d{5})-area-(\w+)", id_)
+        if anterior and anterior[2] in TEMAS:
+            actual = self._ruteador.municipal(
+                self.catalogo_nacional.nodo(anterior[1]), anterior[2])
+            return self._registro(actual)
+        semilla = self.nodos.get(id_)
+        return semilla and {
+            **semilla, "rol": None, "clave_entidad": None,
+            "territorio": semilla["estado"] or "México",
+            "contacto": {"sitio": semilla["canal_oficial"]}}
+
+    def _ficha(self, id_):
+        registro = self._registro(id_)
+        return registro and ficha(registro)
+
     def resolver_responsable(self, responsable_id):
         """Ficha mínima de cualquier id que el MCP haya devuelto, o None.
 
         {id, nombre, nivel, clave_entidad, territorio, titular, rol, contacto}
         """
-        if not responsable_id:
+        registro = self._registro(responsable_id)
+        if not registro:
             return None
-        nodo = next((n for n in self.catalogo_nacional.municipios
-                     if n["id"] == responsable_id), None) \
-            or self.catalogo_nacional.nodo(responsable_id)
-        if nodo:
-            nombre = nodo["nombre"]
-            if nodo["nivel"] == "municipal":
-                nombre = ("Alcaldía " if nodo["clave_entidad"] == "09"
-                          else "Ayuntamiento de ") + nombre
-            return {"id": nodo["id"], "nombre": nombre, "nivel": nodo["nivel"],
-                    "clave_entidad": nodo["clave_entidad"],
-                    "territorio": nodo["territorio"], "titular": nodo["titular"],
-                    "rol": nodo["rol"], "contacto": nodo["contacto"]}
-        per = next((p for p in self.personas if p["id"] == responsable_id), None)
-        if per:
-            return {"id": per["id"], "nombre": per["institucion"],
-                    "nivel": per.get("nivel"), "clave_entidad": per.get("clave_entidad"),
-                    "territorio": per.get("territorio"), "titular": per["nombre"],
-                    "rol": per.get("rol"), "contacto": per.get("contacto") or {}}
-        semilla = self.nodos.get(responsable_id)
-        if semilla:
-            return {"id": semilla["id"], "nombre": semilla["nombre"],
-                    "nivel": semilla["nivel"], "clave_entidad": None,
-                    "territorio": semilla.get("estado"), "titular": None, "rol": None,
-                    "contacto": {"email": None, "sitio": semilla.get("canal_oficial")}}
-        return None
+        clave = registro.get("clave_entidad")
+        if not clave and registro["nivel"] == "municipal":
+            municipio = self.catalogo_nacional.nodo(registro["id"][:9])
+            clave = municipio and municipio["clave_entidad"]
+        return {"id": registro["id"], "nombre": nombre_institucion(registro),
+                "nivel": registro["nivel"], "clave_entidad": clave,
+                "territorio": registro.get("territorio"),
+                "titular": titularidad(registro)["titular"],
+                "rol": registro.get("rol"),
+                "contacto": registro.get("contacto") or {}}
 
-    def _persona_a_responsable(self, per, score=0, hits=None):
-        c=per.get("contacto") or {}
-        return {"id":per["id"],"nombre":per["institucion"],"titular":per["nombre"],"rol":per.get("rol"),"nivel":per.get("nivel"),"poder":per.get("poder"),"territorio":per.get("territorio"),"temas":[per.get("tema")] if per.get("tema") else [],"competencia":per.get("descripcion"),"canal_oficial":c.get("sitio") or c.get("formulario"),"contacto":{"email":c.get("email"),"email_verificado_en":c.get("email_verificado_en"),"telefono":c.get("telefono"),"sitio":c.get("sitio"),"formulario":c.get("formulario"),"nota":c.get("nota"),"estado":c.get("estado") or ("verificado" if c.get("email") else "pendiente_verificacion")},"contacto_directo":c.get("email") or "pendiente_verificacion","foto":per.get("foto"),"desde":per.get("desde"),"fuente":per.get("fuente"),"fuente_url":per.get("fuente_url"),"verificado_en":per.get("verificado_en"),"score":score,"palabras_clave_detectadas":hits or []}
+    # ---------- búsqueda ----------
+    def _indice(self):
+        """[(registro, palabras del nombre y titular, palabras del resto)]."""
+        catalogo = self.catalogo_nacional
+        if catalogo.indice_busqueda is None:
+            catalogo.indice_busqueda = self._crear_indice()
+        return catalogo.indice_busqueda
 
-    def buscar_responsable(self, consulta="", tema=None, nivel=None, estado=None, limite=10, municipio=None, colonia=None):
-        # Si la consulta describe un problema, puntuar por ontología.
-        ranked,_=puntuar(consulta or tema or "", estado, municipio, colonia)
-        tema_detectado=ranked[0]["tema"] if ranked and ranked[0]["score"]>=6 else tema
-        q=_normalizar(consulta)
-        resultados=[]
-        for per in self.personas:
-            if nivel and per.get("nivel")!=nivel: continue
-            if estado and per.get("territorio") and _normalizar(estado) not in _normalizar(per.get("territorio")) and per.get("nivel")!="federal": continue
-            texto=_normalizar(" ".join(str(per.get(k) or "") for k in ["nombre","rol","institucion","territorio","tema","descripcion"]))
-            score=0; hits=[]
-            if q and q in texto: score+=10; hits.append({"palabra_clave":consulta,"puntos":10})
-            for tok in q.split():
-                if len(tok)>3 and tok in texto: score+=2
-            if tema_detectado and _normalizar(tema_detectado.replace("_"," ")) in texto: score+=6
-            if tema and _normalizar(tema.replace("_"," ")) in texto: score+=6
-            if municipio and _normalizar(municipio) in texto: score+=8
-            if colonia and _normalizar(colonia) in texto: score+=4
-            if score or not q:
-                resultados.append(self._persona_a_responsable(per,score,hits))
-        # nodos semilla como respaldo honesto
-        for nodo in self.nodos.values():
-            if nivel and nodo["nivel"]!=nivel: continue
-            if estado and nodo["estado"] and _normalizar(nodo["estado"])!=_normalizar(estado): continue
-            texto=_normalizar(nodo["nombre"]+" "+" ".join(nodo["temas"])+" "+nodo["competencia"])
-            if q and q not in texto and not (tema_detectado and tema_detectado in nodo["temas"]): continue
-            if any(r["id"]==nodo["id"] for r in resultados): continue
-            resultados.append({**nodo,"rol":None,"territorio":nodo.get("estado") or "México","contacto":{"email":None,"telefono":None,"sitio":nodo.get("canal_oficial"),"formulario":None,"estado":"pendiente_verificacion" if not nodo.get("canal_oficial") else "sitio_oficial"},"score":3 if tema_detectado in nodo["temas"] else 1,"palabras_clave_detectadas":[]})
-        if consulta and (not nivel or nivel=="municipal"):
-            for m in self.catalogo_nacional.buscar(consulta, estado=estado, limite=limite):
-                if any(r["id"]==m["id"] for r in resultados): continue
-                resultados.append({"id":m["id"],"nombre":m["nombre"],"titular":m["titular"],"titular_estado":m["titular_estado"],"rol":m["rol"],"nivel":"municipal","territorio":m["territorio"],"estado":m["estado"],"cvegeo":m["cvegeo"],"cabecera":m["cabecera"],"poblacion":m["poblacion"],"prioridad":m["prioridad"],"temas":m["temas"],"contacto":m["contacto"],"foto":m["foto"],"fuente":m["fuente"],"fuente_url":m["fuente_url"],"verificado_en":m["verificado_en"],"nota":m["nota"],"score":m["score"],"palabras_clave_detectadas":[]})
-        resultados.sort(key=lambda x:(-x.get("score",0), x.get("nombre") or ""))
-        return {"total":len(resultados),"tema_detectado":tema_detectado,"catalogo_personas":self.catalogo_personas,"cobertura_catalogo":self.catalogo_nacional.cobertura(estado=estado,nivel=nivel),"responsables":resultados[:max(1,min(limite,50))]}
+    def _crear_indice(self):
+        areas = [self._registro(i) for i in self._personas_por_id
+                 if "-area-" in i]
+        registros = [*self.catalogo_nacional.nodos,
+                     *self.catalogo_nacional.municipios, *areas,
+                     self._registro("fed-transparencia")]
+        return [(r, set(palabras(f"{r['nombre']} {r.get('titular') or ''} "
+                                 f"{r['id'].replace('-', ' ')}")),
+                 set(palabras(" ".join([
+                     r.get("rol") or "", r.get("territorio") or "",
+                     *(t.replace("_", " ") for t in r.get("temas") or [])]))))
+                for r in registros]
 
-    def _responsable_optimo(self, principal, estado, municipio, colonia, descripcion):
-        tema=principal["tema"]; terr=_norm_comp(" ".join(x for x in [estado,municipio,colonia,descripcion] if x))
-        # Piloto Neza con área y persona verificadas
-        if principal["nivel"]=="municipal" and ("nezahualcoyotl" in terr or "prados de aragon" in terr or "57179" in terr):
-            area=PILOTOS["nezahualcoyotl"]["areas"].get(tema)
-            if area:
-                inst,tit,rol,email,tel,fuente=area
-                return {"id":"mun-15058-area-"+tema,"nombre":inst,"titular":tit,"rol":rol,"nivel":"municipal","territorio":"Nezahualcóyotl, Estado de México"+(f", {colonia}" if colonia else ""),"contacto":{"email":email,"email_verificado_en":"2026-12-23" if email else None,"telefono":tel,"sitio":fuente,"formulario":None,"estado":"verificado" if email else "pendiente_verificacion","nota":"Correo institucional verificado." if email else "Correo pendiente; usar teléfono/oficialía, no inventar."},"fuente":"Directorio oficial Nezahualcóyotl vía mapa-completo-de-mexico","verificado_en":"2026-12-23"}
-            inst,tit,rol,email,tel,fuente=PILOTOS["nezahualcoyotl"]["presidente"]
-            return {"id":"mun-15058","nombre":inst,"titular":tit,"rol":rol,"nivel":"municipal","territorio":"Nezahualcóyotl, Estado de México","contacto":{"email":None,"telefono":tel,"sitio":fuente,"estado":"pendiente_verificacion"},"fuente":"Mapa completo de México","verificado_en":"2026-12-23"}
-        # Alcaldías CDMX
-        for key,(tit,web) in (ALCALDIAS_CDMX.items() if principal["nivel"]=="municipal" else []):
-            if key in terr:
-                return {"id":"mun-cdmx-"+key.replace(" ","-"),"nombre":"Alcaldía "+key.title(),"titular":tit,"rol":"Alcalde/alcaldesa (2024–2027)","nivel":"municipal","territorio":key.title()+", Ciudad de México","contacto":{"email":None,"telefono":"*0311 · 55 5658 1111 (Locatel / SUAC)","sitio":web,"formulario":"https://atencionciudadana.cdmx.gob.mx","estado":"formulario_verificado_correo_pendiente","nota":"Reportar por SUAC/Locatel con folio; correo alcaldía pendiente."},"fuente":"Mapa completo de México, alcaldías CDMX","verificado_en":"2026-12-23"}
-        # Municipio/alcaldía nacional INEGI: nodo territorial aunque titular pendiente
-        if principal["nivel"]=="municipal" and (municipio or colonia):
-            mun,col=self.catalogo_nacional.buscar_municipio(municipio,estado,colonia)
-            if mun:
-                return {"id":mun["id"],"nombre":("Alcaldía " if mun["clave_entidad"]=="09" else "Ayuntamiento de ")+mun["nombre"],"titular":mun["titular"],"titular_estado":mun["titular_estado"],"rol":principal["rol_directo"]+" · "+mun["rol"],"nivel":"municipal","territorio":mun["territorio"]+(f", {col['nombre']} {col.get('codigo_postal') or ''}" if col else ""),"estado":mun["estado"],"cvegeo":mun["cvegeo"],"cabecera":mun["cabecera"],"poblacion":mun["poblacion"],"prioridad":mun["prioridad"],"contacto":mun["contacto"],"foto":mun["foto"],"fuente":mun["fuente"],"fuente_url":mun["fuente_url"],"verificado_en":mun["verificado_en"],"nota":mun["nota"]}
-        # Persona del catálogo que mejor encaja por tema/nivel/territorio
-        preferidas={"consumo":["profeco","consumidor"],"servicios_financieros":["condusef","financieros"],"elecciones":["ine","electoral"],"justicia":["fiscalia","poder judicial","defensoria"],"derechos_humanos":["cndh","derechos humanos"],"transparencia":["transparencia para el pueblo","anticorrupcion"],"corrupcion":["anticorrupcion","contraloria"],"carreteras_federales":["infraestructura","sict"],"electricidad":["energia"],"telecom":["transformacion digital","infraestructura"],"escuela":["educacion"],"salud":["salud"],"transporte":["movilidad","transporte","infraestructura"],"registro_civil":["gobierno estatal"],"corrupcion":["anticorrupcion"],"transparencia":["anticorrupcion"],"derechos_humanos":["derechos humanos"]}
-        candidatos=[]
-        for per in self.personas:
-            if per.get("nivel")!=principal["nivel"]: continue
-            texto=_normalizar(" ".join(str(per.get(k) or "") for k in ["institucion","tema","descripcion","territorio","rol"]))
-            score=0
-            if _normalizar(tema.replace("_"," ")) in texto: score+=8
-            for tok in _normalizar(principal["rol_directo"]).split():
-                if len(tok)>4 and tok in texto: score+=1
-            for pref in preferidas.get(tema,[]):
-                if pref in texto: score+=12
-            if tema=="transparencia" and per.get("id")=="transparencia-pueblo": score+=30
-            if tema=="consumo" and per.get("id")=="profeco": score+=30
-            if tema=="servicios_financieros" and per.get("id")=="condusef": score+=30
-            if tema=="elecciones" and per.get("id")=="ine": score+=30
-            _terr=_normalizar(per.get("territorio") or "")
-            _alias={"estado de mexico":["mexico","estado de mexico"],"ciudad de mexico":["ciudad de mexico","cdmx"]}
-            if estado and (_normalizar(estado) in _terr or _terr in _alias.get(_normalizar(estado),[])): score+=20
-            elif estado and principal["nivel"]=="estatal": score-=15
-            if municipio and _normalizar(municipio) in texto: score+=10
-            if per.get("institucion") in ("Presidencia de la República",) and tema not in ("gobierno",): score-=20
-            if score>0: candidatos.append((score,per))
-        if candidatos:
-            candidatos.sort(key=lambda x:-x[0])
-            return self._persona_a_responsable(candidatos[0][1],candidatos[0][0])
-        # Respaldo por rol, sin persona inventada
-        return {"id":None,"nombre":principal["institucion_tipo"],"titular":None,"rol":principal["rol_directo"],"nivel":principal["nivel"],"territorio":", ".join(x for x in [colonia,municipio,estado] if x) or "México","contacto":{"email":None,"telefono":None,"sitio":None,"formulario":None,"estado":"pendiente_verificacion","nota":"Identifica el ayuntamiento/alcaldía/dependencia concreta y verifica canal oficial antes de enviar."},"fuente":"Ontología de competencia; titular pendiente en catálogo","verificado_en":None}
+    @staticmethod
+    def _parecido(buscadas, nombre, resto):
+        """Puntos por palabra completa; pide al menos la mitad."""
+        en_nombre = buscadas & nombre
+        en_resto = (buscadas & resto) - en_nombre
+        if 2 * len(en_nombre | en_resto) < len(buscadas):
+            return 0
+        completo = 40 if buscadas <= nombre else 0
+        return completo + 10 * len(en_nombre) + 4 * len(en_resto)
 
-    def identificar_competencia(self, descripcion, estado=None, municipio=None, colonia=None, codigo_postal=None, latitud=None, longitud=None, seccion_electoral=None, distrito_federal=None, distrito_local=None, permiso_ubicacion=False, precision_ubicacion=None):
-        ranked,_=puntuar(descripcion, estado, municipio, colonia or codigo_postal)
-        ubicacion={"estado":estado,"municipio":municipio,"colonia":colonia,"codigo_postal":codigo_postal,
-                   "seccion_electoral":seccion_electoral,"distrito_federal":distrito_federal,"distrito_local":distrito_local,
-                   "permiso_ubicacion":bool(permiso_ubicacion),"precision_ubicacion":precision_ubicacion,
-                   "coordenadas":{"latitud":latitud,"longitud":longitud} if permiso_ubicacion and latitud is not None and longitud is not None else None,
-                   "publico_agregado":{"colonia":colonia,"municipio":municipio,"estado":estado,"codigo_postal":codigo_postal},
-                   "privacidad":"Coordenadas/pin solo con permiso de la persona para enrutar; lo público se agrega por colonia/municipio, nunca domicilio exacto sin consentimiento."}
-        if not ranked:
-            return {"nivel":None,"tema":None,"responsable":None,"responsable_directo_optimo":None,"coadyuvante":"Oficialía de partes del ayuntamiento/alcaldía o dependencia más cercana","organo_control_escalamiento":"Contraloría de la institución; derechos humanos si hay abuso","fundamento":"No se identificó competencia con palabras clave suficientes.","por_que":"Falta describir el servicio o problema concreto.","confianza":"sin_coincidencia","score":0,"palabras_clave_detectadas":[],"datos_faltan":["qué servicio o problema es","calle/colonia/municipio/estado","desde cuándo y si hay riesgo"],"siguiente_paso":"Describe el problema con el servicio afectado y ubicación; si hay peligro, 911.","alternativas":[],"ubicacion":ubicacion,"catalogo_personas":self.catalogo_personas,"nota":"Orientación general, no asesoría legal. No se envía nada a autoridades."}
-        principal=ranked[0]; segundo=ranked[1]["score"] if len(ranked)>1 else 0
-        responsable=self._responsable_optimo(principal,estado,municipio,colonia,descripcion+" "+(codigo_postal or ""))
-        faltan=list(principal["datos_faltan"])
-        if not (municipio or colonia or codigo_postal): faltan.append("municipio/alcaldía o colonia/código postal")
-        if not estado and principal["nivel"]!="federal": faltan.append("estado")
-        _mun,_col=self.catalogo_nacional.buscar_municipio(municipio,estado,colonia,codigo_postal)
-        _clave=_mun["clave_entidad"] if _mun else None
-        _coad=self.catalogo_nacional.gobierno_estatal(_clave) if _clave and principal["nivel"]=="municipal" else principal["coadyuvante"]
-        _control=self.catalogo_nacional.congreso_estatal(_clave) if _clave and principal["nivel"]=="municipal" else principal["organo_control_escalamiento"]
-        _cat=self.catalogo_nacional
-        _instancias=[]
-        for _id in ("profeco","condusef","cndh","ine","transparencia-pueblo","anticorrupcion","asf","fgr","conagua","cfe","crt","profepa","cofepris","imss","issste","prodecon","ifdp","profedet","conamed"):
-            _n=_cat.nodo(_id)
-            _mapa={"consumo":["profeco"],"servicios_financieros":["condusef"],"elecciones":["ine"],"derechos_humanos":["cndh"],"transparencia":["transparencia-pueblo"],"corrupcion":["anticorrupcion","asf","fgr"],"agua_federal":["conagua"],"electricidad":["cfe","profeco"],"telecom":["crt","profeco"],"salud":["imss","issste","cofepris","conamed"],"justicia":["fgr","ifdp"],"seguridad_local":["fgr"]}
-            if _n and (_id in _mapa.get(principal["tema"],[]) or _id in ("anticorrupcion","asf","transparencia-pueblo")):
-                _instancias.append(_n)
-        tres_poderes={
-            "territorio":ubicacion["publico_agregado"],
-            "ejecutivo":{"municipal":_mun,"estatal":_cat.gobierno_estatal(_clave) if _clave else None,"federal":_cat.nodo("presidencia")},
-            "legislativo":{"cabildo_concejo":"Cabildo/concejo del ayuntamiento o alcaldía del municipio","congreso_estatal":_cat.congreso_estatal(_clave) if _clave else None,
-                           "camara_diputados":_cat.nodo("diputados"),"senado":_cat.nodo("senado"),
-                           "representacion":{"distrito_federal":distrito_federal,"distrito_local":distrito_local,"seccion_electoral":seccion_electoral,
-                                             "estado":"verificado" if (distrito_federal or distrito_local) else "pendiente_verificacion",
-                                             "regla":"Diputado federal: sección INE→distrito federal. Senadores: entidad. Diputado local: distrito local. Nunca inferir representante solo por colonia/municipio.",
-                                             "dataset_oficial":"Cámara de Diputados listado/perfiles LXVI; Senado directorio/datos abiertos; cartografía INE SIGE8."}},
-            "judicial":{"estatal":_cat.judicial_estatal(_clave) if _clave else None,"federal_scjn":_cat.nodo("scjn")},
-            "instancias_segun_problema":_instancias,
-            "transparencia":{"federal":_cat.nodo("transparencia-pueblo"),
-                             "estatal":{"estado":"pendiente_verificacion","nota":"Órgano garante estatal según entidad; cargar solo con fuente oficial. Solicitud primero al sujeto obligado que tiene la información; recurso de revisión ante garante competente si no responden o niegan.",
-                                        "congreso_estatal":_cat.congreso_estatal(_clave) if _clave else None},
-                             "ruta":["1. Solicitud de información pública al sujeto obligado (unidad de transparencia) con folio.",
-                                     "2. Si no responden, niegan o entregan incompleto: recurso de revisión ante autoridad garante competente (federal: Transparencia para el Pueblo; estatal: garante local verificado o pendiente).",
-                                     "3. INAI extinto en 2025; no inventar sucesor único: datos personales y garantes por poder/sector según fuente oficial."]}}
-        return {"nivel":principal["nivel"],"tema":principal["tema"],"responsable":responsable,"tres_poderes":tres_poderes,"ubicacion_confirmada":ubicacion,"ruta_presion_institucional":ruta_presion(responsable,_coad,_control,principal["tema"]),"cobertura_catalogo":self.catalogo_nacional.cobertura(estado=estado,nivel=principal["nivel"]),"responsable_directo_optimo":responsable,"rol_directo":principal["rol_directo"],"coadyuvante":principal["coadyuvante"],"organo_control_escalamiento":principal["organo_control_escalamiento"],"fundamento":principal["fundamento"],"por_que":principal["fundamento"],"confianza":confianza(principal["score"],segundo),"score":principal["score"],"scoring":{"metodo":"suma transparente de pesos por palabra clave/sinónimo + contexto territorial","palabras_clave_detectadas":principal["palabras_clave_detectadas"],"segundo_tema_score":segundo},"palabras_clave_detectadas":principal["palabras_clave_detectadas"],"datos_faltan":faltan,"siguiente_paso":principal["siguiente_paso"],"canal_contacto":responsable.get("contacto"),"alternativas":ranked[1:4],"ubicacion":ubicacion,"catalogo_personas":self.catalogo_personas,"nota":"Orientación general, no asesoría legal. Verifica canal oficial antes de enviar; el MCP no envía mensajes a autoridades."}
+    def _coincidencias(self, consulta, nivel, lugar):
+        cargo = _CARGO_MUNICIPAL.match(norm(consulta))
+        if cargo and nivel in (None, "municipal"):
+            consulta, nivel = norm(consulta)[cargo.end():], "municipal"
+        buscadas = set(palabras(consulta))
+        clave = lugar["clave"]
+        municipio = lugar["municipio"]
+        hallados = []
+        for registro, nombre, resto in self._indice():
+            es_municipal = registro["nivel"] == "municipal"
+            if nivel and registro["nivel"] != nivel:
+                continue
+            if municipio and es_municipal and (
+                    registro["id"][:9] != municipio["id"]):
+                continue
+            de = (registro.get("cvegeo") or registro["id"][4:6] if es_municipal
+                  else registro.get("clave_entidad"))
+            if clave and registro["nivel"] != "federal" and (
+                    str(de)[:2] != clave):
+                continue
+            puntos = self._parecido(buscadas, nombre, resto) if buscadas else 1
+            if puntos:
+                hallados.append((puntos, registro))
+        orden = {"federal": 3 if clave else 0, "estatal": 1, "municipal": 2}
+        # A igual puntaje, el lugar más poblado: es el que más se busca.
+        hallados.sort(key=lambda x: (
+            -x[0], orden[x[1]["nivel"]], -(x[1].get("poblacion") or 0)))
+        return hallados
 
+    def _ids_del_tema(self, tema, texto, lugar):
+        """La institución que atiende el tema y a dónde más acudir."""
+        destino = self._ruteador.rutear(
+            tema, texto, lugar["clave"], lugar["municipio"])
+        return [i for i in dict.fromkeys([
+            destino["id"], *destino.get("opciones", {}).values(),
+            *INSTANCIAS.get(tema, [])]) if i]
+
+    def buscar_responsable(self, consulta="", tema=None, nivel=None,
+                           estado=None, municipio=None, colonia=None,
+                           limite=10):
+        consulta = consulta or ""
+        limite = max(1, min(int(limite or 10), 50))
+        lugar = self.catalogo_nacional.ubicar(
+            estado, municipio, colonia, texto=consulta)
+        avisos = list(lugar["avisos"])
+        resultados = puntuar(consulta)
+        tema_detectado = canon_tema(tema) or canon_tema(consulta) or (
+            resultados[0]["tema"] if _pregunta_un_problema(resultados)
+            else None)
+        if tema and not canon_tema(tema):
+            avisos.append(f"No reconozco el tema «{tema}».")
+
+        registros = {}
+        coincidencias = self._coincidencias(consulta, nivel, lugar)
+        # Un nombre completo gana; si no, primero quien atiende el problema.
+        for puntos, registro in coincidencias:
+            if norm(consulta) and puntos >= 50 and not canon_tema(consulta):
+                registros[registro["id"]] = registro
+        if tema_detectado:
+            for id_ in self._ids_del_tema(tema_detectado, consulta, lugar):
+                registro = self._registro(id_)
+                if nivel in (None, registro["nivel"]):
+                    registros.setdefault(id_, registro)
+            if TEMAS[tema_detectado]["nivel"] == "municipal" and (
+                    not lugar["municipio"]):
+                avisos.append("Este tema lo atiende el gobierno local: dime "
+                              "municipio o alcaldía y estado.")
+        # En un problema bien reconocido, el resto solo haría ruido.
+        if not registros or canon_tema(consulta):
+            for _, registro in coincidencias:
+                registros.setdefault(registro["id"], registro)
+        elegidos = list(registros.values())[:limite]
+        representa = {}
+        if _pide_representante(consulta):
+            representa["representantes"] = self._representantes(lugar)
+        return {
+            "emergencia": detectar_emergencia(consulta),
+            "total": len(registros), "mostrados": len(elegidos),
+            "tema_detectado": tema_detectado,
+            "responsables": [self._ficha_corta(r) for r in elegidos],
+            "avisos": avisos,
+            "municipios_posibles": lugar["municipios_posibles"],
+            **representa, "nota": NOTA}
+
+    @staticmethod
+    def _representantes(lugar, ubicacion=None):
+        ubicacion = ubicacion or {}
+        municipio = lugar["municipio"]
+        return representantes(
+            lugar["clave"], municipio and municipio["cvegeo"],
+            ubicacion.get("seccion_electoral"),
+            ubicacion.get("distrito_federal"),
+            ubicacion.get("distrito_local"))
+
+    @staticmethod
+    def _ficha_corta(registro):
+        """Ficha sin campos vacíos; la foto, solo si está verificada."""
+        datos = ficha(registro)
+        contacto = datos.pop("contacto")
+        corta = {"titular": None, **sin_vacios(datos)}
+        corta["contacto"] = sin_vacios({k: contacto.get(k) for k in (
+            "email", "email_uso", "email_estado", "aviso_correo", "telefono",
+            "sitio", "formulario")})
+        corta.pop("nota", None)
+        foto = registro.get("foto") or {}
+        if foto.get("verificada"):
+            corta["foto"] = foto
+        return corta
+
+    # ---------- competencia ----------
+    def identificar_competencia(
+            self, descripcion, estado=None, municipio=None, colonia=None,
+            codigo_postal=None, latitud=None, longitud=None,
+            seccion_electoral=None, distrito_federal=None,
+            distrito_local=None, permiso_ubicacion=False,
+            precision_ubicacion=None, detalle="resumen"):
+        lugar = self.catalogo_nacional.ubicar(
+            estado, municipio, colonia, codigo_postal, descripcion)
+        coordenadas = None
+        if latitud is not None and longitud is not None:
+            if permiso_ubicacion:
+                coordenadas = {"latitud": latitud, "longitud": longitud}
+            if not lugar["municipio"]:
+                lugar["avisos"].append(
+                    "Este servidor no convierte coordenadas en municipio: "
+                    "dime municipio o alcaldía y estado.")
+        ubicacion = {
+            "estado": estado, "municipio": municipio, "colonia": colonia,
+            "codigo_postal": codigo_postal,
+            "seccion_electoral": seccion_electoral,
+            "distrito_federal": distrito_federal,
+            "distrito_local": distrito_local,
+            "precision_ubicacion": precision_ubicacion,
+            "coordenadas": coordenadas,
+            "municipio_id": lugar["municipio"] and lugar["municipio"]["id"]}
+        resultados = puntuar(descripcion)
+        respuesta = {"emergencia": detectar_emergencia(descripcion)}
+        if resultados:
+            respuesta.update(self._competencia(
+                resultados, descripcion, lugar))
+        else:
+            respuesta.update(self._sin_tema(respuesta["emergencia"], lugar))
+        tema = respuesta["tema"]
+        directo = respuesta["responsable"]
+        respuesta["tres_poderes"] = self._tres_poderes(
+            lugar, tema, ficha_breve)
+        respuesta["representantes"] = self._representantes(lugar, ubicacion)
+        respuesta["ubicacion"] = sin_vacios(ubicacion)
+        respuesta["nota"] = NOTA
+        if detalle != "completo":
+            return respuesta
+        return {
+            **respuesta,
+            "responsable_directo_optimo": directo,
+            "canal_contacto": directo and directo["contacto"],
+            "fundamento": respuesta["por_que"],
+            "scoring": {
+                "metodo": "suma del peso de las frases reconocidas, sin "
+                          "contar dos veces las mismas palabras",
+                "score": resultados[0]["score"] if resultados else 0,
+                "palabras_clave_detectadas":
+                    respuesta["palabras_clave_detectadas"],
+                "segundo_tema_score": (
+                    resultados[1]["score"] if len(resultados) > 1 else 0)},
+            "tres_poderes": self._tres_poderes(
+                lugar, tema, lambda n: n and ficha(n)),
+            "ruta_presion_institucional": self._ruta(
+                directo, respuesta, lugar, tema),
+            "ubicacion_confirmada": {
+                **ubicacion, "permiso_ubicacion": bool(permiso_ubicacion),
+                "publico_agregado": {
+                    "colonia": colonia, "municipio": municipio,
+                    "estado": estado, "codigo_postal": codigo_postal},
+                "privacidad": "Las coordenadas solo se usan con tu permiso. "
+                              "En público se agrupa por colonia o municipio, "
+                              "nunca por domicilio."}}
+
+    def _sin_tema(self, emergencia, lugar):
+        faltan = ["qué servicio o problema es", "desde cuándo ocurre"]
+        if not lugar["municipio"]:
+            faltan.insert(1, "municipio o alcaldía y estado")
+        siguiente = "Cuéntame qué falla y dónde, con otras palabras."
+        if emergencia:
+            siguiente = f"{emergencia['accion_inmediata']} {siguiente}"
+        return {
+            "tema": None, "nivel": None, "confianza": "sin_coincidencia",
+            "confianza_tema": "sin_coincidencia", "confianza_responsable":
+            "sin_coincidencia", "responsable": None,
+            "por_que": "Todavía no reconozco el servicio o problema.",
+            "siguiente_paso": siguiente, "datos_faltan": faltan,
+            "avisos": lugar["avisos"],
+            "municipios_posibles": lugar["municipios_posibles"],
+            "coadyuvante": "Oficialía de partes o atención ciudadana de tu "
+                           "ayuntamiento o alcaldía",
+            "organo_control_escalamiento": "Contraloría de la institución",
+            "alternativas": [], "palabras_clave_detectadas": [],
+            # Quien use un asistente puede elegir y repetir la consulta.
+            "temas_disponibles": sorted(TEMAS),
+            "como_indicar_tema": "Repite la consulta y agrega al final de "
+                                 "la descripción «tema: nombre_del_tema»."}
+
+    def _competencia(self, resultados, descripcion, lugar):
+        principal = resultados[0]
+        tema = principal["tema"]
+        datos = TEMAS[tema]
+        destino = self._ruteador.rutear(
+            tema, descripcion, lugar["clave"], lugar["municipio"])
+        directo = self._responsable(destino, datos, lugar)
+        faltan = self._datos_faltan(destino, datos, lugar)
+        seguro = confianza_tema(resultados)
+        lugar_seguro = self._confianza_responsable(directo)
+        emergencia = detectar_emergencia(descripcion)
+        siguiente = datos["siguiente_paso"]
+        if emergencia and "911" not in siguiente[:80]:
+            siguiente = f"{emergencia['accion_inmediata']} Después: {siguiente}"
+        respuesta = {
+            "tema": tema, "nivel": destino["nivel"],
+            "confianza": peor_confianza(seguro, lugar_seguro),
+            "confianza_tema": seguro, "confianza_responsable": lugar_seguro,
+            "responsable": directo,
+            "canal_sugerido": self._canal_sugerido(directo, tema, faltan),
+            "por_que": destino.get("fundamento") or datos["fundamento"],
+            "siguiente_paso": siguiente,
+            "datos_faltan": faltan,
+            "avisos": self._avisos(directo, lugar),
+            "municipios_posibles": lugar["municipios_posibles"],
+            "coadyuvante": self._coadyuvante(tema, lugar),
+            "organo_control_escalamiento": self._control(
+                directo, datos, tema)["nombre"],
+            "rol_directo": datos["rol"],
+            "alternativas": [
+                {"tema": r["tema"], "rol": TEMAS[r["tema"]]["rol"],
+                 "score": r["score"]} for r in resultados[1:4]],
+            "palabras_clave_detectadas":
+                principal["palabras_clave_detectadas"]}
+        opciones = sin_vacios(destino.get("opciones", {}))
+        if opciones:
+            respuesta["opciones_segun_institucion"] = {
+                caso: {"id": id_, "nombre": nombre_institucion(
+                    self._registro(id_))} for caso, id_ in opciones.items()}
+        return respuesta
+
+    def _responsable(self, destino, datos, lugar):
+        """Ficha del destino. Sin id seguro no se nombra a nadie."""
+        directo = self._ficha(destino["id"])
+        if directo and destino.get("rol"):
+            # La solicitud va a una oficina, no a la persona titular.
+            return {"id": directo["id"], "nombre": directo["nombre"],
+                    "rol": destino["rol"], "titular": None,
+                    "titular_estado": "pendiente_verificacion",
+                    **sin_vacios({k: directo.get(k) for k in (
+                        "nivel", "territorio", "contacto", "fuente",
+                        "fuente_url", "verificado_en")})}
+        if directo:
+            return directo
+        municipio = lugar["municipio"]
+        return {"id": None,
+                "nombre": destino.get("institucion") or datos["institucion"],
+                "titular": None, "titular_estado": "pendiente_verificacion",
+                "rol": datos["rol"], "nivel": destino["nivel"],
+                "territorio": municipio and municipio["territorio"],
+                "contacto": contacto_visible(None),
+                "nota": "Falta un dato para saber a qué oficina exacta "
+                        "dirigirte; no se nombra a nadie por suposición."}
+
+    @staticmethod
+    def _confianza_responsable(directo):
+        if not directo["id"]:
+            return "baja"
+        # Un órgano por rol no tiene fuente: falta confirmar su nombre.
+        return "alta" if directo.get("fuente") else "media"
+
+    @staticmethod
+    def _datos_faltan(destino, datos, lugar):
+        faltan = []
+        if destino.get("falta"):
+            faltan.append(destino["falta"])
+        if destino["nivel"] != "federal":
+            if not lugar["municipio"]:
+                faltan.append("municipio o alcaldía")
+            if not lugar["clave"]:
+                faltan.append("estado")
+        # El lugar ya se pidió arriba, o ya se sabe.
+        lugares = {"estado", "entidad", "municipio", "y"}
+        return faltan + [
+            d for d in datos["datos_faltan"]
+            if d != destino.get("falta") and not set(norm(d).split()) <= lugares]
+
+    @staticmethod
+    def _avisos(directo, lugar):
+        return [*lugar["avisos"], *directo.pop("avisos", [])]
+
+    @staticmethod
+    def _canal_sugerido(directo, tema, faltan):
+        """Por dónde empezar, sin ofrecer un correo hecho para otra cosa."""
+        if not directo["id"]:
+            return f"Para darte un canal necesito saber: {faltan[0]}."
+        contacto = directo["contacto"] if directo.get("contacto") else {}
+        uso = contacto.get("email_uso")
+        sirve = uso not in USOS_RESTRINGIDOS or (
+            uso == "transparencia" and tema == "transparencia")
+        if contacto.get("email") and uso and sirve:
+            confirmar = ("" if contacto.get("email_estado") == "verificado"
+                         else " (confírmalo antes de escribir)")
+            return f"Correo: {contacto['email']}{confirmar}"
+        for campo, texto in (("telefono", "Teléfono"),
+                             ("formulario", "Formulario"),
+                             ("sitio", "Sitio oficial")):
+            if contacto.get(campo):
+                return f"{texto}: {contacto[campo]}"
+        return ("Oficialía de partes o atención ciudadana. No tengo un canal "
+                "confirmado: búscalo en el sitio oficial.")
+
+    @staticmethod
+    def _coadyuvante(tema, lugar):
+        if (lugar["clave"], tema) in EXCEPCIONES:
+            municipio = lugar["municipio"]
+            if municipio:
+                return nombre_institucion(municipio)
+            return "Alcaldía" if lugar["clave"] == "09" else "Ayuntamiento"
+        return TEMAS[tema]["coadyuvante"]
+
+    def _control(self, directo, datos, tema):
+        """A quién acudir si no responden: {id, nombre}."""
+        id_ = directo["id"] or ""
+        control = None
+        if tema not in _CONTROL_PROPIO:
+            if id_.startswith("mun-"):
+                control = f"{id_[:9]}-area-contraloria"
+            elif re.match(r"ent-\d\d(?:-(?!fiscalia|cedh|congreso|judicial)"
+                          r"|$)", id_):
+                control = self._ruteador.estatal(id_[4:6], "contraloria")
+        if not control:
+            return {"id": None, "nombre": datos["control"]}
+        return {"id": control,
+                "nombre": nombre_institucion(self._registro(control))}
+
+    def _ruta(self, directo, respuesta, lugar, tema):
+        if not tema:
+            return ruta_presion(None, respuesta["coadyuvante"],
+                                respuesta["organo_control_escalamiento"])
+        coadyuvante = respuesta["coadyuvante"]
+        if respuesta["nivel"] == "municipal" and lugar["clave"]:
+            coadyuvante = self._ficha(f"ent-{lugar['clave']}")
+        control = self._control(directo, TEMAS[tema], tema)
+        return ruta_presion(
+            directo, coadyuvante,
+            self._ficha(control["id"]) or control["nombre"], tema)
+
+    def _tres_poderes(self, lugar, tema, mostrar):
+        """Quién ocupa cada poder en el lugar. No todos resuelven el caso."""
+        cat, clave = self.catalogo_nacional, lugar["clave"]
+        congreso = mostrar(cat.congreso_estatal(clave))
+        return {
+            "ejecutivo": {
+                "municipal": mostrar(lugar["municipio"]),
+                "estatal": mostrar(cat.gobierno_estatal(clave)),
+                "federal": mostrar(cat.nodo("presidencia"))},
+            "legislativo": {
+                "cabildo_concejo": "Concejo de la alcaldía" if clave == "09"
+                                   else "Cabildo del ayuntamiento",
+                "congreso_estatal": congreso,
+                "camara_diputados": mostrar(cat.nodo("diputados")),
+                "senado": mostrar(cat.nodo("senado"))},
+            "judicial": {
+                "estatal": mostrar(cat.judicial_estatal(clave)),
+                "federal_scjn": mostrar(cat.nodo("scjn"))},
+            "instancias_segun_problema": [
+                mostrar(cat.nodo(i)) for i in INSTANCIAS.get(tema, [])],
+            "transparencia": {
+                "federal": mostrar(cat.nodo("transparencia-pueblo")),
+                "ruta": RUTA_TRANSPARENCIA}}
+
+    # ---------- catálogo ----------
     def cobertura_catalogo(self, estado=None, nivel=None):
         return self.catalogo_nacional.cobertura(estado=estado, nivel=nivel)
 
     def catalogo_jev(self, descripcion=None, estado=None, municipio=None,
-                     colonia=None, codigo_postal=None, tema=None):
-        """Resumen Jev + request OpenRouter listo (sin llave, sin llamada).
+                     colonia=None, codigo_postal=None, tema=None,
+                     incluir_request=False):
+        """Ontología de temas y clasificación de un texto.
 
-        La clasificación en vivo solo ocurre si OPENROUTER_API_KEY está en
-        entorno y MCP_JEV_ENABLED=1; si no, fallback palabras clave.
+        Solo sale a la red si hay OPENROUTER_API_KEY y MCP_JEV_ENABLED=1.
         """
-        salida = {"resumen": resumen_catalogo_jev(),
-                  "endpoint_principal": "https://openrouter.ai/api/v1/decisions",
-                  "endpoint_alternativo_systemone": "https://openrouter.ai/api/v1/systemone",
-                  "modelo": "typesafe/jev-1.16",
-                  "nota_llave": "OPENROUTER_API_KEY solo en entorno/Vercel; nunca en repo/chat."}
+        salida = {"emergencia": detectar_emergencia(descripcion),
+                  "resumen": resumen_catalogo_jev(),
+                  "endpoint_principal": ENDPOINT,
+                  "endpoint_alternativo_systemone": ENDPOINT_ALT,
+                  "modelo": MODELO,
+                  "nota_llave": "La llave vive solo en el entorno del "
+                                "servidor; nunca en el repositorio ni en el "
+                                "chat."}
+        indicado = canon_tema(tema)
+        if tema and not indicado:
+            salida["avisos"] = [f"No reconozco el tema «{tema}»."]
         if descripcion:
-            salida["request_etapa1_sin_llave"] = construir_request(
-                descripcion, estado, municipio, colonia, codigo_postal)
-            salida["clasificacion"] = clasificar_con_jev(
-                descripcion, estado, municipio, colonia, codigo_postal)
-            tema = tema or (salida["clasificacion"].get("tema") or
-                            (salida["clasificacion"].get("principal") or {}).get("tema"))
-        if tema:
-            salida["etapa2_candidatos"] = candidatos_etapa2(tema, estado, municipio)
+            lugar_texto = (estado, municipio, colonia, codigo_postal)
+            if incluir_request:
+                salida["request_etapa1_sin_llave"] = construir_request(
+                    descripcion, *lugar_texto)
+            decision = clasificar_con_jev(descripcion, *lugar_texto)
+            salida["clasificacion"] = decision
+            indicado = indicado or decision.get("tema") or (
+                decision.get("principal") or {}).get("tema")
+        if indicado:
+            lugar = self.catalogo_nacional.ubicar(
+                estado, municipio, colonia, codigo_postal)
+            salida["etapa2_candidatos"] = candidatos_etapa2(
+                indicado, lugar["clave"],
+                lugar["municipio"] and lugar["municipio"]["id"])
         return salida

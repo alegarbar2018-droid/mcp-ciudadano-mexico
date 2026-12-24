@@ -1,1 +1,86 @@
-{"02004":{"contacto":{"cuenta_estado":"pendiente_verificacion","cuenta_publica_institucional":null,"email":null,"email_estado":"pendiente_verificacion","formulario":null,"sitio":"https://apps.tijuana.gob.mx/webpanel/Directorio/viewDirectorioDep.aspx?idsecretaria=","telefono":"973-7025 ext. 7024 (directorio oficial, sin lada en la fuente)"},"fuente":"Ayuntamiento de Tijuana — Directorio Presidencia Municipal y comunicados oficiales dic 2026","fuente_url":"https://apps.tijuana.gob.mx/webpanel/Directorio/viewDirectorioDep.aspx?idsecretaria=","nota":"Directorio oficial no mostró correo en la consulta; correo institucional y cuenta pública pendientes de verificación, no inventar. Ruta: correspondencia/oficialía de Presidencia Municipal.","rol":"Presidente Municipal / Alcalde de Tijuana (XXV Ayuntamiento)","titular":"Ismael Burgueño Ruiz","verificado_en":"2026-12-24"},"14039":{"contacto":{"cuenta_estado":"pendiente_verificacion","cuenta_publica_institucional":null,"email":null,"email_estado":"pendiente_verificacion","formulario":null,"sitio":"https://guadalajara.gob.mx/organigrama","telefono":null},"fuente":"Gobierno de Guadalajara — Organigrama y noticia oficial de licencia","fuente_url":"https://guadalajara.gob.mx/organigrama","nota":"Titular electa con licencia temporal constatada en sitio oficial el 2026-12-11; suplente Fabiola Cuan Ramírez. Correo institucional y cuenta pública: pendiente de verificación en directorio oficial, no inventar. Ruta: oficialía de partes / transparencia Guadalajara.","rol":"Presidenta Municipal de Guadalajara (2024–2027); licencia de 40 días aprobada el 2026-12-11, suplente Fabiola Cuan Ramírez según sitio oficial","titular":"Verónica Delgadillo García","verificado_en":"2026-12-24"},"19039":{"contacto":{"cuenta_estado":"pendiente_verificacion","cuenta_publica_institucional":null,"email":null,"email_estado":"pendiente_verificacion","formulario":null,"sitio":"https://www.monterrey.gob.mx/noticias/avala-cabildo-de-monterrey-licencia-temporal-a-adri%C3%A1n-de-la-garza/","telefono":null},"fuente":"Gobierno de Monterrey — noticia oficial de licencia temporal aprobada por Cabildo","fuente_url":"https://www.monterrey.gob.mx/noticias/avala-cabildo-de-monterrey-licencia-temporal-a-adri%C3%A1n-de-la-garza/","nota":"Titular con licencia temporal desde 2026-12-19; encargado de despacho César Garza Villarreal, puede reincorporarse por aviso escrito. Correo institucional y cuenta pública: pendiente de verificación, no inventar.","rol":"Presidente Municipal de Monterrey (2024–2027); licencia temporal desde 2026-12-19, encargado de despacho César Garza Villarreal según sitio oficial","titular":"Adrián Emilio de la Garza Santos","verificado_en":"2026-12-24"},"31050":{"contacto":{"cuenta_estado":"pendiente_verificacion","cuenta_publica_institucional":null,"email":"cecilia.patron@merida.gob.mx","email_estado":"verificado","formulario":null,"sitio":"https://merida.gob.mx/gobierno/directorio/presidencia.php","telefono":"(999) 930 07 00 Extensión 80300"},"fuente":"Ayuntamiento de Mérida — Directorio Presidencia Municipal","fuente_url":"https://merida.gob.mx/gobierno/directorio/presidencia.php","nota":"Correo institucional publicado en directorio oficial de Presidencia. Cuenta pública institucional: pendiente de verificación en sitio oficial.","rol":"Presidenta Municipal de Mérida (2024–2027)","titular":"Cecilia Anunciación Patrón Laviada","verificado_en":"2026-12-24"}}
+{
+  "02004": {
+    "contacto": {
+      "cuenta_estado": "pendiente_verificacion",
+      "cuenta_publica_institucional": null,
+      "email": null,
+      "email_estado": "pendiente_verificacion",
+      "formulario": null,
+      "sitio": "https://apps.tijuana.gob.mx/webpanel/Directorio/viewDirectorioDep.aspx?idsecretaria=",
+      "telefono": "973-7025 ext. 7024 (directorio oficial, sin lada en la fuente)"
+    },
+    "fuente": "Ayuntamiento de Tijuana — Directorio Presidencia Municipal y comunicados oficiales dic 2026",
+    "fuente_url": "https://apps.tijuana.gob.mx/webpanel/Directorio/viewDirectorioDep.aspx?idsecretaria=",
+    "nota": "Directorio oficial no mostró correo en la consulta; correo institucional y cuenta pública pendientes de verificación, no inventar. Ruta: correspondencia/oficialía de Presidencia Municipal.",
+    "rol": "Presidente Municipal / Alcalde de Tijuana (XXV Ayuntamiento)",
+    "titular": "Ismael Burgueño Ruiz",
+    "verificado_en": "2026-12-24"
+  },
+  "14039": {
+    "contacto": {
+      "cuenta_estado": "pendiente_verificacion",
+      "cuenta_publica_institucional": null,
+      "email": null,
+      "email_estado": "pendiente_verificacion",
+      "formulario": null,
+      "sitio": "https://guadalajara.gob.mx/organigrama",
+      "telefono": null
+    },
+    "fuente": "Gobierno de Guadalajara — Organigrama y noticia oficial de licencia",
+    "fuente_url": "https://guadalajara.gob.mx/organigrama",
+    "nota": "Titular con licencia temporal de 40 días aprobada el 2026-12-11 según sitio oficial; la fuente no da fecha de fin. Correo institucional pendiente: dirige el escrito al cargo, por oficialía de partes.",
+    "rol": "Presidenta Municipal de Guadalajara (2024–2027)",
+    "titular": "Verónica Delgadillo García",
+    "verificado_en": "2026-12-24",
+    "en_funciones": {
+      "nombre": "Fabiola Cuan Ramírez",
+      "cargo": "Suplente durante la licencia temporal",
+      "desde": null,
+      "hasta": null,
+      "fuente_url": "https://guadalajara.gob.mx/organigrama"
+    }
+  },
+  "19039": {
+    "contacto": {
+      "cuenta_estado": "pendiente_verificacion",
+      "cuenta_publica_institucional": null,
+      "email": null,
+      "email_estado": "pendiente_verificacion",
+      "formulario": null,
+      "sitio": "https://www.monterrey.gob.mx/noticias/avala-cabildo-de-monterrey-licencia-temporal-a-adri%C3%A1n-de-la-garza/",
+      "telefono": null
+    },
+    "fuente": "Gobierno de Monterrey — noticia oficial de licencia temporal aprobada por Cabildo",
+    "fuente_url": "https://www.monterrey.gob.mx/noticias/avala-cabildo-de-monterrey-licencia-temporal-a-adri%C3%A1n-de-la-garza/",
+    "nota": "Titular con licencia temporal desde 2026-12-19; puede reincorporarse por aviso escrito. Correo institucional pendiente: dirige el escrito al cargo, por oficialía de partes.",
+    "rol": "Presidente Municipal de Monterrey (2024–2027)",
+    "titular": "Adrián Emilio de la Garza Santos",
+    "verificado_en": "2026-12-24",
+    "en_funciones": {
+      "nombre": "César Garza Villarreal",
+      "cargo": "Encargado de despacho",
+      "desde": "2026-12-19",
+      "hasta": null,
+      "fuente_url": "https://www.monterrey.gob.mx/noticias/avala-cabildo-de-monterrey-licencia-temporal-a-adri%C3%A1n-de-la-garza/"
+    }
+  },
+  "31050": {
+    "contacto": {
+      "cuenta_estado": "pendiente_verificacion",
+      "cuenta_publica_institucional": null,
+      "email": "cecilia.patron@merida.gob.mx",
+      "email_estado": "verificado",
+      "formulario": null,
+      "sitio": "https://merida.gob.mx/gobierno/directorio/presidencia.php",
+      "telefono": "(999) 930 07 00 Extensión 80300",
+      "email_uso": "titular",
+      "email_fuente_url": "https://merida.gob.mx/gobierno/directorio/presidencia.php"
+    },
+    "fuente": "Ayuntamiento de Mérida — Directorio Presidencia Municipal",
+    "fuente_url": "https://merida.gob.mx/gobierno/directorio/presidencia.php",
+    "nota": "Correo institucional publicado en directorio oficial de Presidencia. Cuenta pública institucional: pendiente de verificación en sitio oficial.",
+    "rol": "Presidenta Municipal de Mérida (2024–2027)",
+    "titular": "Cecilia Anunciación Patrón Laviada",
+    "verificado_en": "2026-12-24"
+  }
+}

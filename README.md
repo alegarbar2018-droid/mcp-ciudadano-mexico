@@ -1,52 +1,58 @@
 # MCP Ciudadano de México
 
-Servidor MCP open source para que, desde Muse u otro cliente MCP, una persona
-ciudadana en México pueda:
+Ayuda a cualquier persona en México a saber **qué autoridad debe atender un
+problema**, a **escribirle** con claridad y respeto, y a **darle seguimiento**
+hasta tener respuesta. Se usa desde Claude u otro asistente compatible con
+[MCP](https://modelcontextprotocol.io).
 
-- encontrar a la institución responsable según tema, rol, competencia y
-  territorio (federal, estatal, municipal);
-- preparar borradores para **arreglar** algo, **proponer** un proyecto,
-  **reportar** o **sugerir**;
-- registrar casos, envíos con folio y respuestas;
-- consultar una **cuenta pública y transparente** de cuántos casos enviados
-  han sido respondidos.
+> **¿Hay alguien en peligro? Llama al 911.** Esta herramienta es para
+> trámites y no sustituye a los servicios de emergencia.
 
-## Principios
+- **No envía nada.** Prepara el texto; tú lo revisas y lo mandas por el canal
+  oficial.
+- **No inventa datos.** Si un nombre, correo o teléfono no consta en una
+  fuente, dice `pendiente_verificacion`.
+- **Es imparcial.** Aplica las mismas reglas a todas las instituciones,
+  gobiernos y partidos.
+- **No es asesoría legal** ni una página del gobierno.
 
-- **Justo e imparcial:** las mismas definiciones y métricas para todas las
-  instituciones, niveles de gobierno y partidos. No hay trato preferente.
-- **Transparente:** cada caso guarda su historial de eventos; las
-  estadísticas públicas son agregados reproducibles.
-- **Open source:** licencia Apache-2.0 para este MCP/SDK (ver `LICENSE`).
-- **Respuesta válida:** solo cuentan respuesta sustantiva, resolución,
-  negativa fundada o canalización con datos. **Un acuse automático o un
-  acuse con folio no cuenta como respuesta.**
-- **Confirmación humana:** registrar un envío como enviado exige
-  `confirmacion_humana=true`.
-- **Privacidad:** las estadísticas públicas no incluyen datos personales.
-- **Honestidad de datos:** el catálogo semilla no inventa titulares ni
-  contactos personales; el contacto directo se marca
-  `pendiente_verificacion` hasta constar en una fuente oficial.
+Para verlo sin instalar nada, abre el
+[mapa ciudadano](https://mcp-ciudadano-mexico.vercel.app/).
 
-> **El MVP no envía mensajes reales a autoridades.** Prepara borradores y
-> registra el envío que la persona ciudadana hizo por el canal oficial,
-> junto con su folio y seguimiento. No es asesoría legal.
+## Empezar
 
-## Requisitos e instalación
+Hay dos formas de conectarlo. El servidor público sirve para encontrar a la
+autoridad y redactar. La versión local agrega el registro de tus casos, que se
+guardan solo en tu computadora.
 
-Python 3.10 o superior. Sin dependencias externas (solo biblioteca estándar).
+### Servidor público: sin instalar
+
+Agrega esta dirección como conector o servidor MCP remoto (HTTP), sin
+autenticación:
+
+```text
+https://mcp-ciudadano-mexico.vercel.app/mcp
+```
+
+En Claude Code:
 
 ```bash
+claude mcp add --transport http ciudadano-mexico https://mcp-ciudadano-mexico.vercel.app/mcp
+```
+
+### Versión local: para llevar tus casos
+
+Necesitas Python 3.10 o superior. No usa otras dependencias.
+
+```bash
+git clone https://github.com/alegarbar2018-droid/mcp-ciudadano-mexico
 cd mcp-ciudadano-mexico
 python3 -m venv .venv
 .venv/bin/pip install -e .
 ```
 
-O sin instalar, usando `PYTHONPATH=src`.
-
-## Uso desde un cliente MCP
-
-Configura tu cliente MCP con un servidor stdio equivalente a:
+Después agrega esto a la configuración de tu cliente MCP, con tus rutas
+completas:
 
 ```json
 {
@@ -54,225 +60,137 @@ Configura tu cliente MCP con un servidor stdio equivalente a:
     "ciudadano-mexico": {
       "command": "/ruta/a/mcp-ciudadano-mexico/.venv/bin/mcp-ciudadano-mexico",
       "env": {
-        "MCP_CIUDADANO_DB": "/ruta/a/mcp-ciudadano-mexico/data/casos.sqlite3"
+        "MCP_CIUDADANO_DB": "/ruta/a/mis-casos.sqlite3"
       }
     }
   }
 }
 ```
 
-La base de datos es SQLite local. Si no defines `MCP_CIUDADANO_DB`, se usa
-`data/casos.sqlite3` dentro del proyecto.
+En Windows el programa queda en
+`.venv\Scripts\mcp-ciudadano-mexico.exe`. `MCP_CIUDADANO_DB` es el archivo
+donde se guardan tus casos; si la quitas, se usa la carpeta de datos de tu
+usuario. Respalda ese archivo y no lo compartas: puede tener datos personales.
+
+## Un ejemplo
+
+Escríbele a tu asistente como hablas:
+
+> Hay un bache enorme en mi calle, en la colonia Americana, Guadalajara,
+> Jalisco.
+
+1. **A quién le toca.** `identificar_competencia` responde qué autoridad es
+   la responsable, por qué, con qué confianza, por qué canal acudir y qué
+   datos faltan o están sin verificar.
+   También dice **quién representa a ese lugar** (cabildo, diputaciones y
+   senadurías) y qué puede hacer por ti: gestionar, exhortar, presupuestar y
+   legislar. No ejecuta obras; por eso conviene llevarle el folio del reporte.
+2. **El texto.** `crear_borrador` redacta el reporte: hechos, ubicación
+   general, petición concreta y solicitud de folio. También puede redactar
+   una petición de apoyo para quien te representa. Lo corriges hasta que
+   digas que está bien.
+3. **El envío lo haces tú**, por el canal oficial. Anota el folio.
+4. **El caso** (versión local). Cuando confirmas que ya lo enviaste,
+   `crear_caso` y `registrar_envio` lo guardan con fecha y folio.
+5. **El seguimiento.** Días después dices «¿cómo va mi reporte del bache?».
+   `consultar_caso` te dice qué sigue y `preparar_seguimiento` redacta el
+   recordatorio con tu folio. Un acuse de recibo no cuenta como respuesta.
+
+Si tu cliente muestra *prompts*, también puedes empezar con
+`reportar_problema`, `pedir_informacion` o `dar_seguimiento` (este último,
+solo en la versión local).
+
+La misma consulta, como la envía un programa:
+
+```json
+{"jsonrpc": "2.0", "id": 1, "method": "tools/call",
+ "params": {"name": "identificar_competencia",
+            "arguments": {"descripcion": "Hay un bache enorme en mi calle",
+                          "estado": "Jalisco", "municipio": "Guadalajara",
+                          "colonia": "Americana"}}}
+```
 
 ## Herramientas
 
-| Herramienta | Para qué |
+| Herramienta | Para qué | Público | Local |
+|---|---|:-:|:-:|
+| `identificar_competencia` | Saber qué autoridad atiende un problema y qué sigue | sí | sí |
+| `buscar_responsable` | Buscar instituciones, cargos y titulares | sí | sí |
+| `cobertura_catalogo` | Ver qué tan completo está el catálogo | sí | sí |
+| `crear_borrador` | Redactar una petición, reporte, propuesta o solicitud | sí | sí |
+| `catalogo_jev` | Clasificar un problema; para integradores | sí | sí |
+| `estadisticas_publicas` | Contar casos enviados, respondidos, resueltos y vencidos | solo avisa que no hay casos | sí |
+| `crear_caso` | Guardar un caso | no | sí |
+| `registrar_envio` | Anotar que ya lo enviaste | no | sí |
+| `registrar_folio` | Agregar el folio si te lo dieron después | no | sí |
+| `registrar_respuesta` | Anotar lo que contestó la autoridad | no | sí |
+| `anular_respuesta` | Corregir una respuesta mal registrada | no | sí |
+| `confirmar_resultado` | Decir si el problema se resolvió | no | sí |
+| `consultar_caso` | Ver un caso con su historial | no | sí |
+| `listar_casos` | Encontrar tus casos o exportarlos | no | sí |
+| `preparar_seguimiento` | Redactar un recordatorio | no | sí |
+| `calificar_caso` | Calificar la atención, si tú quieres | no | sí |
+| `eliminar_caso` | Borrar un caso para siempre | no | sí |
+
+## Lo que todavía no hace
+
+- **No hay una cuenta pública nacional.** El servidor público no guarda casos
+  y cada instalación local cuenta solo los suyos. Tampoco hay calificaciones
+  compartidas entre personas.
+- **El catálogo está incompleto.** La estructura abarca todo el país, pero la
+  mayoría de los municipios aún no tiene titular ni correo verificado. Los
+  cargos cambian: confirma en la fuente que acompaña a cada dato.
+- **La orientación puede fallar.** Reconoce palabras y frases comunes; si la
+  confianza es baja, agrega detalles o confirma con la institución.
+- **Los plazos suelen ser referencias** para dar seguimiento. Solo se llama
+  legal a un plazo que trae su fundamento; confírmalo antes de impugnar.
+- **Aún no trae los nombres de tus representantes.** El padrón de diputaciones
+  y senadurías está pendiente
+  ([cómo se arma](docs/padron-representantes.md)). Mientras tanto explica
+  qué puede hacer cada cargo y, si sabes tu distrito, prepara el escrito para
+  esa oficina. La colonia no basta para saber el distrito.
+
+## Estado de los datos
+
+No ponemos conteos aquí porque cambian. Pide «¿qué tan completo está el
+catálogo en mi estado?» o llama a `cobertura_catalogo` para ver cuántos
+titulares y correos están verificados y cuántos faltan. Cada nombre y correo
+dice además qué tan firme es su evidencia, con fuente y fecha.
+
+- De dónde sale y cómo se arma: [docs/catalogo-nacional.md](docs/catalogo-nacional.md).
+- Cómo verificar o completar funcionarios por estado:
+  [docs/verificacion-por-estado.md](docs/verificacion-por-estado.md).
+- Qué cambió en cada versión: [CHANGELOG.md](CHANGELOG.md).
+
+## Privacidad
+
+- El servidor público no guarda tus consultas, pero tu asistente y el
+  proveedor de alojamiento tienen sus propias reglas. No escribas claves,
+  números de identificación ni datos de otras personas.
+- La versión local guarda los casos sin cifrar en tu computadora. Puedes
+  exportarlos con `listar_casos` y borrarlos con `eliminar_caso`.
+- La clasificación con inteligencia artificial de un tercero (OpenRouter)
+  está apagada. Solo la activa quien opera el servidor, y entonces la
+  descripción sale a ese servicio: [docs/jev-openrouter.md](docs/jev-openrouter.md).
+
+## Para quien desarrolla u opera un servidor
+
+- **Transporte:** stdio, y Streamable HTTP sin sesión en `POST /mcp`.
+  Mensajes de hasta 64 KB por HTTP.
+- **Protocolo:** 2025-11-25, 2025-06-18, 2025-03-26 y 2024-11-05. La versión
+  2026-07-28 **no** está implementada; un cliente que la use debe poder
+  empezar con `initialize`.
+- **Variables de entorno**, todas opcionales:
+
+| Variable | Uso |
 |---|---|
-| `buscar_responsable` | Buscar instituciones por texto, tema, nivel o estado |
-| `identificar_competencia` | Responsable óptimo, coadyuvante, control, ruta de presión segura y cobertura |
-| `cobertura_catalogo` | Conteos nacionales cargados vs pendientes por nivel/estado y faltantes por fase |
-| `catalogo_jev` | Catálogo Jev/OpenRouter: resumen, request Choice/Score/Noul sin llave, clasificación con fallback palabras clave |
-| `crear_borrador` | Borrador de petición/propuesta/reporte/sugerencia |
-| `crear_caso` | Crear caso en borrador (con `idempotency_key` opcional) |
-| `registrar_envio` | Registrar envío hecho por la persona; exige confirmación humana |
-| `registrar_respuesta` | Registrar respuesta; el acuse automático no cuenta |
-| `consultar_caso` | Caso con historial y respuestas |
-| `estadisticas_publicas` | Cuenta pública: enviados, respondidos, resueltos, vencidos |
+| `MCP_CIUDADANO_DB` | Archivo SQLite de los casos (solo local) |
+| `OPENROUTER_API_KEY` y `MCP_JEV_ENABLED=1` | Clasificación en vivo en local |
+| `MCP_JEV_REMOTO=1` | Permite lo anterior también en el remoto. Cualquiera podría gastar tu saldo: pon antes un límite de uso |
+| `MCP_ORIGENES_PERMITIDOS` | Lista de orígenes web separados por coma. Sin ella entra cualquiera; si la usas, incluye el de tu propio sitio |
 
-## Ejemplos de llamadas
+- **Sitio:** `site/index.html`, estático; ver [docs/sitio.md](docs/sitio.md).
+- **Colaborar:** [CONTRIBUTING.md](CONTRIBUTING.md). Las reglas del proyecto
+  están en la [guía ciudadana](docs/guia-ciudadana.md).
 
-Identificar competencia:
-
-```json
-{"name": "identificar_competencia",
- "arguments": {"descripcion": "Hay una fuga de agua y el drenaje está tapado",
-               "estado": "Estado de México", "municipio": "Nezahualcóyotl"}}
-```
-
-Crear un caso y registrar su envío (después de enviarlo tú por el canal
-oficial y revisarlo):
-
-```json
-{"name": "crear_caso",
- "arguments": {"tipo": "arreglar", "titulo": "Alumbrado apagado",
-               "descripcion": "Tres luminarias apagadas en la calle",
-               "tema": "alumbrado",
-               "responsable_id": "mun-ayuntamiento-generico",
-               "idempotency_key": "alumbrado-2026-001"}}
-
-{"name": "registrar_envio",
- "arguments": {"caso_id": "caso-…", "canal": "oficialía de partes",
-               "folio": "F-123", "confirmacion_humana": true}}
-```
-
-Cuenta pública:
-
-```json
-{"name": "estadisticas_publicas", "arguments": {"nivel": "municipal"}}
-```
-
-## Pruebas
-
-```bash
-python3 -m unittest discover -s tests -v
-```
-
-## Limitaciones del MVP
-
-- Catálogo semilla: instituciones federales principales, gobiernos/congresos/
-  poderes judiciales de las 32 entidades como nodos genéricos y ayuntamiento/
-  cabildo genéricos. Titulares y contactos directos quedan pendientes de
-  verificación con fuentes oficiales.
-- Las reglas de competencia son orientativas, no asesoría legal.
-- El plazo de 20 días para marcar “vencido sin respuesta” es una referencia
-  operativa configurable en código, no un plazo legal universal.
-- No hay envío automático a autoridades ni publicación en internet.
-
-## Servidor remoto público (Muse)
-
-Endpoint Streamable HTTP sin auth: `https://mcp-ciudadano-mexico.vercel.app/mcp`
-
-Herramientas remotas: `buscar_responsable`, `identificar_competencia`,
-`cobertura_catalogo`, `crear_borrador` y `estadisticas_publicas` (semilla, agregados sin datos
-personales). Los casos persistentes (`crear_caso`, `registrar_envio`,
-`registrar_respuesta`, `consultar_caso`) quedan en el servidor local stdio
-con tu SQLite, porque el remoto público no guarda datos personales ni tiene
-base externa. El remoto no envía mensajes a autoridades.
-
-Conectar en Muse: conector custom `custom.ciudadano-mexico` en
-`~/workspace/custom-connectors/custom.ciudadano-mexico/`, cliente
-`bin/client.py list-tools` / `call-tool`. Otros clientes MCP: usa la URL
-remota como servidor HTTP, o el comando stdio local para casos completos.
-
-## Ontología de competencia y personas (v0.2.0)
-
-`identificar_competencia` ahora entiende palabras clave y sinónimos es-MX
-(fuga, luminaria, bache, basura, inseguridad, escuela, hospital, transporte,
-mordida/corrupción, permiso de negocio, ruido, poda, drenaje, predial, acta,
-carretera federal, apagón/CFE, internet) con scoring transparente: devuelve
-tema, nivel, score, palabras clave detectadas, responsable directo óptimo,
-rol directo, coadyuvante, órgano de control/escalamiento, canal institucional
-verificado o pendiente, por qué, confianza, datos faltantes y siguiente paso.
-Acepta `colonia` y `codigo_postal` además de estado/municipio.
-
-Catálogo de personas: 98 titulares cargados desde el Space
-`mapa-completo-de-mexico` el 2026-12-24: 65 principales (33 federales y 32
-gobernadoras/gobernadores, con foto verificada donde el mapa la marcó), 16
-alcaldías CDMX y 17 de Nezahualcóyotl (presidente y áreas por tema, con
-correos institucionales verificados donde constan). Cada persona trae rol,
-institución, territorio, foto solo si verificada, fuente y fecha, y contacto
-institucional o `pendiente_verificacion`. Nunca correos personales.
-
-Faltantes por fase: titulares del resto de municipios, áreas por tema fuera
-de Nezahualcóyotl/CDMX, fotos de alcaldías/Neza y correos donde el directorio
-oficial no los publica. El mapa reportó cobertura total 2,786 nodos, 99 con
-titular, 65 con foto, 14 con correo y 97 colonias piloto; esta carga recupera
-98 personas verificables por las acciones del Space.
-
-Ejemplos verificados localmente: fuga en Neza → ODAPAS, Ricardo Armando
-Ordiano Pérez, correo pendiente y teléfono institucional; luminaria en
-Prados de Aragón → Servicios Públicos, Bulfrano Martínez Soto,
-serviciospublicos@neza.gob.mx; basura en Iztapalapa → Aleida Alavez Ruiz,
-canal SUAC/Locatel con folio y correo pendiente.
-
-
-## Catálogo nacional por fases (v0.3.0)
-
-2,753 nodos cargados: 82 federales (33 con titular/foto verificada), 96
-estatales (32 gobiernos con titular/foto + 32 congresos + 32 poderes
-judiciales con titular pendiente), **2,478 municipios/alcaldías INEGI**
-como nodos territoriales (21 con titular verificado: 16 alcaldías CDMX,
-Nezahualcóyotl, Guadalajara, Monterrey, Mérida y Tijuana desde sitio
-oficial, con nota de licencia/suplencia cuando consta; 1 correo en nodo municipal
-cabecera, Mérida; 14 personas con correo institucional en personas.json
-incluyendo áreas de Nezahualcóyotl) y 97 colonias piloto Nezahualcóyotl
-(SEPOMEX). 31 capitales y 34 municipios grandes ≥500 mil marcados como
-prioridad. Cuentas públicas institucionales verificadas: 0 cargadas; las
-etiquetas de presión quedan vacías hasta verificarlas en sitio oficial,
-nunca se etiquetan cuentas personales ni handles adivinados.
-
-`cobertura_catalogo` devuelve conteos reales vs pendientes por nivel y
-estado y faltantes por fase. `identificar_competencia` devuelve además
-`ruta_presion_institucional` (directo → coadyuvante → control, un mensaje
-con folio, sin spam) y cobertura. Pipeline reproducible:
-`python3 scripts/build_catalogo_nacional.py` (INEGI API gaia + mapa +
-personas + prioritarios verificados). Detalle y esquema:
-`docs/catalogo-nacional.md`.
-
-## Catálogo Jev vía OpenRouter (v0.4.0)
-
-Jev (TypeSafe) decide tema/nivel/urgencia/riesgo; el catálogo verificado
-pone funcionario, rol, contacto y fuente. Modelo `typesafe/jev-1.16`,
-endpoint principal `https://openrouter.ai/api/v1/decisions`, alternativo
-`https://openrouter.ai/api/v1/systemone`. La llave va solo en
-`OPENROUTER_API_KEY` (entorno local o Vercel), nunca en repo/chat, y la
-llamada en vivo exige además `MCP_JEV_ENABLED=1` para no gastar en el
-remoto público. Sin llave, con error o baja confianza (<0.60): fallback
-por palabras clave.
-
-`catalogo_jev.json`: 22 temas, 143 roles, 492 palabras clave/sinónimos
-es-MX, 58 ejemplos, 66 anti-ejemplos, 102 funcionarios enlazados por id
-(98 de personas.json + 4 prioritarios verificados), 2,753 nodos
-nacionales, 2,667 titulares pendientes honestos. Preguntas Choice/Score/
-Noul ≤255 opciones con estrategia de dos etapas. Reproducible con
-`scripts/build_catalogo_jev.py`, validado con
-`scripts/validate_catalogo_jev.py`. Detalle: `docs/jev-openrouter.md`.
-
-## Llenado nacional, 3 poderes e instancias (v0.5.0, 2026-12-24)
-
-Guía completa y memoria del proyecto: `docs/guia-ciudadana.md` (3 poderes y
-representación legislativa por lugar, instancias PROFECO/CONDUSEF/CNDH/INE/
-transparencia según problema, correos verificados con info pública oficial,
-secretario particular/oficialía, ubicación con permiso y modelo Prados de
-Aragón replicable, tono firme y respetuoso sin insultos, comunidad Muse que
-califica preguntando al usuario, presión institucional segura, Jev/OpenRouter,
-seguridad del ciudadano y cuenta pública).
-
-Conteos honestos antes → después (2026-12-24):
-
-| Nivel | Nodos | Titular | Correo institucional | Foto verificada | Cuenta pública |
-|---|---|---|---|---|---|
-| Federal | 82 → 90 | 33 → 49 | 0 → 22 | 33 | 0 → 5 |
-| Estatal | 96 → 101 | 32 → 100 | 0 → 31 | 32 → 59 | 0 |
-| Municipal | 2,478 | 21 → 75 | 1 → 26 | 0 | 0 |
-| Colonia | 97 piloto | 0 | 0 | 0 | 0 |
-| **Total** | **2,753 → 2,766** | **86 → 224** | **1 → 79** | **65 → 92** | **0 → 5** |
-
-Correos verificados nuevos con URL oficial y fecha: **78** (25 capitales/
-municipios grandes, 31 congresos/judiciarios/secretarías estatales, 22
-instancias federales). Personas sincronizadas: 98 → 240, 92 con correo
-institucional. Pendientes honestos: 2,403 municipios sin titular, 41 nodos
-federales y 1 estatal sin titular, correos/fotos/cuentas por verificar,
-padrón legislativo completo 500+128 y distritos locales por extraer de
-datasets oficiales, secretarías estatales del resto de entidades y colonias
-fuera del piloto Nezahualcóyotl. Nada inventado ni personal.
-
-`identificar_competencia` acepta ubicación confirmada con permiso
-(colonia/municipio/CP/pin/coordenadas, sección y distrito) y devuelve
-`tres_poderes` (ejecutivo, legislativo con regla de representación, judicial,
-instancias según problema y ruta de transparencia con recurso de revisión) y
-`ubicacion_confirmada` (público agregado por colonia/municipio, nunca
-domicilio exacto sin consentimiento). Temas nuevos: consumo (PROFECO),
-servicios financieros (CONDUSEF), elecciones (INE) y justicia
-(fiscalía/poder judicial/defensoría). Borradores con tono firme y respetuoso:
-inconformidad con hechos, petición concreta, folio/plazo y escalamiento
-institucional sin insultos, amenazas ni spam.
-
-Pipeline: fragmentos verificados en `data/fragmento_*.json` →
-`scripts/build_catalogo_nacional.py --sin-red` → `scripts/sync_personas.py` →
-`scripts/build_catalogo_jev.py` → `scripts/validate_catalogo_jev.py`.
-
-Para verificar o completar funcionarios con agentes por estado:
-`docs/verificacion-por-estado.md`.
-## Sitio: Mapa completo de México
-
-El mapa/sitio vive en este repo en `site/index.html` (estático, sin build,
-Apache-2.0) y se sirve en https://mcp-ciudadano-mexico.vercel.app/ conectado
-en vivo al MCP público (`identificar_competencia`, `cobertura_catalogo`,
-`estadisticas_publicas`): búsqueda por problema y territorio, ubicación con
-permiso, organigrama horizontal, 3 poderes y representación legislativa por
-lugar, instancias según problema (PROFECO, CONDUSEF, CNDH, INE,
-transparencia), correos institucionales verificados o pendiente honesto,
-cobertura nacional y cuenta pública. Es la versión en repo del Space de
-Muse `mapa-completo-de-mexico`, que al ser fullstack no se exporta a un
-solo HTML. Detalle y límites: `docs/sitio.md`.
+Licencia Apache-2.0; ver [LICENSE](LICENSE).

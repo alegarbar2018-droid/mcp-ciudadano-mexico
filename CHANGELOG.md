@@ -1,0 +1,96 @@
+# Historial de cambios
+
+Las cifras de cada versión son las de ese momento. Las actuales se consultan
+con `cobertura_catalogo`.
+
+## 0.6.0 — sin publicar
+
+### Para la persona que lo usa
+
+- Casos: se pueden listar, exportar y eliminar; agregar el folio después;
+  anular una respuesta mal registrada; confirmar si el problema se resolvió;
+  redactar un seguimiento, y calificar la atención (solo en la base propia).
+- Se puede anotar la fecha real del envío y de la respuesta.
+- Tres conversaciones guiadas (prompts): `reportar_problema`,
+  `pedir_informacion` y `dar_seguimiento`.
+- El servidor da al asistente las reglas de la guía ciudadana: emergencia
+  primero, permiso para la ubicación, nada se envía sin aprobar el texto
+  exacto y ningún resultado prometido.
+- El servidor público dice claramente que no guarda casos, en lugar de
+  mostrar ceros como si fueran una cuenta nacional.
+- Además de la autoridad responsable, dice quién representa al lugar y qué
+  puede hacer cada cargo, y redacta la petición de apoyo. Los nombres siguen
+  pendientes: falta el padrón.
+- Las señales de peligro (gas, incendio, violencia, crisis emocional y otras)
+  se avisan antes que el trámite, también en borradores y casos. Los teléfonos
+  de ayuda citan una página oficial.
+- Sin municipio y estado claros ya no se nombra a una persona de otro lugar: se
+  pide el dato que falta.
+- Cada nombre y correo dice qué tan firme es su evidencia.
+- Sitio: «Usar mi ubicación» ya no falla, los contadores solo suman lo que
+  tiene fuente oficial y los datos sin confirmar se marcan.
+
+### Servidor
+
+- Ningún mensaje mal formado, tipo inesperado o error interno cierra el
+  servidor: siempre hay una respuesta JSON-RPC.
+- Los argumentos se revisan contra el esquema de cada herramienta, con
+  mensajes en español. Los permisos y confirmaciones solo aceptan `true` o
+  `false`, sin convertir texto.
+- Entrada y salida en UTF-8 aunque la consola use otra codificación.
+- Se negocia la versión del protocolo entre las que de verdad se atienden, y
+  una herramienta desconocida es un error `-32602`.
+- Títulos, anotaciones y una descripción por parámetro en cada herramienta.
+
+### Servidor remoto
+
+- `tools/list` solo muestra lo que el remoto puede hacer.
+- No usa la llave de OpenRouter de quien lo publica, salvo que ponga además
+  `MCP_JEV_REMOTO=1`.
+- Mensajes de hasta 64 KB. Respuestas correctas a `HEAD`, `OPTIONS`,
+  `DELETE` y a la apertura de un canal de eventos.
+
+### Cambios que pueden afectar a integraciones
+
+- `identificar_competencia` devuelve un resumen. Campos como
+  `responsable_directo_optimo`, `canal_contacto` y
+  `ruta_presion_institucional` solo vienen con `detalle="completo"`; usa
+  `responsable` en su lugar.
+- `estadisticas_publicas` en el remoto devuelve `datos_disponibles: false` y
+  `totales: null`, con una explicación.
+- Un caso solo pasa a `resuelto` cuando la persona lo confirma; antes bastaba
+  una resolución de la autoridad.
+- Un parámetro que no existe se rechaza con la lista de los válidos.
+
+## 0.5.0 — 2026-12-24
+
+- Tres poderes por lugar, instancias según el problema (PROFECO, CONDUSEF,
+  CNDH, INE, transparencia) y ruta del recurso de revisión.
+- Ubicación confirmada con permiso y borradores con tono firme y respetuoso.
+- Temas nuevos: consumo, servicios financieros, elecciones y justicia.
+- Catálogo: de 2,753 a 2,766 nodos, de 86 a 224 con titular y de 1 a 79 con
+  correo institucional. Personas: de 98 a 240.
+- Sitio «Mapa completo de México» en `site/`.
+- Flujo para verificar funcionarios por estado
+  (`docs/verificacion-por-estado.md`).
+
+## 0.4.0
+
+- Catálogo para Jev por OpenRouter (`catalogo_jev`), con respaldo por
+  palabras clave cuando no hay llave, hay error o la confianza es baja.
+
+## 0.3.0
+
+- Catálogo nacional por fases: federal, 32 entidades, 2,478 municipios y
+  alcaldías del INEGI y 97 colonias piloto de Nezahualcóyotl.
+- `cobertura_catalogo` y ruta de seguimiento institucional.
+
+## 0.2.0
+
+- Reconocimiento del problema por palabras clave y sinónimos de México.
+- 98 titulares cargados desde el mapa del proyecto.
+
+## 0.1.0
+
+- Primera versión: buscar responsables, borradores, casos con folio y cuenta
+  pública en SQLite local.
