@@ -23,12 +23,21 @@ const elementos = {};
 const elemento = id => elementos[id] ??= {id, value: '', innerHTML: '',
   textContent: '', querySelectorAll: () => [], focus(){ enfocado = id; }};
 let enfocado = null;
-const document = {getElementById: elemento};
+const cuerpo = new Set();
+const document = {getElementById: elemento,
+  body: {classList: {add: c => cuerpo.add(c), remove: c => cuerpo.delete(c)}}};
 const location = {protocol: 'https:', hostname: 'copia.mx',
   origin: 'https://copia.mx', href: 'https://copia.mx/'};
 const pausa = ms => new Promise(r => setTimeout(r, ms));
 const peticiones = [];
 let contestar = () => ({});
+const cartas = [];
+let escribir = () => ({});
+const pedirCarta = async (delicado, otra = '') => {
+  elemento('delicado').value = delicado; elemento('otra').value = otra;
+  elemento('g').onsubmit({preventDefault(){}});
+  await pausa(5);
+};
 const http = (cuerpo, status = 200, tipo = 'application/json') => ({
   status, ok: status < 400, headers: {get: () => tipo},
   json: async () => JSON.parse(cuerpo)});
@@ -36,6 +45,7 @@ const mcp = datos => http(JSON.stringify(
   {result: {content: [{text: JSON.stringify(datos)}]}}));
 const fetch = async (url, opciones) => {
   const {name, arguments: args} = JSON.parse(opciones.body).params;
+  if(name === 'crear_borrador'){ cartas.push(args); return mcp(await escribir(args)); }
   const esBusqueda = name === 'identificar_competencia';
   if(esBusqueda) peticiones.push({url, args});
   const r = await contestar(args, url, esBusqueda);
@@ -196,6 +206,73 @@ class ConductaTest(unittest.TestCase):
           await enviar('bache'); salida.org = elemento('org').innerHTML;
         """)
         self.assertIn("&lt;Suplente&gt; está en funciones", salida["org"])
+
+    def test_la_carta_no_sale_sin_preguntar_si_es_delicado(self):
+        salida = self.correr("""
+          contestar = ({descripcion: d}) => d.includes('mordida')
+            ? {tema: 'corrupcion', responsable: {id: 'contraloria'}}
+            : {tema: 'permisos', responsable: {id: 'mun-1'}};
+          escribir = () => ({texto: '<b>Hola</b>', tono: 'sobrio',
+            destinatarios: {sin_copias_porque: 'x', para: {cargo: 'A'}}});
+          await enviar('mi jefe me pide mordida');
+          await pedirCarta(''); salida.sin_respuesta = cartas.length;
+          await pedirCarta('callar'); salida.sin_texto = cartas.length;
+          await pedirCarta('callar', 'renovar mi permiso');
+          await pedirCarta('contar');
+          salida.cartas = cartas; salida.html = elemento('escrito').innerHTML;
+          await enviar('hay un bache');
+          salida.limpia = [elemento('escrito').innerHTML,
+            elemento('delicado').value, elemento('otra').value];
+        """)
+        self.assertEqual((salida["sin_respuesta"], salida["sin_texto"]), (0, 0))
+        callar, contar = salida["cartas"]
+        # Lo que no quiere contar no viaja en ningún campo, ni en el tema.
+        self.assertNotIn("mordida", json.dumps(callar))
+        # Ni en el destino: una carta a la contraloría también lo diría.
+        self.assertEqual((callar["tema"], callar["responsable_id"]),
+                         ("permisos", "mun-1"))
+        self.assertEqual(callar["hechos"], "renovar mi permiso")
+        self.assertEqual(contar["responsable_id"], "contraloria")
+        self.assertEqual((callar["delicado"], callar["quiere_denunciar"]),
+                         (True, False))
+        self.assertIs(contar["quiere_denunciar"], True)
+        self.assertIn("mordida", contar["descripcion"])
+        self.assertIn("&lt;b&gt;Hola", salida["html"])
+        self.assertIn("sin copias para no exponerte", salida["html"])
+        self.assertEqual(salida["limpia"], ["", "", ""])
+
+    def test_un_correo_por_confirmar_no_se_usa_hasta_comprobarlo(self):
+        salida = self.correr("""
+          contestar = () => ({tema: 'baches', responsable: {id: 'mun-1'},
+            representantes: {senadurias: {opciones: [{id: 'sen-1',
+              nombre: 'S', email: 's@senado.gob.mx',
+              email_estado: 'por_reverificar'}]},
+              diputacion_federal: {opciones: [{id: 'dip-1'}, {id: 'dip-2'}]}}});
+          escribir = () => ({texto: 'Hola [tu nombre]', destinatarios: {
+            para: {cargo: 'A', correo: 'a@x.gob.mx',
+              estado_correo: 'por_reverificar', fuente_url: 'https://x.gob.mx'},
+            linea_para: '', linea_cc: 's@senado.gob.mx', asunto: 'Ay & ay'}});
+          await enviar('hay un bache'); salida.org = elemento('org').innerHTML;
+          salida.destinos = elemento('destino').innerHTML;
+          await pedirCarta('no');
+          elemento('carta').value = 'Hola [tu nombre]';
+          salida.apagado = elemento('correo').disabled;
+          elemento('correo').onclick(); salida.antes = location.href;
+          elemento('comprobado').checked = true;
+          elemento('comprobado').onchange();
+          elemento('correo').onclick(); salida.despues = location.href;
+          salida.aviso = elemento('listo').textContent;
+          salida.delicado = cartas[0].delicado;
+        """)
+        self.assertIn("confírmalo antes de escribir", salida["org"])
+        self.assertIn("sen-1", salida["destinos"])
+        self.assertNotIn("dip-1", salida["destinos"])
+        self.assertIs(salida["apagado"], True)
+        self.assertEqual(salida["antes"], "https://copia.mx/")
+        self.assertTrue(salida["despues"].startswith(
+            "mailto:a%40x.gob.mx?cc=s%40senado.gob.mx&subject=Ay%20%26%20ay"))
+        self.assertIn("corchetes", salida["aviso"])
+        self.assertIs(salida["delicado"], False)
 
     def test_usa_el_mcp_publico_solo_si_no_hay_uno_propio(self):
         salida = self.correr("""

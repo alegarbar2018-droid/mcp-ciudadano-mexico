@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mapa completo de México — MCP Ciudadano</title>
-<meta name="description" content="Encuentra al responsable por rol, competencia y territorio en México: 3 poderes, instancias, correos institucionales verificados y cuenta pública. Justo, transparente, imparcial y open source.">
+<title>¿A quién le toca? Encuentra a la autoridad y hazle tu carta</title>
+<meta name="description" content="Di qué pasa y dónde. Te decimos a qué autoridad de México le toca, quién te representa y te hacemos la carta. Gratis, imparcial y sin registro.">
 <style>
 :root{--bg:#f4f6f3;--card:#fff;--ink:#14201a;--mut:#5c6b62;--acc:#0b6e4f;--acc2:#b03a2e;--line:#dbe3dc;--chip:#e8f2ec}
 *{box-sizing:border-box}code{overflow-wrap:anywhere}#cob{overflow-x:auto}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
@@ -41,80 +41,133 @@ details{margin-top:10px}summary{cursor:pointer;font-weight:650}
 pre{white-space:pre-wrap;background:#0f1a15;color:#dcefe4;padding:14px;border-radius:12px;overflow:auto;font-size:13px}
 footer{color:var(--mut);font-size:14px;padding:22px 0 40px}
 table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left}
+select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+#carta{min-height:420px;line-height:1.5}[hidden]{display:none!important}
+.dos{background:var(--card);color:var(--acc);border:1px solid var(--acc)}.marca{display:flex;gap:8px;align-items:flex-start;color:var(--ink);font-size:15px}.marca input{width:auto;margin-top:4px}
+button:disabled{opacity:.5;cursor:not-allowed}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #e0a526;outline-offset:2px}
+#hoja{display:none}
+@media print{body.imprime>*{display:none!important}body.imprime>#hoja{display:block!important;white-space:pre-wrap;margin:0;background:none;color:#000;font:12pt/1.5 Georgia,serif}}
 </style>
 </head>
 <body>
 <p class="peligro">¿Alguien corre peligro?
   <a href="tel:911">Llama al 911</a></p>
 <header><div class="wrap">
-<h1>Mapa completo de México</h1>
-<p>Di qué está mal y dónde. El catálogo verificado te dice quién es responsable, quién te representa en los <b>3 poderes</b>, a qué instancia acudir y a qué correo institucional verificado escribir.</p>
-<p><b>Justo, transparente, imparcial y open source.</b> Nada inventado: lo no verificado se marca pendiente.</p>
+<h1>¿A quién le toca?</h1>
+<p>Di qué pasa y dónde. Te decimos <b>qué autoridad debe atenderlo</b>, <b>quién te representa</b> y te hacemos <b>la carta</b> para pedirlo bien.</p>
+<p>Gratis, sin registro y sin partido. No es una página del gobierno.</p>
 <nav>
-<a href="#buscar">Buscar responsable</a><a href="#cobertura">Cobertura nacional</a>
-<a href="#cuenta">Cuenta pública</a><a href="#organigrama">Organigrama</a>
-<a href="https://github.com/alegarbar2018-droid/mcp-ciudadano-mexico">GitHub</a>
-<a href="/mcp">MCP</a>
+<a href="#buscar">Empezar</a><a href="#organigrama">Quién es quién</a>
+<a href="#asistente">Úsalo con Claude</a><a href="#cobertura">Qué tan completo está</a>
 </nav>
 </div></header>
 
 <main class="wrap">
-<section class="grid" id="stats" aria-label="Cobertura">
-<div class="stat"><b>…</b><span>nodos nacionales</span></div>
-<div class="stat"><b>…</b><span>titulares con fuente oficial</span></div>
-<div class="stat"><b>…</b><span>correos con fuente oficial</span></div>
-<div class="stat"><b>2,478</b><span>municipios / alcaldías INEGI</span></div>
-</section>
-
 <section class="card" id="buscar">
-<h2>¿Qué está mal y dónde?</h2>
-<p class="mut">Este sitio consulta en vivo el MCP ciudadano público (<code>identificar_competencia</code>). La orientación usa reglas por palabras clave y el catálogo verificado; tu texto no se envía a ninguna IA.</p>
+<h2>1. Cuéntanos qué pasa y dónde</h2>
+<p class="mut">Escríbelo como se lo dirías a un vecino. No pongas nombres ni datos de otras personas. No guardamos lo que escribes y tu texto no se envía a ninguna IA.</p>
 <noscript><p class="err">Este buscador necesita JavaScript.</p></noscript>
 <form id="f">
-<label for="desc">Problema, propuesta o reporte</label>
-<textarea id="desc" rows="2" placeholder="Ej. luminaria apagada en mi calle / cargo no reconocido en mi tarjeta / fuga de agua"></textarea>
+<label for="desc">¿Qué pasa?</label>
+<textarea id="desc" rows="4" maxlength="5000" placeholder="Ej. Hay un bache muy grande desde hace tres meses y ya se cayó una señora"></textarea>
 <div class="chips" id="ejemplos"></div>
 <div class="row">
 <div><label for="estado">Estado</label><input id="estado" placeholder="Estado de México"></div>
 <div><label for="municipio">Municipio / alcaldía</label><input id="municipio" placeholder="Nezahualcóyotl"></div>
-<div><label for="colonia">Colonia</label><input id="colonia" placeholder="Prados de Aragón"></div>
-<div><label for="cp">Código postal</label><input id="cp" inputmode="numeric" placeholder="57179"></div>
+<div><label for="colonia">Colonia (opcional)</label><input id="colonia" placeholder="Prados de Aragón"></div>
+<div><label for="cp">Código postal (opcional)</label><input id="cp" inputmode="numeric" placeholder="57179"></div>
 <div><label for="seccion">Sección electoral (opcional)</label><input id="seccion" inputmode="numeric" maxlength="4" autocomplete="off" aria-describedby="seccion-ayuda"></div>
 </div>
 <p class="mut" id="seccion-ayuda">La sección del lugar del problema sirve para saber qué diputación lo representa. Si es donde vives, viene en tu credencial del INE.</p>
-<button id="go">Encontrar responsable</button>
+<button id="go">Ver a quién le toca</button>
 </form>
 <div id="result" aria-live="polite" tabindex="-1"></div>
 </section>
 
+<section class="card" id="pedir" hidden>
+<h2>2. Haz tu carta</h2>
+<p class="mut">Solo lo primero es obligatorio. Entre más cuentes, mejor queda.</p>
+<form id="g">
+<label for="delicado">¿Alguien le está haciendo algo a otra persona, o te da miedo que tomen represalias?</label>
+<select id="delicado" required>
+<option value="">Elige una respuesta…</option>
+<option value="no">No: es una falla, un trámite o una idea</option>
+<option value="contar">Sí, y quiero contárselo a la autoridad</option>
+<option value="callar">Sí, pero solo quiero pedir el trámite, sin contar eso</option>
+</select>
+<div id="aviso-delicado" class="alerta" role="status" hidden></div>
+<div id="sin-contar" hidden><label for="otra">Escribe solo lo que quieres pedir, sin nada de lo delicado</label>
+<textarea id="otra" rows="3" maxlength="3000"></textarea></div>
+<div class="row">
+<div><label for="tipo">¿Qué quieres hacer?</label><select id="tipo">
+<option value="arreglar">Que lo arreglen o lo atiendan</option>
+<option value="reportar">Reportar algo que pasó</option>
+<option value="proponer">Proponer una mejora</option>
+<option value="informacion">Pedir información pública</option>
+<option value="audiencia">Pedir una cita</option></select></div>
+<div><label for="destino">¿A quién va?</label><select id="destino"></select></div>
+<div><label for="intensidad">¿Ya lo habías pedido?</label><select id="intensidad">
+<option value="cordial">No, es la primera vez</option>
+<option value="recordatorio">Sí, y no me han contestado</option>
+<option value="formal">Sí, y se venció el plazo o me lo negaron</option></select></div>
+</div>
+<div class="row">
+<div><label for="calle">Calle o referencia (no tu domicilio)</label><input id="calle" maxlength="200" autocomplete="off" placeholder="Calle 5, entre Juárez y Morelos"></div>
+<div><label for="desde">¿Desde cuándo pasa?</label><input id="desde" maxlength="200" autocomplete="off" placeholder="hace tres meses"></div>
+<div><label for="afecta">¿A quién le afecta?</label><input id="afecta" maxlength="300" autocomplete="off" placeholder="quienes van a la primaria"></div>
+<div><label for="previos">Si ya lo pediste: cuándo, a quién y folio</label><input id="previos" maxlength="1000" autocomplete="off"></div>
+</div>
+<button id="hacer">Hacer mi carta</button>
+</form>
+<div id="escrito" aria-live="polite" tabindex="-1"></div>
+</section>
+
 <section class="card" id="organigrama">
-<h2>Organigrama horizontal</h2>
-<p class="mut">Jefe arriba, reportes en fila horizontal hacia abajo. Al buscar, aquí aparecen Ejecutivo, Legislativo y Judicial de tu lugar, más instancias según el problema (PROFECO, CONDUSEF, CNDH, INE, transparencia…).</p>
-<div id="org"><p class="mut">Haz una búsqueda para ver la cadena de tu territorio. Piloto GIS: Prados de Aragón, Nezahualcóyotl.</p></div>
+<h2>Quién es quién en tu lugar</h2>
+<div id="org"><p class="mut">Al buscar, aquí aparece quién te representa y quién dirige cada poder, del municipio a la federación.</p></div>
+</section>
+
+<section class="card" id="asistente">
+<h2>Úsalo con Claude</h2>
+<p>Con un asistente es todavía más fácil: le cuentas el problema, también por voz, y él redacta contigo.</p>
+<ol>
+<li>En Claude, abre <b>Personalizar → Conectores</b> (<i>Customize → Connectors</i>).</li>
+<li>Elige <b>Agregar conector personalizado</b> y pega esta dirección:<br><code>https://mcp-ciudadano-mexico.vercel.app/mcp</code></li>
+<li>Escríbele: «Hay un bache en mi calle, en Guadalajara. Ayúdame a pedir que lo arreglen».</li>
+</ol>
+<p class="mut">No pide contraseña. Sirve también en otros asistentes compatibles con MCP. Lo que escribas ahí sigue las reglas de privacidad de ese asistente.</p>
 </section>
 
 <section class="card" id="cobertura">
-<h2>Cobertura nacional honesta</h2>
-<div id="cob"><p class="mut">Cargando <code>cobertura_catalogo</code> desde el MCP…</p></div>
+<h2>Qué tan completo está</h2>
+<p>Lo que no pudimos comprobar en una fuente oficial lo decimos; nunca lo inventamos.</p>
+<div class="grid" id="stats">
+<div class="stat"><b>2,478</b><span>municipios y alcaldías</span></div>
+<div class="stat"><b>…</b><span>titulares con fuente oficial</span></div>
+<div class="stat"><b>…</b><span>correos comprobados</span></div>
+</div>
+<div id="cob"><p class="mut">Cargando…</p></div>
+<p>¿Viste un dato mal o viejo? <a href="https://github.com/alegarbar2018-droid/mcp-ciudadano-mexico/issues/new/choose">Avísanos aquí</a>, con la página oficial donde consta.</p>
 </section>
 
 <section class="card" id="cuenta">
-<h2>Cuenta pública y transparente</h2>
+<h2>Cuenta pública</h2>
 <p class="mut">Casos enviados, respondidos y resueltos. Un acuse automático <b>no</b> cuenta como respuesta. Agregados sin datos personales, mismas reglas para todas las instituciones.</p>
-<div id="statsPub"><p class="mut">Cargando <code>estadisticas_publicas</code>…</p></div>
+<div id="statsPub"><p class="mut">Cargando…</p></div>
 </section>
 
 <section class="card">
 <h2>Cómo escribir: primero invitar, luego insistir</h2>
 <p>No necesitas saber redactar ni conocer leyes. El primer escrito cuenta los hechos, dice qué mejoraría y pide algo concreto, con folio y respuesta por escrito. Si no responden, sigue un recordatorio y después un escrito formal, con copia a quienes pueden ayudar o revisar. Nada de amenazas, acoso ni spam; presión solo por canales y cuentas institucionales verificadas.</p>
-<p class="mut">El MCP prepara borradores; no envía mensajes a autoridades. Tú revisas el texto exacto y lo envías por el canal oficial.</p>
+<p class="mut">Aquí no se envía nada. Tú revisas la carta y la mandas por el canal oficial.</p>
 </section>
 </main>
 
 <footer class="wrap">
-<p>Open source Apache-2.0 · <a href="https://github.com/alegarbar2018-droid/mcp-ciudadano-mexico">github.com/alegarbar2018-droid/mcp-ciudadano-mexico</a> · MCP: <code>https://mcp-ciudadano-mexico.vercel.app/mcp</code></p>
-<p>Fuentes oficiales INEGI/gob.mx y directorios institucionales con fecha de verificación. Orientación general, no asesoría legal.</p>
+<p>Hecho por gusto y por amor a México. Código abierto (Apache-2.0): <a href="https://github.com/alegarbar2018-droid/mcp-ciudadano-mexico">úsalo, mejóralo y compártelo</a>.</p>
+<p>Fuentes: INEGI, INE, gob.mx y directorios oficiales, con su fecha. Es orientación general, no asesoría legal.</p>
 </footer>
+<pre id="hoja"></pre>
 
 <script>
 const PUBLICO = 'https://mcp-ciudadano-mexico.vercel.app/mcp';
@@ -151,7 +204,7 @@ const avisos = lista => (lista || [])
 function contact(c){
   if(!c) return '<span class="pend">contacto pendiente de verificar</span>';
   const bits=[];
-  if(c.email) bits.push(`✉ <a href="mailto:${esc(c.email)}">${esc(c.email)}</a>${c.email_estado&&c.email_estado!=='verificado'?' <span class="pend">confírmalo antes de escribir</span>':c.email_verificado_en?' ✓ '+esc(c.email_verificado_en):''}`);
+  if(c.email) bits.push(`✉ <a href="mailto:${esc(c.email)}">${esc(c.email)}</a>${sinConfirmar(c)||(c.email_verificado_en?' ✓ '+esc(c.email_verificado_en):'')}`);
   if(c.aviso_correo) bits.push(`<span class="pend">${esc(c.aviso_correo)}</span>`);
   if(c.telefono) bits.push('☎ '+esc(c.telefono));
   if(c.sitio) bits.push(`<a href="${esc(c.sitio)}" rel="noopener">sitio oficial</a>`);
@@ -178,13 +231,14 @@ function emergencia(e){
     <ul>${(e.telefonos||[]).map(x=>{ const n=String(x.numero).split(',')[0].replace(/\D/g,'');
       return `<li><a href="tel:${n}"><b>${esc(x.numero)}</b></a> · ${esc(x.para)}</li>`; }).join('')}</ul></div>`;
 }
+const sinConfirmar = c => c.email_estado && c.email_estado !== 'verificado' ? ' <span class="pend">confírmalo antes de escribir</span>' : '';
 const NIVELES_REP = [['cabildo','Cabildo'],['diputacion_local','Diputación local'],['diputacion_federal','Diputación federal'],['senadurias','Senadurías']];
 function persona(o, fuente, sinNombres){
   const lugar = o.distrito ? `Distrito ${esc(o.distrito)}` : 'Por el estado';
   // Si falta el nombre de todos, se dice una vez en la tarjeta.
   const quien = o.nombre ? `<b>${esc(o.nombre)}</b> · ` : sinNombres ? '' : '<span class="pend">Nombre pendiente de verificar</span> · ';
   return `<li>${quien}${lugar}
-    ${o.email?`<br><a href="mailto:${esc(o.email)}">${esc(o.email)}</a>`:''}${enlace(o.fuente_url||fuente,'fuente')}</li>`;
+    ${o.email?`<br><a href="mailto:${esc(o.email)}">${esc(o.email)}</a>${sinConfirmar(o)}`:''}${enlace(o.fuente_url||fuente,'fuente')}</li>`;
 }
 const enlace = (u, texto) => /^https?:\/\//.test(u||'') ? ` <a href="${esc(u)}" rel="noopener">${esc(texto)}</a>` : '';
 function representantes(r){
@@ -231,14 +285,13 @@ function renderResult(t, tema){
     ${avisos(t.avisos)}
     ${posibles.length?`<p><b>¿Es alguno de estos lugares?</b></p><div class="chips" id="posibles">${posibles.map((m,i)=>`<button type="button" class="chip" data-i="${i}">${esc(m.municipio)}, ${esc(m.estado)}</button>`).join('')}</div>`:''}
     ${t.opciones_segun_institucion?`<p><b>Según la institución:</b> ${Object.entries(t.opciones_segun_institucion).map(([k,o])=>`${esc(k)}: ${esc(o.nombre)}`).join(' · ')}</p>`:''}
-    <p><b>Tema:</b> ${esc(t.tema||'')} · <b>Nivel:</b> ${esc(t.nivel||'')} · <b>Confianza:</b> ${esc(t.confianza||'')}</p>
-    <p><b>Por qué:</b> ${esc(t.por_que||t.fundamento||'')}</p>
-    <p><b>Coadyuvante:</b> ${esc(t.coadyuvante||'—')}<br>
-       <b>Control / escalamiento:</b> ${esc(t.organo_control_escalamiento||'—')}</p>
+    ${t.por_que||t.fundamento?`<p><b>Por qué:</b> ${esc(t.por_que||t.fundamento)}</p>`:''}
+    ${t.coadyuvante?`<p><b>Quién más puede ayudar:</b> ${esc(t.coadyuvante)}</p>`:''}
+    ${t.organo_control_escalamiento?`<p><b>Si no responden:</b> ${esc(t.organo_control_escalamiento)}</p>`:''}
     <p><b>Siguiente paso:</b> ${esc(t.siguiente_paso||'')}</p>
     ${Array.isArray(t.datos_faltan)&&t.datos_faltan.length?`<p><b>Datos que ayudan:</b> ${t.datos_faltan.map(esc).join(' · ')}</p>`:''}
     <p class="mut">${esc(t.nota||'')}</p>
-    <details><summary>Respuesta completa del MCP (JSON)</summary><pre>${esc(JSON.stringify(t,null,2))}</pre></details>`;
+    <details><summary>Todos los datos (para quien programa)</summary><pre>${esc(JSON.stringify(t,null,2))}</pre></details>`;
   if(posibles.length) $('posibles').onclick = e => { const m = posibles[e.target.dataset?.i]; if(!m) return;
     $('municipio').value = m.municipio; $('estado').value = m.estado; elegir(tema); };
   if(otras.length) $('otras').onclick = e => {
@@ -260,8 +313,9 @@ let turno = 0;  // una respuesta tardía no reemplaza a la búsqueda actual
 async function buscar(tema){
   const n = ++turno;
   const desc = $('desc').value.trim();
+  cerrarCarta();
   if(!desc){ $('result').innerHTML='<p class="err">Describe el problema.</p>'; return; }
-  $('result').innerHTML='<p class="mut">Consultando el MCP…</p>';
+  $('result').innerHTML='<p class="mut">Buscando…</p>';
   const args = {descripcion: desc, tema,
     estado:$('estado').value.trim()||undefined,
     municipio:$('municipio').value.trim()||undefined, colonia:$('colonia').value.trim()||undefined,
@@ -270,7 +324,7 @@ async function buscar(tema){
   args.seccion_electoral = $('seccion').value.trim() || undefined;
   try{
     const t = await mcpCall('identificar_competencia', args);
-    if(n === turno) renderResult(t, tema);
+    if(n === turno){ renderResult(t, tema); ofrecerCarta(args, t); }
   }catch(err){
     if(n === turno) $('result').innerHTML = `<p class="err">${falla(err)}
       Si hay peligro, <a href="tel:911">llama al 911</a>.</p>`;
@@ -278,15 +332,145 @@ async function buscar(tema){
 }
 $('f').onsubmit = e => { e.preventDefault(); buscar(); };
 
+// ---------- la carta ----------
+let caso = null, turnoCarta = 0;
+const campo = id => $(id).value.trim() || undefined;
+function cerrarCarta(){ caso = null; turnoCarta++; $('pedir').hidden = true; $('escrito').innerHTML = ''; }
+function ofrecerCarta(args, t){
+  const r = t.responsable_directo_optimo || t.responsable || {};
+  const rep = t.representantes || {}, destinos = [[r.id || '', r.nombre || 'La autoridad responsable']];
+  // Con varios distritos posibles todavía no se sabe cuál diputación es.
+  for(const [k, titulo] of [['diputacion_local','Mi diputación local'],['diputacion_federal','Mi diputación federal'],['senadurias','Mi senaduría']]){
+    const o = rep[k]?.opciones || [];
+    if(k === 'senadurias' || o.length === 1)
+      for(const p of o) if(p.id) destinos.push([p.id, titulo + (p.nombre ? `: ${p.nombre}` : '')]);
+  }
+  $('destino').innerHTML = destinos.map(([id, n]) => `<option value="${esc(id)}">${esc(n)}</option>`).join('');
+  $('destino').value = destinos[0][0];
+  $('tipo').value = t.tema === 'transparencia' ? 'informacion' : 'arreglar';
+  // Cada caso se pregunta de nuevo: nada delicado se hereda del anterior.
+  for(const id of ['delicado','otra','calle','desde','afecta','previos']) $(id).value = '';
+  $('intensidad').value = 'cordial';
+  alElegirDelicado();
+  caso = {args, tema: t.tema, responsable: destinos[0][0]};
+  $('pedir').hidden = false;
+}
+function alElegirDelicado(){
+  const d = $('delicado').value;
+  $('sin-contar').hidden = d !== 'callar';
+  $('aviso-delicado').hidden = d !== 'contar';
+  $('aviso-delicado').innerHTML = d === 'contar' ? `<p>Aunque no firmes, podrían deducir quién habló. Quita de tu relato lo que te delate o señale a la víctima: parentesco, trabajo, domicilio. Si hay peligro, <a href="tel:911">llama al 911</a>.</p>` : '';
+}
+$('delicado').onchange = alElegirDelicado;
+$('g').onsubmit = async e => {
+  e.preventDefault();
+  if(!caso) return;
+  const n = ++turnoCarta, d = $('delicado').value, {args} = caso;
+  const falta = !d ? 'Contesta la primera pregunta: de eso depende que la carta lleve copias.'
+    : d === 'callar' && !campo('otra') ? 'Escribe qué quieres pedir, sin lo delicado.' : '';
+  if(falta){ $('escrito').innerHTML = `<p class="err">${falta}</p>`; return; }
+  $('escrito').innerHTML = '<p class="mut">Escribiendo…</p>';
+  const lugar = [campo('calle'), args.colonia && `colonia ${args.colonia}`, args.municipio, args.estado].filter(Boolean).join(', ');
+  const pedido = {tipo: $('tipo').value,
+    descripcion: d === 'callar' ? campo('otra') : args.descripcion,
+    delicado: d !== 'no', quiere_denunciar: d === 'no' ? undefined : d === 'contar',
+    hechos: d === 'callar' ? campo('otra') : undefined, tema: caso.tema,
+    responsable_id: $('destino').value || undefined,
+    estado: args.estado, municipio: args.municipio, seccion: args.seccion_electoral,
+    ubicacion: lugar || undefined, desde_cuando: campo('desde'), a_quien_afecta: campo('afecta'),
+    intentos_previos: campo('previos'), intensidad: $('intensidad').value};
+  const {responsable} = caso;
+  try{
+    if(d === 'callar'){
+      // El tema y el destino salieron del relato, y delatarían lo que no
+      // quiere contar: se buscan otra vez, solo con lo que quiere pedir.
+      const t = await mcpCall('identificar_competencia', {descripcion: campo('otra'),
+        estado: args.estado, municipio: args.municipio, colonia: args.colonia});
+      if(n !== turnoCarta) return;
+      pedido.tema = t.tema;
+      const o = $('destino').options?.[0]; if(o) o.textContent = t.responsable?.nombre || 'La autoridad responsable';
+      if((pedido.responsable_id || '') === responsable) pedido.responsable_id = t.responsable?.id || undefined;
+    }
+    const c = await mcpCall('crear_borrador', pedido);
+    if(n === turnoCarta) mostrarCarta(c, d);
+  }catch(err){
+    if(n === turnoCarta) $('escrito').innerHTML = `<p class="err">${falla(err)}</p>`;
+  }
+};
+const lista = (titulo, cosas) => cosas?.length ? `<p><b>${titulo}</b></p><ul>${cosas.map(x=>`<li>${x}</li>`).join('')}</ul>` : '';
+const quien = p => `${esc(p.nombre ? `${p.nombre}, ${p.cargo}` : p.cargo)}`;
+function mostrarCarta(c, d0){
+  if(!c.texto){
+    $('escrito').innerHTML = `${emergencia(c.emergencia)}<p class="pend">${d0 === 'callar'
+      ? 'Lo que escribiste todavía deja ver lo delicado. Deja solo el trámite o la reparación que necesitas.'
+      : esc(c.pregunta || 'Falta un dato para escribir la carta.')}</p>
+      ${d0 === 'no' ? '' : '<p>También puedes denunciar sin dar tu nombre: marca <a href="tel:089">089</a>.</p>'}`;
+    return;
+  }
+  const d = c.destinatarios || {}, para = d.para || {}, cc = d.linea_cc || '';
+  const dudoso = !d.linea_para && para.correo && para.estado_correo === 'por_reverificar' && /^https?:/.test(para.fuente_url || '');
+  const impresa = 'Imprímela y entrégala en la oficialía de partes. Pide que sellen tu copia con fecha y te den un folio.';
+  $('escrito').innerHTML = `${emergencia(c.emergencia)}
+    <h3>3. Revísala y mándala</h3>
+    <p class="mut">Puedes cambiar lo que quieras. Llena lo que está entre [corchetes]: tu nombre se queda en tu aparato, no lo recibimos.</p>
+    <label for="carta">Tu carta</label><textarea id="carta" rows="20">${esc(c.texto)}</textarea>
+    <h3>A dónde mandarla</h3>
+    <p><b>Para:</b> ${quien(para)}<br>${d.linea_para ? esc(d.linea_para)
+      : dudoso ? `${esc(para.correo)} <span class="pend">por confirmar</span>` : esc(para.canal || '')}</p>
+    ${dudoso ? `<label class="marca" for="comprobado"><input type="checkbox" id="comprobado"><span>Abrí ${enlace(para.fuente_url, 'su página oficial')} y dice el mismo correo.</span></label>
+      <p class="mut">Si no coincide o no abre: ${impresa}</p>`
+      : d.linea_para ? '' : `<p>No tenemos un correo comprobado que sirva para esto. ${impresa}</p>`}
+    ${lista('Con copia a:', (d.con_copia || []).map(p => `${quien(p)} · ${esc(p.correo)}`))}
+    ${cc ? '<p class="mut">Quienes reciben copia ven tu nombre, tu correo y todo el texto.</p>'
+      : d.sin_copias_porque ? `<p class="mut">${c.tono === 'sobrio' ? 'Va sin copias para no exponerte.' : esc(d.sin_copias_porque)}</p>` : ''}
+    ${d.falta_para_copiar ? `<p class="mut">${esc(d.falta_para_copiar)}</p>` : ''}
+    <div class="chips"><button type="button" id="correo">Abrir en mi correo</button>
+      <button type="button" id="copiar" class="dos">Copiar la carta</button>
+      <button type="button" id="imprimir" class="dos">Imprimir</button></div>
+    <p id="listo" class="pend" role="status"></p>
+    ${avisos(c.avisos)}
+    ${lista('Para que quede mejor, agrega:', (c.preguntas || []).map(esc))}
+    ${lista('Qué adjuntar:', (c.que_adjuntar || []).map(esc))}
+    ${(d.sin_correo || []).length || (d.por_confirmar || []).length ? `<details><summary>También puedes avisarle a</summary>${
+      lista('', [...(d.por_confirmar || []).map(p => `${quien(p)} · ${esc(p.correo)} <span class="pend">por confirmar</span>${enlace(p.fuente_url, 'su página')}`),
+        ...(d.sin_correo || []).map(p => `${quien(p)} · ${esc(p.canal)}`)])}</details>` : ''}
+    ${(c.por_que_estas_leyes || []).length ? `<details><summary>Qué leyes te respaldan</summary>${
+      lista('', c.por_que_estas_leyes.map(l => `<b>${esc(l.norma)}.</b> ${esc(l.que_dice)} ${esc(l.cuidado || '')}${enlace(l.fuente_url, 'fuente')}`))}<p class="mut">${esc(c.aviso_leyes || '')}</p></details>` : ''}
+    <details><summary>Versión corta, para un formulario o por teléfono</summary><p>${esc(c.texto_corto || '')}</p></details>`;
+  const destino = () => d.linea_para || (dudoso && $('comprobado').checked ? para.correo : '');
+  // Sin destinatario no se abre el correo: las copias van después del folio.
+  const revisar = () => { $('correo').disabled = !destino(); };
+  revisar();
+  if(dudoso) $('comprobado').onchange = revisar;
+  const incompleta = () => /\[[^\]]+\]/.test($('carta').value) ? ' Te falta llenar lo que está entre [corchetes].' : '';
+  $('correo').onclick = () => {
+    if(!destino()) return;
+    const partes = [cc && `cc=${encodeURIComponent(cc)}`, `subject=${encodeURIComponent(d.asunto || '')}`,
+      `body=${encodeURIComponent($('carta').value.replace(/\r?\n/g, '\r\n'))}`].filter(Boolean);
+    $('listo').textContent = `Se abre en tu correo para que la revises y la envíes tú.${incompleta()} Si no se abre, usa «Copiar la carta».`;
+    location.href = `mailto:${encodeURIComponent(destino())}?${partes.join('&')}`;
+  };
+  $('copiar').onclick = async () => {
+    try{ await navigator.clipboard.writeText($('carta').value); $('listo').textContent = `Copiada.${incompleta()}`; }
+    catch{ $('carta').focus(); $('carta').select?.(); $('listo').textContent = 'Ya está seleccionada: cópiala desde tu teclado o menú.'; }
+  };
+  $('imprimir').onclick = () => {
+    $('hoja').textContent = $('carta').value;
+    $('listo').textContent = incompleta().trim();
+    document.body.classList.add('imprime'); print(); document.body.classList.remove('imprime');
+  };
+  $('escrito').focus();
+}
+
 (async () => {
   try{
     const c = await mcpCall('cobertura_catalogo', {});
     const tot = Object.values(c.por_nivel||{}).reduce((a,n)=>({
       titular:a.titular+(n.titular_verificado||0), correo:a.correo+(n.correo_verificado||0)}),{titular:0,correo:0});
-    const vals=[c.total_nodos, tot.titular, tot.correo, 2478];
+    const vals=[2478, tot.titular, tot.correo];
     [...$('stats').querySelectorAll('b')].forEach((b,i)=>b.textContent=(vals[i]??'—').toLocaleString('es-MX'));
-    $('cob').innerHTML = `<p class="mut">Catálogo v${esc(c.version_catalogo||'')} · generado ${esc(c.generado_en||'')}</p>
-      <table><tr><th>Nivel</th><th>Nodos</th><th>Titular oficial</th><th>Titular sin confirmar</th><th>Correo</th><th>Falta titular</th></tr>
+    $('cob').innerHTML = `<p class="mut">Datos del ${esc(c.generado_en||'')}</p>
+      <table><tr><th>Nivel</th><th>Instituciones</th><th>Titular comprobado</th><th>Titular por confirmar</th><th>Con correo</th><th>Sin titular</th></tr>
       ${Object.entries(c.por_nivel||{}).map(([k,n])=>`<tr><td>${esc(k)}</td><td>${n.nodos}</td><td>${n.titular_verificado}</td><td>${(n.con_titular||0)-(n.titular_verificado||0)}</td><td>${n.con_correo_institucional}</td><td>${n.titular_pendiente}</td></tr>`).join('')}
       </table><p class="mut">${esc(c.nota||'')}</p>`;
   }catch(e){ $('cob').innerHTML=`<p class="err">Cobertura no disponible. ${falla(e)}</p>`; }

@@ -1,4 +1,4 @@
-# Sitio: Mapa completo de México
+# Sitio: ¿A quién le toca?
 
 Sitio estático open source en `site/index.html`, conectado en vivo al MCP
 ciudadano público. Es la versión en repo del Space de Muse
@@ -14,6 +14,12 @@ personales.
   el texto de la persona a otro servidor.
 - «¿Alguien corre peligro? Llama al 911» va fijo en el HTML, antes de todo.
   Se ve aunque falle la red o no haya JavaScript.
+- **La carta** (`crear_borrador`). Antes pregunta si el asunto es delicado. Si
+  la persona no quiere contarlo, el tema y el destinatario se buscan de nuevo
+  solo con lo que quiere pedir, para que la carta no lo delate. No se le pide
+  el nombre: lo escribe en la carta y no sale del navegador. Un correo por
+  confirmar no se usa hasta que la persona marca que abrió su página oficial.
+  La página no envía nada: abre el correo de la persona con el texto puesto.
 - Herramientas MCP que consume: `identificar_competencia` (responsable
   óptimo, 3 poderes, instancias según problema, transparencia, ruta de
   presión institucional), `cobertura_catalogo` (conteos honestos por nivel)

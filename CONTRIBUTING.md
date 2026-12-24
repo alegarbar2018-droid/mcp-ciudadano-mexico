@@ -19,7 +19,9 @@ El detalle está en la [guía ciudadana](docs/guia-ciudadana.md).
 
 ## Reportar un error
 
-Abre un *issue* con la frase que escribiste, el estado y municipio, lo que
+Hay [dos formularios](https://github.com/alegarbar2018-droid/mcp-ciudadano-mexico/issues/new/choose):
+uno para corregir un dato y otro para cuando la orientación o la carta
+salieron mal. Pon la frase que escribiste, el estado y municipio, lo que
 respondió y a quién le tocaba, con la fuente si la tienes. No pongas tu nombre,
 domicilio ni folio.
 

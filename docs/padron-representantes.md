@@ -55,7 +55,14 @@ Cada persona:
 No se guarda partido, domicilio, redes personales ni fotografía. Un lugar
 vacante o sin fuente se omite: el MCP muestra el distrito sin nombre.
 
-## 3. Validar
+## 3. Cuando cambie la legislatura
+
+El servidor deja de dar los nombres al día siguiente del último del periodo:
+31 de agosto de 2027 las diputaciones federales y 31 de agosto de 2030 las
+senadurías. Al cargar el padrón nuevo, cambia también `FIN_DEL_PERIODO` en
+`representacion.py`.
+
+## 4. Validar
 
 ```
 python3 scripts/validar_padron.py

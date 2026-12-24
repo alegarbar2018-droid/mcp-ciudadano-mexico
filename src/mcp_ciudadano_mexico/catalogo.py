@@ -17,6 +17,7 @@ from .territorio import ALIAS_MUNICIPIO, ESTADOS, canon_estado, norm
 BASE = os.path.dirname(os.path.abspath(__file__))
 # Criterio propio: pasado este tiempo se pide confirmar el dato.
 DIAS_DATO_RECIENTE = 180
+DIAS_CORREO_FIRME = 365
 MAX_POSIBLES = 12
 
 
@@ -125,12 +126,23 @@ AVISO_CORREO_SIN_USO = ("No consta para qué sirve este correo: confírmalo "
                         "antes de escribir.")
 
 
+def estado_correo(contacto):
+    """Un correo comprobado hace más de un año vuelve a estar por confirmar."""
+    estado = contacto.get("email_estado") or "pendiente_verificacion"
+    visto = _fecha(contacto.get("email_verificado_en"))
+    if (estado == "verificado" and visto
+            and (hoy() - visto).days > DIAS_CORREO_FIRME):
+        return "por_reverificar"
+    return estado
+
+
 def contacto_visible(contacto):
     """Los canales de una institución, con el uso real del correo."""
     contacto = contacto or {}
     visible = {**_SIN_CONTACTO,
                **{k: v for k, v in sin_vacios(contacto).items()
-                  if k not in ("cuenta_estado", "estado", "nota")}}
+                  if k not in ("cuenta_estado", "estado", "nota")},
+               "email_estado": estado_correo(contacto)}
     uso = contacto.get("email_uso")
     if contacto.get("email") and uso in USOS_RESTRINGIDOS:
         visible["aviso_correo"] = ("Este correo es solo para "

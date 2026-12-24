@@ -9,8 +9,10 @@ problema, que puede no ser donde vive o vota la persona.
 import json
 import os
 import re
+from datetime import date
 from functools import lru_cache
 
+from .catalogo import estado_correo, hoy
 from .territorio import ESTADOS
 
 BASE = os.path.dirname(os.path.abspath(__file__))
@@ -57,6 +59,23 @@ def _leer(ruta):
         return None
     with open(ruta, encoding="utf-8") as f:
         return json.load(f)
+
+
+# Último día del periodo que está en el padrón (artículos 51 y 56
+# constitucionales: tres años las diputaciones y seis las senadurías).
+FIN_DEL_PERIODO = {"diputaciones_federales": date(2027, 8, 31),
+                   "senadurias": date(2030, 8, 31)}
+
+
+def _padron(ruta):
+    """(padrón sin las listas cuyo periodo ya terminó, avisos)."""
+    padron = _leer(ruta) or {}
+    vencidas = [k for k, fin in FIN_DEL_PERIODO.items()
+                if padron.get(k) and hoy() > fin]
+    avisos = [f"El {FIN_DEL_PERIODO[k]} terminó el periodo de las "
+              f"{k.replace('_', ' ')} registradas: busca en el sitio oficial "
+              "quién ocupa hoy el cargo." for k in vencidas]
+    return {k: v for k, v in padron.items() if k not in vencidas}, avisos
 
 
 def _numero(valor):
@@ -124,7 +143,17 @@ def _opciones(padron, lista, clave, numeros):
             for n in numeros]
 
 
+def _vigencia_correo(persona):
+    """Un correo del padrón es verificado salvo que diga otra cosa o ya sea
+    viejo."""
+    return estado_correo({
+        "email_estado": persona.get("email_estado", "verificado"),
+        "email_verificado_en": persona.get("verificado_en")})
+
+
 def breve(persona):
+    if persona.get("email") and _vigencia_correo(persona) != "verificado":
+        persona = {**persona, "email_estado": _vigencia_correo(persona)}
     return {k: persona[k] for k in (
         "id", "nombre", "distrito", "email", "email_estado", "telefono",
         "fuente_url", "verificado_en", "nota") if persona.get(k)}
@@ -176,8 +205,8 @@ def representantes(clave_entidad=None, cvegeo=None, seccion=None,
     if not clave_entidad:
         return {"estado": "falta_ubicacion", "nota": NOTA,
                 "como_precisar": "Dime al menos el estado; con municipio y sección es más exacto."}
-    padron = _leer(rutas[0]) or {}
-    tabla, leidos = _leer(rutas[1]), []
+    padron, leidos = _padron(rutas[0])
+    tabla = _leer(rutas[1])
     seccion = _leer_numero(seccion, "la sección", leidos)
     fed = _leer_numero(distrito_federal, "el distrito federal", leidos)
     loc = _leer_numero(distrito_local, "el distrito local", leidos)
@@ -244,7 +273,7 @@ def registro_representante(id_, rutas=(PADRON, DISTRITOS)):
     """Registro con la forma del catálogo para cualquier id de este módulo."""
     if not es_representante(id_):
         return None
-    padron = _leer(rutas[0]) or {}
+    padron, _ = _padron(rutas[0])
     persona = next((p for lista in ("senadurias", "diputaciones_federales",
                                     "diputaciones_locales")
                     for p in padron.get(lista, []) if p["id"] == id_), None)
@@ -270,7 +299,7 @@ def registro_representante(id_, rutas=(PADRON, DISTRITOS)):
         "contacto": {
             "email": correo, "telefono": persona.get("telefono"),
             "email_uso": "titular" if correo else None,
-            "email_estado": persona.get("email_estado", "verificado")
+            "email_estado": _vigencia_correo(persona)
                             if correo else "pendiente_verificacion",
             "email_fuente_url": persona.get("email_fuente_url"),
             "email_verificado_en": persona.get("verificado_en")

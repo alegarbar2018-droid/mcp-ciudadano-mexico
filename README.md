@@ -16,8 +16,10 @@ hasta tener respuesta. Se usa desde Claude u otro asistente compatible con
   gobiernos y partidos.
 - **No es asesoría legal** ni una página del gobierno.
 
-Para verlo sin instalar nada, abre el
-[mapa ciudadano](https://mcp-ciudadano-mexico.vercel.app/).
+**¿Solo quieres hacer tu carta?** Abre
+[la página](https://mcp-ciudadano-mexico.vercel.app/), di qué pasa y dónde, y
+sale lista para copiar, imprimir o abrir en tu correo. No hay que instalar nada
+ni registrarse.
 
 ## Empezar
 
@@ -33,6 +35,11 @@ autenticación:
 ```text
 https://mcp-ciudadano-mexico.vercel.app/mcp
 ```
+
+En Claude: **Personalizar → Conectores → Agregar conector personalizado**
+(*Customize → Connectors → Add custom connector*), y pega la dirección. Los
+nombres del menú pueden cambiar; está en la
+[ayuda de Claude](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp).
 
 En Claude Code:
 

@@ -27,6 +27,15 @@ con `cobertura_catalogo`.
   solo el trámite, lo delicado no va en la carta ni se guarda en el caso.
 - En un asunto delicado, avisa si el texto deja saber quién dio la información
   («según mi cuñado, que trabaja ahí») y pide quitarlo antes de enviar.
+- La página ya hace la carta: pregunta primero si el asunto es delicado, deja
+  elegir a la autoridad o a quien te representa, y la carta se puede editar,
+  copiar, imprimir o abrir en el correo. El nombre no sale del navegador. Si la
+  persona no quiere contar lo delicado, eso no aparece en la carta ni en el
+  destinatario.
+- Página en palabras comunes, con instrucciones para usarlo con Claude.
+- Un correo comprobado hace más de un año vuelve a salir por confirmar, y al
+  terminar el periodo de una legislatura dejan de darse sus nombres.
+- Formularios para corregir un dato o avisar de una orientación equivocada.
 - Correos por confirmar de 332 diputaciones federales y 20 municipios de los
   más poblados. Se vieron en el buscador, en páginas oficiales que no se
   pudieron abrir. El escrito los muestra aparte, con su enlace, y pide

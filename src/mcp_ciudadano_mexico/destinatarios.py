@@ -7,7 +7,8 @@ que la persona decida otra cosa.
 
 import re
 
-from .catalogo import AVISO_CORREO_SIN_USO, de_estado, sin_vacios
+from .catalogo import (AVISO_CORREO_SIN_USO, de_estado, estado_correo,
+                       sin_vacios)
 from .escritos import TIPOS_CASO
 from .representacion import es_representante, organo_de_representante
 from .responsables import INSTANCIAS
@@ -74,8 +75,8 @@ def _sin_correo_para(para):
                 and para.get("fuente_url")):
             return (f"Hay un correo sin confirmar, {para['correo']}. Abre su "
                     f"página oficial, {para['fuente_url']}: si ahí dice lo "
-                    "mismo, mándalo a ese correo y pide un folio. Si no: "
-                    f"{_EN_PAPEL} y te den un folio.")
+                    "mismo, mándalo a ese correo y pide un folio. ¿No "
+                    f"coincide? {_EN_PAPEL} y te den un folio.")
         return (f"{texto} Hay un correo sin confirmar, {para['correo']}: "
                 "llama y pregunta si es el correcto antes de usarlo.")
     if canal.startswith("Teléfono"):
@@ -114,10 +115,9 @@ class DestinatariosMixin:
                       or registro.get("fuente_url"))
             entrada.update(
                 correo=correo, uso=USOS_CORREO[uso][1],
-                estado_correo=contacto.get("email_estado")
-                or "pendiente_verificacion", fuente_url=fuente,
+                estado_correo=estado_correo(contacto), fuente_url=fuente,
                 canal=f"Correo: {correo}")
-            if contacto.get("email_estado") == "verificado" and fuente:
+            if entrada["estado_correo"] == "verificado" and fuente:
                 return sin_vacios(entrada), "con_correo"
             entrada["aviso"] = (
                 "Correo sin confirmar: abre «fuente_url» y úsalo solo si ahí "

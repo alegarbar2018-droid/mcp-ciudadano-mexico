@@ -1,11 +1,12 @@
 """Datos ficticios: ningún nombre corresponde a una persona real."""
 import json, os, sys, tempfile, unittest
+from datetime import date, timedelta
 RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 sys.path[:0] = [os.path.join(RAIZ, "src"), os.path.join(RAIZ, "scripts")]
 import aplicar_correos_buscador
 import importar_distritos
 from unittest import mock
-from mcp_ciudadano_mexico import representacion, responsables
+from mcp_ciudadano_mexico import catalogo, representacion, responsables
 from mcp_ciudadano_mexico.catalogo import contacto_visible
 from mcp_ciudadano_mexico.representacion import (DISTRITOS, _leer,
                                                  PADRON as PUBLICADO,
@@ -372,6 +373,37 @@ class TestCorreosDelBuscador(unittest.TestCase):
         federal = representantes("15", "15058")["diputacion_federal"]
         self.assertEqual(federal["estado"], "varias_posibles")
         self.assertNotIn("email", json.dumps(federal))
+
+
+class TestVigencia(unittest.TestCase):
+    """Lo que hoy es cierto deja de darse por bueno cuando envejece."""
+
+    def test_al_terminar_el_periodo_no_se_dan_nombres(self):
+        with mock.patch.object(representacion, "hoy",
+                               lambda: date(2027, 8, 31)):
+            ultimo = representantes("15", "15058")
+        with mock.patch.object(representacion, "hoy",
+                               lambda: date(2027, 9, 1)):
+            despues = representantes("15", "15058")
+            ficha = representacion.registro_representante("dip-15-29")
+        self.assertIn("nombre", ultimo["diputacion_federal"]["opciones"][0])
+        self.assertNotIn("Ulloa", json.dumps(despues))
+        self.assertIn("terminó el periodo", " ".join(despues["avisos"]))
+        self.assertTrue(despues["senadurias"]["opciones"])
+        self.assertIsNone(ficha["titular"])
+        self.assertIsNone(ficha["contacto"]["email"])
+
+    def test_un_correo_de_hace_mas_de_un_anio_se_vuelve_a_confirmar(self):
+        for dias, estado in ((365, "verificado"), (366, "por_reverificar")):
+            visto = (catalogo.hoy() - timedelta(days=dias)).isoformat()
+            with self.subTest(dias=dias):
+                self.assertEqual(catalogo.contacto_visible({
+                    "email": "a@x.gob.mx", "email_estado": "verificado",
+                    "email_verificado_en": visto})["email_estado"], estado)
+                self.assertEqual(representacion.breve({
+                    "id": "sen-1", "email": "a@x.gob.mx",
+                    "verificado_en": visto}).get("email_estado",
+                                                 "verificado"), estado)
 
 
 class TestValidar(unittest.TestCase):
