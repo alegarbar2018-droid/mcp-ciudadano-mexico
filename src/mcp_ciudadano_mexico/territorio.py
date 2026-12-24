@@ -53,7 +53,7 @@ ALIAS_MUNICIPIO = {
     "ecatepec": ("15", "Ecatepec de Morelos"),
     "ciudad juarez": ("08", "Juárez"),
     "cancun": ("23", "Benito Juárez"),
-    "playa del carmen": ("23", "Solidaridad"),
+    "solidaridad": ("23", "Playa del Carmen"),
     "cabo san lucas": ("03", "Los Cabos"),
     "san jose del cabo": ("03", "Los Cabos"),
     "acapulco": ("12", "Acapulco de Juárez"),
