@@ -203,6 +203,13 @@ class TestAbuso(Base):
             self.assertIsNone(detectar_emergencia(texto), texto)
 
     def test_caerse_frente_a_una_casa_no_es_un_derrumbe(self):
+        self.assertIsNone(detectar_emergencia(
+            "un baches enorme afuera de mi casa y ya se cayo una señora"))
+        for texto in ("en mi casa se cayó la barda", "mi casa se cayó",
+                      "la barda de mi casa se cayó",
+                      "la barda se cayó, una señora está abajo"):
+            self.assertEqual(
+                detectar_emergencia(texto)["tipo"], "derrumbe", texto)
         for texto in ("Hay un bache frente a mi casa. Una señora se cayó ahí",
                       "Una señora se cayó frente a mi casa"):
             self.assertIsNone(detectar_emergencia(texto), texto)

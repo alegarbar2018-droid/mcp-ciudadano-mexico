@@ -204,7 +204,8 @@ class TestLlamadas(unittest.TestCase):
                         r["result"]["structuredContent"]["emergencia"]))
                     for nombre, datos in (
                             ("crear_borrador", {"tipo": "arreglar",
-                                                "descripcion": "Un bache"}),
+                                                "descripcion": "Un bache",
+                                                "delicado": False}),
                             ("buscar_responsable", {"consulta": "agua"}),
                             ("cobertura_catalogo", {})):
                         r = servidor.procesar(llamar(nombre, datos))
@@ -254,6 +255,23 @@ class TestIndicaciones(unittest.TestCase):
         self.assertEqual(r["confianza_tema"], "alta")
         self.assertEqual(r["emergencia"]["tipo"], "medica")
 
+    def test_no_se_redacta_sin_decidir_si_es_delicado(self):
+        """Las palabras no bastan: un rodeo saldría con copias."""
+        servidor = ServidorMCP(Almacen(":memory:"))
+        self.addCleanup(servidor.cerrar)
+        datos = {"tipo": "reportar", "titulo": "Aviso", "tema": "alumbrado",
+                 "descripcion": "Cada mes pasan por lo que ya sabemos y hay "
+                                "que darles o nos va mal",
+                 "estado": "Estado de México", "municipio": "Nezahualcóyotl"}
+        for nombre in ("crear_borrador", "crear_caso"):
+            d = {c: v for c, v in datos.items()
+                 if c != "titulo" or nombre == "crear_caso"}
+            self.assertIn("delicado",
+                          error_de(servidor.procesar(llamar(nombre, d))))
+            r = servidor.procesar(llamar(nombre, {**d, "delicado": True}))
+            r = r["result"]["structuredContent"]
+            self.assertFalse(r["destinatarios"]["linea_cc"], nombre)
+
     def test_peligro_acepta_uno_o_varios_en_todas(self):
         """Antes el borrador y el caso perdían el peligro ya señalado."""
         servidor = ServidorMCP(Almacen(":memory:"))
@@ -261,8 +279,9 @@ class TestIndicaciones(unittest.TestCase):
         texto = "se le fue chueca"
         for nombre, datos in (
                 ("identificar_competencia", {}),
-                ("crear_borrador", {"tipo": "reportar"}),
-                ("crear_caso", {"tipo": "reportar", "titulo": "Aviso"})):
+                ("crear_borrador", {"tipo": "reportar", "delicado": False}),
+                ("crear_caso", {"tipo": "reportar", "titulo": "Aviso",
+                                "delicado": False})):
             for peligro, tipo, tambien in (
                     ("gas", "gas", None),
                     (["medica", "gas"], "gas", ["medica"])):
@@ -442,7 +461,8 @@ class TestStdio(unittest.TestCase):
 
     def test_utf8_aunque_la_consola_use_cp1252(self):
         mensaje = llamar("crear_borrador", {
-            "tipo": "reportar", "descripcion": "Árbol caído → niños"})
+            "tipo": "reportar", "descripcion": "Árbol caído → niños",
+            "delicado": False})
         entrada = json.dumps(mensaje, ensure_ascii=False).encode("utf-8")
         respuesta, = self.ejecutar(entrada + b"\n", PYTHONUTF8="0",
                                    PYTHONIOENCODING="cp1252")

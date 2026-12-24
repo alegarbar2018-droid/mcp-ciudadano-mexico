@@ -20,7 +20,10 @@ con `cobertura_catalogo`.
   asistente. No se copia si trae cifras que la persona no contó.
 - Campo nuevo `delicado`, que marca el asistente si alguien daña a otra persona
   o hay miedo a represalias. Con esa marca, ningún escrito del caso lleva
-  copias. Si el texto solo lo sugiere, se pregunta antes de copiar.
+  copias. Es obligatorio en `crear_borrador` y `crear_caso`: no se redacta sin
+  decidirlo, porque ninguna lista de palabras reconoce todos los rodeos.
+- Mapa piloto de Prados de Aragón en `/prados`; su ejemplo usa los campos
+  actuales.
 - `preparar_seguimiento` recuerda el peligro del caso, acepta `peligro` y
   `delicado`, da primero la emergencia y revisa `que_falta` como todo lo demás.
 - Si la mandaron a otra oficina, prepara el primer escrito para esa. Si se venció

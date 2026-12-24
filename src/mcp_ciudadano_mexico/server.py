@@ -139,12 +139,13 @@ PARTES = {
         "otro accidente».", 150),
     "delicado": {
         "type": "boolean",
-        "description": "true si notas que alguien le hace algo a otra "
-                       "persona, aunque lo diga con rodeos (acoso, abuso, "
-                       "amenazas, cobros ilegales, venta de droga, "
-                       "corrupción), o que teme represalias: la carta sale "
-                       "sobria y sin copias. false solo si lo preguntaste y "
-                       "no es así. Si dudas, omítelo."},
+        "description": "Decídelo tú siempre, leyendo todo lo que contó. "
+                       "true si alguien le hace algo a otra persona, aunque "
+                       "lo diga con rodeos (acoso, abuso, amenazas, cobros "
+                       "ilegales, venta de droga, corrupción), o si teme "
+                       "represalias: la carta sale sobria y sin copias. "
+                       "false si es una falla, un trámite o una idea: sale "
+                       "con copias. Si dudas, pregúntale; mientras, true."},
     "ofrece_fotos": _confirmacion("dijo que tiene fotos y puede enviarlas"),
     "ofrece_reconocer": _confirmacion(
         "quiere ofrecer que compartirá el buen resultado con su colonia"),
@@ -267,7 +268,7 @@ TOOLS = [
                                "estado. Evita el domicilio exacto.", 500),
            "intensidad": {**INTENSIDAD, "default": "cordial"},
            "copias": COPIAS},
-          ["tipo", "descripcion"]),
+          ["tipo", "descripcion", "delicado"]),
     _tool("crear_caso", "Guardar un caso",
           "Guarda un caso como borrador en la base local de la persona y "
           "devuelve su escrito, con a quién va y a quién se copia. No envía "
@@ -288,7 +289,7 @@ TOOLS = [
            "seccion": SECCION,
            "copias": COPIAS,
            "idempotency_key": CLAVE_UNICA},
-          ["tipo", "titulo", "descripcion"], escribe=True),
+          ["tipo", "titulo", "descripcion", "delicado"], escribe=True),
     _tool("registrar_envio", "Registrar que ya se envió",
           "Anota que la persona ya envió su petición por un canal oficial. "
           "Este servidor no envía nada. También sirve para dar la fecha "
@@ -402,7 +403,9 @@ TOOLS = [
                                "«pavimentar el tramo». Sin insultos ni datos "
                                "personales.", 1000),
            "peligro": PELIGRO,
-           "delicado": PARTES["delicado"],
+           "delicado": {"type": "boolean", "description":
+                        "true si ahora notas que es delicado. Si se omite, "
+                        "vale lo que ya se guardó en el caso."},
            "nombre_solicitante": _texto("Nombre de quien firma, solo si la "
                                         "persona quiere incluirlo."),
            "copias": COPIAS}, ["caso_id"]),
@@ -460,9 +463,10 @@ _INSTRUCCIONES = """\
 Ayudas a personas en México a encontrar a la autoridad que debe atender un \
 problema, escribirle y darle seguimiento.
 - Emergencia primero: si hay peligro, lo primero es llamar al 911. Si tú lo \
-notas, indícalo en «peligro»; si alguien daña a otra persona, también \
-«delicado». Comunica la acción de emergencia y no repitas \
-la consulta.
+notas, indícalo en «peligro». Comunica la acción de emergencia y no \
+repitas la consulta.
+- «delicado»: true si alguien le hace algo a otra persona o teme \
+represalias, aunque use rodeos («se porta raro con mi niña»), o si dudas.
 - La persona cuenta como pueda, por voz o con faltas. Nunca le pidas leyes \
 ni redacción. Pregunta de una en una.
 - Tema: si es claro, dalo en «tema» desde la primera llamada. Repite solo si \

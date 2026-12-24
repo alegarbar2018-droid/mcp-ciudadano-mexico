@@ -940,9 +940,13 @@ _CAYO_UN_MURO = (
     r"\b(?:cayo|cayeron|cayendo|vino) (?!del? |desde |enfrente |frente |"
     r"afuera |fuera |cerca |ahi |saliendo |entre )"
     rf"(?:\w+ ){{0,3}}(?<!\bde la )(?<!\bdel )(?<!\bde mi ){_MURO}\b",
+    # «Afuera de mi casa ya se cayó una señora»: la casa es solo la seña.
+    rf"(?<!\bde mi )(?<!\ba mi )(?<!\ben mi )(?<!\bde la )(?<!\ba la )"
+    rf"(?<!\ben la )\b{_MURO} (?:\w+ ){{0,4}}se (?:nos |me |le )?"
+    r"(?:cayo|esta cayendo|cayeron)\b",
     rf"\b{_MURO} (?!(?:ya |ahi )?(?:una?|otr[oa]|el|la|mi|dos) "
     rf"(?:\w+ )?{_PERSONA}\b)(?:\w+ ){{0,4}}se (?:nos |me |le )?(?:cayo|"
-    r"esta cayendo|cayeron)\b",
+    rf"esta cayendo|cayeron)\b(?! {_UNA} (?:\w+ )?{_PERSONA}\b)",
     rf"\b{_MURO} (?:se )?(?:le|les|me|nos) cayo\b|\b{_PERSONA} "
     r"(?:quedo|quedaron) (?:enterrad|sepultad|aplastad)",
     r"\b(?:cayo|vino) .{0,30}\bencima (?:de|a) .{0,12}"
