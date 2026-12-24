@@ -105,8 +105,8 @@ table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--li
 </section>
 
 <section class="card">
-<h2>Cómo escribir: firme y profesional</h2>
-<p>Hechos verificables, ubicación general, inconformidad sin insultos, petición concreta, folio y plazo, respuesta o solución esperada. Si no responden: coadyuvante, contraloría, órgano de transparencia y recurso de revisión. Nada de amenazas, acoso ni spam; presión solo por canales y cuentas institucionales verificadas.</p>
+<h2>Cómo escribir: primero invitar, luego insistir</h2>
+<p>No necesitas saber redactar ni conocer leyes. El primer escrito cuenta los hechos, dice qué mejoraría y pide algo concreto, con folio y respuesta por escrito. Si no responden, sigue un recordatorio y después un escrito formal, con copia a quienes pueden ayudar o revisar. Nada de amenazas, acoso ni spam; presión solo por canales y cuentas institucionales verificadas.</p>
 <p class="mut">El MCP prepara borradores; no envía mensajes a autoridades. Tú revisas el texto exacto y lo envías por el canal oficial.</p>
 </section>
 </main>
@@ -179,9 +179,11 @@ function emergencia(e){
       return `<li><a href="tel:${n}"><b>${esc(x.numero)}</b></a> · ${esc(x.para)}</li>`; }).join('')}</ul></div>`;
 }
 const NIVELES_REP = [['cabildo','Cabildo'],['diputacion_local','Diputación local'],['diputacion_federal','Diputación federal'],['senadurias','Senadurías']];
-function persona(o, fuente){
+function persona(o, fuente, sinNombres){
   const lugar = o.distrito ? `Distrito ${esc(o.distrito)}` : 'Por el estado';
-  return `<li>${o.nombre?`<b>${esc(o.nombre)}</b>`:'<span class="pend">Nombre pendiente de verificar</span>'} · ${lugar}
+  // Si falta el nombre de todos, se dice una vez en la tarjeta.
+  const quien = o.nombre ? `<b>${esc(o.nombre)}</b> · ` : sinNombres ? '' : '<span class="pend">Nombre pendiente de verificar</span> · ';
+  return `<li>${quien}${lugar}
     ${o.email?`<br><a href="mailto:${esc(o.email)}">${esc(o.email)}</a>`:''}${enlace(o.fuente_url||fuente,'fuente')}</li>`;
 }
 const enlace = (u, texto) => /^https?:\/\//.test(u||'') ? ` <a href="${esc(u)}" rel="noopener">${esc(texto)}</a>` : '';
@@ -189,8 +191,8 @@ function representantes(r){
   if(!r) return '';
   const tarjetas = NIVELES_REP.filter(([k])=>r[k]).map(([k,titulo])=>{ const n=r[k];
     return `<div class="node leg"><b>${titulo}</b>${n.quienes?`<div>${esc(n.quienes)}</div>`:''}
-      ${n.opciones?.length?`<ul>${n.opciones.map(o=>persona(o, n.fuente_url)).join('')}</ul>`:''}
-      ${n.estado==='pendiente'&&!n.como_precisar?'<p class="pend">Nombres pendientes de verificar</p>':''}
+      ${n.opciones?.length?`<ul>${n.opciones.map(o=>persona(o, n.fuente_url, n.nombres)).join('')}</ul>`:''}
+      ${n.nombres||(n.estado==='pendiente'&&!n.como_precisar)?'<p class="pend">Nombres pendientes de verificar</p>':''}
       ${n.como_precisar?`<p class="pend">${esc(n.como_precisar)}</p>`:''}
       <p class="mut">Puede: ${(n.pueden||[]).map(esc).join('; ')}.</p></div>`; }).join('');
   return `<h3>Quién representa a este lugar</h3><p class="mut">${esc(r.nota||'')}</p>

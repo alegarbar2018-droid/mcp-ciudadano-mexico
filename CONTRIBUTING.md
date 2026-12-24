@@ -51,7 +51,12 @@ PYTHONPATH=src python3 -m mcp_ciudadano_mexico.server   # servidor por stdio
 | `server.py` | Protocolo MCP, herramientas, prompts y validación |
 | `temas.py`, `competencia.py`, `emergencias.py` | Reconocer el problema y las señales de peligro |
 | `ruteo.py`, `responsables.py`, `territorio.py` | A quién le toca y dónde |
-| `casos.py`, `store.py` | Borradores, casos y base SQLite |
+| `escritos.py`, `fundamentos.json` | Redacción de los escritos, tono por escalones y leyes que se citan |
+| `textos_por_tema.py` | Cómo se dice cada tema en la carta: qué se pide, qué mejora, qué se pregunta y qué se adjunta |
+| `delicado.py`, `privacidad.py` | Delitos y abusos contados con rodeos; datos personales y de menores que no deben salir |
+| `senales.py` | Lo que pide más cuidado al escribir: delitos, insultos, cobros de una casa |
+| `destinatarios.py` | A quién va cada escrito y a quién se copia |
+| `casos.py`, `store.py` | Casos, plazos y base SQLite |
 | `catalogo.py`, `jev.py` | Lectura del catálogo y clasificación |
 | `api/mcp.py` | Servidor HTTP y sitio en Vercel |
 

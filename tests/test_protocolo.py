@@ -327,9 +327,15 @@ class TestContrato(unittest.TestCase):
                 metodo = getattr(Almacen, tool["name"])
                 firma = inspect.signature(metodo).parameters
                 esquema = tool["inputSchema"]
-                self.assertLessEqual(set(esquema["properties"]), set(firma))
+                # Lo que contó la persona se revisa en _leer_contado.
+                contado = {*casos._PARTES, *casos._DECIDE} \
+                    if "contado" in firma else set()
+                self.assertLessEqual(
+                    set(esquema["properties"]), set(firma) | contado)
+                self.assertLessEqual(contado, set(esquema["properties"]))
                 obligatorios = {n for n, p in firma.items()
-                                if p.default is p.empty and n != "self"}
+                                if p.default is p.empty
+                                and n not in ("self", "contado")}
                 self.assertLessEqual(obligatorios, set(esquema["required"]))
 
     def test_descripciones_titulos_y_anotaciones(self):
@@ -377,7 +383,7 @@ class TestContrato(unittest.TestCase):
 
     def test_el_esquema_de_peligro_es_el_mismo_en_todas(self):
         for tool in ("identificar_competencia", "crear_borrador",
-                     "crear_caso"):
+                     "crear_caso", "preparar_seguimiento"):
             uno, varios = HERRAMIENTAS[tool]["inputSchema"]["properties"][
                 "peligro"]["anyOf"]
             self.assertEqual(uno["enum"], list(TIPOS_EMERGENCIA))

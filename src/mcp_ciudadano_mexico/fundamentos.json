@@ -1,0 +1,611 @@
+{
+ "nota": "Citas literales de documentos oficiales vistas en resultados de búsqueda el 2026-12-24. Falta abrir cada documento y cotejar el texto, el número y la última reforma antes de publicarlas como verificadas.",
+ "evidencia": "resultado_de_busqueda",
+ "fundamentos": [
+  {
+   "id": "cpeum-8",
+   "norma": "Constitución Política de los Estados Unidos Mexicanos",
+   "articulo": "Artículo 8o.",
+   "que_dice": "Toda autoridad debe respetar tu derecho a pedirle algo por escrito, de forma pacífica y con respeto, y contestarte también por escrito. No obliga a que te digan que sí ni fija un número de días.",
+   "en_la_carta": "el artículo 8o. constitucional",
+   "cita": "Los funcionarios y empleados públicos respetarán el ejercicio del derecho de petición, siempre que ésta se formule por escrito, de manera pacífica y respetuosa [...] un acuerdo escrito de la autoridad a quien se haya dirigido, la cual tiene obligación de hacerlo conocer en breve término al peticionario",
+   "fuente_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf",
+   "consultado_en": "2026-12-24",
+   "temas": [
+    "*"
+   ],
+   "niveles": [
+    "federal",
+    "estatal",
+    "municipal"
+   ],
+   "otra_fuente_url": "https://constitucionenlenguas.inali.gob.mx/articulos/008",
+   "excepto_tipos": [
+    "informacion"
+   ],
+   "cuidado": "Obliga a autoridades, no a empresas.",
+   "excepto_responsables": [
+    "cfe",
+    "pemex"
+   ],
+   "nota_interna": "No inventar un plazo en días. CFE y Pemex quedan fuera: actúan como empresas públicas y no consta que este artículo las obligue en el servicio."
+  },
+  {
+   "id": "cpeum-6",
+   "norma": "Constitución Política de los Estados Unidos Mexicanos",
+   "articulo": "Artículo 6o., apartado A, fracción III",
+   "que_dice": "Cualquier persona puede pedir información pública gratis, sin explicar para qué la quiere. También puede pedir sus propios datos personales.",
+   "en_la_carta": "el artículo 6o. de la Constitución",
+   "cita": "Toda persona, sin necesidad de acreditar interés alguno o justificar su utilización, tendrá acceso gratuito a la información pública, a sus datos personales o a la rectificación de éstos.",
+   "fuente_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf",
+   "consultado_en": "2026-12-24",
+   "temas": [
+    "*"
+   ],
+   "niveles": [
+    "federal",
+    "estatal",
+    "municipal"
+   ],
+   "solo_tipos": [
+    "informacion"
+   ],
+   "cuidado": "Sirve para pedir documentos o datos que ya existen, no para pedir que arreglen algo.",
+   "nota_interna": "Sirve para documentos o datos que ya existen."
+  },
+  {
+   "id": "lgtaip-14",
+   "norma": "Ley General de Transparencia y Acceso a la Información Pública",
+   "articulo": "Artículo 14",
+   "que_dice": "No te pueden exigir que expliques por qué quieres la información ni qué harás con ella.",
+   "en_la_carta": "la Ley General de Transparencia y Acceso a la Información Pública (artículo 14)",
+   "cita": "El ejercicio del derecho de acceso a la información no podrá ser restringido ni estará condicionado a que la persona solicitante acredite interés alguno, ni a que justifique el uso que hará de la información solicitada.",
+   "fuente_url": "https://www.diputados.gob.mx/LeyesBiblio/ref/lgtaip/LGTAIP_orig_20mar25.pdf",
+   "consultado_en": "2026-12-24",
+   "temas": [
+    "*"
+   ],
+   "niveles": [
+    "federal"
+   ],
+   "solo_tipos": [
+    "informacion"
+   ],
+   "nota_interna": "Es la ley publicada el 20-03-2025; en la de 2015 la regla tenía otro número. En estados y municipios se menciona la ley de transparencia aplicable."
+  },
+  {
+   "id": "cpeum-115-agua",
+   "norma": "Constitución Política de los Estados Unidos Mexicanos",
+   "articulo": "Artículo 115, fracción III, inciso a)",
+   "que_dice": "El agua potable y el drenaje están a cargo del municipio, aunque los preste un organismo.",
+   "en_la_carta": "el artículo 115 constitucional, que pone el agua potable y el drenaje a cargo del municipio",
+   "cita": "Agua potable, drenaje, alcantarillado, tratamiento y disposición de sus aguas residuales",
+   "fuente_url": "https://www.scjn.gob.mx/sites/default/files/cpeum/documento/2020-06/CPEUM-115.pdf",
+   "consultado_en": "2026-12-24",
+   "temas": [
+    "agua_municipal",
+    "drenaje"
+   ],
+   "niveles": [
+    "municipal"
+   ],
+   "excepto_entidades": [
+    "09"
+   ],
+   "otra_fuente_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf",
+   "nota_interna": "No usar en la Ciudad de México."
+  },
+  {
+   "id": "cpeum-115-alumbrado",
+   "norma": "Constitución Política de los Estados Unidos Mexicanos",
+   "articulo": "Artículo 115, fracción III, inciso b)",
+   "que_dice": "El alumbrado de calles y parques está a cargo del municipio.",
+   "en_la_carta": "el artículo 115 constitucional, que pone el alumbrado público a cargo del municipio",
+   "cita": "Los Municipios tendrán a su cargo las funciones y servicios públicos siguientes: [...] b) Alumbrado público",
+   "fuente_url": "https://dof.gob.mx/nota_detalle.php?codigo=5750419&fecha=27%2F02%2F2025",
+   "consultado_en": "2026-12-24",
+   "temas": [
+    "alumbrado"
+   ],
+   "niveles": [
+    "municipal"
+   ],
+   "excepto_entidades": [
+    "09"
+   ],
+   "cuidado": "La luz de una casa es asunto de la CFE."
+  },
+  {
+   "id": "cpeum-115-basura",
+   "norma": "Constitución Política de los Estados Unidos Mexicanos",
+   "articulo": "Artículo 115, fracción III, inciso c)",
+   "que_dice": "Recoger la basura y mantener limpias las calles está a cargo del municipio.",
+   "en_la_carta": "el artículo 115 constitucional, que pone la limpia y la recolección de basura a cargo del municipio",
+   "cita": "Limpia, recolección, traslado, tratamiento y disposición final de residuos",
+   "fuente_url": "https://www.scjn.gob.mx/sites/default/files/cpeum/documento/2020-06/CPEUM-115.pdf",
+   "consultado_en": "2026-12-24",
+   "temas": [
+    "basura"
+   ],
+   "niveles": [
+    "municipal"
+   ],
+   "excepto_entidades": [
+    "09"
+   ],
+   "otra_fuente_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf",
+   "nota_interna": "No usar en la Ciudad de México."
+  },
+  {
+   "id": "cpeum-115-calles",
+   "norma": "Constitución Política de los Estados Unidos Mexicanos",
+   "articulo": "Artículo 115, fracción III, inciso g)",
+   "que_dice": "Las calles, los parques y los jardines están a cargo del municipio.",
+   "en_la_carta": "el artículo 115 constitucional, que pone las calles, los parques y los jardines a cargo del municipio",
+   "cita": "Calles, parques y jardines y su equipamiento",
+   "fuente_url": "https://www.scjn.gob.mx/sites/default/files/cpeum/documento/2020-06/CPEUM-115.pdf",
+   "consultado_en": "2026-12-24",
+   "temas": [
+    "baches"
+   ],
+   "niveles": [
+    "municipal"
+   ],
+   "excepto_entidades": [
+    "09"
+   ],
+   "otra_fuente_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf",
+   "cuidado": "No vale para carreteras federales o estatales.",
+   "salvo_que_diga": [
+    "carretera",
+    "autopista",
+    "libramiento",
+    "caseta"
+   ],
+   "nota_interna": "No usar en la Ciudad de México."
+  },
+  {
+   "id": "cpeum-115-parques",
+   "norma": "Constitución Política de los Estados Unidos Mexicanos",
+   "articulo": "Artículo 115, fracción III, inciso g)",
+   "que_dice": "Los parques y los jardines, con su equipamiento, están a cargo del municipio.",
+   "en_la_carta": "el artículo 115 constitucional, que pone los parques y los jardines a cargo del municipio",
+   "cita": "Calles, parques y jardines y su equipamiento",
+   "fuente_url": "https://www.scjn.gob.mx/sites/default/files/cpeum/documento/2020-06/CPEUM-115.pdf",
+   "consultado_en": "2026-12-24",
+   "temas": [
+    "parques_mercados"
+   ],
+   "niveles": [
+    "municipal"
+   ],
+   "excepto_entidades": [
+    "09"
+   ],
+   "otra_fuente_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf",
+   "si_dice": [
+    "parque*",
+    "jardin*",
+    "juegos",
+    "cancha*",
+    "plaza*"
+   ],
+   "cuidado": "No habla de mercados.",
+   "nota_interna": "Solo se usa si el texto trata de un parque o jardín."
+  },
+  {
+   "id": "cpeum-115-seguridad",
+   "norma": "Constitución Política de los Estados Unidos Mexicanos",
+   "articulo": "Artículo 115, fracción III, inciso h)",
+   "que_dice": "La policía preventiva municipal y el tránsito están a cargo del municipio.",
+   "en_la_carta": "el artículo 115 constitucional, que pone la policía preventiva y el tránsito a cargo del municipio",
+   "cita": "Seguridad pública, en los términos del artículo 21 de esta Constitución, policía preventiva municipal y tránsito",
+   "fuente_url": "https://www.scjn.gob.mx/sites/default/files/cpeum/documento/2020-06/CPEUM-115.pdf",
+   "consultado_en": "2026-12-24",
+   "temas": [
+    "seguridad_local"
+   ],
+   "niveles": [
+    "municipal"
+   ],
+   "excepto_entidades": [
+    "09"
+   ],
+   "cuidado": "Sirve para pedir vigilancia, no para denunciar un delito.",
+   "otra_fuente_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf"
+  },
+  {
+   "id": "cpeum-115-transito",
+   "norma": "Constitución Política de los Estados Unidos Mexicanos",
+   "articulo": "Artículo 115, fracción III, inciso h)",
+   "que_dice": "El tránsito está a cargo del municipio, junto con la policía preventiva.",
+   "en_la_carta": "el artículo 115 constitucional, que pone la policía preventiva y el tránsito a cargo del municipio",
+   "cita": "Seguridad pública, en los términos del artículo 21 de esta Constitución, policía preventiva municipal y tránsito",
+   "fuente_url": "https://www.scjn.gob.mx/sites/default/files/cpeum/documento/2020-06/CPEUM-115.pdf",
+   "consultado_en": "2026-12-24",
+   "temas": [
+    "vialidad"
+   ],
+   "niveles": [
+    "municipal"
+   ],
+   "excepto_entidades": [
+    "09"
+   ],
+   "cuidado": "Sirve para pedir atención vial, no para obras como un puente o una banqueta.",
+   "otra_fuente_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf",
+   "si_dice": [
+    "semaforo*",
+    "transito",
+    "señal*",
+    "vialidad",
+    "estacionad*"
+   ],
+   "salvo_que_diga": [
+    "carretera",
+    "autopista",
+    "libramiento",
+    "caseta"
+   ]
+  },
+  {
+   "id": "cpeum-4-agua",
+   "norma": "Constitución Política de los Estados Unidos Mexicanos",
+   "articulo": "Artículo 4o. (derecho al agua)",
+   "que_dice": "Toda persona tiene derecho a contar con agua suficiente, limpia y que pueda pagar.",
+   "en_la_carta": "el artículo 4o. constitucional, que reconoce el derecho al agua suficiente y salubre",
+   "cita": "toda persona tiene derecho al acceso, disposición y saneamiento de agua para consumo personal y doméstico en forma suficiente, salubre, aceptable y asequible",
+   "fuente_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf_mov/Constitucion_Politica.pdf",
+   "consultado_en": "2026-12-24",
+   "temas": [
+    "agua_municipal",
+    "drenaje"
+   ],
+   "niveles": [
+    "federal",
+    "estatal",
+    "municipal"
+   ],
+   "cuidado": "Que puedas pagarla no quiere decir que sea gratuita.",
+   "nota_interna": "No citar cantidades en litros."
+  },
+  {
+   "id": "cpeum-4-movilidad",
+   "norma": "Constitución Política de los Estados Unidos Mexicanos",
+   "articulo": "Artículo 4o. (derecho a la movilidad)",
+   "que_dice": "Toda persona tiene derecho a moverse con seguridad vial, accesibilidad y calidad.",
+   "en_la_carta": "el artículo 4o. constitucional, que reconoce el derecho a la movilidad con seguridad vial",
+   "cita": "Toda persona tiene derecho a la movilidad en condiciones de seguridad vial, accesibilidad, eficiencia, sostenibilidad, calidad, inclusión e igualdad.",
+   "fuente_url": "https://www.dof.gob.mx/nota_detalle.php?codigo=5608174&fecha=18/12/2020&print=true",
+   "consultado_en": "2026-12-24",
+   "temas": [
+    "baches",
+    "vialidad",
+    "transporte",
+    "carreteras_estatales",
+    "carreteras_federales"
+   ],
+   "niveles": [
+    "federal",
+    "estatal",
+    "municipal"
+   ]
+  },
+  {
+   "id": "cpeum-4-salud",
+   "norma": "Constitución Política de los Estados Unidos Mexicanos",
+   "articulo": "Artículo 4o. (protección de la salud)",
+   "que_dice": "Toda persona tiene derecho a la protección de la salud.",
+   "en_la_carta": "el artículo 4o. constitucional, que reconoce el derecho a la protección de la salud",
+   "cita": "Toda Persona tiene derecho a la protección de la salud.",
+   "fuente_url": "https://www.gob.mx/salud/articulos/constitucion-politica-de-los-estados-unidos-mexicano-articulo-4",
+   "consultado_en": "2026-12-24",
+   "temas": [
+    "salud",
+    "salud_mental"
+   ],
+   "niveles": [
+    "federal",
+    "estatal",
+    "municipal"
+   ],
+   "cuidado": "No promete un plazo ni un medicamento concreto."
+  },
+  {
+   "id": "cpeum-4-ambiente",
+   "norma": "Constitución Política de los Estados Unidos Mexicanos",
+   "articulo": "Artículo 4o. (medio ambiente sano)",
+   "que_dice": "Toda persona tiene derecho a un medio ambiente sano.",
+   "en_la_carta": "el artículo 4o. constitucional, que reconoce el derecho a un medio ambiente sano",
+   "cita": "toda persona tiene derecho a un medio ambiente sano",
+   "fuente_url": "https://www.scjn.gob.mx/asaber/transcripcion/la-constitucion/articulo-4.pdf",
+   "consultado_en": "2026-12-24",
+   "temas": [
+    "medio_ambiente",
+    "agua_federal"
+   ],
+   "niveles": [
+    "federal",
+    "estatal",
+    "municipal"
+   ],
+   "cuidado": "Cuenta lo que viste, sin acusar a nadie de causar el daño si no tienes pruebas."
+  },
+  {
+   "id": "cpeum-4-ninez",
+   "norma": "Constitución Política de los Estados Unidos Mexicanos",
+   "articulo": "Artículo 4o. (interés superior de la niñez)",
+   "que_dice": "Toda autoridad debe poner por delante los derechos de niñas, niños y adolescentes.",
+   "en_la_carta": "el artículo 4o. constitucional, que protege el interés superior de la niñez",
+   "cita": "en todas las decisiones y actuaciones del Estado se velará y cumplirá con el principio del interés superior de la niñez, garantizando de manera plena sus derechos",
+   "fuente_url": "https://www.scjn.gob.mx/asaber/transcripcion/la-constitucion/articulo-4.pdf",
+   "consultado_en": "2026-12-24",
+   "temas": [
+    "ninez"
+   ],
+   "niveles": [
+    "federal",
+    "estatal",
+    "municipal"
+   ],
+   "cuidado": "No pongas el nombre ni datos que identifiquen a la niña o al niño.",
+   "nota_interna": "No escribir el nombre ni datos que identifiquen a la niña o al niño."
+  },
+  {
+   "id": "cpeum-4-violencias",
+   "norma": "Constitución Política de los Estados Unidos Mexicanos",
+   "articulo": "Artículo 4o. (vida libre de violencias)",
+   "que_dice": "Toda persona tiene derecho a vivir sin violencia.",
+   "en_la_carta": "el artículo 4o. constitucional, que reconoce el derecho a una vida libre de violencias",
+   "cita": "Toda persona tiene derecho a vivir una vida libre de violencias, el Estado tiene deberes reforzados de protección con las mujeres, adolescentes, niñas y niños.",
+   "fuente_url": "https://dof.gob.mx/nota_detalle.php?codigo=5743185&fecha=15%2F11%2F2024&print=true",
+   "consultado_en": "2026-12-24",
+   "temas": [
+    "violencia_familiar"
+   ],
+   "niveles": [
+    "federal",
+    "estatal",
+    "municipal"
+   ],
+   "cuidado": "El escrito no sustituye la denuncia ni la orden de protección."
+  },
+  {
+   "id": "cpeum-1-discriminacion",
+   "norma": "Constitución Política de los Estados Unidos Mexicanos",
+   "articulo": "Artículo 1o., último párrafo",
+   "que_dice": "Nadie puede ser discriminado por su origen, género, edad, discapacidad, condición social, salud, religión u opiniones, entre otros motivos.",
+   "en_la_carta": "el artículo 1o. constitucional, que prohíbe la discriminación",
+   "cita": "Queda prohibida toda discriminación motivada por origen étnico o nacional, el género, la edad, las discapacidades, la condición social, las condiciones de salud, la religión, las opiniones",
+   "fuente_url": "https://www.diputados.gob.mx/LeyesBiblio/doc/CPEUM.doc",
+   "consultado_en": "2026-12-24",
+   "temas": [
+    "discriminacion"
+   ],
+   "niveles": [
+    "federal",
+    "estatal",
+    "municipal"
+   ],
+   "nota_interna": "La cita está cortada: la lista de motivos sigue."
+  },
+  {
+   "id": "cpeum-1-derechos",
+   "norma": "Constitución Política de los Estados Unidos Mexicanos",
+   "articulo": "Artículo 1o., tercer párrafo",
+   "que_dice": "Toda autoridad debe respetar, proteger y garantizar los derechos humanos en lo que le toca hacer.",
+   "en_la_carta": "el artículo 1o. constitucional, que obliga a toda autoridad a respetar los derechos humanos",
+   "cita": "Todas las autoridades, en el ámbito de sus competencias, tienen la obligación de promover, respetar, proteger y garantizar los derechos humanos de conformidad con los principios de universalidad, interdependencia, indivisibilidad y progresividad.",
+   "fuente_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf",
+   "consultado_en": "2026-12-24",
+   "temas": [
+    "derechos_humanos"
+   ],
+   "niveles": [
+    "federal",
+    "estatal",
+    "municipal"
+   ]
+  },
+  {
+   "id": "cpeum-17",
+   "norma": "Constitución Política de los Estados Unidos Mexicanos",
+   "articulo": "Artículo 17",
+   "que_dice": "Tienes derecho a que los tribunales resuelvan tu asunto en los plazos que marca la ley.",
+   "en_la_carta": "el artículo 17 constitucional, que reconoce el derecho a que los tribunales resuelvan en los plazos de ley",
+   "cita": "Toda persona tiene derecho a que se le administre justicia por tribunales que estarán expeditos para impartirla en los plazos y términos que fijen las leyes",
+   "fuente_url": "https://www.scjn.gob.mx/sites/default/files/cpeum/documento/cpeum.pdf",
+   "consultado_en": "2026-12-24",
+   "temas": [
+    "justicia"
+   ],
+   "niveles": [
+    "federal",
+    "estatal"
+   ],
+   "si_dice": [
+    "juicio*",
+    "juzgado*",
+    "tribunal*",
+    "juez",
+    "jueza",
+    "jueces",
+    "sentencia*"
+   ],
+   "cuidado": "Solo para asuntos en juzgados o tribunales."
+  },
+  {
+   "id": "lge-7",
+   "norma": "Ley General de Educación",
+   "articulo": "Artículo 7, fracción IV, inciso a)",
+   "que_dice": "En la escuela pública está prohibido cobrar algo que impida o condicione el servicio. Las aportaciones voluntarias sí se permiten.",
+   "en_la_carta": "el artículo 7 de la Ley General de Educación, que prohíbe condicionar el servicio de la escuela pública a un pago",
+   "cita": "Se prohíbe el pago de cualquier contraprestación que impida o condicione la prestación de este servicio",
+   "fuente_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LGE.pdf",
+   "consultado_en": "2026-12-24",
+   "temas": [
+    "escuela"
+   ],
+   "niveles": [
+    "federal",
+    "estatal",
+    "municipal"
+   ],
+   "si_dice": [
+    "cuota*",
+    "cobr*",
+    "pagar",
+    "pago",
+    "pagos",
+    "cooperacion*"
+   ],
+   "tambien_debe_decir": [
+    "escuela publica",
+    "primaria publica",
+    "secundaria publica",
+    "preparatoria publica",
+    "kinder publico",
+    "preescolar publico",
+    "es publica",
+    "es publico",
+    "escuela oficial"
+   ],
+   "salvo_que_diga": [
+    "escuela particular",
+    "primaria particular",
+    "secundaria particular",
+    "kinder particular",
+    "preescolar particular",
+    "colegio particular",
+    "escuela privada",
+    "primaria privada",
+    "secundaria privada",
+    "kinder privado",
+    "colegio privado",
+    "colegio",
+    "colegiatura*"
+   ],
+   "cuidado": "Solo escuelas públicas."
+  },
+  {
+   "id": "lgv-7",
+   "norma": "Ley General de Víctimas",
+   "articulo": "Artículo 7",
+   "que_dice": "La víctima tiene derecho a pedir y recibir ayuda a tiempo y gratis.",
+   "en_la_carta": "el artículo 7 de la Ley General de Víctimas, que reconoce el derecho a recibir ayuda oportuna y gratuita",
+   "cita": "solicitar y a recibir ayuda, asistencia y atención en forma oportuna, rápida, equitativa, gratuita y efectiva",
+   "fuente_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf_mov/Ley_General_de_Victimas.pdf",
+   "consultado_en": "2026-12-24",
+   "temas": [
+    "extorsion",
+    "personas_desaparecidas"
+   ],
+   "niveles": [
+    "federal",
+    "estatal",
+    "municipal"
+   ],
+   "nota_interna": "Citar solo el artículo, sin fracción."
+  },
+  {
+   "id": "lgra-91",
+   "norma": "Ley General de Responsabilidades Administrativas",
+   "articulo": "Artículo 91",
+   "que_dice": "Puedes denunciar sin dar tu nombre. Si lo das, quien investiga debe mantenerlo confidencial.",
+   "en_la_carta": "el artículo 91 de la Ley General de Responsabilidades Administrativas, que permite denunciar y protege la identidad de quien denuncia",
+   "cita": "Las denuncias podrán ser anónimas. En su caso, las autoridades investigadoras mantendrán con carácter de confidencial la identidad de las personas que denuncien las presuntas infracciones.",
+   "fuente_url": "http://www.diputados.gob.mx/LeyesBiblio/pdf/LGRA.pdf",
+   "consultado_en": "2026-12-24",
+   "temas": [
+    "corrupcion"
+   ],
+   "niveles": [
+    "federal",
+    "estatal",
+    "municipal"
+   ],
+   "cuidado": "Que tu nombre sea confidencial no garantiza que nadie se entere: no pongas detalles que te delaten.",
+   "nota_interna": "No prometer protección contra represalias."
+  },
+  {
+   "id": "lfpc-7",
+   "norma": "Ley Federal de Protección al Consumidor",
+   "articulo": "Artículo 7",
+   "que_dice": "Todo proveedor debe respetar los precios, garantías, plazos y condiciones que ofreció.",
+   "en_la_carta": "el artículo 7 de la Ley Federal de Protección al Consumidor, que obliga a respetar lo ofrecido",
+   "cita": "Todo proveedor está obligado a informar y a respetar los precios, tarifas, garantías, cantidades, calidades, medidas, intereses, cargos, términos, restricciones, plazos, fechas, modalidades, reservaciones y demás condiciones",
+   "fuente_url": "http://www.diputados.gob.mx/LeyesBiblio/pdf/LFPC.pdf",
+   "consultado_en": "2026-12-24",
+   "temas": [
+    "consumo"
+   ],
+   "niveles": [
+    "federal"
+   ],
+   "cuidado": "Es para reclamar a una empresa ante PROFECO, no por un servicio público.",
+   "nota_interna": "La cita está cortada al final."
+  },
+  {
+   "id": "lmtr-185",
+   "norma": "Ley en Materia de Telecomunicaciones y Radiodifusión",
+   "articulo": "Artículo 185, primer párrafo",
+   "que_dice": "Quien usa telefonía, internet o televisión de paga tiene los derechos de esta ley y los de la ley del consumidor.",
+   "en_la_carta": "el artículo 185 de la Ley en Materia de Telecomunicaciones y Radiodifusión, que protege a quienes usan estos servicios",
+   "cita": "Los usuarios gozarán de los derechos previstos en esta Ley y en la Ley Federal de Protección al Consumidor, así como en las demás disposiciones aplicables.",
+   "fuente_url": "https://sidof.segob.gob.mx/notas/docFuente/5763167",
+   "consultado_en": "2026-12-24",
+   "temas": [
+    "telecom"
+   ],
+   "niveles": [
+    "federal"
+   ],
+   "nota_interna": "Es la ley publicada el 16-07-2025; no citar la anterior."
+  },
+  {
+   "id": "lpdusf-50bis",
+   "norma": "Ley de Protección y Defensa al Usuario de Servicios Financieros",
+   "articulo": "Artículo 50 Bis",
+   "que_dice": "Puedes elegir entre reclamar en la unidad especializada del banco o en CONDUSEF.",
+   "en_la_carta": "el artículo 50 Bis de la Ley de Protección y Defensa al Usuario de Servicios Financieros, que permite elegir dónde reclamar",
+   "cita": "Los Usuarios podrán a su elección presentar su consulta o reclamación ante la Unidad Especializada de la Institución Financiera de que se trate o ante la Comisión Nacional.",
+   "fuente_url": "http://www.diputados.gob.mx/LeyesBiblio//pdf/LPDUSF.pdf",
+   "consultado_en": "2026-12-24",
+   "temas": [
+    "servicios_financieros"
+   ],
+   "niveles": [
+    "federal"
+   ],
+   "cuidado": "Tú eliges. La CONDUSEF recomienda reclamar primero en la unidad especializada (UNE) y guardar el folio."
+  },
+  {
+   "id": "lgds-10",
+   "norma": "Ley General de Desarrollo Social",
+   "articulo": "Artículo 10, fracción I",
+   "que_dice": "Quien recibe un programa social tiene derecho a un trato respetuoso, a tiempo y sin discriminación.",
+   "en_la_carta": "el artículo 10 de la Ley General de Desarrollo Social, que reconoce el derecho a un trato respetuoso y oportuno",
+   "cita": "Recibir un trato respetuoso, oportuno, con calidad y libre de cualquier forma de discriminación o violencias",
+   "fuente_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LGDS.pdf",
+   "consultado_en": "2026-12-24",
+   "temas": [
+    "programas_sociales"
+   ],
+   "niveles": [
+    "federal",
+    "estatal",
+    "municipal"
+   ],
+   "cuidado": "Es para personas beneficiarias; no garantiza que inscriban a alguien.",
+   "salvo_que_diga": [
+    "inscrib*",
+    "inscripcion",
+    "registrar*",
+    "registro",
+    "no me aceptan",
+    "solicite entrar",
+    "quiero entrar"
+   ]
+  }
+ ]
+}

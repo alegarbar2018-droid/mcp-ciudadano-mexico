@@ -18,14 +18,18 @@ from collections import Counter
 from contextlib import contextmanager
 from datetime import date, datetime, timedelta, timezone
 
-from .catalogo import AVISO_CORREO_SIN_USO
-from .competencia import TEMAS, canon_tema, detectar_emergencia
+from . import escritos, senales
+from .competencia import (PUNTOS_ORIENTA, TEMAS, canon_tema, confianza_tema,
+                          detectar_emergencia, puntuar)
+from .destinatarios import aviso_correo
 from .errores import ErrorDominio
+from .escritos import (ABUSOS, IDEAS, INTENSIDADES, PRIVADOS, SOBRIOS,
+                       TIPOS_CASO)
+from .privacidad import (avisos_privacidad, identifica_a_un_menor,
+                         sin_nombre_de_menor)
 from .representacion import es_representante, organo_de_representante
 from .territorio import ALIAS_MUNICIPIO, ESTADOS, canon_estado, norm
 
-TIPOS_CASO = {"arreglar", "proponer", "reportar", "sugerir",
-              "informacion", "audiencia"}
 ESTADOS_CASO = ("borrador", "enviado", "respondido", "resuelto")
 NIVELES = ("federal", "estatal", "municipal")
 TIPOS_RESPUESTA = {
@@ -39,7 +43,7 @@ TIPOS_RESPUESTA = {
 RESULTADOS = ("resuelto", "resuelto_parcial", "no_resuelto")
 ASPECTOS = ("atencion", "claridad", "solucion")
 
-VERSION_ESQUEMA = 2
+VERSION_ESQUEMA = 5
 CELDA_MINIMA = 5  # casos por grupo para poder publicar la cuenta
 
 PLAZO_REFERENCIA_DIAS = 20  # naturales; operativo, no es un plazo legal
@@ -56,10 +60,22 @@ _QUINTANA_ROO = timezone(timedelta(hours=-5))
 
 _GENERICOS = {"mun-ayuntamiento-generico", "mun-cabildo-generico"}
 # Reciben o vigilan solicitudes, pero normalmente no tienen la información.
+_DE_OTRO_GOBIERNO = re.compile(
+    r"\b(?:estatal\w*|federal\w*|gobierno del? (?:estado|mexico)|"
+    r"gobernador\w*|secretari\w+ de|presidencia de la republica|diputad\w+|"
+    r"senador\w*|congreso|universidad|imss|issste|sep|cfe|pemex|sat|sedena|"
+    r"semar|ine)\b")
 _CANALES_TRANSPARENCIA = {"fed-transparencia", "transparencia-pueblo"}
+# Peligros que retratan a alguien; un cable caído, en cambio, sí se copia.
+_PELIGROS_PERSONALES = {
+    "violencia_familiar", "violencia_en_curso", "secuestro", "medica",
+    "crisis_emocional", "ninez", "desaparicion", "extorsion"}
+# Lo que la persona contó, por partes. Todo es opcional.
+_PARTES = ("hechos", "desde_cuando", "a_quien_afecta", "intentos_previos",
+           "que_pide", "ubicacion", "asunto", "beneficio")
+_DECIDE = ("ofrece_reconocer", "ofrece_fotos", "copias", "delicado")
 
 
-# ---------- fechas ----------
 def _hoy():
     return datetime.now(_CENTRO).date()
 
@@ -179,113 +195,7 @@ def _no_reconocido(campo, valor, opciones):
     return ErrorDominio(mensaje)
 
 
-# ---------- avisos de privacidad ----------
-_PATRONES_PRIVADOS = {
-    "CURP": r"\b[A-Z]{4}\d{6}[HMX][A-Z]{5}[A-Z0-9]\d\b",
-    "clave de elector": r"\b[A-Z]{6}\d{8}[HM]\d{3}\b",
-    "RFC": r"\b[A-ZÑ&]{4}\d{6}[A-Z0-9]{3}\b",
-    "correo electrónico": r"[\w.+-]+@(?![\w.-]*\bGOB\.MX\b)[\w-]+\.[\w.-]+",
-    # Exige contexto para no confundirlo con folios o números de servicio.
-    "teléfono": r"\b(?:TEL|CEL|WHATS)\w*\D{0,15}(?:\d[\s.-]?){10}(?!\d)",
-}
-
-
-def _pasa_luhn(digitos):
-    suma = 0
-    for i, digito in enumerate(reversed(digitos)):
-        valor = int(digito) * (1 + i % 2)
-        suma += valor - 9 if valor > 9 else valor
-    return suma % 10 == 0
-
-
-def avisos_privacidad(*textos):
-    """Tipos de dato personal detectados; nunca repite el dato."""
-    texto = " ".join(t for t in textos if t).upper()
-    hallados = [tipo for tipo, patron in _PATRONES_PRIVADOS.items()
-                if re.search(patron, texto)]
-    numeros = re.findall(r"\b(?:\d[ -]?){15,16}\b", texto)
-    if any(_pasa_luhn(re.sub(r"\D", "", n)) for n in numeros):
-        hallados.append("número de tarjeta")
-    return [f"El texto parece incluir un dato personal ({tipo}). Quítalo si "
-            "el trámite no lo exige." for tipo in hallados]
-
-
-# ---------- plantillas de borrador ----------
-_ENCABEZADOS = {
-    "arreglar": "Petición ciudadana para atención y reparación",
-    "proponer": "Propuesta ciudadana de proyecto",
-    "reportar": "Reporte ciudadano",
-    "sugerir": "Sugerencia ciudadana",
-    "informacion": "Solicitud de acceso a información pública",
-    "audiencia": "Solicitud de audiencia",
-}
-_INCONFORMIDAD = ("Manifiesto mi inconformidad por la situación descrita y "
-                  "solicito respetuosamente una respuesta o solución:")
-_CIERRE_FIRME = ("Si no recibo respuesta en el plazo que me informen, daré "
-                 "seguimiento por el canal institucional que corresponda, "
-                 "con el mismo folio.\n\n")
-# tipo -> (verbo, frase que abre las peticiones, peticiones, cierre)
-_PETICIONES = {
-    "arreglar": ("expongo", _INCONFORMIDAD, [
-        "La reparación o atención de lo descrito y la fecha estimada para "
-        "realizarla.",
-        "El nombre del área responsable y una respuesta por escrito."],
-        _CIERRE_FIRME),
-    "reportar": ("reporto", _INCONFORMIDAD, [
-        "La verificación de los hechos y el resultado por escrito.",
-        "El nombre del área responsable y las medidas que tomará."],
-        _CIERRE_FIRME),
-    "proponer": ("propongo", "Para esta propuesta solicito "
-                 "respetuosamente:", [
-        "Una revisión de si es viable y qué haría falta para realizarla.",
-        "El nombre del área que la revisará y cómo puedo participar.",
-        "Una respuesta por escrito con las razones de la decisión."], ""),
-    "sugerir": ("sugiero", "Sobre esta sugerencia solicito "
-                "respetuosamente:", [
-        "Que se turne al área que puede tomarla en cuenta.",
-        "Una respuesta por escrito que diga si se adoptará y por qué."], ""),
-    "audiencia": ("solicito una audiencia para tratar este asunto",
-                  "Para la audiencia solicito respetuosamente:", [
-        "Fecha, hora y lugar, o la liga si es a distancia. Puedo asistir: "
-        "[días y horarios].",
-        "El nombre o cargo de quien me atenderá.",
-        "Si no es posible, una respuesta por escrito con el motivo y otra "
-        "forma de atención."], ""),
-}
-_LUGAR = ("[colonia, municipio, estado; calle o referencia solo si hace "
-          "falta para ubicar la falla]")
-
-# uso del correo -> (tipos de escrito para los que sirve, descripción)
-_PETICION_GENERAL = TIPOS_CASO - {"informacion"}
-_USOS_CORREO = {
-    "atencion_ciudadana": (_PETICION_GENERAL, "atención ciudadana"),
-    "buzon_web": (_PETICION_GENERAL, "un buzón web"),
-    "general": (_PETICION_GENERAL, "atención general"),
-    "titular": (_PETICION_GENERAL, "la oficina de la persona titular"),
-    "secretaria_particular": (_PETICION_GENERAL, "la secretaría particular"),
-    "oficialia": (TIPOS_CASO, "la oficialía de partes"),
-    "transparencia": ({"informacion"}, "la unidad de transparencia"),
-    "quejas_oic": ({"reportar"}, "quejas contra personas servidoras públicas"),
-    "denuncia": ({"reportar"}, "denuncias"),
-    "tema_especifico": (set(), "un tema específico"),
-}
-
-
-def _aviso_correo(tipo, responsable):
-    contacto = (responsable or {}).get("contacto") or {}
-    uso = contacto.get("email_uso")
-    if not contacto.get("email"):
-        return []
-    if uso not in _USOS_CORREO:
-        return [AVISO_CORREO_SIN_USO]
-    tipos, descripcion = _USOS_CORREO[uso]
-    if tipo in tipos:
-        return []
-    return [f"El correo publicado ({contacto['email']}) es de {descripcion}. "
-            "Puede no servir para este escrito: pregunta en la institución "
-            "cuál es el canal correcto."]
-
-
+# ---------- avisos ----------
 def _aviso_sujeto_obligado(tipo, responsable_id):
     if tipo != "informacion" or responsable_id not in _CANALES_TRANSPARENCIA:
         return []
@@ -295,54 +205,10 @@ def _aviso_sujeto_obligado(tipo, responsable_id):
             "Indica qué institución tiene los datos."]
 
 
-def _redactar_informacion(institucion, federal, descripcion, lugar, nombre):
-    ley = ("la Ley General de Transparencia y Acceso a la Información Pública"
-           if federal else "la ley de transparencia aplicable")
-    return f"""\
-Unidad de Transparencia
-{institucion}
-Asunto: {_ENCABEZADOS["informacion"]}
-
-Con fundamento en el artículo 6o. de la Constitución Política de los Estados \
-Unidos Mexicanos y en {ley}, solicito la siguiente información:
-
-{descripcion}
-
-Documentos o datos que pido: [contratos, facturas, informes, listas u otros]
-Periodo: [del día/mes/año al día/mes/año]
-Lugar relacionado: {lugar}
-Formato: [electrónico; datos abiertos si existen]
-Medio de entrega y para notificaciones: [Plataforma Nacional de \
-Transparencia, correo u otro]
-
-Solicito acuse con folio y la fecha límite de respuesta. Si la institución \
-no tiene la información, pido que me orienten sobre cuál puede tenerla. Si \
-algo no es claro, pido que me lo pregunten por el medio señalado.
-
-{nombre or "[nombre: solo si el formulario lo pide]"}
-[fecha]"""
-
-
-# A quien representa se le pide gestionar, no ejecutar.
-_GESTIONES = [
-    "Que gestione este asunto ante la autoridad que debe resolverlo.",
-    "Que valore proponer un exhorto, o impulsar los recursos o los cambios a "
-    "la ley que hagan falta.",
-    "Que me informe por escrito qué gestiones hizo y con qué folios."]
-_VALORAR_PROPUESTA = ("Que valore presentarla como iniciativa, exhorto o "
-                      "propuesta de presupuesto.")
-_LINEA_FOLIO = ("Folio de mi reporte a la autoridad responsable: [folio y "
-                "fecha, o «todavía no lo tengo»]\n\n")
-_AVISO_GESTIONA = ("Quien te representa puede gestionar, pero no ordenar ni "
-                   "ejecutar.")
-_AVISO_REPORTA_PRIMERO = (" Reporta primero a la autoridad responsable y "
-                          "agrega aquí ese folio.")
-_IDEAS = ("proponer", "sugerir")  # no hay un reporte previo que citar
-
-
-def _es_organo_legislativo(responsable_id):
-    return bool(re.fullmatch(r"diputados|senado|congreso-union|"
-                             r"ent-\d\d-congreso", responsable_id or ""))
+def _aviso_sin_institucion(falta):
+    falta = falta or "qué pasó y en qué municipio y estado"
+    return ("Falta la institución a la que va: no se envía hasta saber "
+            f"{falta}.")
 
 
 def _pide_gestion(tipo, responsable_id):
@@ -350,44 +216,114 @@ def _pide_gestion(tipo, responsable_id):
 
     Un reporte a un órgano legislativo puede ser una queja sobre él mismo.
     """
+    organo = re.fullmatch(r"diputados|senado|congreso-union|"
+                          r"ent-\d\d-congreso", responsable_id or "")
     return es_representante(responsable_id) or (
-        tipo == "arreglar" and _es_organo_legislativo(responsable_id))
+        tipo == "arreglar" and bool(organo))
 
 
-def _redactar_peticion(tipo, institucion, descripcion, lugar, nombre,
-                       gestion=False):
-    verbo, apertura, propias, cierre = _PETICIONES[tipo]
-    folio = ""
-    if gestion and tipo in _IDEAS:
-        propias = [*propias, _VALORAR_PROPUESTA]
-    elif gestion:
-        apertura, folio, cierre = "Por lo anterior, le pido:", _LINEA_FOLIO, ""
-        propias = [*(propias if tipo == "audiencia" else []), *_GESTIONES]
-    peticiones = ["Acuse de recibo con folio.", *propias,
-                  "Si el asunto no corresponde a esta institución, que lo "
-                  "canalicen al área competente y me den sus datos de "
-                  "contacto institucionales."]
-    lista = "\n".join(f"{i}. {p}" for i, p in enumerate(peticiones, 1))
-    return f"""\
-{institucion}
-A la persona titular o al área competente
-Asunto: {_ENCABEZADOS[tipo]}
+def _habla_de_carretera(responsable, texto):
+    """Si se pide a un municipio algo que puede no tocarle."""
+    if not (responsable and responsable["id"].startswith("mun-")
+            and _CARRETERA.search(norm(texto))):
+        return []
+    return ["El texto habla de una carretera, una autopista o una caseta. Si "
+            "es federal, le toca a la SICT; si es estatal, al gobierno del "
+            "estado. Confírmalo antes de enviarlo al municipio."]
 
-En ejercicio del derecho de petición reconocido en el artículo 8o. de la \
-Constitución Política de los Estados Unidos Mexicanos, por escrito y de \
-manera pacífica y respetuosa, {verbo}:
 
-{descripcion}
+_CARRETERA = re.compile(
+    r"\b(?:en|sobre|de) (?:la |el |una |un )?(?:carretera (?!a mi)|autopista|"
+    r"libramiento|caseta)|\bcarretera (?:federal|estatal)")
 
-Lugar relacionado: {lugar}
 
-{folio}{apertura}
-{lista}
+def _con_anio(periodo):
+    """«este año» no dice cuál: se agrega el número."""
+    for dicho, anio in (("este año", _hoy().year),
+                        ("el año pasado", _hoy().year - 1)):
+        if periodo and norm(periodo) == norm(dicho):
+            return f"{anio} ({dicho})"
+    return periodo
 
-{cierre}Atentamente,
-{nombre or "[nombre completo de la persona solicitante]"}
-[correo o medio para recibir notificaciones]
-[fecha]"""
+
+def _leer_contado(datos):
+    """Los campos opcionales, ya revisados; None si no se dieron."""
+    ajenos = set(datos) - {*_PARTES, *_DECIDE}
+    if ajenos:
+        raise TypeError(f"Campos desconocidos: {', '.join(sorted(ajenos))}")
+    return {**{c: _texto(datos.get(c), c) for c in _PARTES},
+            **{c: _si_o_no(datos.get(c), c) for c in _DECIDE}}
+
+
+def _relato(caso):
+    """Todo lo que la persona contó, para buscar señales."""
+    return ". ".join(caso[c] for c in ("titulo", "descripcion", "hechos")
+                     if caso[c])
+
+
+def _solo_lo_que_se_copia(contado, titulo, partes, menor):
+    """(relato, título, partes) sin lo que no debe salir en el escrito.
+
+    Fuera insultos y amenazas; si hay una niña o un niño, también lo que lo
+    identifica. Lo que no se puede limpiar con certeza no se copia.
+    """
+    def deja(texto):
+        if senales.ofende_o_amenaza(texto):
+            return None
+        if not menor:
+            return texto
+        limpio = sin_nombre_de_menor(texto)
+        return None if identifica_a_un_menor(limpio) else limpio
+    falta = (escritos.FALTA_RELATO_MENOR if menor
+             and not senales.ofende_o_amenaza(contado)
+             else escritos.FALTA_RELATO)
+    salida = {campo: deja(texto) for campo, texto in partes.items()}
+    if menor:
+        # El arreglo del alumbrado se pide en otro escrito.
+        for campo in ("que_pide", "asunto", "beneficio"):
+            if _habla_de_un_servicio(salida.get(campo)):
+                salida[campo] = None
+    return deja(contado) or falta, deja(titulo), salida
+
+
+def _habla_de_un_servicio(texto):
+    hallados = puntuar(texto) if texto else []
+    return bool(hallados and hallados[0]["tema"] in _SERVICIOS)
+
+
+def _peligros(emergencia):
+    """Los que retratan a alguien, sean el principal o no."""
+    return _PELIGROS_PERSONALES & {
+        (emergencia or {}).get("tipo"),
+        *(emergencia or {}).get("tambien", ())}
+
+
+def _lista_de_peligros(*valores):
+    """Uno, varios o el JSON guardado, sin repetir."""
+    salida = []
+    for valor in valores:
+        if isinstance(valor, str):
+            valor = json.loads(valor) if valor.startswith("[") else [valor]
+        salida += valor or []
+    return list(dict.fromkeys(salida))
+
+
+def _si_o_no(valor, campo):
+    if valor is not None and not isinstance(valor, bool):
+        raise ErrorDominio(f"{campo} debe ser true o false.")
+    return valor
+
+
+# Ya son la oficina a la que se acude contra una autoridad.
+_RECIBEN_QUEJAS = ("contraloria", "anticorrupcion", "fiscalia", "fgr", "asf",
+                   "cedh", "cndh", "ine")
+# Temas personales, salvo que la falla sea para cualquiera que llegue.
+_ATENCION = {"salud", "salud_mental", "seguridad_social"}
+# Servicios de la calle, para notar cuando alguien cuenta dos problemas.
+_SERVICIOS = {
+    "agua_municipal", "drenaje", "alumbrado", "baches", "basura",
+    "parques_mercados", "poda", "fauna", "ruido", "vialidad"}
+_VAN_JUNTOS = ({"baches", "vialidad"}, {"parques_mercados", "poda"})
 
 
 # ---------- plazos y seguimiento ----------
@@ -532,6 +468,9 @@ def _siguiente_paso(fila, vigentes, plazo, supera, recurso, por_revisar):
             destino = ultima["institucion_destino"] or "la que te indicaron"
             paso = (f"Presenta el escrito ante esta institución: {destino}. "
                     "Menciona el folio anterior.")
+        elif ultima["tipo_respuesta"] == "negativa_fundada" and not recurso:
+            return (f"{escritos.AVISO_RECURSO} preparar_seguimiento redacta "
+                    "el escrito para pedir que la revisen.")
         elif por_revisar:
             paso = ("Revisa si la respuesta atiende lo que pediste y registra "
                     "el resultado con confirmar_resultado.")
@@ -705,6 +644,12 @@ class CasosMixin:
                     self._migrar_a_1()
                 if self._version_esquema() < 2:
                     self._migrar_a_2()
+                if self._version_esquema() == 2:
+                    self._migrar_a_3()
+                if self._version_esquema() == 3:
+                    self._migrar_a_4()
+                if self._version_esquema() == 4:
+                    self._migrar_a_5()
 
     def _proteger_archivo(self):
         """Solo la persona dueña del equipo puede leer sus casos."""
@@ -796,6 +741,28 @@ class CasosMixin:
         self.conn.execute("ALTER TABLE respuestas "
                           "ADD COLUMN plazo_en_dias_habiles INTEGER")
         self.conn.execute("PRAGMA user_version=2")
+
+    def _migrar_a_3(self):
+        """Lo contado por partes y a quién se copió. NULL: no consta."""
+        for columna in ("hechos TEXT", "desde_cuando TEXT",
+                        "a_quien_afecta TEXT", "intentos_previos TEXT",
+                        "que_pide TEXT", "ubicacion TEXT",
+                        "ofrece_reconocer INTEGER", "copias INTEGER",
+                        "con_copia TEXT"):
+            self.conn.execute(f"ALTER TABLE casos ADD COLUMN {columna}")
+        self.conn.execute("PRAGMA user_version=3")
+
+    def _migrar_a_4(self):
+        for columna in ("asunto TEXT", "ofrece_fotos INTEGER"):
+            self.conn.execute(f"ALTER TABLE casos ADD COLUMN {columna}")
+        self.conn.execute("PRAGMA user_version=4")
+
+    def _migrar_a_5(self):
+        """El peligro y lo delicado se guardan: el seguimiento los respeta."""
+        for columna in ("beneficio TEXT", "delicado INTEGER",
+                        "peligro TEXT"):
+            self.conn.execute(f"ALTER TABLE casos ADD COLUMN {columna}")
+        self.conn.execute("PRAGMA user_version=5")
 
     def _migrar_resueltos_sin_confirmar(self):
         """Antes toda resolución contaba como resuelta, aunque negara."""
@@ -950,8 +917,20 @@ class CasosMixin:
             return responsable["nombre"]
         if tipo == "informacion":
             return ayuntamiento["nombre"]
-        return (f"{responsable['nombre']}, {ayuntamiento['nombre']}, "
+        return (f"{self._con_ayuntamiento(responsable)}, "
                 f"{ESTADOS[ayuntamiento['clave_entidad']]}")
+
+    def _con_ayuntamiento(self, registro):
+        """El nombre de un área con su ayuntamiento, dicho una sola vez."""
+        nombre = registro["nombre"]
+        ayuntamiento = (self._ayuntamiento_de(registro) or {}).get("nombre")
+        if not ayuntamiento or norm(ayuntamiento) in norm(nombre):
+            return nombre
+        # «Secretaría del H. Ayuntamiento», «Contraloría de la Alcaldía»
+        cual = re.match(r"(Ayuntamiento|Alcaldía)\b", ayuntamiento)
+        if cual and nombre.endswith(cual[0]):
+            return nombre + ayuntamiento.removeprefix(cual[0])
+        return f"{nombre}, {ayuntamiento}"
 
     def _institucion_de(self, fila):
         """Institución a la que se atribuye el caso en la cuenta."""
@@ -1027,52 +1006,414 @@ class CasosMixin:
         return unidad or responsable
 
     # ---------- borradores ----------
+    def _temas_del_escrito(self, tema, texto):
+        """(tema, si se dedujo, si el asunto es delicado)."""
+        indicado = canon_tema(tema)
+        hallados = puntuar(texto, indicado)
+        seguro = indicado or (hallados[0]["tema"] if
+                              confianza_tema(hallados) == "alta" else None)
+        abusos = {h["tema"] for h in hallados if h["tema"] in ABUSOS
+                  and h["peso_mayor"] >= PUNTOS_ORIENTA}
+        return seguro, bool(seguro and not indicado), abusos
+
+    @staticmethod
+    def _otro_problema(tema, texto):
+        """El segundo servicio del que se queja, si contó dos.
+
+        Solo entre servicios de la calle: fuera de ahí, una segunda palabra
+        suele ser contexto («frente a la escuela»).
+        """
+        if tema not in _SERVICIOS:
+            return None
+        otros = _SERVICIOS - {tema}
+        if tema == "drenaje" and re.search(
+                r"\bagua\w* (?:\w+ )?(?:sucia|puerca|negra|de lluvia)",
+                norm(texto)):
+            otros -= {"agua_municipal"}  # es la que sale de la coladera
+        return next((h["tema"] for h in puntuar(texto)
+                     if h["tema"] in otros
+                     and h["peso_mayor"] >= PUNTOS_ORIENTA
+                     and {tema, h["tema"]} not in _VAN_JUNTOS), None)
+
+    def _proponer_responsable(self, tipo, tema, texto, estado, municipio):
+        """(ficha, qué falta, opciones) si no dijo a qué institución va."""
+        lugar = self.catalogo_nacional.ubicar(estado, municipio)
+        nodo = None if lugar["contradice"] else lugar["municipio"]
+        if tipo == "informacion":
+            # La tiene quien gastó o decidió: aquí, su ayuntamiento.
+            suya = nodo and not _DE_OTRO_GOBIERNO.search(norm(texto))
+            return (self.resolver_responsable(nodo["id"]) if suya else None,
+                    None, None)
+        if not tema or lugar["contradice"]:
+            return None, None, None
+        destino = self._ruteador.rutear(tema, texto, lugar["clave"], nodo)
+        if destino["id"]:
+            return (self.resolver_responsable(destino["id"]),
+                    destino.get("falta"), None)
+        falta = destino.get("falta")
+        duda = destino.get("opciones") or {}
+        if falta and nodo and len(duda) == 1:
+            # No se sabe qué organismo da el agua: va al ayuntamiento, como
+            # en el resto del país, y es lo primero que se pregunta.
+            ficha = self.resolver_responsable(next(iter(duda.values())))
+            if ficha:
+                return ficha, falta, None
+        if not falta and destino["nivel"] != "municipal":
+            falta = TEMAS[tema]["datos_faltan"][0]
+        opciones = {}
+        for caso, id_ in (destino.get("opciones") or {}).items():
+            ficha = self.resolver_responsable(id_)
+            if ficha:
+                opciones[caso] = {
+                    "responsable_id": id_,
+                    "institucion": self._destinatario("reportar", ficha)}
+        return None, falta, opciones or None
+
+    def _a_quien(self, tipo, tema, texto, estado, municipio, indicado=None):
+        """(ficha, qué falta, opciones, avisos): la indicada o la que toca.
+
+        El borrador, el caso y su seguimiento preguntan aquí, para que los
+        tres vayan a la misma institución.
+        """
+        # La Plataforma recibe la solicitud; no es quien la contesta.
+        if indicado and not (tipo == "informacion" and
+                             indicado["id"] in _CANALES_TRANSPARENCIA):
+            return indicado, None, None, []
+        propuesta, falta, opciones = self._proponer_responsable(
+            tipo, self._temas_del_escrito(tema, texto)[0], texto, estado,
+            municipio)
+        if not propuesta:
+            return indicado, falta, opciones, []
+        revisa = tipo in ("arreglar", "reportar") and self._quien_la_revisa(
+            propuesta, texto, estado, municipio)
+        if revisa:
+            return revisa, None, opciones, [
+                "Señalas a personal de esa autoridad, así que no va a su "
+                "misma oficina. El escrito va a: "
+                f"{self._destinatario(tipo, revisa)}. Confírmalo con la "
+                "persona."]
+        return propuesta, falta, opciones, [
+            "Por el tema y el lugar, el escrito va a: "
+            f"{self._destinatario(tipo, propuesta)}. Confírmalo con la "
+            "persona" + (f"; falta saber {falta}." if falta else ".")]
+
+    def _quien_la_revisa(self, propuesta, texto, estado, municipio):
+        """La oficina que recibe quejas contra esa autoridad, o None."""
+        rid = propuesta["id"]
+        if (rid.endswith(_RECIBEN_QUEJAS) or not (
+                senales.acusa_autoridad(texto)
+                or propuesta["nivel"] in ("municipal", "estatal")
+                and (senales.piden_dinero(texto) or "corrupcion" in
+                     self._temas_del_escrito(None, texto)[2]))):
+            return None
+        clave = self.catalogo_nacional.ubicar(estado, municipio)["clave"]
+        fiscalia = clave and self._ruteador.estatal(clave, "fiscalia")
+        revisa = self._control(propuesta, {"control": None}, None)["id"] or (
+            "anticorrupcion" if propuesta["nivel"] == "federal" else None)
+        if senales.autoridad_violenta(texto):
+            revisa = fiscalia or revisa
+        return (revisa or fiscalia) and self.resolver_responsable(
+            revisa or fiscalia)
+
+    @staticmethod
+    def _apartar_del_servicio(tipo, tema, indicado, emergencia):
+        """(tema, institución indicada, avisos) si hay abuso a un menor.
+
+        «Hay cables caídos y mi vecino toca a mi hija»: eso no se le cuenta
+        al área de alumbrado.
+        """
+        tema_leido = canon_tema(tema)
+        if (tipo == "informacion" or "ninez" not in _peligros(emergencia)
+                or tema_leido not in {None, "transporte",
+                                      *escritos.CON_PUNTO}):
+            return tema, indicado, []
+        de_servicio = indicado and "-area-" in indicado["id"] and not (
+            indicado["id"].endswith(_RECIBEN_QUEJAS))
+        return "ninez", None if de_servicio else indicado, [
+            "Lo que pasa con la niña, niño o adolescente va aparte y solo a "
+            "quien puede protegerle. Si también quieres reportar "
+            f"{escritos.NOMBRE_TEMA.get(tema_leido, 'el otro problema')}, haz "
+            "otro escrito que no lo mencione."]
+
+    def _lugar_del_escrito(self, responsable, estado, municipio):
+        """Lugar del problema; si no se dio, el de la institución."""
+        propio = self.catalogo_nacional.ubicar(estado, municipio)
+        rid = responsable["id"] if responsable else ""
+        nodo = rid.startswith("mun-") and self.catalogo_nacional.nodo(rid[:9])
+        if propio["clave"] or propio["contradice"]:
+            otro = nodo and propio["municipio"] not in (None, nodo)
+            return {**propio, "contradice": bool(
+                propio["contradice"] or otro)}
+        clave = nodo["clave_entidad"] if nodo else (
+            responsable or {}).get("clave_entidad")
+        return {**propio, "clave": clave, "municipio": nodo or None}
+
+    def _componer(self, tipo, descripcion, responsable, *, titulo=None,
+                  tema=None, estado=None, municipio=None, seccion=None,
+                  nombre=None, ofrece_reconocer=None, ofrece_fotos=None,
+                  intensidad="cordial", copias=None, emergencia=None,
+                  falta_institucion=None, delicado=None, canalizado=None,
+                  **partes):
+        """(escrito, destinatarios, datos que acompañan). No guarda nada.
+
+        delicado: lo que notó el asistente. False quita la duda, pero no
+        borra un delito que el texto sí cuenta.
+        canalizado: {institucion, contacto, frase} si la mandaron a otra
+        oficina; el escrito va a esa.
+        """
+        rid = responsable and responsable["id"]
+        contado = partes.get("hechos") or descripcion
+        personales = avisos_privacidad(descripcion, *partes.values())
+        relato = f"{titulo or ''}. {descripcion}. {contado}"
+        # Lo que se agrega después, como «que_falta», pesa igual.
+        todo = ". ".join([relato, *(t for c, t in partes.items()
+                                    if t and c != "hechos")])
+        tema, deducido, abusos = self._temas_del_escrito(tema, relato)
+        abusos |= self._temas_del_escrito(tema, partes.get("que_falta"))[2]
+        informacion = tipo == "informacion"
+        peligros = _peligros(emergencia)
+        sin_revisar = delicado is None
+        cuenta_delito = not informacion and senales.hay_delito(todo)
+        por_confirmar = (
+            not informacion and delicado is None and not cuenta_delito
+            and not peligros and tema not in SOBRIOS
+            and senales.conviene_confirmar(todo))
+        riesgo = not informacion and bool(
+            cuenta_delito or por_confirmar or delicado
+            or peligros - {"medica", "crisis_emocional"}
+            or tema == "seguridad_local" and delicado is None
+            and tipo not in IDEAS and not senales.pide_vigilancia(todo))
+        corrupcion = not informacion and (
+            tema == "corrupcion" or "corrupcion" in abusos
+            or senales.piden_dinero(todo))
+        delicado = bool(abusos or riesgo or peligros)
+        lugar = self._lugar_del_escrito(responsable, estado, municipio)
+        nodo = lugar["municipio"]
+        concreto = responsable and rid not in _GENERICOS | (
+            _CANALES_TRANSPARENCIA if tipo == "informacion" else set())
+        gestion = _pide_gestion(tipo, rid)
+        una_casa = (tipo in ("arreglar", "reportar") and not gestion
+                    and tema in ("electricidad", "telecom", "gas",
+                                 "agua_municipal")
+                    and senales.es_de_una_casa(contado, tema))
+        oficina = ("representante" if es_representante(rid) else "titular"
+                   if re.fullmatch(r"(?:mun-\d{5}|ent-\d\d)", rid or "")
+                   else "operativa")
+        # Si «hechos» ya viene limpio, lo crudo de «descripcion» no estorba.
+        copiables = (contado, titulo, *(
+            t for c, t in partes.items() if c != "hechos"))
+        malo = senales.no_conviene(*copiables)
+        por_corregir = any(senales.ofende_o_amenaza(t) for t in copiables)
+        otro_tema = self._otro_problema(tema, contado)
+        datos_propios = informacion and senales.pide_datos_propios(todo)
+        menor = tema == "ninez" or "ninez" in peligros
+        redactado = bool(partes.get("hechos"))
+        contado, titulo, partes = _solo_lo_que_se_copia(
+            contado, titulo, partes, menor)
+        donde = partes.get("ubicacion")
+        if not donde and nodo and (municipio or tipo != "informacion"):
+            donde = nodo["territorio"]
+        # Una idea, o algo que falta para todos, no es un expediente propio.
+        publico = tema not in ABUSOS and (
+            tipo in IDEAS or tema in _ATENCION
+            and senales.es_para_todos(contado))
+        sobrio = bool(emergencia or delicado
+                      or tema in SOBRIOS and not publico)
+        e = escritos.Escrito(
+            tipo=tipo, institucion=self._destinatario(tipo, responsable),
+            hechos=escritos.limpiar(contado),
+            redactado=redactado, titulo=titulo, lugar=donde,
+            con_detalle=bool(partes.get("ubicacion")), nombre=nombre,
+            desde_cuando=_con_anio(partes.get("desde_cuando"))
+            if informacion else partes.get("desde_cuando"),
+            a_quien_afecta=partes.get("a_quien_afecta"),
+            intentos_previos=senales.si_lo_pidio(
+                partes.get("intentos_previos")),
+            sin_reporte=senales.no_lo_pidio(partes.get("intentos_previos")),
+            que_pide=partes.get("que_pide"), asunto=partes.get("asunto"),
+            beneficio=partes.get("beneficio"), por_confirmar=por_confirmar,
+            sin_revisar=sin_revisar,
+            mordedura=(tema in (None, "fauna", "salubridad", "salud")
+                       and senales.hay_mordedura(todo)),
+            escuela_propia=(tema == "escuela" and tipo not in IDEAS
+                            and senales.senala_a_su_escuela(todo)),
+            datos_de_menor=contado == escritos.FALTA_RELATO_MENOR,
+            que_falta=partes.get("que_falta"), resumen=partes.get("resumen"),
+            ofrece_fotos=ofrece_fotos, por_corregir=por_corregir,
+            menor=menor, falta_institucion=falta_institucion, tema=tema,
+            nivel=responsable["nivel"] if concreto else None,
+            clave=(responsable or {}).get("clave_entidad"),
+            oficina=oficina, gestion=gestion,
+            intensidad=intensidad, sobrio=sobrio,
+            ofrece_reconocer=bool(ofrece_reconocer), responsable_id=rid,
+            riesgo=riesgo, corrupcion=corrupcion, una_casa=una_casa,
+            datos_propios=datos_propios, otro_tema=otro_tema,
+            recurso=(tipo in ("arreglar", "reportar")
+                     and tema == "transparencia"
+                     and rid in _CANALES_TRANSPARENCIA))
+        if e.recurso:
+            e.institucion = escritos.AUTORIDAD_GARANTE
+        if oficina == "representante":
+            e.dirigido = self._linea_del_representante(rid)
+        if gestion:
+            id_, _ = self._coordina_o_apoya(responsable, tema, lugar)
+            autoridad = id_ and self.resolver_responsable(id_)
+            e.autoridad = autoridad and self._destinatario(
+                "arreglar", autoridad)
+        # A quién sí, cuando se señala a la autoridad que lo recibiría.
+        control = None
+        if not (gestion or informacion or e.recurso) and (
+                senales.acusa_autoridad(todo)
+                or corrupcion and tema != "corrupcion"):
+            control = self._fuera_de_su_oficina(responsable, lugar)
+        e.lo_recibe = control
+        # Un golpe o una venta de droga no los atiende el área de alumbrado.
+        if not (gestion or informacion or control) and tema in {
+                "transporte", *escritos.CON_PUNTO} and (
+                    peligros - {"medica", "crisis_emocional"}
+                    or senales.hay_droga(todo)) and (
+                        "fiscalia" not in (rid or "")):
+            fiscalia = lugar["clave"] and self.resolver_responsable(
+                self._ruteador.estatal(lugar["clave"], "fiscalia"))
+            e.va_aparte = (self._destinatario("reportar", fiscalia)
+                           if fiscalia else "la fiscalía de tu estado")
+        if canalizado:
+            e.institucion = canalizado["institucion"]
+            e.canalizado = canalizado["frase"]
+            e.intentos_previos = None
+        destinatarios = self._destinatarios(
+            e, self._quien_recibe(tipo, responsable), lugar,
+            escritos.asunto(e), copias, seccion,
+            privado=(delicado or una_casa
+                     or tema in PRIVADOS and not publico),
+            dato_personal=bool(personales), canalizado=canalizado)
+        e.con_copia = self.nombres_en_carta(destinatarios["con_copia"])
+        acompana = self._acompana(
+            e, destinatarios, deducido, falta_institucion, malo)
+        acompana["avisos_de_cuidado"] = escritos.avisos_de_cuidado(
+            e, copias, control)
+        if malo:
+            acompana["avisos_de_cuidado"].insert(
+                0, acompana["antes_de_enviar"])
+        if e.recurso:
+            acompana["avisos_de_cuidado"].insert(0, _RECURSO_SIN_PLAZO)
+            acompana["datos_para_recurso_de_revision"] = list(
+                escritos.DATOS_RECURSO)
+        return e, destinatarios, acompana
+
+    def _linea_del_representante(self, rid):
+        """Senadurías por su nombre; las diputaciones, solo por su cargo.
+
+        La lista de diputaciones trae primero los apellidos y no se voltea.
+        """
+        registro = self._registro(rid)
+        if rid.startswith("sen-") and registro.get("titular") and (
+                registro.get("titular_estado") == "verificado"):
+            return f"A: {registro['titular']}"
+        return "A la persona titular"
+
+    def _fuera_de_su_oficina(self, responsable, lugar):
+        """Quién puede recibir una queja contra esa autoridad."""
+        rid = responsable["id"] if responsable else ""
+        if rid.endswith(_RECIBEN_QUEJAS):
+            return None
+        revisa = responsable and self._control(
+            responsable, {"control": None}, None)["id"]
+        clave = lugar["clave"]
+        ids = [revisa, clave and self._ruteador.estatal(clave, "fiscalia")]
+        fichas = [self.resolver_responsable(i) for i in ids if i]
+        nombres = [f["nombre"] for f in fichas if f]
+        return " o, si es un delito, ".join(nombres) or (
+            "su órgano interno de control o, si es un delito, la fiscalía")
+
+    def _acompana(self, e, destinatarios, deducido=False,
+                  falta_institucion=None, malo=()):
+        """Lo que ayuda a entender, completar y enviar el texto."""
+        falta_seccion = "sección" in destinatarios.get("falta_para_copiar", "")
+        leyes = escritos.explicar_leyes(escritos.fundamentos_de(e))
+        copias = "" if e.informacion else self.explicar_copias(
+            destinatarios, e.intensidad)
+        salida = {
+            "tono": e.tono, "intensidad": e.intensidad, "tema": e.tema,
+            "estrategia": escritos.estrategia(e, copias),
+            "preguntas": escritos.preguntas(
+                e, falta_seccion, falta_institucion),
+            "que_adjuntar": escritos.que_adjuntar(e),
+            "por_que_estas_leyes": leyes}
+        if malo:
+            salida["antes_de_enviar"] = escritos.aviso_no_asi(
+                malo, e.por_corregir)
+        if leyes:
+            salida["aviso_leyes"] = escritos.AVISO_LEYES
+        aviso = escritos.aviso_redaccion(e, malo)
+        if aviso:
+            salida["para_el_asistente"] = aviso
+        if deducido:
+            salida["tema_deducido"] = True
+        return salida
+
     def crear_borrador(self, tipo, descripcion, responsable_id=None,
                        nombre_solicitante=None, ubicacion=None,
-                       peligro=None):
+                       peligro=None, tema=None, estado=None, municipio=None,
+                       seccion=None, intensidad="cordial", **contado):
         _opcion(tipo, "tipo", TIPOS_CASO)
+        _opcion(intensidad, "intensidad", INTENSIDADES)
         descripcion = _texto(descripcion, "descripcion", obligatorio=True)
         nombre = _texto(nombre_solicitante, "nombre_solicitante")
-        ubicacion = _texto(ubicacion, "ubicacion")
-        responsable, avisos = self._quien_responde(
-            tipo, self._resolver_o_error(responsable_id))
+        estado, municipio = _texto(estado, "estado"), _texto(
+            municipio, "municipio")
+        partes = _leer_contado({**contado, "ubicacion": ubicacion})
+        relato = f"{descripcion}. {partes['hechos'] or ''}"
+        emergencia = detectar_emergencia(relato, peligro)
+        tema, indicado, aparte = self._apartar_del_servicio(
+            tipo, tema, self._resolver_o_error(
+                responsable_id, estado, municipio), emergencia)
+        indicado, falta, opciones, propuesta = self._a_quien(
+            tipo, tema, relato, estado, municipio, indicado)
+        propuesta = aparte + propuesta
+        responsable, avisos = self._quien_responde(tipo, indicado)
+        avisos = propuesta + avisos
         rid = responsable and responsable["id"]
         recibe = self._quien_recibe(tipo, responsable)
-        avisos = (avisos + _aviso_correo(tipo, recibe)
+        avisos = (avisos + aviso_correo(tipo, recibe)
                   + _aviso_sujeto_obligado(tipo, rid)
-                  + avisos_privacidad(descripcion, ubicacion))
-
+                  + avisos_privacidad(
+                      descripcion, *(partes[c] for c in _PARTES))
+                  + _habla_de_carretera(responsable, relato))
+        if tema and not canon_tema(tema):
+            avisos.append(f"No reconozco el tema «{tema}».")
         if rid in _GENERICOS:
             avisos.append("Falta decir de qué municipio es el ayuntamiento.")
-
-        institucion = self._destinatario(tipo, responsable)
-        lugar = ubicacion or _LUGAR
-        if tipo == "informacion":
-            federal = (responsable and responsable["nivel"] == "federal"
-                       and rid not in _CANALES_TRANSPARENCIA)
-            texto = _redactar_informacion(
-                institucion, federal, descripcion, lugar, nombre)
-        else:
-            gestion = _pide_gestion(tipo, rid)
-            if gestion:
-                avisos.append(_AVISO_GESTIONA + (
-                    "" if tipo in _IDEAS else _AVISO_REPORTA_PRIMERO))
-            texto = _redactar_peticion(
-                tipo, institucion, descripcion, lugar, nombre, gestion)
+        if _pide_gestion(tipo, rid):
+            avisos.append(escritos.AVISO_GESTIONA + (
+                "" if tipo in IDEAS else escritos.AVISO_REPORTA_PRIMERO))
+        e, destinatarios, acompana = self._componer(
+            tipo, descripcion, responsable, tema=tema, estado=estado,
+            municipio=municipio, seccion=_texto(seccion, "seccion"),
+            nombre=nombre, intensidad=intensidad, emergencia=emergencia,
+            falta_institucion=falta, **partes)
+        avisos = acompana.pop("avisos_de_cuidado") + avisos
+        extra = {"opciones_de_institucion": opciones} if opciones else {}
         return {
-            "emergencia": detectar_emergencia(descripcion, peligro),
-            "tipo": tipo, "institucion": institucion, "texto": texto,
+            "emergencia": emergencia,
+            **({"antes_de_enviar": acompana.pop("antes_de_enviar")}
+               if "antes_de_enviar" in acompana else {}),
+            "tipo": tipo, "institucion": e.institucion,
+            "texto": escritos.redactar(e),
+            "texto_corto": escritos.texto_corto(e),
+            "destinatarios": destinatarios, **acompana, **extra,
             "contacto_institucional": (recibe or {}).get("contacto"),
             "avisos": avisos,
             "requiere_confirmacion_humana": True,
-            "tono": "firme_y_respetuoso",
             "instrucciones": [
-                "Completa lo que está entre [corchetes] y revisa cada dato.",
-                "Escribe hechos que puedas comprobar, sin insultos ni "
+                "Lee el texto a la persona con palabras sencillas, completa "
+                "lo que está entre [corchetes] y pide su visto bueno.",
+                "Deja solo hechos que la persona contó, sin insultos ni "
                 "amenazas.",
                 "Pon colonia y municipio; el domicilio exacto solo si el "
                 "trámite lo exige.",
-                "Pide folio y guarda el comprobante."],
+                "Pide folio y guarda el comprobante. En papel, agrega la "
+                "fecha."],
             "nota": "Es un borrador para que lo revises. Este servidor no "
                     "envía mensajes a autoridades. No es asesoría legal.",
         }
@@ -1080,7 +1421,9 @@ class CasosMixin:
     # ---------- casos ----------
     def crear_caso(self, tipo, titulo, descripcion, tema=None,
                    responsable_id=None, estado=None, municipio=None,
-                   seccion=None, idempotency_key=None, peligro=None):
+                   seccion=None, idempotency_key=None, peligro=None,
+                   **contado):
+        """Guarda el caso y devuelve también su primer escrito."""
         _opcion(tipo, "tipo", TIPOS_CASO)
         datos = {
             "tipo": tipo,
@@ -1093,16 +1436,31 @@ class CasosMixin:
             "municipio": _texto(municipio, "municipio"),
             "seccion": _texto(seccion, "seccion"),
         }
+        nuevos = _leer_contado(contado)
+        datos.update(nuevos)
+        emergencia = detectar_emergencia(_relato(datos), peligro)
+        datos["tema"], indicado, aparte = self._apartar_del_servicio(
+            tipo, datos["tema"], self._resolver_o_error(
+                datos["responsable_id"], datos["estado"],
+                datos["municipio"]), emergencia)
+        if aparte:
+            datos["responsable_id"] = indicado and indicado["id"]
 
         # La huella usa el texto como llegó, igual que la versión anterior.
+        # Lo nuevo entra solo si viene, para que coincidan los reintentos.
         payload = dict(tipo=tipo, titulo=titulo, descripcion=descripcion,
                        tema=tema, responsable_id=responsable_id,
-                       estado=estado, municipio=municipio, seccion=seccion)
+                       estado=estado, municipio=municipio, seccion=seccion,
+                       **{k: v for k, v in nuevos.items() if v is not None})
+        # Todo escrito posterior del caso debe recordar este peligro.
+        peligro = _lista_de_peligros(peligro)
+        datos["peligro"] = json.dumps(peligro) if peligro else None
+        if peligro:
+            payload["peligro"] = peligro
 
         def _crear():
-            responsable = self._resolver_o_error(
-                datos["responsable_id"], datos["estado"], datos["municipio"])
-            responsable, _ = self._quien_responde(tipo, responsable)
+            responsable, _ = self._quien_responde(
+                tipo, self._a_quien_va(datos)[0])
             fila = {**datos, "id": "caso-" + uuid.uuid4().hex[:12],
                     "creado_en": _ahora()}
             if responsable:
@@ -1120,15 +1478,52 @@ class CasosMixin:
         refs, repetido = self._escribir_una_vez(
             "crear_caso", idempotency_key, payload, _crear)
         caso = self._caso_tras_escribir(refs, repetido)
-        _, avisos = self._quien_responde(
-            tipo, self.resolver_responsable(datos["responsable_id"]))
-        caso["avisos"] = avisos + self._avisos_caso(caso)
-        # El peligro solo cambia el aviso: no se guarda en el caso.
-        return {"emergencia": detectar_emergencia(
-                    f"{titulo}. {descripcion}", peligro), **caso}
+        responsable, falta, opciones, avisos = self._a_quien_va(datos)
+        avisos = avisos + self._quien_responde(tipo, responsable)[1]
+        avisos = aparte + avisos
+        e, destinatarios, acompana = self._escrito_del_caso(
+            caso, emergencia=emergencia)
+        caso["avisos"] = (acompana.pop("avisos_de_cuidado") + avisos
+                          + self._avisos_caso(caso))
+        if not caso["responsable_id"]:
+            caso["avisos"].append(_aviso_sin_institucion(falta))
+        if opciones:
+            caso["opciones_de_institucion"] = opciones
+        return {"emergencia": emergencia, **caso,
+                "escrito": {"texto": escritos.redactar(e),
+                            "texto_corto": escritos.texto_corto(e),
+                            **acompana},
+                "destinatarios": destinatarios}
+
+    def _a_quien_va(self, caso):
+        """Lo mismo que _a_quien, con los datos de un caso."""
+        return self._a_quien(
+            caso["tipo"], caso["tema"], _relato(caso), caso["estado"],
+            caso["municipio"], self._resolver_o_error(
+                caso["responsable_id"], caso["estado"], caso["municipio"])
+            if caso["responsable_id"] else None)
+
+    def _escrito_del_caso(self, caso, **opciones):
+        """El escrito de un caso guardado, con sus propios datos."""
+        partes = {campo: caso[campo] for campo in (*_PARTES, *_DECIDE)}
+        for campo in _DECIDE:  # sqlite guarda 0 y 1
+            if partes[campo] is not None:
+                partes[campo] = bool(partes[campo])
+        responsable = self._ficha_de(caso)
+        if not responsable:
+            # Casos guardados antes de que se propusiera la institución.
+            propuesta, falta, _, _ = self._a_quien_va(caso)
+            responsable, _ = self._quien_responde(caso["tipo"], propuesta)
+            partes["falta_institucion"] = falta
+        return self._componer(
+            caso["tipo"], caso["descripcion"], responsable,
+            titulo=caso["titulo"], tema=caso["tema"], estado=caso["estado"],
+            municipio=caso["municipio"], seccion=caso["seccion"],
+            **{**partes, **opciones})
 
     def _avisos_caso(self, caso):
-        avisos = avisos_privacidad(caso["titulo"], caso["descripcion"])
+        avisos = avisos_privacidad(caso["titulo"], caso["descripcion"],
+                                   *(caso[campo] for campo in _PARTES))
         avisos += _aviso_sujeto_obligado(caso["tipo"], caso["responsable_id"])
         clave = canon_estado(caso["estado"])
         if caso["estado"] and not clave:
@@ -1212,13 +1607,14 @@ class CasosMixin:
     def registrar_envio(self, caso_id, canal, folio=None,
                         confirmacion_humana=False, fecha_envio=None,
                         texto_enviado=None, corregir=False,
-                        idempotency_key=None):
+                        idempotency_key=None, con_copia=None):
         """Con corregir=True reemplaza lo que se guardó mal."""
         _exigir_confirmacion(confirmacion_humana,
                              "registrar que ya envió el escrito")
         folio = _texto(folio, "folio")
         fecha = _fecha(fecha_envio, "fecha_envio")
         texto = _texto(texto_enviado, "texto_enviado")
+        con_copia = _texto(con_copia, "con_copia")
         payload = dict(caso_id=caso_id, canal=canal, folio=folio)
         canal = _texto(canal, "canal", obligatorio=True)
         # Solo si vienen: así coincide la huella de reintentos anteriores.
@@ -1226,18 +1622,21 @@ class CasosMixin:
             payload["fecha_envio"] = fecha.isoformat()
         if texto:
             payload["texto_enviado"] = texto
+        if con_copia:
+            payload["con_copia"] = con_copia
         if corregir is True:
             payload["corregir"] = True
 
         def _registrar():
             fila = self._fila_caso(caso_id)
             if fila["estado_caso"] != "borrador":
-                if corregir is True or (
+                agrega_copias = con_copia and not fila["con_copia"]
+                if corregir is True or agrega_copias or (
                         fecha and fila["fecha_envio_supuesta"]):
                     avisos = self._corregir_envio(
                         fila, fecha, corregir is True,
                         {"folio": folio, "canal_envio": canal,
-                         "texto_enviado": texto})
+                         "texto_enviado": texto, "con_copia": con_copia})
                     return {"caso_id": fila["id"], "avisos": avisos}
                 raise ErrorDominio(
                     f"El caso ya está en estado '{fila['estado_caso']}'; no "
@@ -1247,11 +1646,13 @@ class CasosMixin:
             self.conn.execute(
                 "UPDATE casos SET estado_caso='enviado', enviado_en=?, "
                 "fecha_envio_supuesta=?, folio=?, canal_envio=?, "
-                "texto_enviado=? WHERE id=?",
+                "texto_enviado=?, con_copia=? WHERE id=?",
                 (_a_guardada(fecha or _hoy()), 0 if fecha else 1, folio,
-                 canal, texto, fila["id"]))
+                 canal, texto, con_copia, fila["id"]))
             detalle = {"canal": canal, "folio": folio,
                        "confirmacion_humana": True}
+            if con_copia:
+                detalle["con_copia"] = con_copia
             if texto:
                 detalle["sha256_texto_enviado"] = _huella(texto)
             self._evento(fila["id"], "envio_registrado", detalle)
@@ -1281,7 +1682,8 @@ class CasosMixin:
             if reemplazar or not fila[campo]:
                 cambios[campo] = valor
             else:
-                nombre = campo.split("_")[0]
+                nombre = {"con_copia": "registro de copias"}.get(
+                    campo, campo.split("_")[0])
                 avisos.append(f"El caso ya tenía otro {nombre} y se conserva. "
                               "Si está mal, repite con corregir=true.")
         if cambios:
@@ -1526,6 +1928,9 @@ class CasosMixin:
             "FROM calificaciones WHERE caso_id=? ORDER BY aspecto",
             (caso_id,))]
         fila["fecha_envio_supuesta"] = bool(fila["fecha_envio_supuesta"])
+        for campo in _DECIDE:
+            if fila[campo] is not None:
+                fila[campo] = bool(fila[campo])
         return {**fila, "seguimiento": seguimiento, "eventos": eventos,
                 "respuestas": respuestas, "calificaciones": calificaciones}
 
@@ -1637,81 +2042,167 @@ class CasosMixin:
                 "supera_plazo": seguimiento.get("supera_plazo")})
         return {"total": len(filas), "mostrados": len(casos), "casos": casos}
 
-    def preparar_seguimiento(self, caso_id):
-        """Redacta un recordatorio con los datos del caso. No envía nada."""
+    def preparar_seguimiento(self, caso_id, intensidad=None, copias=None,
+                             que_falta=None, nombre_solicitante=None,
+                             peligro=None, delicado=None):
+        """Redacta el escrito que sigue con los datos del caso. No envía nada.
+
+        Sin intensidad, la eligen los hechos del caso. Si la mandaron a otra
+        oficina, es el primer escrito para esa.
+        """
         fila = self._fila_enviada(caso_id, "preparar un seguimiento")
         if fila["estado_caso"] == "resuelto":
             raise ErrorDominio(
                 "El caso está resuelto. Si el problema sigue, regístralo como "
                 "no_resuelto con confirmar_resultado.")
+        if intensidad is not None:
+            _opcion(intensidad, "intensidad", INTENSIDADES)
+        que_falta = _texto(que_falta, "que_falta")
         vigentes = self._respuestas(fila["id"], vigentes=True)
         seguimiento = self._seguimiento(fila, vigentes)
-        informacion = fila["tipo"] == "informacion"
-        articulo = "6o." if informacion else "8o."
-        enviado = _fecha_larga(_a_fecha(fila["enviado_en"]))
-        referencia = (f"folio {fila['folio']}" if fila["folio"]
-                      else "[folio, si te lo dieron]")
-        institucion = self._destinatario(fila["tipo"], self._ficha_de(fila))
-        area = ("Unidad de Transparencia" if informacion
-                else "A la persona titular o al área competente")
-        texto = f"""\
-{institucion}
-{area}
-Asunto: Seguimiento a escrito del {enviado}, {referencia}
-
-Con fundamento en el artículo {articulo} de la Constitución Política de los \
-Estados Unidos Mexicanos, doy seguimiento a este asunto:
-
-{fila["titulo"]}
-
-Lo presenté el {enviado} por este medio: {fila["canal_envio"]}.
-{self._situacion(vigentes, seguimiento)}
-
-Solicito respetuosamente:
-1. El estado actual de mi asunto y el área que lo atiende.
-2. Una respuesta por escrito sobre el fondo de lo que pedí.
-3. La fecha estimada para recibirla.
-
-Atentamente,
-[nombre de la persona solicitante]
-[correo o medio para recibir notificaciones]
-[fecha]"""
-        salida = {"caso_id": fila["id"], "texto": texto,
-                  "seguimiento": seguimiento, "avisos": [],
+        ultima = next((r for r in reversed(vigentes) if r["valida"]), None)
+        tipo_ultima = ultima and ultima["tipo_respuesta"]
+        negaron = tipo_ultima == "negativa_fundada"
+        canalizado = tipo_ultima == "canalizacion" and self._canalizado(
+            fila, ultima)
+        elegida, porque = self._elegir_intensidad(
+            negaron, ultima, seguimiento, canalizado)
+        if intensidad:
+            porque = "Es el tono que eligió la persona."
+        opciones = {campo: valor for campo, valor in (
+            ("copias", _si_o_no(copias, "copias")),
+            ("delicado", _si_o_no(delicado, "delicado"))) if valor is not None}
+        emergencia = detectar_emergencia(
+            f"{_relato(fila)}. {que_falta or ''}",
+            _lista_de_peligros(fila["peligro"], peligro))
+        e, destinatarios, acompana = self._escrito_del_caso(
+            dict(fila), intensidad=intensidad or elegida,
+            nombre=_texto(nombre_solicitante, "nombre_solicitante"),
+            emergencia=emergencia, canalizado=canalizado or None,
+            que_falta=que_falta, resumen=ultima and ultima["resumen"],
+            **opciones)
+        acompana.pop("para_el_asistente", None)
+        acompana["preguntas"] = self._preguntas_del_seguimiento(
+            e, fila, ultima, negaron, que_falta)
+        if not e.informacion:
+            acompana["que_adjuntar"].insert(0, escritos.ADJUNTA_COPIA)
+        cuidado = acompana.pop("avisos_de_cuidado") + avisos_privacidad(
+            _relato(fila), *(fila[c] for c in _PARTES), que_falta)
+        if "id" not in destinatarios["para"] and not (
+                e.recurso or canalizado):
+            cuidado.append(_aviso_sin_institucion(e.falta_institucion))
+        if negaron:
+            cuidado.insert(0, escritos.AVISO_RECURSO)
+        if canalizado:
+            texto = escritos.redactar(e)
+        else:
+            enviado = _fecha_larga(_a_fecha(fila["enviado_en"]))
+            texto = escritos.redactar_seguimiento(
+                e, enviado, fila["folio"], fila["canal_envio"],
+                self._situacion(e, vigentes, seguimiento, negaron), negaron)
+            folio = f", folio {fila['folio']}" if fila["folio"] else ""
+            destinatarios["asunto"] = ("Seguimiento a mi escrito del "
+                                       f"{enviado}{folio}")
+        antes = ({"antes_de_enviar": acompana.pop("antes_de_enviar")}
+                 if "antes_de_enviar" in acompana else {})
+        salida = {"emergencia": emergencia, **antes,
+                  "caso_id": fila["id"], "texto": texto,
+                  "destinatarios": destinatarios, **acompana,
+                  "por_que_esta_intensidad": porque,
+                  "seguimiento": seguimiento, "avisos": cuidado,
                   "requiere_confirmacion_humana": True,
                   "nota": "Es un borrador; este servidor no lo envía."}
+        if e.informacion:
+            del salida["por_que_esta_intensidad"], salida["intensidad"]
+        if fila["con_copia"] and not canalizado:
+            salida["copias_anteriores"] = {
+                "registradas": fila["con_copia"],
+                "nota": "Conserva a los mismos y suma solo a quien haga "
+                        "falta."}
         if fila["fecha_envio_supuesta"]:
             salida["avisos"].append(_AVISO_FECHA_SUPUESTA)
         if "duda_plazo" in seguimiento:
             salida["avisos"].append(seguimiento["duda_plazo"])
         if ("limite_recurso" in seguimiento
                 or _RECURSO_SIN_PLAZO in seguimiento["siguiente_paso"]):
-            salida["datos_para_recurso_de_revision"] = [
-                "Folio de la solicitud e institución a la que se pidió.",
-                "Fecha de la solicitud y de la respuesta, si la hubo.",
-                "Qué se impugna y por qué.",
-                "Medio para recibir notificaciones.",
-                "Copia de la respuesta, si la hubo."]
+            salida["datos_para_recurso_de_revision"] = list(
+                escritos.DATOS_RECURSO)
         return salida
 
     @staticmethod
-    def _situacion(vigentes, seguimiento):
-        validas = [r for r in vigentes if r["valida"]]
-        if validas:
-            dia = _fecha_larga(_a_fecha(validas[-1]["recibida_en"]))
-            return (f"Recibí una respuesta el {dia}, pero falta atender lo "
-                    "siguiente:\n[explica qué falta].")
+    def _preguntas_del_seguimiento(e, fila, ultima, negaron, que_falta):
+        salida = escritos.preguntas_de_cuidado(e)
+        if ultima and not que_falta and not e.canalizado:
+            salida.append("¿Con qué no estás de acuerdo?" if negaron
+                          else "¿Qué te falta que resuelvan?")
+        if not fila["folio"]:
+            salida.append("¿Te dieron algún folio?")
+        return salida[:escritos.MAX_PREGUNTAS]
+
+    def _canalizado(self, fila, respuesta):
+        """A qué oficina la mandaron y cómo se cuenta en la carta."""
+        ficha = self._ficha_de(fila)
+        antes = ficha and self._destinatario(fila["tipo"], ficha)
+        folio = f", folio {fila['folio']}" if fila["folio"] else ""
+        frase = (f"El {_fecha_larga(_a_fecha(respuesta['recibida_en']))} me "
+                 "indicaron que a ustedes les corresponde este asunto.")
+        if antes:
+            frase += f" Antes lo pedí por escrito ({antes}{folio})."
+        return {"institucion": respuesta["institucion_destino"],
+                "contacto": respuesta["contacto_destino"], "frase": frase}
+
+    @staticmethod
+    def _elegir_intensidad(negaron, ultima, seguimiento, canalizado=None):
+        """(escalón, por qué), según lo que consta en el caso."""
+        if canalizado:
+            return "cordial", ("Es el primer escrito para la oficina a la que "
+                               "te mandaron: empieza cordial.")
+        if negaron:
+            return "formal", ("Lo negaron: conviene pedir por escrito las "
+                              "razones y el fundamento.")
+        if ultima:
+            return "recordatorio", ("Ya contestaron, pero falta algo: basta "
+                                    "con recordarlo.")
+        if not seguimiento["supera_plazo"]:
+            return "cordial", ("Todavía no consta que haya pasado el tiempo "
+                               "de respuesta: basta con preguntar cómo va.")
+        # Un plazo informado ya venció aunque se cuente en días hábiles.
+        if seguimiento["tipo_plazo"] == "informado":
+            return "formal", ("Pasó el plazo que la propia autoridad te "
+                              "informó.")
+        if (seguimiento["tipo_plazo"] == "legal"
+                and "duda_plazo" not in seguimiento):
+            return "formal", "No han contestado y el plazo ya venció."
+        return "recordatorio", (
+            f"No han contestado en {seguimiento['dias_transcurridos']} días. "
+            "Como no consta un plazo legal vencido, primero va un "
+            "recordatorio amable.")
+
+    @staticmethod
+    def _situacion(e, vigentes, seguimiento, negaron=False):
+        """Qué se ha recibido, con lo que ya se revisó que puede copiarse."""
+        ultima = next((r for r in reversed(vigentes) if r["valida"]), None)
+        if ultima:
+            return escritos.lo_que_respondieron(
+                e, _fecha_larga(_a_fecha(ultima["recibida_en"])), negaron)
         situacion = "A la fecha no tengo registro de una respuesta de fondo."
+        if not seguimiento["supera_plazo"]:
+            return situacion
+        aviso = next((r for r in reversed(vigentes)
+                      if r["plazo_informado_dias"]), None)
+        if seguimiento["tipo_plazo"] == "informado" and aviso:
+            dias = aviso["plazo_informado_dias"]
+            habiles = " hábiles" if aviso["plazo_en_dias_habiles"] else ""
+            unidad = f"día{habiles[:-2]}" if dias == 1 else f"días{habiles}"
+            return (f"{situacion} El "
+                    f"{_fecha_larga(_a_fecha(aviso['recibida_en']))} me "
+                    f"informaron un plazo de {dias} {unidad}, que ya pasó.")
         # Con dudas no se afirma ante la autoridad que el plazo terminó.
-        if seguimiento["supera_plazo"] and "duda_plazo" not in seguimiento:
+        if (seguimiento["tipo_plazo"] == "legal"
+                and "duda_plazo" not in seguimiento):
             limite = _fecha_larga(
                 date.fromisoformat(seguimiento["fecha_limite_estimada"]))
-            frase = {
-                "informado": "El plazo que me informaron terminó el",
-                "legal": "Según mi cuenta, el plazo terminó el",
-            }.get(seguimiento["tipo_plazo"])
-            if frase:
-                situacion += f"\n{frase} {limite}."
+            situacion += f"\nSegún mi cuenta, el plazo terminó el {limite}."
         return situacion
 
     # ---------- calificación y borrado ----------

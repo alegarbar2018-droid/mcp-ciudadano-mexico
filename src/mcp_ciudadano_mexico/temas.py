@@ -1360,20 +1360,24 @@ TEMAS = {
             "CONDUSEF — Comisión Nacional para la Protección y Defensa de "
             "los Usuarios de Servicios Financieros"),
         "institucion": "CONDUSEF",
-        "coadyuvante": "Banco/aseguradora/Afore primero con folio de su UNE",
+        "coadyuvante": (
+            "Unidad especializada (UNE) del banco, la aseguradora o la Afore"),
         "control": "CNBV/CNSF/CONSAR según institución; tribunal",
         "fundamento": (
-            "Bancos, tarjetas, seguros, Afore y créditos se defienden ante "
-            "CONDUSEF tras reclamar a la institución."),
+            "En bancos, tarjetas, seguros, Afore y créditos puedes elegir: "
+            "reclamar en la unidad especializada (UNE) de la institución o "
+            "directamente en CONDUSEF."),
         "datos_faltan": [
             "institución financiera", "producto: tarjeta/crédito/seguro/Afore",
             "folio de reclamación en la institución",
         ],
         "siguiente_paso": (
-            "Reclamar en la UNE de la institución y guardar folio; si no "
-            "resuelve, queja CONDUSEF."),
+            "Elige: reclama en la UNE de la institución y guarda el folio, "
+            "que es lo que CONDUSEF recomienda hacer primero, o ve "
+            "directamente a CONDUSEF. Si la UNE no resuelve, sigue "
+            "CONDUSEF."),
         "competencias": [
-            "queja CONDUSEF tras UNE", "conciliación financiera",
+            "queja CONDUSEF", "conciliación financiera",
             "defensa usuario banco/seguro/Afore",
         ],
         "claves": {

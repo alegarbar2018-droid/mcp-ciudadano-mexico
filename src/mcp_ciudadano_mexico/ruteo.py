@@ -455,7 +455,9 @@ class Ruteador:
                 return {"id": "conagua", "nivel": "federal"}
             if re.search(r"\b(?:tala\w*|bosques?|silvestres?|manglar\w*|"
                          r"trafico de animales|profepa|forestal\w*|"
-                         r"desmont\w*|deforest\w*)\b", texto):
+                         r"desmont\w*|deforest\w*)\b|"
+                         r"\b(?:cort|tumb)\w+ (?:\w+ ){0,3}arbol\w* "
+                         r"(?:\w+ ){0,3}(?:cerros?|montes?)\b", texto):
                 return {"id": "profepa", "nivel": "federal"}
         if re.search(r"\bquem", texto):
             return al_municipio

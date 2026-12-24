@@ -77,6 +77,14 @@ _NEGADO = re.compile(
     rf"aparec\w+(?: (?:mi|su|el|la) \w+)?{_EN_UN_REGISTRO})|"
     rf"\bdesaparec\w+{_EN_UN_REGISTRO}|"
     r"\bsin (?:(?:personas|ningun|ninguna) )?(?:herid|lesionad)[oa]s?\b")
+# «Casi hay un accidente», «no ha habido choques»: todavía no pasa.
+_NO_HA_PASADO = re.compile(
+    r"\b(?:casi|por poco|no (?:ha|hay|hubo|han|habia)|sin|antes de que|"
+    r"(?:puede|podria|va a|vaya a) (?:haber|ocurrir|pasar|causar))"
+    r"(?: (?:que |y |se |nos |me |ha |han |habido |hay |hubo |haya |ocurrido |"
+    r"provoca\w* |causa\w* |ocurr\w+ |otro |ningun |algun |un |una |el |"
+    r"(?:mas |muchos? ))*(?=(?:choque|accidente|volcadura|atropellad)\w*))"
+    r"(?:choque|accidente|volcadura|atropellad)\w*")
 _SEPARADOR = re.compile(r"([.,;:!?¿¡\n]+)")
 
 
@@ -92,7 +100,8 @@ def sin_negar(texto):
         trozo = norm(trozo)
         for patron, escrito in _ORTOGRAFIA:
             trozo = patron.sub(escrito, trozo)
-        claros.append(trozo if "?" in signo else _NEGADO.sub(" ", trozo))
+        claros.append(trozo if "?" in signo else _NO_HA_PASADO.sub(
+            " ", _NEGADO.sub(" ", trozo)))
     return " ".join(" ".join(claros).split())
 
 
@@ -149,6 +158,10 @@ _DICHOS = re.compile(r"\b(?:" + "|".join((
     r"se estan? muriendo",
     # fuego y luz de todos los días
     r"fuegos artificiales",
+    # el bache suena como balazo; los cohetes parecen balazos
+    r"como (?:un )?balazo",
+    r"(?:cohet\w+|cuet\w+|motos?|escapes?) (?:\w+ ){0,3}(?:parecen?|como|igual "
+    r"que|a) (?:a )?(?:balazos?|disparos|balacera)",
     r"(?:contra|prevenir|prevencion de|alarma de|simulacro de|seguro de|"
     r"riesgo de|en caso de) incendios?",
     r"ya (?:se )?(?:apago|apagaron|controlaron) (?:el |un )?"
@@ -163,6 +176,10 @@ _DICHOS = re.compile(r"\b(?:" + "|".join((
     r"(?:trafico|tramite|deudas?|fila|burocracia|contrato|credito)",
     r"se (?:me |nos )?perdi\w+ (?:\w+ ){0,3}en (?:l[oa]s?|el|un|tant[oa]s) "
     r"(?:tramites?|papeleos?|filas?)",
+    # la guitarra la toca su primo; el maestro de guitarra no cuenta
+    r"(?<!\bde )(?<!\bde la )(?:guitarra|piano|violin|tambor(?:es)?|"
+    r"trompeta|flauta|bateria|claxon|bocina|timbre|puerta|campanas?|"
+    r"cancion(?:es)?|musica)\b (?:\w+ ){0,6}?l[oa]s? toc\w+",
     # pedir cifras no es reportar un caso
     r"cuant[oa]s (?:personas )?(?:desaparecid|secuestrad)[oa]s",
 )) + r")\b")
@@ -574,6 +591,8 @@ _SE_DESPIDIO = (
     r"mensaje|audio) (?:de despedida|despidiendose)\b",
     r"\bcartas? (?:\w+ )?para despedir(?:me|se)\b",
 )
+_CUERPO = (r"(?:piernas?|nalgas?|pechos?|cuerpo|senos|partes|cintura|"
+           r"entrepierna|genitales|gluteos?|trasero|vagina|pene|boca)")
 _VIOLENCIA_FAMILIAR = (
     # Mi esposo me pega / mi papá la golpea / me pega mi esposo
     rf"{_AGRESOR} .{{0,25}}\b(?:me|nos) (?:\w+ ){{0,2}}{_AGREDE}",
@@ -595,6 +614,10 @@ _VIOLENCIA_FAMILIAR = (
     rf"{_AGRESOR} (?:\w+ ){{0,3}}no (?:me|nos|la) deja salir\b"
     r"(?! (?:a|con) )",
     rf"\bmiedo (?:a|de|que) .{{0,10}}{_AGRESOR}",
+    # Me avienta contra la pared, me daba de patadas, la trae moreteada.
+    rf"{_AGRESOR} .{{0,60}}\b(?:me|nos|l[ao]) (?:\w+ )?(?:avient\w+ (?:contra|"
+    rf"l[oa]s)|d(?:a|aba|io) de (?:patadas|golpes)|trae (?:\w+ )?(?:moreteada|"
+    rf"golpeada|amenazada)|encierra|jal\w+ del (?:cabello|pelo))\b",
     rf"\bmi (?:ex|{_PAREJA})\b.{{0,40}}\b(?:pate|golpe|tumb|forz|romp)\w* "
     r"(?:la|mi) (?:puerta|ventana|reja|chapa)\b",
     # violencia sexual
@@ -613,13 +636,87 @@ _VIOLENCIA_FAMILIAR = (
     r"(?= (?:y|mis?|cuando|en|por|la pierna|"
     r"las? partes?|sin|mientras|a la fuerza)\b|$)",
     r"\bmanose(?:o|a|aron|an)\b",
+    rf"^(?!.*\b(?:medic[oa]|doctora?|enfermer[oa]|sol)\b).*\bme (?:esta )?"
+    rf"toc(?:a|o|aba|aron|ando) (?:las?|los|el|mis?) {_CUERPO}\b",
     rf"{_AGRESOR} (?:\w+ )?toc(?:a|aba|o) a {_UNA} {_PERSONA}\b",
     r"\b(?:abuso|agresion|violacion) sexual\b",
 )
+# Posible abuso a una niña, un niño o adolescente. No hace falta que quien
+# avisa lo llame abuso: basta que cuente que un adulto toca, escribe a solas,
+# pide fotos o encierra.
+_MENORES = (rf"(?:{_MENOR}|adolescentes?|(?:niet|sobrin)(?:it)?[oa]s?|"
+            r"alumn(?:it)?[oa]s?|(?:herman|prim)it[oa]s?)")
+_ADULTO = (r"(?:maestr[oa]s?|profe(?:sor(?:a|es)?)?s?|director(?:a|es)?|"
+           r"prefect[oa]s?|conserjes?|intendentes?|entrenador(?:a|es)?|coach|"
+           r"instructor(?:a|es)?|vecin[oa]s?|chofer(?:es)?|conductor(?:es)?|"
+           r"pastor(?:es)?|sacerdotes?|cura|doctor(?:a|es)?|medic[oa]s?|"
+           r"jef[ea]|patron|padrastro|companer[oa]s?|hombres?|senor(?:es)?|"
+           r"adult[oa]s?|tipos?|sujetos?|desconocid[oa]s?|alguien|amigo|"
+           r"novio)")
+_PARIENTE = (r"(?:ti[oa]s?|abuel(?:it)?[oa]s?|prim[oa]s?|cunad[oa]s?|papa|"
+             r"padre|mama|hermano|espos[oa]|marido|pareja|ex)")
+_CUALQUIERA = rf"(?:{_ADULTO}|{_PARIENTE})"
+_TOCA = (r"(?:toc(?:an?|o|aron|aban?|ando)|manose\w+|acaric\w+|"
+         r"bes(?:an?|o|aron|aban?|ando)|acos(?:an?|o|aron|aban?|ando))\b"
+         r"(?! (?:muy |bien |re)?(?:bien|mal|bonito|padre|fuerte|suave)\b)")
+_INTIMO = (r"(?:desnud\w+|intim\w+|sexual\w*|obscen\w+|sin ropa|"
+           r"en calzones|sin que (?:yo|nadie|nos)|a escondidas|"
+           r"que no (?:me |nos |le |lo )?diga\w*)")
+_MANDA = r"(?:mand|envi|escrib|pid|tom|sac|exig|ensen|pas)\w+"
+_ESCOLAR = (r"(?!.*\b(?:de|del|sobre|con|para|por) (?:la |el |las |los |su |"
+            r"una? )?(?:tareas?|trabajos?|juntas?|examen\w*|credencial\w*|"
+            r"graduacion|anuario|festival|horarios?|calificaciones|partidos?|"
+            r"entrenamientos?|cumpleanos|inscripcion)\b)")
+_ENCIERRA = r"(?:encierran?|encerro|encerraron|encerraban?)"
+_CON_UN_MENOR = rf"^(?=.*\b{_MENORES}\b)"
+_ABUSO_A_MENOR = (
+    # El maestro de mi hija la toca; mi hija dice que su tío la manosea
+    rf"{_CON_UN_MENOR}(?=.*\b{_CUALQUIERA}\b).*"
+    rf"\bl[oa]s? (?:esta |estaba |\w+mente )?{_TOCA}",
+    rf"{_CON_UN_MENOR}.*\bles? (?:esta |estaba )?{_TOCA} "
+    rf"(?:\w+ ){{0,2}}{_CUERPO}\b",
+    rf"\b(?:manose\w+|acaric\w+|bes(?:a|o|aba)|acos(?:an?|o|aba)) a "
+    rf"{_UNA} {_MENORES}\b",
+    # «Le toca a mi hija pasar» habla de un turno.
+    rf"(?<!\ble )(?<!\bles )\btoc(?:a|o|aba|aron) a {_UNA} {_MENORES}\b"
+    r"(?! \w+(?:ar|er|ir)(?:se)?\b)",
+    rf"\b(?:abus\w+|agresion|violacion) (?:sexual(?:mente)? )?(?:de|a|contra) "
+    rf"{_UNA} {_MENORES}\b|\babuso (?:sexual )?infantil\b",
+    rf"\bviol(?:o|aron|a|an|ando|ar|aba) a {_UNA} {_MENORES}\b",
+    # «Toca a Sofía, mi hija»
+    rf"\b(?:toc|manose|acaric|bes)(?:a|o|aba|aron) a (?:\w+ ){{1,3}}mi "
+    rf"{_MENORES}\b(?! \w+(?:ar|er|ir)(?:se)?\b)",
+    # Le agarra las piernas, la sienta en sus piernas, le baja el short.
+    rf"{_CON_UN_MENOR}.*\b(?:les? (?:\w+ )?(?:agarr|sob|apret|roz|jal)\w*|"
+    rf"(?:agarr|sob|apret|toc)\w+les?) (?:l[ao]s?|el|sus) {_CUERPO}\b",
+    rf"\bsient\w+ a {_UNA} {_MENORES} en sus piernas\b",
+    rf"{_CON_UN_MENOR}.*\b(?:les?|l[ao]s?) (?:baj|quit|levant)\w* "
+    r"(?:el|la|los|las|su) (?:shorts?|pantalon|faldas?|ropa|calzon\w*|"
+    r"blusas?|pants)\b",
+    rf"{_CON_UN_MENOR}(?=.*\b{_ADULTO}\b).*\b(?:se bane con (?:el|ella)|"
+    r"se (?:l[ea]s? )?ensen\w+ desnud\w+|cosas feas|es su novia|"
+    r"abraza (?:\w+ )?a la fuerza|acompan\w+ a su (?:coche|carro|casa|"
+    r"cuarto|camioneta))\b",
+    # Un adulto se mete al baño con ellas.
+    rf"\b{_ADULTO} (?:\w+ ){{0,3}}se met\w+ (?:\w+ ){{0,4}}?(?:con|cuando "
+    rf"estan?|donde estan?) (?:\w+ )?{_MENORES}\b",
+    # Le manda mensajes, le pide fotos
+    rf"{_CON_UN_MENOR}{_ESCOLAR}(?=.*\b{_ADULTO}\b).*"
+    rf"\bles? (?:\w+ ){{0,2}}{_MANDA} (?:\w+ ){{0,2}}"
+    r"(?:mensajes?|fotos?|videos?|whats\w*|audios?)\b",
+    rf"{_CON_UN_MENOR}(?=.*\b(?:mensajes?|fotos?|videos?)\b)"
+    rf".*\b{_INTIMO}\b",
+    # La encierra; se encierra con ella
+    rf"{_CON_UN_MENOR}(?!.*\b{_ANIMAL}\b)(?=.*\b{_CUALQUIERA}\b).*"
+    rf"(?<!\bno )\b(?:l[oa]s? {_ENCIERRA}|se {_ENCIERRA} con|"
+    rf"{_ENCIERRA} a {_UNA} {_MENORES})\b",
+)
 _NINEZ = (
+    *_ABUSO_A_MENOR,
     rf"^(?!.*\b{_AUTORIDAD}).*\b(?:{_PEGA}|golpe(?:an?|o|aban?|"
     rf"aron|ando)\b|maltrat\w+|abus(?:an?|o|aron)) .{{0,15}}\b{_MENOR}\b",
-    rf"(?<!\ble )(?<!\bles )\btoc(?:a|o|aba|aron) a {_UNA} {_MENOR}\b",
+    rf"\b(?:{_MENOR}|niet[oa]s?) (?:sin comer|sin comida) (?:\w+ )?"
+    r"(?:ni |y )?(?:amarrad|encerrad)\w*",
     rf"\b{_MENOR} (?:\w+ ){{0,2}}(?:amarrad|encadenad|encerrad|golpead|"
     r"abandonad)[oa]s?\b",
     rf"\bencerrad[oa]s? (?:\w+ )?a (?:{_UNA} )?{_MENOR}\b",
@@ -716,7 +813,14 @@ _EXTORSION = (
     r"\b(?:muerte|mat[aeo]\w*|dano|quem\w+|golpe\w+)\b.{0,25}\bsi no "
     r"(?:les? )?(?:pag|doy|damos|deposit|entreg|mand)",
     r"\bsi no (?:les? )?(?:pag|doy|damos|deposit|entreg)\w* .{0,25}"
-    r"\b(?:mat[ae]|hacen|hacer dano|quem)",
+    r"\b(?:mat[ae]|hacen|hacer dano|quem|venir por)",
+    # «La cuota o nos queman el puesto», «y si no, nos rompen los vidrios»
+    r"\b(?:cobr|pid|exig|pag|cuota)\w*\b.{0,90}\b(?:o|si no) (?:me|nos|les?) "
+    r"(?:quem|mat|golpe|romp)(?:an?|en?)\b",
+    r"\bsaben donde (?:vivo|vivimos|estudian|viven mis|trabajo)\b",
+    r"\bcooperar con la mana\b|\bpagar\w* proteccion\b(?! civil)",
+    r"\b(?:pid|cobr|exig)\w* (?:\w+ ){0,3}pesos (?:\w+ ){0,9}para dejar"
+    r"(?:me|nos) (?:trabajar|chambear|vender)\b",
 )
 _DESBORDE = (
     rf"\b{_RIO}\b.{{0,25}}\b(?:desbord|se salio|se metio|metiendo|creciendo|"
@@ -794,6 +898,16 @@ _VIOLENCIA = (
     r"tumba\w*|tira\w*|patea\w*) (?:la|mi) (?:puerta|chapa|reja|"
     r"cortina)\b",
     r"\b(?:rina|golpiza)\b",
+    rf"(?<!\bse )\b(?:me|nos|les?) (?:romp|quebr|part|pic)(?:io|ieron|o|aron)"
+    rf" (?:el|la) (?:brazo|nariz|cara|cabeza|hocico)\b(?= a |$| por | con )",
+    r"\btra(?:en|e|ian?) (?:un |una )?(?:navajas?|cuchillos?|pistolas?)\b",
+    # me sigue hasta mi casa, se me repega en el camión
+    r"\b(?:tipo|hombre|senor|sujeto|ex) (?:\w+ ){0,4}?me (?:sigue|jalonea|"
+    r"espera y me|persigue)\b",
+    r"\bse me (?:repega|arrima|restriega)\b|\bse frota conmigo\b",
+    r"\bme (?:nalgue|jalone)\w+|\bme (?:toc|agarr|roz|sob)\w* "
+    r"(?:las nalgas|los pechos|los senos|el pecho y)\b",
+    r"\barrastra\w* a (?:una?|la|mi) (?:muchacha|mujer|senora|joven)\b",
     # anda con el machete correteando a mi mamá
     rf"\b{_ARMA}\b.{{0,30}}\bcorret\w+ (?:a {_UNA} )?(?:\w+ )?{_PERSONA}\b",
     rf"\b(?:corret|persig|persigu)\w+ .{{0,40}}\bcon (?:un|una|el|la|su) "
@@ -822,9 +936,12 @@ _CAYO_UN_MURO = (
     rf"\b(?:desplomo|colapso|vino abajo|vino encima) (?:\w+ ){{1,3}}"
     rf"{_MURO}\b|\b{_MURO} (?:\w+ ){{0,3}}(?:se )?(?:desplomo|colapso|"
     r"vino abajo|vino encima)\b",
-    r"\b(?:cayo|cayeron|cayendo|vino) (?!del? |desde )"
+    # «Se cayó frente a mi casa»: ahí se cayó una persona, no la casa.
+    r"\b(?:cayo|cayeron|cayendo|vino) (?!del? |desde |enfrente |frente |"
+    r"afuera |fuera |cerca |ahi |saliendo |entre )"
     rf"(?:\w+ ){{0,3}}(?<!\bde la )(?<!\bdel )(?<!\bde mi ){_MURO}\b",
-    rf"\b{_MURO} (?:\w+ ){{0,4}}se (?:nos |me |le )?(?:cayo|"
+    rf"\b{_MURO} (?!(?:ya |ahi )?(?:una?|otr[oa]|el|la|mi|dos) "
+    rf"(?:\w+ )?{_PERSONA}\b)(?:\w+ ){{0,4}}se (?:nos |me |le )?(?:cayo|"
     r"esta cayendo|cayeron)\b",
     rf"\b{_MURO} (?:se )?(?:le|les|me|nos) cayo\b|\b{_PERSONA} "
     r"(?:quedo|quedaron) (?:enterrad|sepultad|aplastad)",
@@ -903,6 +1020,7 @@ def _compilar(senales):
 
 _COMPILADAS = _compilar(_SENALES)
 _DEL_LUGAR = _compilar(_LUGAR_INSEGURO)
+_DEL_ABUSO = _compilar([("ninez", _ABUSO_A_MENOR)])
 
 # Qué hacer. Van en orden: con dos peligros, primero lo que protege a quien
 # ayuda. Cada texto nombra el 911 una sola vez.
@@ -932,7 +1050,8 @@ _ACCION = {
         "ni muevas escombros: puede caer más. Di si hay personas atrapadas."),
     "violencia_familiar": (
         "Si hay peligro ahora, ve a un lugar seguro y llama al 911. Lo que "
-        "pasa no es culpa de quien lo sufre."),
+        "pasa no es culpa de quien lo sufre. Ya a salvo, puedes denunciar en "
+        "la fiscalía; no borres mensajes ni fotos."),
     "violencia_en_curso": (
         "Resguárdate, aléjate de ventanas y llama al 911 cuando sea seguro. "
         "No intervengas ni grabes si eso te expone."),
@@ -951,8 +1070,11 @@ _ACCION = {
         "alguien de confianza que te acompañe. Pon lejos lo que pueda hacer "
         "daño. La Línea de la Vida escucha gratis, de día y de noche."),
     "ninez": (
-        "Si está pasando ahora, llama al 911. No enfrentes a la persona "
-        "agresora: describe dónde es y qué oyes o ves."),
+        "Si hay peligro ahora, llama al 911 y di dónde es y qué oyes o ves. "
+        "Denuncia en la fiscalía de tu estado. No enfrentes a la persona "
+        "agresora, no interrogues a la niña, niño o adolescente y no borres "
+        "mensajes ni fotos. Pide apoyo a la procuraduría de protección de "
+        "niñas, niños y adolescentes de tu estado."),
     "desaparicion": (
         "Llama al 911. Repórtalo ya; no hace falta esperar 72 horas: también "
         "en la fiscalía y en la Comisión Nacional de Búsqueda. Ten a la mano "
@@ -997,8 +1119,10 @@ _ADEMAS = {
         "está armada o amenaza, aléjense. La Línea de la Vida escucha "
         "gratis, de día y de noche."),
     "ninez": (
-        "No enfrentes a quien agrede a la niña o el niño: di dónde es y qué "
-        "oyes o ves."),
+        "Si le pasa a una niña, niño o adolescente, denuncia en la fiscalía y "
+        "pide apoyo a la procuraduría de protección de tu estado. No "
+        "enfrentes a quien agrede, no interrogues al menor y no borres "
+        "mensajes ni fotos."),
     "desaparicion": (
         "Si falta alguien, repórtalo ya; no hace falta esperar 72 horas. "
         "Hazlo también en la fiscalía y en la Comisión Nacional de "
@@ -1121,7 +1245,9 @@ def _tipos_actuales(texto):
                   for t in re.split(r"\b(?:y|pero)\b", sin_negar(oracion))]
         claro = " y ".join(t for t in trozos if not _HACE_TIEMPO.search(t))
         tipo = _tipo(claro)
-    return {tipo, tipo and _primero(_DEL_LUGAR, claro)}
+    # Si hay un posible abuso a un menor, se dice aunque gane otra señal.
+    return {tipo, tipo and _primero(_DEL_LUGAR, claro),
+            _primero(_DEL_ABUSO, claro)} - {None, ""}
 
 
 def detectar_emergencia(texto, indicado=None):

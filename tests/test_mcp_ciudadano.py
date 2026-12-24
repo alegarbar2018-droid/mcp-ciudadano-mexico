@@ -214,8 +214,8 @@ class TestCatalogoNacional(unittest.TestCase):
             self.assertEqual(r["ubicacion_confirmada"]["publico_agregado"]["colonia"],"Prados de Aragón")
             self.assertIn("recurso de revisión", " ".join(r["tres_poderes"]["transparencia"]["ruta"]))
         b=self.a.crear_borrador("reportar","Luminaria apagada")
-        self.assertEqual(b["tono"],"firme_y_respetuoso")
-        self.assertIn("inconformidad",b["texto"]); self.assertIn("folio",b["texto"])
+        self.assertEqual(b["tono"],"cordial")
+        self.assertNotIn("inconformidad",b["texto"]); self.assertIn("folio",b["texto"])
 
     def test_municipio_sin_titular_no_inventa(self):
         r = self.a.identificar_competencia("Hay un bache", estado="Oaxaca", municipio="San Juan Bautista Tuxtepec", detalle="completo")

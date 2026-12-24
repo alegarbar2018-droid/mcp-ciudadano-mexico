@@ -3,7 +3,10 @@
 Además de la autoridad que debe resolver, el MCP debe decir quién representa al
 lugar del problema: cabildo, diputación local, diputación federal y senadurías.
 La lógica está en `src/mcp_ciudadano_mexico/representacion.py`; los datos van en
-dos archivos junto a ella. Mientras falten, responde "pendiente" y no inventa.
+dos archivos junto a ella. Ya están los 300 distritos federales, los 679
+locales, las 500 diputaciones federales y las 128 senadurías. Faltan los nombres
+de los congresos locales y de los cabildos: mientras falten, da el distrito,
+dice una vez que los nombres están pendientes y no inventa.
 
 ## 1. `distritos_ine.json`: qué distrito le toca a cada lugar
 
@@ -20,8 +23,8 @@ y se detiene si alguno no coincide. Resuélvelo con `--equivalencias`, nunca
 quitando filas. En Oaxaca hay dos San Juan Mixtepec y dos San Pedro Mixtepec:
 para esos indica también el distrito, como `"20|SAN JUAN MIXTEPEC|6": "20208"`.
 Se distinguen por su población, su número de secciones y el distrito de sus
-municipios vecinos. Resultado esperado: 300 distritos federales. Para los locales y
-las secciones, compara con el total que publique el INE en ese corte.
+municipios vecinos. Resultado esperado: 300 distritos federales y 679
+locales (corte 2026-10). Para las secciones, compara con el total que publique el INE en ese corte.
 
 ## 2. `representantes.json`: quién ocupa cada lugar
 

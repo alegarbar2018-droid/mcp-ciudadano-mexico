@@ -13,7 +13,7 @@ from unittest import mock
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
-from mcp_ciudadano_mexico import casos
+from mcp_ciudadano_mexico import casos, destinatarios
 from mcp_ciudadano_mexico.store import Almacen, ErrorDominio
 
 HOY = date(2026, 12, 24)
@@ -381,8 +381,10 @@ class TestFechasYPlazos(CasoBase):
         seguro = self.enviado("2026-11-20")
         self.responder(seguro, "acuse_con_folio", "2026-12-01",
                        plazo_informado_dias=20, plazo_en_dias_habiles=False)
-        self.assertIn("me informaron terminó el 21 de diciembre",
-                      self.a.preparar_seguimiento(seguro)["texto"])
+        escrito = self.a.preparar_seguimiento(seguro)
+        self.assertIn("El 1 de diciembre de 2026 me informaron un plazo de "
+                      "20 días, que ya pasó.", escrito["texto"])
+        self.assertEqual(escrito["tono"], "formal")
         self.assertEqual(self.totales()["vencidos_sin_respuesta"], 1)
 
     def test_respuesta_tardia_no_cuenta_como_a_tiempo(self):
@@ -660,11 +662,9 @@ class TestBorradores(CasoBase):
     def test_cada_tipo_pide_algo_distinto(self):
         textos = {t: self.texto(t) for t in casos.TIPOS_CASO}
         self.assertEqual(len(set(textos.values())), len(casos.TIPOS_CASO))
-        con_inconformidad = {t for t, x in textos.items()
-                             if "inconformidad" in x}
-        self.assertEqual(con_inconformidad, {"arreglar", "reportar"})
         for tipo, texto in textos.items():
             self.assertIn("folio", texto, tipo)
+            self.assertNotIn("inconformidad", texto, tipo)
             self.assertNotIn("calle, colonia", texto)
 
     def test_se_dirige_al_cargo_y_no_a_la_persona(self):
@@ -706,7 +706,7 @@ class TestBorradores(CasoBase):
                 *sys.path]):
             import fuentes
         self.assertLessEqual(set(fuentes.USOS_EMAIL),
-                             set(casos._USOS_CORREO))
+                             set(destinatarios.USOS_CORREO))
         for rid in ("cndh", "asf", "mun-12001"):
             contacto = self.a.resolver_responsable(rid)["contacto"]
             self.assertEqual(contacto["email_uso"], "general", rid)
@@ -761,13 +761,13 @@ class TestBorradores(CasoBase):
                     "congreso-union", "est-jalisco-congreso"):
             b = self.a.crear_borrador("arreglar", "El bache sigue", rid)
             self.assertNotIn("La reparación", b["texto"], rid)
-            self.assertIn("Que gestione este asunto", b["texto"])
-            self.assertIn("Folio de mi reporte", b["texto"])
+            self.assertIn("Solicito su gestión", b["texto"])
+            self.assertNotIn("Mi reporte a esa autoridad", b["texto"])
             self.assertIn("no ordenar ni ejecutar", " ".join(b["avisos"]))
         # Una queja sobre el propio órgano, o su auditoría, no cambian.
         for tipo, rid in (("reportar", "senado"), ("arreglar", "asf")):
             texto = self.texto(tipo, responsable_id=rid)
-            self.assertNotIn("Que gestione este asunto", texto)
+            self.assertNotIn("Solicito su gestión", texto)
 
     def test_una_propuesta_a_quien_representa_no_es_una_queja(self):
         for tipo, propia in (("proponer", "cómo puedo participar"),
@@ -775,7 +775,7 @@ class TestBorradores(CasoBase):
             b = self.a.crear_borrador(tipo, "Un parque", "dip-15-29")
             self.assertIn(propia, b["texto"])
             self.assertIn("iniciativa, exhorto o propuesta", b["texto"])
-            self.assertNotIn("Folio de mi reporte", b["texto"])
+            self.assertNotIn("Mi reporte a esa autoridad tiene", b["texto"])
             avisos = " ".join(b["avisos"])
             self.assertIn("no ordenar ni ejecutar", avisos)
             self.assertNotIn("Reporta primero", avisos)

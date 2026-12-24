@@ -16,8 +16,10 @@ from datetime import date
 
 from build_catalogo_nacional import SALIDA as CATALOGO, construir, cuenta, leer_inegi
 from fuentes import (CONGRESO, CORREO, CORREO_GRATUITO, ESTADOS, ESTADOS_EMAIL,
-                     SRC, USOS_EMAIL, dominio_oficial, estado_email,
-                     estado_titular, fuente_vieja, host)
+                     SRC, USOS_EMAIL, dominio_oficial, es_oficial,
+                     estado_email, estado_titular, fuente_vieja, host)
+from mcp_ciudadano_mexico.escritos import TIPOS_CASO as TIPOS
+from mcp_ciudadano_mexico.temas import TEMAS
 from sync_personas import PERSONAS, conteos
 
 NIVELES = ("federal", "estatal", "municipal", "colonia")
@@ -164,6 +166,53 @@ def revisar(nacional, personas, hoy):
     return errores, avisos
 
 
+FUNDAMENTOS = os.path.join(SRC, "fundamentos.json")
+DE_UN_FUNDAMENTO = ("id", "norma", "articulo", "que_dice", "en_la_carta",
+                    "cita", "fuente_url", "consultado_en", "temas", "niveles")
+
+
+def errores_fundamentos(fundamentos, temas, hoy, ids=None):
+    """Toda norma necesita cita, fuente oficial, fecha, tema y nivel."""
+    vistos = Counter(f.get("id") for f in fundamentos)
+    for f in fundamentos:
+        quien = f"fundamento {f.get('id')}"
+        faltan = [k for k in DE_UN_FUNDAMENTO if not f.get(k)]
+        if faltan:
+            yield f"{quien}: falta {', '.join(faltan)}"
+            continue
+        if vistos[f["id"]] > 1:
+            yield f"{quien}: id repetido"
+        for url in filter(None, (f["fuente_url"], f.get("otra_fuente_url"))):
+            if not es_oficial(url):
+                yield f"{quien}: la fuente no es oficial: {url}"
+        if not fecha_valida(f["consultado_en"], hoy):
+            yield f"{quien}: fecha de consulta inválida: {f['consultado_en']}"
+        if f["temas"] != ["*"] and not set(f["temas"]) <= set(temas):
+            yield f"{quien}: tema desconocido en {f['temas']}"
+        if not set(f["niveles"]) <= set(NIVELES[:3]):
+            yield f"{quien}: nivel desconocido en {f['niveles']}"
+        if not set(f.get("excepto_entidades", [])) <= set(ESTADOS):
+            yield f"{quien}: entidad desconocida"
+        # Una errata aquí dejaría citar a quien no obliga la norma.
+        if ids and not set(f.get("excepto_responsables", [])) <= ids:
+            yield f"{quien}: responsable desconocido en excepto_responsables"
+        tipos = {*f.get("solo_tipos", []), *f.get("excepto_tipos", [])}
+        if not tipos <= TIPOS:
+            yield f"{quien}: tipo de escrito desconocido"
+        # El artículo 115 no rige a las alcaldías de la Ciudad de México.
+        if "115" in f["articulo"] and (
+                f["niveles"] != ["municipal"]
+                or "09" not in f.get("excepto_entidades", [])):
+            yield f"{quien}: el artículo 115 solo aplica a municipios"
+
+
+def fecha_valida(texto, hoy):
+    try:
+        return date.fromisoformat(texto).isoformat() <= hoy
+    except (TypeError, ValueError):
+        return False
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--fecha", default=date.today().isoformat(),
@@ -174,7 +223,11 @@ def main(argv=None):
         nacional = json.load(f)
     with open(PERSONAS, encoding="utf-8") as f:
         personas = json.load(f)["personas"]
+    with open(FUNDAMENTOS, encoding="utf-8") as f:
+        fundamentos = json.load(f)["fundamentos"]
     errores, avisos = revisar(nacional, personas, a.fecha)
+    ids = {n["id"] for n in nacional["nodos_federales_estatales"]}
+    errores += errores_fundamentos(fundamentos, TEMAS, a.fecha, ids)
     try:
         # También detecta fragmentos con claves desconocidas o ids sin describir.
         fuente = construir(leer_inegi(sin_red=True, fecha=None))

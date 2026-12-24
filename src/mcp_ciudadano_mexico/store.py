@@ -16,6 +16,7 @@ import sys
 
 from .casos import CasosMixin
 from .catalogo import catalogo_compartido, leer_json
+from .destinatarios import DestinatariosMixin
 from .errores import ErrorDominio  # noqa: F401  (se importa desde aquí)
 from .responsables import ResponsablesMixin
 from .seed import nodos_semilla
@@ -56,7 +57,7 @@ def ruta_db_por_defecto():
     return os.path.join(_carpeta_de_datos(), "casos.sqlite3")
 
 
-class Almacen(ResponsablesMixin, CasosMixin):
+class Almacen(ResponsablesMixin, DestinatariosMixin, CasosMixin):
     def __init__(self, ruta=None):
         self.ruta = ruta or ruta_db_por_defecto()
         self.catalogo_nacional = catalogo_compartido()

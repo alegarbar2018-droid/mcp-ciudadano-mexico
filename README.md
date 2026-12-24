@@ -89,14 +89,22 @@ Escríbele a tu asistente como hablas:
    También dice **quién representa a ese lugar** (cabildo, diputaciones y
    senadurías) y qué puede hacer por ti según su cargo: gestionar, supervisar,
    exhortar, presupuestar o legislar. No ejecuta obras; por eso conviene llevarle el folio del reporte.
-2. **El texto.** `crear_borrador` redacta el reporte: hechos, ubicación
-   general, petición concreta y solicitud de folio. También puede redactar
-   una petición de apoyo para quien te representa. Lo corriges hasta que
-   digas que está bien.
-3. **El envío lo haces tú**, por el canal oficial. Anota el folio.
-4. **El caso** (versión local). Cuando confirmas que ya lo enviaste,
+2. **El texto.** No necesitas saber redactar ni conocer leyes: cuéntalo como
+   puedas, también por voz. `crear_borrador` arma el escrito con lo que
+   contaste, en párrafos cortos: qué pides, qué pasa, qué mejoraría y la ley
+   que lo respalda. El primero es cordial; si no contestan, el tono
+   sube. También trae una versión corta para formularios o para decirla por
+   teléfono, y puede ir a quien te representa. Lo corriges hasta que digas que
+   está bien.
+3. **A quién va.** Te da las líneas *Para* y *CC* listas para pegar: la
+   autoridad responsable y copia a quienes pueden ayudar, como las senadurías
+   de tu estado. Solo usa correos verificados. Quien recibe copia ve tu nombre
+   y todo el texto: tú decides. Los asuntos delicados salen sin copias, y si
+   señalas a una autoridad te dice quién más puede recibir tu escrito.
+4. **El envío lo haces tú**, por el canal oficial. Anota el folio.
+5. **El caso** (versión local). Cuando confirmas que ya lo enviaste,
    `crear_caso` y `registrar_envio` lo guardan con fecha y folio.
-5. **El seguimiento.** Días después dices «¿cómo va mi reporte del bache?».
+6. **El seguimiento.** Días después dices «¿cómo va mi reporte del bache?».
    `consultar_caso` te dice qué sigue y `preparar_seguimiento` redacta el
    recordatorio con tu folio. Un acuse de recibo no cuenta como respuesta.
 
@@ -121,10 +129,10 @@ La misma consulta, como la envía un programa:
 | `identificar_competencia` | Saber qué autoridad atiende un problema y qué sigue | sí | sí |
 | `buscar_responsable` | Buscar instituciones, cargos y titulares | sí | sí |
 | `cobertura_catalogo` | Ver qué tan completo está el catálogo | sí | sí |
-| `crear_borrador` | Redactar una petición, reporte, propuesta o solicitud | sí | sí |
+| `crear_borrador` | Redactar una petición, reporte, propuesta o solicitud, y saber a quién mandarla y copiarla | sí | sí |
 | `catalogo_jev` | Clasificar un problema; para integradores | sí | sí |
 | `estadisticas_publicas` | Contar casos enviados, respondidos, resueltos y vencidos | solo avisa que no hay casos | sí |
-| `crear_caso` | Guardar un caso | no | sí |
+| `crear_caso` | Guardar un caso y recibir su escrito | no | sí |
 | `registrar_envio` | Anotar que ya lo enviaste, o corregir ese registro | no | sí |
 | `registrar_folio` | Agregar el folio si te lo dieron después, o corregirlo | no | sí |
 | `registrar_respuesta` | Anotar lo que contestó la autoridad | no | sí |
@@ -132,7 +140,7 @@ La misma consulta, como la envía un programa:
 | `confirmar_resultado` | Decir si el problema se resolvió | no | sí |
 | `consultar_caso` | Ver un caso con su historial | no | sí |
 | `listar_casos` | Encontrar tus casos o exportarlos | no | sí |
-| `preparar_seguimiento` | Redactar un recordatorio | no | sí |
+| `preparar_seguimiento` | Redactar un recordatorio, con el tono que toca | no | sí |
 | `calificar_caso` | Calificar la atención, si tú quieres | no | sí |
 | `eliminar_caso` | Borrar un caso para siempre | no | sí |
 
@@ -150,9 +158,17 @@ La misma consulta, como la envía un programa:
   legal a un plazo que trae su fundamento; confírmalo antes de impugnar. Si
   hay dudas, se muestra la fecha más temprana. No está verificado cuánto puede
   durar una prórroga: pregúntalo a la Unidad de Transparencia.
+- **Casi ningún municipio tiene un correo útil todavía.** El escrito dice
+  entonces por qué otro canal entregarlo; nunca se deduce un correo.
+- **Un escrito no es una denuncia penal** ni detiene ningún plazo. Reconoce
+  muchas formas de contar un delito, no todas: léelo antes de enviarlo.
+- **Las leyes citadas falta cotejarlas.** Se vieron en resultados de búsqueda
+  de fuentes oficiales. Cada una trae su enlace: ábrelo si vas a apoyarte en
+  ella.
 - **Tus representantes, hasta donde consta.** Trae las 500 diputaciones
   federales y las 128 senadurías; 115 senadurías tienen correo oficial y las
-  diputaciones federales aún no. Faltan los congresos locales y los cabildos
+  diputaciones federales aún no. También trae los 679 distritos locales, pero
+  sin nombres: faltan los de los congresos locales y los cabildos
   ([cómo se arma](docs/padron-representantes.md)). Si tu municipio tiene varios
   distritos, hace falta la sección electoral: la colonia no basta. Puede haber
   suplencias recientes: confirma en la fuente.

@@ -15,6 +15,7 @@ import traceback
 from . import __version__
 from .emergencias import MAX_INDICADOS, TIPOS_EMERGENCIA
 from .errores import ErrorDominio
+from .escritos import INTENSIDADES
 from .store import Almacen
 from .temas import TEMAS
 
@@ -105,6 +106,61 @@ TIPO_PETICION = _opciones(
     "solicitar una audiencia.",
     "arreglar", "proponer", "reportar", "sugerir", "informacion", "audiencia")
 
+# Lo que la persona contó, por partes. Ninguna es obligatoria.
+PARTES = {
+    "hechos": _texto(
+        "Lo que contó la persona, redactado por ti con claridad y buena "
+        "ortografía. No agregues, quites ni exageres nada, y confírmalo con "
+        "ella. No repitas aquí lo que va en «que_pide», «desde_cuando» o "
+        "«ubicacion».", 3000),
+    "desde_cuando": _texto(
+        "Desde cuándo pasa, como lo dijo: «hace 3 meses», «desde enero». En "
+        "una solicitud de información, el periodo que interesa.", 200),
+    "a_quien_afecta": _texto(
+        "A quién le afecta, sin nombres. Ejemplo: «quienes van a la "
+        "primaria».", 300),
+    "intentos_previos": _texto(
+        "Qué hizo antes y ante quién, con fechas y folios si los tiene.",
+        1000),
+    "que_pide": _texto(
+        "Qué quiere que hagan. Sigue a «Solicito su apoyo para»: «reparar el "
+        "bache». No repitas el lugar: ya va en «ubicacion». Si son varias "
+        "cosas, hasta tres, separadas por «;», la principal primero. En una "
+        "solicitud de información, los documentos. Si se omite, se pide lo "
+        "usual en ese tema.", 1000),
+    "beneficio": _texto(
+        "Qué mejoraría en este caso si lo atienden, redactado por ti. Sigue a "
+        "«Atenderlo ahora ayudaría a»: «que las niñas lleguen a la escuela "
+        "sin rodear por la avenida». Sin cifras, promesas ni hechos que la "
+        "persona no contó. Omítelo en delitos y abusos.", 300),
+    "asunto": _texto(
+        "Título de la carta. Redáctalo tú con los hechos: específico y sin "
+        "alarmar. Ejemplo: «Un bache que se puede resolver antes de que cause "
+        "otro accidente».", 150),
+    "delicado": {
+        "type": "boolean",
+        "description": "true si notas que alguien le hace algo a otra "
+                       "persona, aunque lo diga con rodeos (acoso, abuso, "
+                       "amenazas, cobros ilegales, venta de droga, "
+                       "corrupción), o que teme represalias: la carta sale "
+                       "sobria y sin copias. false solo si lo preguntaste y "
+                       "no es así. Si dudas, omítelo."},
+    "ofrece_fotos": _confirmacion("dijo que tiene fotos y puede enviarlas"),
+    "ofrece_reconocer": _confirmacion(
+        "quiere ofrecer que compartirá el buen resultado con su colonia"),
+}
+COPIAS = {
+    "type": "boolean",
+    "description": "Omítelo para usar la regla del tema: con copia visible, "
+                   "salvo asuntos personales o delicados. true o false solo "
+                   "si la persona lo decidió, tras saber que quienes reciben "
+                   "copia ven su nombre y todo el texto."}
+SECCION = _texto("Sección electoral del lugar, para saber a qué diputación "
+                 "copiar. No la publiques.")
+INTENSIDAD = _opciones(
+    "Tono. cordial: primer escrito. recordatorio: ya se pidió y no hay "
+    "respuesta. formal: venció el plazo o lo negaron.", *INTENSIDADES)
+
 TOOLS = [
     _tool("identificar_competencia", "Encontrar a la autoridad responsable",
           "Dice qué autoridad debe atender un problema, a quién acudir "
@@ -189,34 +245,48 @@ TOOLS = [
                               "OpenRouter, sin llave. Es muy larga."}},
           red=True),
     _tool("crear_borrador", "Redactar una petición",
-          "Redacta un borrador firme y respetuoso. No envía ni guarda nada. "
-          "Muestra a la persona el texto completo para que lo corrija y lo "
-          "apruebe.",
+          "Redacta el escrito completo a partir de lo que contó la persona, "
+          "aunque lo diga con faltas o por voz. Devuelve también un texto "
+          "corto, a quién va y a quién se copia, qué leyes lo respaldan, qué "
+          "adjuntar y qué preguntar. No envía ni guarda nada. Léeselo a la "
+          "persona y pide su visto bueno.",
           {"tipo": TIPO_PETICION,
-           "descripcion": _texto("Hechos y petición concreta, sin datos "
+           "descripcion": _texto("Lo que contó, con sus palabras y sin datos "
                                  "personales innecesarios.", 5000,
                                  minLength=1),
-           "peligro": PELIGRO,
-           "responsable_id": RESPONSABLE_ID,
-           "nombre_solicitante": _texto("Nombre de quien firma, solo si la "
-                                        "persona quiere incluirlo."),
-           "ubicacion": _texto("Ubicación general: colonia, municipio y "
-                               "estado. Evita el domicilio exacto.", 500)},
-          ["tipo", "descripcion"]),
-    _tool("crear_caso", "Guardar un caso",
-          "Guarda un caso como borrador en la base local de la persona. No "
-          "envía nada.",
-          {"tipo": TIPO_PETICION,
-           "titulo": _texto("Título breve, sin datos personales.",
-                            minLength=1),
-           "descripcion": _texto("Hechos y petición concreta.", 5000,
-                                 minLength=1),
+           **PARTES,
            "peligro": PELIGRO,
            "tema": TEMA,
            "responsable_id": RESPONSABLE_ID,
            "estado": ESTADO,
            "municipio": MUNICIPIO,
-           "seccion": _texto("Sección electoral, solo si hace falta."),
+           "seccion": SECCION,
+           "nombre_solicitante": _texto("Nombre de quien firma, solo si la "
+                                        "persona quiere incluirlo."),
+           "ubicacion": _texto("Ubicación general: colonia, municipio y "
+                               "estado. Evita el domicilio exacto.", 500),
+           "intensidad": {**INTENSIDAD, "default": "cordial"},
+           "copias": COPIAS},
+          ["tipo", "descripcion"]),
+    _tool("crear_caso", "Guardar un caso",
+          "Guarda un caso como borrador en la base local de la persona y "
+          "devuelve su escrito, con a quién va y a quién se copia. No envía "
+          "nada.",
+          {"tipo": TIPO_PETICION,
+           "titulo": _texto("Título breve, sin datos personales.",
+                            minLength=1),
+           "descripcion": _texto("Lo que contó, con sus palabras.", 5000,
+                                 minLength=1),
+           **PARTES,
+           "ubicacion": _texto("Calle o referencia, colonia y municipio. "
+                               "Evita el domicilio exacto.", 500),
+           "peligro": PELIGRO,
+           "tema": TEMA,
+           "responsable_id": RESPONSABLE_ID,
+           "estado": ESTADO,
+           "municipio": MUNICIPIO,
+           "seccion": SECCION,
+           "copias": COPIAS,
            "idempotency_key": CLAVE_UNICA},
           ["tipo", "titulo", "descripcion"], escribe=True),
     _tool("registrar_envio", "Registrar que ya se envió",
@@ -237,6 +307,8 @@ TOOLS = [
                                  "fue hoy.", 10),
            "texto_enviado": _texto("Texto exacto que la persona aprobó y "
                                    "envió.", 10000),
+           "con_copia": _texto("A quiénes se copió, por cargo o institución, "
+                               "según la persona.", 1000),
            "corregir": CORREGIR,
            "idempotency_key": CLAVE_UNICA},
           ["caso_id", "canal", "confirmacion_humana"], escribe=True),
@@ -317,9 +389,23 @@ TOOLS = [
                                        "y que la persona guarde una copia. "
                                        "Puede incluir datos personales."}}),
     _tool("preparar_seguimiento", "Redactar un seguimiento",
-          "Redacta un mensaje de seguimiento que cita folio, fecha y canal, "
-          "y sugiere ante quién insistir. No envía nada.",
-          {"caso_id": CASO_ID}, ["caso_id"]),
+          "Redacta un mensaje de seguimiento que cita folio, fecha y canal. "
+          "Elige el tono según lo que pasó en el caso, explica por qué y "
+          "dice a quién copiar. Si la mandaron a otra oficina, redacta el "
+          "primer escrito para esa. Si trae una emergencia, comunícala "
+          "antes. No envía nada.",
+          {"caso_id": CASO_ID,
+           "intensidad": {**INTENSIDAD, "description":
+                          "Solo si la persona quiere otro tono."},
+           "que_falta": _texto("Si ya contestaron, qué falta por atender, "
+                               "según la persona. Sigue a «Todavía falta»: "
+                               "«pavimentar el tramo». Sin insultos ni datos "
+                               "personales.", 1000),
+           "peligro": PELIGRO,
+           "delicado": PARTES["delicado"],
+           "nombre_solicitante": _texto("Nombre de quien firma, solo si la "
+                                        "persona quiere incluirlo."),
+           "copias": COPIAS}, ["caso_id"]),
     _tool("calificar_caso", "Calificar la atención recibida",
           "Guarda la calificación que la persona da a un caso, solo en su "
           "base local. Pregúntale primero y usa exactamente su puntaje y "
@@ -373,41 +459,42 @@ HERRAMIENTAS_REMOTAS = (
 _INSTRUCCIONES = """\
 Ayudas a personas en México a encontrar a la autoridad que debe atender un \
 problema, escribirle y darle seguimiento.
-- Emergencia primero: si hay peligro para alguien, lo primero es llamar al \
-911. Si tú notas peligro, indícalo en «peligro». Comunica la acción de \
-emergencia y no repitas la consulta; el trámite va después.
+- Emergencia primero: si hay peligro, lo primero es llamar al 911. Si tú lo \
+notas, indícalo en «peligro»; si alguien daña a otra persona, también \
+«delicado». Comunica la acción de emergencia y no repitas \
+la consulta.
+- La persona cuenta como pueda, por voz o con faltas. Nunca le pidas leyes \
+ni redacción. Pregunta de una en una.
 - Tema: si es claro, dalo en «tema» desde la primera llamada. Repite solo si \
-el tema devuelto es otro o falta (temas_disponibles). Si dudas, no elijas: \
-pregúntale. Si ninguno es, usa buscar_responsable con el nombre de la \
-institución.
-- Ubicación: pide municipio (o alcaldía) y estado si faltan. Pide permiso \
-antes de usar la ubicación exacta y no la publiques.
-- Pasos: identificar_competencia, luego crear_borrador, y muestra el texto \
-completo. Nada se envía sin que la persona apruebe el texto exacto. Este \
-servidor no envía nada: la persona lo manda por el canal oficial.
-- Representantes: después de la autoridad responsable, ofrece también pedir \
-ayuda a quien representa al lugar del problema (campo representantes). \
-Aclara que gestiona, exhorta y legisla, pero no ejecuta, y que conviene \
-llevarle el folio del reporte. Si hay varios distritos posibles, pide la \
-sección; no elijas uno.
-- No inventes nombres, correos, teléfonos ni leyes. Si un dato no está \
-verificado (pendiente_verificacion, fuente_secundaria, por_reverificar), \
-dilo así.
-- No prometas resultados ni plazos. Un acuse no es una respuesta. Esto no es \
-asesoría legal.
-- Tono firme y respetuoso: hechos, petición concreta, folio y plazo. Sin \
-insultos ni amenazas, y con el mismo trato a todas las instituciones y \
-partidos.
-- Privacidad: en el borrador van solo los datos necesarios; evita INE, \
-domicilio exacto, teléfono y datos de otras personas.
+falta o es otro (temas_disponibles). Si dudas, no elijas: pregunta. Si \
+ninguno es, usa buscar_responsable.
+- Lugar: pide municipio y estado. Pide permiso antes de usar la ubicación \
+exacta y no la publiques.
+- Pasos: identificar_competencia y crear_borrador. Redacta «hechos» fieles, \
+sin agregar nada, un «asunto» específico, «que_pide» y «beneficio». Lee el \
+escrito y pide su visto bueno. Nada se envía sin que apruebe el texto \
+exacto: lo manda la persona.
+- Tono: el primer escrito invita a resolver y dice qué mejoraría; sube solo \
+si no contestan. En delitos, abusos o salud urgente, sobrio. Sin insultos, \
+amenazas, halagos ni promesas de votos. Mismo trato a toda institución y \
+partido.
+- Copias: da las líneas de «destinatarios» y avisa que verán su nombre y \
+todo el texto. Ella decide.
+- Representantes: gestionan, no ejecutan. Si hay varios distritos, pide la \
+sección; no elijas.
+- No inventes nombres, correos ni leyes. Si un dato no está verificado \
+(pendiente_verificacion, fuente_secundaria, por_reverificar), dilo.
+- No prometas resultados ni plazos. Un acuse no es respuesta. No es asesoría \
+legal.
+- Privacidad: evita INE, domicilio exacto, teléfono y datos de otras personas.
 """
 INSTRUCCIONES_LOCAL = _INSTRUCCIONES + """\
-- Casos: con permiso de la persona usa crear_caso, y registrar_envio solo \
-cuando diga que ya lo envió. Si vuelve sin id, usa listar_casos. Pregunta \
-antes de calificar o borrar. Todo se guarda en su equipo."""
+- Casos: con su permiso usa crear_caso, y registrar_envio solo cuando diga \
+que ya lo envió. Si vuelve sin id, listar_casos. Pregunta antes de calificar \
+o borrar. Todo se guarda en su equipo."""
 INSTRUCCIONES_REMOTO = _INSTRUCCIONES + """\
-- Este servidor público no guarda casos: pide a la persona que anote folio, \
-fecha y canal, o que instale la versión local para dar seguimiento."""
+- Este servidor no guarda casos: pide que anote folio, fecha y canal, o que \
+instale la versión local."""
 
 
 def _lugar(datos):
@@ -429,9 +516,11 @@ Ubicación: {_lugar(datos)}
 2. Si falta el municipio o el estado, pregúntamelos.
 3. Usa identificar_competencia y explícame con palabras sencillas a quién \
 le toca, cómo contactarlo y qué datos están sin verificar.
-4. Usa crear_borrador y enséñame el texto completo para corregirlo o \
-aprobarlo.
-5. No envíes nada. {cierre}"""
+4. Usa crear_borrador. Redacta tú los hechos con lo que te conté, sin \
+agregar nada, y pregúntame de una en una lo que falte. No me pidas leyes.
+5. Léeme el texto completo con palabras sencillas para corregirlo o \
+aprobarlo, y dime a quién va y a quién se copia.
+6. No envíes nada. {cierre}"""
 
 
 def _prompt_informacion(datos, remoto):
@@ -441,8 +530,8 @@ Quiero pedir información pública: {datos["informacion"]}
 Institución que la tiene: {institucion}
 Lugar: {_lugar(datos)}
 
-1. Pregúntame lo que falte para que la solicitud sea clara: qué documentos, \
-de qué periodo y de qué dependencia.
+1. Pregúntame de una en una lo que falte: de qué fechas y de qué lugar. \
+Convierte tú lo que quiero saber en documentos concretos.
 2. Usa identificar_competencia para saber a qué institución se le pide. La \
 solicitud va a la que tiene la información, no al órgano garante.
 3. Usa crear_borrador con tipo "informacion" y enséñame el texto completo.

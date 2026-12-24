@@ -28,8 +28,9 @@ los **3 poderes** de ese territorio, no solo el ejecutivo:
   - Nunca inferir al representante solo por colonia o municipio: un
     municipio puede partirse en distritos y secciones. Datasets oficiales:
     listado/perfiles de la Cámara de Diputados, directorio y datos abiertos
-    del Senado, cartografía INE (SIGE8). Ya están 500 diputaciones y
-    128 senadurías; faltan los distritos y congresos locales.
+    del Senado, cartografía INE (SIGE8). Ya están 500 diputaciones
+    federales, 128 senadurías y los 679 distritos locales; faltan los nombres
+    de los congresos locales y de los cabildos.
   - Primero la autoridad responsable, luego quien representa al lugar. Según
     su cargo puede gestionar, supervisar, exhortar, presupuestar o legislar;
     no ejecuta obras ni da órdenes. El MCP explica eso y redacta la petición de apoyo, con el folio
@@ -46,8 +47,9 @@ institucional verificado o pendiente, fuente y fecha. Nada inventado.
 Además del responsable directo, el MCP sugiere la instancia competente:
 
 - **PROFECO:** compras, garantías, publicidad engañosa, proveedores.
-- **CONDUSEF:** bancos, tarjetas, seguros, Afore, créditos (tras reclamar
-  en la UNE de la institución).
+- **CONDUSEF:** bancos, tarjetas, seguros, Afore, créditos. La persona elige
+  si reclama ante la unidad de atención (UNE) de su institución o ante la
+  CONDUSEF, que recomienda empezar por la UNE.
 - **CNDH / comisión estatal:** abuso de autoridad y derechos humanos.
 - **INE / instituto local:** credencial para votar y elecciones.
 - **Transparencia:** solicitud de información al sujeto obligado que la
@@ -96,12 +98,42 @@ de los 3 poderes, instancias y correo verificado).
   fuentes abiertas, límites honestos (polígono postal ≠ límite legal;
   clave catastral/propietario no disponible en datos abiertos).
 
-## 5. Tono ciudadano: firme y respetuoso
+## 5. Tono ciudadano: primero invitar, luego insistir
 
-Instrucciones sensatas, coherentes y profesionales. Nada de insultar.
+Quien recibe una exigencia suele defenderse; quien ve una oportunidad ayuda.
+Por eso el primer escrito invita a resolver y el tono sube solo si hace falta.
 
-- Mostrar **inconformidad** con hechos verificables, esperando **respuesta
-  o solución**.
+| Escalón | Cuándo | Cómo |
+|---|---|---|
+| Cordial | Primer escrito | «Solicito su apoyo» y una frase de qué mejoraría |
+| Recordatorio | No han contestado | Igual de amable, con folio y fecha |
+| Formal | Venció un plazo o lo negaron | Directo, con la ley al principio |
+
+- El beneficio es concreto, creíble y en condicional («ayudaría a prevenir
+  accidentes»). Sin cifras ni hechos inventados. Lo redacta el asistente para
+  ese caso («que las niñas lleguen sin rodear»); si falta, hay una frase por
+  tema. Una propuesta «beneficiaría a» alguien; no lo «afecta».
+- Un «casi choco» no es un accidente: solo se dice «otro» si ya hubo uno.
+- Sin halagos falsos ni promesas de votos, dinero o publicidad. Un derecho no
+  se pide como favor: siempre se piden folio y respuesta por escrito.
+- Abusos, corrupción, violencia, discriminación, delitos, desapariciones y
+  salud: escrito sobrio, sin frase de beneficio. Lo que falta para cualquiera
+  («en el centro de salud no hay medicina») sí va amable y con copias; «no me dan
+  mi medicina» es personal. Las solicitudes de información son neutras.
+- Un delito, un abuso o el miedo a que se sepa quién avisó cuentan aunque el
+  tema sea otro (una casa donde venden droga, un chofer que toca a alguien).
+  Se pregunta si quiere dar su nombre y se avisa que el escrito no es una
+  denuncia penal.
+- La gente lo cuenta con rodeos y ninguna lista los reconoce todos. Por eso hay
+  tres barreras: lo que el texto dice; la duda, cuando alguien le hace algo a
+  otra persona (se pregunta antes de copiar a nadie), y la marca `delicado`
+  del asistente, que es la más importante. Antes de darle las copias se le
+  recuerda revisarla.
+- El caso guarda ese peligro y esa marca: todos sus seguimientos los respetan.
+- Un golpe o una venta de droga no se cuentan al área de alumbrado: van a la
+  fiscalía, y el servicio se pide en otro escrito.
+- Si señala a una autoridad, se dice ante quién presentarlo: nunca en su misma
+  oficina.
 - Ubicación general, petición concreta, plazo/folio que se pide.
 - Sin amenazas, insultos, descalificaciones ni spam.
 - Escalamiento institucional: si no responden en el plazo informado, se
@@ -109,6 +141,79 @@ Instrucciones sensatas, coherentes y profesionales. Nada de insultar.
 - Presión institucional segura: directo → coadyuvante → control, un solo
   mensaje claro, solo cuentas institucionales verificadas, nunca cuentas
   personales ni handles adivinados.
+
+### Cómo se redacta
+
+- La persona cuenta el problema como pueda, por voz o con faltas. Nunca se le
+  pide saber leyes ni redactar. El asistente pregunta de una en una.
+- Los hechos son los suyos: se aclaran, no se agregan. Lo que no se sabe se
+  omite; solo quedan entre corchetes nombre, medio de respuesta y lugar.
+- Es una carta, no un formulario: párrafos cortos y sin etiquetas. El pedido va
+  en la primera frase; siguen los hechos con lugar y tiempo; luego una frase de
+  qué mejoraría; y al final se agradecen el folio, la fecha estimada y una
+  respuesta por escrito, con su base legal en la misma frase.
+- Solo se numera si hay varias cosas que pedir, tres como máximo.
+- El asunto lo redacta el asistente con los hechos: específico y sin alarmar.
+  Nunca es la frase cruda de la persona.
+- Solo se ofrecen fotos si la persona dijo que las tiene.
+
+Modelo aprobado:
+
+> Asunto: Un bache que se puede resolver antes de que cause otro accidente
+>
+> Solicito su apoyo para reparar un bache en [calle y colonia]. Lleva unos tres
+> meses y una señora ya se cayó ahí.
+>
+> Atenderlo ahora ayudaría a evitar otro accidente y sería una mejora que toda
+> la cuadra notaría. Puedo enviar fotos y confirmar cuando quede listo.
+>
+> Le agradeceré que me comparta el folio, la fecha estimada y una respuesta por
+> escrito, con base en el artículo 8o. constitucional.
+
+- Solo se citan normas de `fundamentos.json` que aplican a ese tema y nivel.
+  Si no consta ninguna, basta el derecho de petición (artículo 8o.).
+- Se lee a la persona con palabras sencillas y se pide su visto bueno.
+- Un insulto o una amenaza no se copia al escrito: queda «[cuenta aquí qué
+  pasó]», no se llenan las líneas para enviarlo y se le dice por qué. El
+  asistente redacta los hechos que sí sirven. De las ofertas de votos y los
+  gritos en mayúsculas solo se avisa.
+- Posible abuso a una niña, niño o adolescente: primero 911 si hay peligro,
+  denuncia en la fiscalía, no enfrentar ni interrogar, no borrar mensajes y
+  procuraduría de protección. El escrito va después y sin datos que lo
+  identifiquen.
+- No se afirma nada que no conste: ni que ya había escrito, ni qué artículo se
+  violó. Una palabra parecida no basta para citar una ley.
+- Pedir datos propios o de un familiar (un expediente, una pensión) es otro
+  trámite: acceso a datos personales, no información pública.
+- El seguimiento cuida lo mismo que el primer escrito: lo que se agrega después
+  también pasa por los filtros, y una emergencia se dice antes que el texto.
+- Si la mandaron a otra oficina, lo que sigue es un primer escrito para esa,
+  cordial, que dice qué día la mandaron.
+- Una mordida de animal empieza por la salud: lavar la herida e ir hoy a una
+  unidad de salud.
+- El seguimiento se entiende solo: repite qué pasó, dónde y qué se pidió.
+
+### A quién se copia
+
+- Las peticiones salen con copia visible, de 3 a 6 correos cuando los hay: la
+  autoridad responsable, quien la coordina o apoya y quienes representan al
+  lugar. El recordatorio suma a la dependencia del ramo; el formal, al órgano
+  de control.
+- Si se escribe a una diputación o a un congreso, que rara vez publican correo,
+  se copia también a las senadurías del estado.
+- Las senadurías del estado van todas, sin mirar partido. A una diputación se
+  copia solo si se sabe cuál es; si hay varias, se pide la sección.
+- Solo correos verificados y hechos para ese uso. Los dudosos se muestran
+  aparte y nunca se deduce uno.
+- Asuntos personales o delicados: sin copias, salvo que la persona las quiera.
+  Tampoco si el texto trae un dato personal, hasta que se quite.
+- Si la queja es contra quien tiene a cargo a una hija o un hijo, se pregunta
+  antes de sumar copias.
+- En un caso de corrupción no se copia a la jefatura ni al cabildo.
+- Si la autoridad no tiene correo, las copias siguen: se entrega primero en la
+  oficialía de partes y se pone ese folio en la copia. De cada destinatario se
+  dice la institución y el canal.
+- Siempre se avisa que quien recibe copia ve el nombre y todo el texto.
 
 ## 6. Comunidad que califica, preguntando al usuario
 
@@ -173,12 +278,14 @@ Estructura nacional completa no es lo mismo que catálogo completo:
 ## 10. Qué falta
 
 - Cuenta pública y calificaciones compartidas entre personas (§6 y §7).
-- Distritos y diputaciones locales, cabildos, y correos de las diputaciones
-  federales (§1).
+- Nombres de las diputaciones locales y de los cabildos, y correos de las
+  diputaciones federales (§1). Los distritos locales ya están.
 - Titulares y correos de la mayoría de los municipios (§9): se completan con
   [verificacion-por-estado.md](verificacion-por-estado.md).
 - Autoridad garante y plazos de transparencia de cada entidad (§2): mientras no
   consten en fuente oficial, se dicen pendientes.
 - Cuánto puede durar una prórroga en transparencia federal: falta confirmarlo
   en fuente oficial.
+- Cotejar con el documento oficial las normas de `fundamentos.json` (§5): se
+  vieron en resultados de búsqueda y no se abrió cada documento.
 - Réplica del piloto de Prados de Aragón en otras colonias (§4).

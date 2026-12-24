@@ -7,6 +7,66 @@ con `cobertura_catalogo`.
 
 ### Para la persona que lo usa
 
+- Escritos: ya no hace falta saber redactar ni conocer leyes. El escrito se
+  arma con lo que contó la persona, pide lo que toca en ese tema, cita una o
+  dos normas explicadas en una frase y omite lo que no se sabe, en lugar de
+  dejar muchos corchetes.
+- El escrito se lee como carta y no como formulario: el pedido va en la primera
+  frase, los hechos en prosa y, al final, se agradecen folio, fecha estimada y
+  respuesta con su base legal. Solo se numera si hay varias cosas que pedir.
+- Campos nuevos: `asunto` (lo redacta el asistente con los hechos) y
+  `ofrece_fotos`. Ya no se ofrecen fotos si la persona no dijo que las tiene.
+- Campo nuevo `beneficio`: qué mejoraría en ese caso, redactado por el
+  asistente. No se copia si trae cifras que la persona no contó.
+- Campo nuevo `delicado`, que marca el asistente si alguien daña a otra persona
+  o hay miedo a represalias. Con esa marca, ningún escrito del caso lleva
+  copias. Si el texto solo lo sugiere, se pregunta antes de copiar.
+- `preparar_seguimiento` recuerda el peligro del caso, acepta `peligro` y
+  `delicado`, da primero la emergencia y revisa `que_falta` como todo lo demás.
+- Si la mandaron a otra oficina, prepara el primer escrito para esa. Si se venció
+  el plazo que le informaron, lo dice con su fecha.
+- Una propuesta abre con la idea; dos pedidos cortos van en una sola frase, y el
+  lugar no se repite.
+- Una queja contra personal de una oficina va a quien la revisa, no a esa misma
+  oficina. Golpes y venta de droga se separan del servicio que falla.
+- Los datos que identifican a una niña o niño (nombre, edad, grado, grupo) no
+  llegan a la carta. Se avisa de más datos personales: domicilio, salud,
+  antecedentes y horarios.
+- Una falla de salud para todos ya no se trata como asunto privado, y el
+  internet propio sí.
+- El primer escrito invita a resolver y dice qué mejoraría; si no contestan,
+  el tono sube a recordatorio y luego a formal. Los asuntos delicados son
+  sobrios y las solicitudes de información, neutras.
+- Cada petición trae las líneas *Para* y *CC* con correos verificados, dice por
+  qué se copia a cada quien y qué canal usar si no hay correo. Los asuntos
+  personales o delicados salen sin copias, salvo que la persona las quiera.
+- Además del texto: una versión corta de 500 caracteres, hasta tres preguntas
+  sencillas, qué adjuntar y por qué se eligió ese tono.
+- Un delito, un abuso o el miedo a represalias vuelven sobrio el escrito aunque
+  el tema sea otro: sin copias, con la opción de no dar el nombre y diciendo
+  que no es una denuncia. Si se señala a una autoridad, dice quién más puede
+  recibirlo.
+- Un insulto o una amenaza no se copia al escrito ni se llenan las líneas para
+  enviarlo, y se dice por qué. De ofertas de votos y datos personales se avisa.
+- Un posible abuso a una niña, niño o adolescente (que lo toquen, le manden
+  mensajes, le pidan fotos o lo encierren) da primero la orientación urgente. El
+  escrito va después y quita el nombre cuando lo reconoce.
+- Que alguien se caiga frente a una casa ya no se toma por un derrumbe.
+- Si no se indica la institución, propone una según el tema y el lugar, o
+  pregunta lo que falta y muestra las opciones. El caso guardado y su
+  seguimiento van a esa misma institución.
+- El nombre del ayuntamiento ya no se repite en el de sus áreas.
+- De cada destinatario se dice siempre la institución y el canal.
+- Un cobro o un corte en una sola casa ya no se trata como una falla de la
+  calle, y ante PROFECO o CONDUSEF se presenta una queja contra la empresa.
+- A quien representa se le dice ante qué autoridad gestionar.
+- Si lo negaron, pide que se revise y avisa que puede haber un recurso con
+  plazo. Si no contestaron una solicitud de información, prepara los datos del
+  recurso de revisión.
+- Pedir datos propios o de un familiar se trata como acceso a datos personales.
+- El seguimiento repite los hechos, el lugar y la petición.
+- Una pregunta como «quiero saber cuánto gastaron» se convierte en documentos:
+  contrato, monto, facturas, fechas y responsable.
 - Casos: se pueden listar, exportar y eliminar; agregar el folio después;
   anular una respuesta mal registrada; confirmar si el problema se resolvió;
   redactar un seguimiento, y calificar la atención (solo en la base propia).
@@ -20,7 +80,8 @@ con `cobertura_catalogo`.
   mostrar ceros como si fueran una cuenta nacional.
 - Además de la autoridad responsable, dice quién representa al lugar y qué
   puede hacer cada cargo, y redacta la petición de apoyo. Incluye las 500
-  diputaciones federales, las 128 senadurías y los 300 distritos del INE.
+  diputaciones federales, las 128 senadurías y los distritos del INE: 300
+  federales y 679 locales. De los locales faltan los nombres.
 - Las señales de peligro (gas, incendio, violencia, crisis emocional y otras)
   se avisan antes que el trámite, también en borradores y casos. Los teléfonos
   de ayuda citan una página oficial.
@@ -67,6 +128,10 @@ con `cobertura_catalogo`.
 
 ### Datos
 
+- `fundamentos.json`: 26 normas con cita, fuente, fecha, temas y nivel; el
+  validador las revisa. Falta cotejarlas con el documento oficial.
+- `lista_trabajo_funcionarios.py --sin-correo` ordena por población los
+  municipios sin un correo útil.
 - `aplicar_verificacion.py` es más estricto: no acepta correos parciales,
   «Vacante» ni cargos como nombre, ni cambia un correo sin saber para qué sirve.
   Las fuentes de un año anterior y el mismo nombre escrito distinto van a
@@ -77,6 +142,13 @@ con `cobertura_catalogo`.
 
 ### Servidor
 
+- Módulos nuevos: `escritos.py` (redacción), `textos_por_tema.py` (cómo se dice
+  cada tema), `senales.py` (lo que pide más cuidado) y `destinatarios.py`
+  (copias).
+- La base de casos pasa a la versión 4: guarda lo contado por partes, a quién
+  se copió, el asunto y si se ofrecieron fotos. La migración es automática y no cambia los casos anteriores.
+- `tono` ya no es siempre «firme_y_respetuoso»: dice `cordial`,
+  `recordatorio`, `formal`, `sobrio` o `neutral`.
 - Ningún mensaje mal formado, tipo inesperado o error interno cierra el
   servidor: siempre hay una respuesta JSON-RPC.
 - Los argumentos se revisan contra el esquema de cada herramienta, con

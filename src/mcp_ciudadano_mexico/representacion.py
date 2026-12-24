@@ -156,8 +156,13 @@ def _por_distrito(padron, lista, clave, numeros, origen, ayuda):
     else:
         salida["estado"] = "varias_posibles"
         salida["como_precisar"] = (
-            f"El municipio tiene {len(numeros)} distritos. Di la sección electoral del lugar "
-            "del problema; si es donde vives, viene en tu credencial. No la publiques.")
+            f"El municipio tiene {len(numeros)} distritos. Di la sección electoral del lugar; "
+            "si vives ahí, viene en tu credencial. No la publiques.")
+    if not any(o.get("nombre") for o in salida["opciones"]):
+        # Se dice una vez, no en cada distrito.
+        salida["nombres"] = "pendiente_verificacion"
+        salida["opciones"] = [{"id": o["id"], "distrito": o["distrito"]}
+                              for o in salida["opciones"]]
     return _con_fuente_comun(salida)
 
 
@@ -185,14 +190,15 @@ def representantes(clave_entidad=None, cvegeo=None, seccion=None,
                **AYUDA["cabildo"]}
     if clave_entidad == "09":
         cabildo = {"quienes": "Concejalías de la alcaldía", **AYUDA["concejo"]}
+    local = _por_distrito(padron, "diputaciones_locales", clave_entidad,
+                          locales, segun_local, AYUDA["diputacion_local"])
+    federal = _por_distrito(padron, "diputaciones_federales", clave_entidad,
+                            federales, segun_federal, AYUDA["diputacion_federal"])
+    if local["estado"] == federal["estado"] == "varias_posibles":
+        federal["como_precisar"] = (
+            f"Son {len(federales)}: la sección del lugar del problema dice cuál.")
     return {
-        "cabildo": cabildo,
-        "diputacion_local": _por_distrito(
-            padron, "diputaciones_locales", clave_entidad,
-            locales, segun_local, AYUDA["diputacion_local"]),
-        "diputacion_federal": _por_distrito(
-            padron, "diputaciones_federales", clave_entidad,
-            federales, segun_federal, AYUDA["diputacion_federal"]),
+        "cabildo": cabildo, "diputacion_local": local, "diputacion_federal": federal,
         "senadurias": _con_fuente_comun({
             "estado": "identificada" if senadurias else "pendiente",
             "opciones": [breve(p) for p in senadurias],

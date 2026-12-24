@@ -301,8 +301,8 @@ class TestEnHerramientas(unittest.TestCase):
     def test_borrador_a_representante_pide_gestion_y_folio(self):
         b = self.a.crear_borrador("arreglar", "El bache sigue abierto", "dip-15-29")
         self.assertTrue(b["texto"].startswith("Diputación federal del distrito 29"))
-        self.assertIn("gestione este asunto", b["texto"])
-        self.assertIn("Folio de mi reporte", b["texto"])
+        self.assertIn("Solicito su gestión", b["texto"])
+        self.assertNotIn("Mi reporte a esa autoridad", b["texto"])
         self.assertNotIn("reparación o atención de lo descrito", b["texto"])
 
     def test_ids_imposibles_no_se_resuelven(self):

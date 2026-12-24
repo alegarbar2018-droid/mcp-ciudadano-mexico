@@ -21,6 +21,18 @@ recibe 5 registros (`por_agente` lo cambia): con más, deja de abrir páginas.
    dependencias de cada entidad, los municipios con titular y, de los que no
    tienen, los de 100 mil habitantes o más (mínimo 12 por estado).
 
+   Para saber qué correos faltan primero, esto lista los municipios sin un
+   correo útil para una petición, del más poblado al menos:
+
+   ```bash
+   python3 scripts/lista_trabajo_funcionarios.py --sin-correo --limite 50
+   ```
+
+   Sirve uno verificado de atención ciudadana, general, oficialía, secretaría
+   particular o de la persona titular; no uno de transparencia. También faltan
+   los correos de las diputaciones federales y de casi todas las dependencias
+   estatales y contralorías: sin ellos no se les puede copiar.
+
 2. En Claude Code, abierto en la carpeta del repo, pedir:
 
    > Ejecuta el workflow `funcionarios-por-estado` con `abrir: true`, la fecha

@@ -6,12 +6,19 @@ los agentes de .claude/workflows/funcionarios-por-estado.js. No usa la red.
 
 Uso: python3 scripts/lista_trabajo_funcionarios.py --salida DIR
          [--por-lote 14] [--pendientes 12] [--poblacion 100000]
+     python3 scripts/lista_trabajo_funcionarios.py --sin-correo [--limite 50]
+
+--sin-correo lista, del más poblado al menos, los municipios que no tienen un
+correo útil para una petición: sin él, el escrito no puede ir ni copiarse por
+correo. Solo cuenta un correo verificado y hecho para recibir peticiones.
 """
 import argparse
 import json
 import os
 
 from fuentes import SRC
+from mcp_ciudadano_mexico.destinatarios import USOS_CORREO
+from sync_personas import PERSONAS
 
 CATALOGO = os.path.join(SRC, "catalogo_nacional.json")
 DEPENDENCIAS = {
@@ -43,9 +50,42 @@ def ficha(n):
     return {k: v for k, v in datos.items() if v}
 
 
+def _correo_util(registro):
+    contacto = registro["contacto"]
+    tipos = USOS_CORREO.get(contacto.get("email_uso"), ((), ""))[0]
+    return contacto["email_estado"] == "verificado" and "arreglar" in tipos
+
+
+def sin_correo_util(municipios, personas):
+    """Municipios sin correo propio ni de un área, por población."""
+    con_area = {p["id"][:9] for p in personas
+                if "-area-" in p["id"] and _correo_util(p)}
+    faltan = [m for m in municipios
+              if not _correo_util(m) and m["id"] not in con_area]
+    return sorted(faltan, key=lambda m: (-(m.get("poblacion") or 0), m["id"]))
+
+
+def mostrar_sin_correo(municipios, limite):
+    with open(PERSONAS, encoding="utf-8") as f:
+        faltan = sin_correo_util(municipios, json.load(f)["personas"])
+    print(f"{len(faltan)} de {len(municipios)} municipios no tienen un "
+          "correo útil para peticiones. Los más poblados:")
+    for m in faltan[:limite]:
+        contacto = m["contacto"]
+        tiene = (f"tiene {contacto['email']} ({contacto['email_estado']}, uso "
+                 f"{contacto.get('email_uso') or 'sin confirmar'})"
+                 if contacto.get("email") else "sin correo")
+        print(f"{m['id']}\t{m.get('poblacion') or 0:>9}\t{m['territorio']}\t"
+              f"{tiene}\t{contacto.get('sitio') or 'sin sitio'}")
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--salida", required=True)
+    p.add_argument("--salida", help="carpeta para los lotes")
+    p.add_argument("--sin-correo", action="store_true",
+                   help="muestra los municipios sin un correo útil y termina")
+    p.add_argument("--limite", type=int, default=50,
+                   help="cuántos municipios muestra --sin-correo")
     p.add_argument("--por-lote", type=int, default=14)
     p.add_argument("--pendientes", type=int, default=12,
                    help="mínimo de municipios sin titular por estado")
@@ -54,6 +94,10 @@ def main():
     a = p.parse_args()
     with open(CATALOGO, encoding="utf-8") as f:
         doc = json.load(f)
+    if a.sin_correo:
+        return mostrar_sin_correo(doc["municipios"], a.limite)
+    if not a.salida:
+        p.error("falta --salida DIR, o usa --sin-correo")
     os.makedirs(a.salida, exist_ok=True)
     indice, fuera = [], 0
     for clave, estado in sorted(doc["entidades"].items()):
