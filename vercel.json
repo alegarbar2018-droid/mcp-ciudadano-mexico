@@ -1,10 +1,12 @@
 {
   "functions": {
-    "api/mcp.py": { "includeFiles": "{src,site}/**" }
+    "api/mcp.py": { "includeFiles": "{src,site,prados}/**" }
   },
   "rewrites": [
     { "source": "/mcp", "destination": "/api/mcp" },
     { "source": "/", "destination": "/api/mcp?vista=sitio" },
-    { "source": "/mapa", "destination": "/api/mcp?vista=sitio" }
+    { "source": "/mapa", "destination": "/api/mcp?vista=sitio" },
+    { "source": "/prados", "destination": "/api/mcp?vista=prados" },
+    { "source": "/prados/data/:file", "destination": "/api/mcp?capa=:file" }
   ]
 }
