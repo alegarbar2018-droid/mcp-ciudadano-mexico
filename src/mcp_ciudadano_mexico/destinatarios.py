@@ -70,6 +70,12 @@ def _sin_correo_para(para):
     texto = ("Hoy no tengo un correo confirmado de esta institución. "
              f"{_EN_PAPEL} y te den un folio.")
     if para.get("correo"):
+        if (para["estado_correo"] == "por_reverificar"
+                and para.get("fuente_url")):
+            return (f"Hay un correo sin confirmar, {para['correo']}. Abre su "
+                    f"página oficial, {para['fuente_url']}: si ahí dice lo "
+                    "mismo, mándalo a ese correo y pide un folio. Si no: "
+                    f"{_EN_PAPEL} y te den un folio.")
         return (f"{texto} Hay un correo sin confirmar, {para['correo']}: "
                 "llama y pregunta si es el correcto antes de usarlo.")
     if canal.startswith("Teléfono"):
@@ -113,8 +119,12 @@ class DestinatariosMixin:
                 canal=f"Correo: {correo}")
             if contacto.get("email_estado") == "verificado" and fuente:
                 return sin_vacios(entrada), "con_correo"
-            entrada["aviso"] = ("Correo sin confirmar: verifícalo con la "
-                                "institución antes de usarlo.")
+            entrada["aviso"] = (
+                "Correo sin confirmar: abre «fuente_url» y úsalo solo si ahí "
+                "dice lo mismo." if fuente and entrada["estado_correo"]
+                == "por_reverificar" else
+                "Correo sin confirmar: verifícalo con la institución antes "
+                "de usarlo.")
             return sin_vacios(entrada), "por_confirmar"
         entrada.update(canal=self._otro_canal(registro), aviso=_SIN_CORREO)
         return sin_vacios(entrada), "sin_correo"
@@ -285,7 +295,8 @@ class DestinatariosMixin:
             "tambien_puedes_escribir_a": otras,
             "aviso_privacidad": AVISO_PRIVACIDAD if copiados else None,
             "como_enviarlo": self._como_enviarlo(
-                e, para, linea_para, copiados, listas["sin_correo"])}
+                e, para, linea_para, copiados, listas["sin_correo"],
+                listas["por_confirmar"])}
         fijos = ("para", "con_copia", "sin_correo", "linea_para", "linea_cc",
                  "asunto")
         return {k: v for k, v in salida.items() if v or k in fijos}
@@ -396,7 +407,8 @@ class DestinatariosMixin:
         return None
 
     @staticmethod
-    def _como_enviarlo(e, para, linea_para, copiados, sin_correo):
+    def _como_enviarlo(e, para, linea_para, copiados, sin_correo,
+                       por_confirmar):
         if e.informacion:
             return ("Preséntala en la Plataforma Nacional de Transparencia "
                     "o en la Unidad de Transparencia de la institución"
@@ -440,6 +452,10 @@ class DestinatariosMixin:
             if copiados:
                 texto += (" Después manda copia a «linea_cc» y pon ahí ese "
                           "folio, para que sepan que ya lo entregaste.")
+        if por_confirmar:
+            texto += (" Los correos de «por_confirmar» no se han comprobado: "
+                      "abre la página de cada uno y agrégalo a CC solo si "
+                      "ahí dice lo mismo.")
         if sin_correo:
             texto += (" Quienes están en «sin_correo» no tienen un correo "
                       "que sirva: puedes llevarles copia por el canal que "

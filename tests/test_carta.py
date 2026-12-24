@@ -1,5 +1,6 @@
 """La carta que aprobó la dueña del proyecto y lo que no debe volver a pasar."""
 
+import json
 import os
 import re
 import sys
@@ -8,7 +9,8 @@ import unittest
 sys.path.insert(0, os.path.dirname(__file__))
 from test_escritos import NEZA, Base  # antes: también abre src
 
-from mcp_ciudadano_mexico import destinatarios, escritos, senales
+from mcp_ciudadano_mexico import (destinatarios, escritos, representacion,
+                                  senales)
 from mcp_ciudadano_mexico.emergencias import detectar_emergencia
 from mcp_ciudadano_mexico.temas import TEMAS
 
@@ -264,8 +266,11 @@ class TestQuienYPorDonde(Base):
                 self.assertEqual(quien["aviso"], destinatarios._SIN_CORREO)
 
     def test_diputacion_sin_correo_lo_dice(self):
+        with open(representacion.PADRON, encoding="utf-8") as f:
+            sin_correo = next(p["id"] for p in json.load(f)[
+                "diputaciones_federales"] if not p.get("email"))
         para = self.borrador(
-            responsable_id="dip-15-29")["destinatarios"]["para"]
+            responsable_id=sin_correo)["destinatarios"]["para"]
         self.assertEqual(para["institucion"], "Cámara de Diputados")
         self.assertIn("No consta un correo", para["aviso"])
 

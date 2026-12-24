@@ -126,7 +126,7 @@ def _opciones(padron, lista, clave, numeros):
 
 def breve(persona):
     return {k: persona[k] for k in (
-        "id", "nombre", "distrito", "email", "telefono",
+        "id", "nombre", "distrito", "email", "email_estado", "telefono",
         "fuente_url", "verificado_en", "nota") if persona.get(k)}
 
 
@@ -158,6 +158,10 @@ def _por_distrito(padron, lista, clave, numeros, origen, ayuda):
         salida["como_precisar"] = (
             f"El municipio tiene {len(numeros)} distritos. Di la sección electoral del lugar; "
             "si vives ahí, viene en tu credencial. No la publiques.")
+        # Aún no se sabe cuál es: el correo se da al saber el distrito.
+        salida["opciones"] = [
+            {k: v for k, v in o.items() if not k.startswith("email")}
+            for o in salida["opciones"]]
     if not any(o.get("nombre") for o in salida["opciones"]):
         # Se dice una vez, no en cada distrito.
         salida["nombres"] = "pendiente_verificacion"
@@ -266,8 +270,8 @@ def registro_representante(id_, rutas=(PADRON, DISTRITOS)):
         "contacto": {
             "email": correo, "telefono": persona.get("telefono"),
             "email_uso": "titular" if correo else None,
-            "email_estado": "verificado" if correo
-                            else "pendiente_verificacion",
+            "email_estado": persona.get("email_estado", "verificado")
+                            if correo else "pendiente_verificacion",
             "email_fuente_url": persona.get("email_fuente_url"),
             "email_verificado_en": persona.get("verificado_en")
                                    if correo else None},

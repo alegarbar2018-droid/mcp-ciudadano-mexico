@@ -7,6 +7,8 @@ Entradas, de la más antigua a la más reciente (la última manda):
   estatales, y colonias piloto de Nezahualcóyotl.
 - personas_mapa.json: alcaldías de CDMX y presidencia de Nezahualcóyotl.
 - prioritarios_verificados.json y fragmento_*.json: registros revisados.
+- fragmento_correos_buscador.json: correos por confirmar, vistos en el
+  buscador (aplicar_correos_buscador.py).
 - fragmento_verificacion_estados.json: lo aprobado por aplicar_verificacion.py.
 
 Nunca inventa titulares, correos, fotos ni cuentas: lo que no consta queda
@@ -180,10 +182,10 @@ def aplicar(n, ov):
     for clave in ("nombre", "rol", "temas"):
         if ov.get(clave):
             n[clave] = ov[clave]
-    for clave in CLAVES_OPCIONALES:
+    aplicar_contacto(n, contacto, ov.get("verificado_en"))
+    for clave in CLAVES_OPCIONALES:  # después: el correo nuevo borra la nota
         if clave in ov:
             n[clave] = ov[clave] or None
-    aplicar_contacto(n, contacto, ov.get("verificado_en"))
     if "foto" in ov:
         foto = foto_norm(ov["foto"], ov.get("verificado_en"))
         # Un fragmento con foto "pendiente" no borra la referencia del mapa.
@@ -300,6 +302,9 @@ def registros():
     archivo = "fragmento_federal_legislativo.json"
     for ov in leer(archivo)["nodos_nuevos"]:
         yield archivo, MAPA_FED.get(ov["id"], ov["id"].removeprefix("fed-")), ov
+    archivo = "fragmento_correos_buscador.json"
+    for id_, ov in leer(archivo, obligatorio=False).get("registros", {}).items():
+        yield archivo, id_, ov
     archivo = "fragmento_verificacion_estados.json"
     for id_, ov in sorted(leer(archivo, obligatorio=False).get("registros", {}).items()):
         yield archivo, id_, ov

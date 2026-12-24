@@ -27,6 +27,10 @@ con `cobertura_catalogo`.
   solo el trámite, lo delicado no va en la carta ni se guarda en el caso.
 - En un asunto delicado, avisa si el texto deja saber quién dio la información
   («según mi cuñado, que trabaja ahí») y pide quitarlo antes de enviar.
+- Correos por confirmar de 332 diputaciones federales y 20 municipios de los
+  más poblados. Se vieron en el buscador, en páginas oficiales que no se
+  pudieron abrir. El escrito los muestra aparte, con su enlace, y pide
+  comprobarlos antes de usarlos.
 - Mapa piloto de Prados de Aragón en `/prados`; su ejemplo usa los campos
   actuales.
 - `preparar_seguimiento` recuerda el peligro del caso, acepta `peligro` y

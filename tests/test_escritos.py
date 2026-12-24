@@ -378,9 +378,14 @@ class TestDestinatarios(Base):
         with mock.patch.object(self.a, "_representantes", return_value={
                 **base, "diputacion_federal": unica}):
             d = self.destinos(seccion="1")
-        quien, = [q for q in d["sin_correo"] if q.get("id") == "dip-15-29"]
+        quien, = [q for q in d["sin_correo"] + d.get("por_confirmar", [])
+                  if q.get("id") == "dip-15-29"]
         self.assertIn("distrito 29", quien["cargo"])
-        self.assertIn("Teléfono", quien["canal"])
+        if quien.get("estado_correo") == "por_reverificar":
+            # Se ofrece aparte, con su página, y no se cuela en CC.
+            self.assertNotIn(quien["correo"], d["linea_cc"])
+            self.assertIn("fuente_url", quien["aviso"])
+            self.assertIn("por_confirmar", d["como_enviarlo"])
         self.assertNotIn("sección", d.get("falta_para_copiar", ""))
 
     def test_la_carta_nombra_cargos_y_no_personas_ni_correos(self):

@@ -2,9 +2,10 @@
 import json, os, sys, tempfile, unittest
 RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 sys.path[:0] = [os.path.join(RAIZ, "src"), os.path.join(RAIZ, "scripts")]
+import aplicar_correos_buscador
 import importar_distritos
 from unittest import mock
-from mcp_ciudadano_mexico import responsables
+from mcp_ciudadano_mexico import representacion, responsables
 from mcp_ciudadano_mexico.catalogo import contacto_visible
 from mcp_ciudadano_mexico.representacion import (DISTRITOS, _leer,
                                                  PADRON as PUBLICADO,
@@ -305,6 +306,29 @@ class TestEnHerramientas(unittest.TestCase):
         self.assertNotIn("Mi reporte a esa autoridad", b["texto"])
         self.assertNotIn("reparación o atención de lo descrito", b["texto"])
 
+    def test_correo_sin_abrir_la_ficha_no_se_da_por_bueno(self):
+        """Visto solo en el buscador: se muestra aparte, con su ficha."""
+        ficha = "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=1"
+        original = representacion._leer
+
+        def leer(ruta):
+            datos = original(ruta)
+            if not datos or "diputaciones_federales" not in datos:
+                return datos
+            return {**datos, "diputaciones_federales": [
+                {**p, "email": "d@diputados.gob.mx",
+                 "email_fuente_url": ficha, "email_estado": "por_reverificar"}
+                if p["id"] == "dip-15-29" else p
+                for p in datos["diputaciones_federales"]]}
+
+        with mock.patch.object(representacion, "_leer", leer):
+            d = self.a.crear_borrador(
+                "arreglar", "El bache sigue abierto", "dip-15-29",
+                delicado=False)["destinatarios"]
+        self.assertEqual(d["linea_para"], "")
+        self.assertEqual(d["para"]["estado_correo"], "por_reverificar")
+        self.assertIn(ficha, d["como_enviarlo"])
+
     def test_ids_imposibles_no_se_resuelven(self):
         for id_ in ("dip-99-1", "dip-15-0", "dip-15-99", "loc-15-x", "sen-15-4", "dip-"):
             self.assertIsNone(self.a.resolver_responsable(id_), id_)
@@ -316,6 +340,40 @@ class TestEnHerramientas(unittest.TestCase):
             self.assertEqual(r["emergencia"]["telefonos"][0]["numero"], "911")
 
 
+class TestCorreosDelBuscador(unittest.TestCase):
+    DATO = {"email": "a@x.gob.mx", "email_fuente_url": "https://x.gob.mx/f",
+            "email_uso": "general", "nota": "n"}
+
+    def test_entran_por_confirmar_y_no_pisan_uno_verificado(self):
+        padron = {"diputaciones_federales": [
+            {"id": "dip-15-29"}, {"id": "dip-15-30", "email": "b@x.gob.mx"}]}
+        self.assertEqual(aplicar_correos_buscador.en_padron(
+            padron, {"dip-15-29": self.DATO, "dip-15-30": self.DATO}), 1)
+        nueva, firme = padron["diputaciones_federales"]
+        self.assertEqual(nueva["email_estado"], "por_reverificar")
+        self.assertEqual(firme["email"], "b@x.gob.mx")
+        registros, catalogo = {}, {"municipios": [
+            {"id": "mun-1", "contacto": {}},
+            {"id": "mun-2", "contacto": {"email_estado": "verificado"}}]}
+        aplicar_correos_buscador.en_fragmento(
+            registros, catalogo, {"mun-1": self.DATO, "mun-2": self.DATO})
+        self.assertEqual(list(registros), ["mun-1"])
+        self.assertEqual(registros["mun-1"]["contacto"]["email_estado"],
+                         "por_reverificar")
+
+    def test_rechaza_personales_y_sin_pagina(self):
+        for cambio in ({"email": "a@gmail.com"}, {"email": "a en x"},
+                       {"email_fuente_url": ""}):
+            with self.assertRaises(ValueError, msg=cambio):
+                aplicar_correos_buscador.revisar("x", {**self.DATO, **cambio})
+
+    def test_con_varios_distritos_no_da_correos(self):
+        """Hasta saber la sección no se sabe a quién le toca."""
+        federal = representantes("15", "15058")["diputacion_federal"]
+        self.assertEqual(federal["estado"], "varias_posibles")
+        self.assertNotIn("email", json.dumps(federal))
+
+
 class TestValidar(unittest.TestCase):
     def test_acepta_y_rechaza(self):
         self.assertEqual(validar(PADRON)[0], [])
@@ -324,6 +382,14 @@ class TestValidar(unittest.TestCase):
                        {"email": "a@gmail.com", "email_fuente_url": F["fuente_url"]},
                        {"email": "a@diputados.gob.mx"}, {"verificado_en": None}):
             self.assertTrue(validar({"diputaciones_federales": [{**base, **cambio}]})[0], cambio)
+        con_correo = {**base, "email": "a@diputados.gob.mx",
+                      "email_fuente_url": F["fuente_url"]}
+        for estado, bien in (("por_reverificar", True), ("verificado", False),
+                             ("otro", False)):
+            self.assertEqual(not validar({"diputaciones_federales": [
+                {**con_correo, "email_estado": estado}]})[0], bien, estado)
+        self.assertTrue(validar({"diputaciones_federales": [
+            {**base, "email_estado": "por_reverificar"}]})[0])
         self.assertTrue(validar({"diputaciones_federales": [base, base]})[0])
         # Un dato faltante es un error que se informa, no una falla.
         for cambio in ({"clave_entidad": None}, {"id": None},

@@ -20,10 +20,10 @@ Corte: 2026-12-24. Una prueba compara estas cifras con los datos.
 | Titular `fuente_secundaria` | 71 |
 | Titular `pendiente_confirmacion_oficial` | 10 |
 | Municipios y alcaldías sin titular confirmado | 2,404 |
-| Correos institucionales | 94 |
+| Correos institucionales | 107 |
 | Correo `verificado` | 68 |
-| Correo `por_reverificar` | 10 |
-| Correo `publicado_sin_url` | 16 |
+| Correo `por_reverificar` | 29 |
+| Correo `publicado_sin_url` | 10 |
 | Fotos con imagen, crédito y página | 27 |
 
 Un nodo es una institución o un territorio. `personas.json` tiene además 16
@@ -49,7 +49,8 @@ Nadie puede declarar un dato como verificado a mano.
 **Correo (`contacto.email_estado`)**
 
 - `verificado`: página oficial, con URL y fecha.
-- `por_reverificar`: hay página, pero es de un año anterior o dudosa.
+- `por_reverificar`: hay página, pero es de un año anterior, dudosa, o solo se
+  vio en el buscador sin poder abrirla.
 - `publicado_sin_url`: se tomó de un sitio oficial, pero no se guardó la
   página exacta.
 - `pendiente_verificacion`: no hay correo cargado.

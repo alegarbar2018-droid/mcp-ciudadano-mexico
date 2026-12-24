@@ -2,7 +2,7 @@
  "generado": "2026-12-24",
  "origen": "Generado por scripts/sync_personas.py desde data/",
  "conteo_personas_cargadas": 243,
- "personas_con_correo_institucional": 94,
+ "personas_con_correo_institucional": 107,
  "personas_con_foto_verificada": 27,
  "faltantes_por_fase": {
   "fase_1_federal": "43 nodos federales sin titular confirmado, y correos o cuentas que no constan en directorio oficial.",
@@ -3182,17 +3182,17 @@
     "estado": "pendiente_verificacion"
    },
    "contacto": {
-    "email": null,
-    "email_uso": null,
+    "email": "alcaldecoyoacan@cdmx.gob.mx",
+    "email_uso": "titular",
     "email_verificado_en": null,
-    "email_fuente_url": null,
+    "email_fuente_url": "https://coyoacan.cdmx.gob.mx/directorio/alcaldia.php",
     "telefono": "*0311 · 55 5658 1111 (Locatel / SUAC)",
     "sitio": "https://coyoacan.cdmx.gob.mx",
     "formulario": "https://atencionciudadana.cdmx.gob.mx",
     "cuenta_publica_institucional": null,
-    "nota": "Correo alcaldía pendiente de verificar; canal SUAC/Locatel.",
-    "email_estado": "pendiente_verificacion",
-    "estado": "pendiente_verificacion"
+    "nota": "Correo visto en el buscador, en su página oficial: ábrela y confírmalo antes de usarlo. Otro canal: SUAC/Locatel.",
+    "email_estado": "por_reverificar",
+    "estado": "por_reverificar"
    },
    "secretario_particular": null,
    "oficialia": null,
@@ -3305,17 +3305,17 @@
     "estado": "pendiente_verificacion"
    },
    "contacto": {
-    "email": null,
-    "email_uso": null,
+    "email": "cesaciztacalco@cdmx.gob.mx",
+    "email_uso": "atencion_ciudadana",
     "email_verificado_en": null,
-    "email_fuente_url": null,
+    "email_fuente_url": "https://www.iztacalco.cdmx.gob.mx/cesac",
     "telefono": "*0311 · 55 5658 1111 (Locatel / SUAC)",
     "sitio": "https://www.iztacalco.cdmx.gob.mx",
     "formulario": "https://atencionciudadana.cdmx.gob.mx",
     "cuenta_publica_institucional": null,
-    "nota": "Correo alcaldía pendiente de verificar; canal SUAC/Locatel.",
-    "email_estado": "pendiente_verificacion",
-    "estado": "pendiente_verificacion"
+    "nota": "Correo visto en el buscador, en su página oficial: ábrela y confírmalo antes de usarlo. Otro canal: SUAC/Locatel.",
+    "email_estado": "por_reverificar",
+    "estado": "por_reverificar"
    },
    "secretario_particular": null,
    "oficialia": null,
@@ -3551,17 +3551,17 @@
     "estado": "pendiente_verificacion"
    },
    "contacto": {
-    "email": null,
-    "email_uso": null,
+    "email": "cesac@tlalpan.cdmx.gob.mx",
+    "email_uso": "atencion_ciudadana",
     "email_verificado_en": null,
-    "email_fuente_url": null,
+    "email_fuente_url": "https://tlalpan.cdmx.gob.mx/cesac/",
     "telefono": "*0311 · 55 5658 1111 (Locatel / SUAC)",
     "sitio": null,
     "formulario": "https://atencionciudadana.cdmx.gob.mx",
     "cuenta_publica_institucional": null,
-    "nota": "Correo alcaldía pendiente de verificar; canal SUAC/Locatel.",
-    "email_estado": "pendiente_verificacion",
-    "estado": "pendiente_verificacion"
+    "nota": "Correo visto en el buscador, en su página oficial: ábrela y confírmalo antes de usarlo. Otro canal: SUAC/Locatel.",
+    "email_estado": "por_reverificar",
+    "estado": "por_reverificar"
    },
    "secretario_particular": null,
    "oficialia": null,
@@ -3592,17 +3592,17 @@
     "estado": "pendiente_verificacion"
    },
    "contacto": {
-    "email": null,
-    "email_uso": null,
+    "email": "cesacxochimilco@cdmx.gob.mx",
+    "email_uso": "atencion_ciudadana",
     "email_verificado_en": null,
-    "email_fuente_url": null,
+    "email_fuente_url": "https://www.xochimilco.cdmx.gob.mx/cesac-2/",
     "telefono": "*0311 · 55 5658 1111 (Locatel / SUAC)",
     "sitio": "https://xochimilco.cdmx.gob.mx",
     "formulario": "https://atencionciudadana.cdmx.gob.mx",
     "cuenta_publica_institucional": null,
-    "nota": "Correo alcaldía pendiente de verificar; canal SUAC/Locatel.",
-    "email_estado": "pendiente_verificacion",
-    "estado": "pendiente_verificacion"
+    "nota": "Correo visto en el buscador, en su página oficial: ábrela y confírmalo antes de usarlo. Otro canal: SUAC/Locatel.",
+    "email_estado": "por_reverificar",
+    "estado": "por_reverificar"
    },
    "secretario_particular": null,
    "oficialia": null,
@@ -3674,17 +3674,17 @@
     "estado": "pendiente_verificacion"
    },
    "contacto": {
-    "email": null,
-    "email_uso": null,
+    "email": "cesac@alcaldiacuauhtemoc.mx",
+    "email_uso": "atencion_ciudadana",
     "email_verificado_en": null,
-    "email_fuente_url": null,
+    "email_fuente_url": "https://alcaldiacuauhtemoc.mx/inicio/cesac/",
     "telefono": "*0311 · 55 5658 1111 (Locatel / SUAC)",
     "sitio": "https://alcaldiacuauhtemoc.mx",
     "formulario": "https://atencionciudadana.cdmx.gob.mx",
     "cuenta_publica_institucional": null,
-    "nota": "Correo alcaldía pendiente de verificar; canal SUAC/Locatel.",
-    "email_estado": "pendiente_verificacion",
-    "estado": "pendiente_verificacion"
+    "nota": "Correo visto en el buscador, en su página oficial: ábrela y confírmalo antes de usarlo. Otro canal: SUAC/Locatel.",
+    "email_estado": "por_reverificar",
+    "estado": "por_reverificar"
    },
    "secretario_particular": null,
    "oficialia": null,
@@ -8370,15 +8370,15 @@
     "estado": "pendiente_verificacion"
    },
    "contacto": {
-    "email": "nabustamante@mexicali.gob.mx",
-    "email_uso": "titular",
-    "email_verificado_en": "2026-12-24",
-    "email_fuente_url": "https://www.mexicali.gob.mx/cdn/api/recurso?sistema=portal&archivo=/micrositio/portal-mxli/directorio.pdf",
+    "email": "contacto@mexicali.gob.mx",
+    "email_uso": "atencion_ciudadana",
+    "email_verificado_en": null,
+    "email_fuente_url": "https://www.mexicali.gob.mx/portalmexicali/dependencia/atencion-ciudadana",
     "telefono": "(686) 558-1600 ext. 1602/1603",
     "sitio": "https://www.mexicali.gob.mx",
     "formulario": null,
     "cuenta_publica_institucional": null,
-    "nota": "Correo y teléfono constan en directorio oficial fechado 27/06/2023 (24 Ayuntamiento); misma persona reelecta y confirmada en funciones por comunicado oficial 2026-11-18. Reconfirmar correo en directorio vigente.",
+    "nota": "Correo visto en el buscador, en su página oficial: ábrela y confírmalo antes de usarlo.",
     "email_estado": "por_reverificar",
     "estado": "por_reverificar"
    },
@@ -8411,17 +8411,17 @@
     "estado": "pendiente_verificacion"
    },
    "contacto": {
-    "email": null,
-    "email_uso": null,
+    "email": "tatiende@tijuana.gob.mx",
+    "email_uso": "atencion_ciudadana",
     "email_verificado_en": null,
-    "email_fuente_url": null,
+    "email_fuente_url": "https://t-atiende.tijuana.gob.mx/",
     "telefono": "973-7025 ext. 7024 (directorio oficial, sin lada en la fuente)",
     "sitio": "https://apps.tijuana.gob.mx/webpanel/Directorio/viewDirectorioDep.aspx?idsecretaria=",
     "formulario": null,
     "cuenta_publica_institucional": null,
-    "nota": "Directorio oficial no mostró correo en la consulta; correo institucional y cuenta pública pendientes de verificación, no inventar. Ruta: correspondencia/oficialía de Presidencia Municipal.",
-    "email_estado": "pendiente_verificacion",
-    "estado": "pendiente_verificacion"
+    "nota": "Correo visto en el buscador, en su página oficial: ábrela y confírmalo antes de usarlo.",
+    "email_estado": "por_reverificar",
+    "estado": "por_reverificar"
    },
    "secretario_particular": null,
    "oficialia": null,
@@ -8534,17 +8534,17 @@
     "estado": "pendiente_verificacion"
    },
    "contacto": {
-    "email": null,
-    "email_uso": null,
+    "email": "atencionciudadana@presidenciasaltillo.gob.mx",
+    "email_uso": "atencion_ciudadana",
     "email_verificado_en": null,
-    "email_fuente_url": null,
+    "email_fuente_url": "https://saltillo.gob.mx/dependencias/atencion-ciudadana/",
     "telefono": "844 438 2500",
     "sitio": "https://saltillo.gob.mx",
     "formulario": null,
     "cuenta_publica_institucional": null,
-    "nota": "Correo institucional pendiente de verificación en fuente oficial.",
-    "email_estado": "pendiente_verificacion",
-    "estado": "pendiente_verificacion"
+    "nota": "Correo visto en el buscador, en su página oficial: ábrela y confírmalo antes de usarlo.",
+    "email_estado": "por_reverificar",
+    "estado": "por_reverificar"
    },
    "secretario_particular": null,
    "oficialia": null,
@@ -8657,17 +8657,17 @@
     "estado": "pendiente_verificacion"
    },
    "contacto": {
-    "email": "presidencia@tuxtla.gob.mx",
-    "email_uso": "titular",
+    "email": "contacto@tuxtla.gob.mx",
+    "email_uso": "general",
     "email_verificado_en": null,
-    "email_fuente_url": null,
+    "email_fuente_url": "https://tuxtla.gob.mx/1Form-Contacto",
     "telefono": "(961) 612-5511 ext. 2005",
     "sitio": "https://tuxtla.gob.mx",
     "formulario": null,
     "cuenta_publica_institucional": null,
-    "nota": null,
-    "email_estado": "publicado_sin_url",
-    "estado": "publicado_sin_url"
+    "nota": "Correo visto en el buscador, en su página oficial: ábrela y confírmalo antes de usarlo.",
+    "email_estado": "por_reverificar",
+    "estado": "por_reverificar"
    },
    "secretario_particular": "Tania Carolina Roblero Guzmán (tania.roblero@tuxtla.gob.mx)",
    "oficialia": null,
@@ -8824,14 +8824,14 @@
     "email": "atencion.ciudadana@celaya.gob.mx",
     "email_uso": "atencion_ciudadana",
     "email_verificado_en": null,
-    "email_fuente_url": null,
+    "email_fuente_url": "https://www.celaya.gob.mx/dependencia/atencion-ciudadana/",
     "telefono": "(461) 618 7100",
     "sitio": "https://www.celaya.gob.mx",
     "formulario": null,
     "cuenta_publica_institucional": null,
-    "nota": "Correo de atención ciudadana publicado en sitio oficial.",
-    "email_estado": "publicado_sin_url",
-    "estado": "publicado_sin_url"
+    "nota": "Correo visto en el buscador, en su página oficial: ábrela y confírmalo antes de usarlo.",
+    "email_estado": "por_reverificar",
+    "estado": "por_reverificar"
    },
    "secretario_particular": null,
    "oficialia": null,
@@ -8903,17 +8903,17 @@
     "estado": "pendiente_verificacion"
    },
    "contacto": {
-    "email": null,
-    "email_uso": null,
+    "email": "contactodigital072@irapuato.gob.mx",
+    "email_uso": "atencion_ciudadana",
     "email_verificado_en": null,
-    "email_fuente_url": null,
+    "email_fuente_url": "https://www.irapuato.gob.mx/atencionciudadana/",
     "telefono": "072 (Atención Ciudadana CCD)",
     "sitio": "https://www.irapuato.gob.mx",
     "formulario": null,
     "cuenta_publica_institucional": null,
-    "nota": "Correo institucional pendiente de verificación en fuente oficial.",
-    "email_estado": "pendiente_verificacion",
-    "estado": "pendiente_verificacion"
+    "nota": "Correo visto en el buscador, en su página oficial: ábrela y confírmalo antes de usarlo.",
+    "email_estado": "por_reverificar",
+    "estado": "por_reverificar"
    },
    "secretario_particular": "Adriana Elizarraraz Sandoval, Secretaría Particular (nombramiento oficial 2025-08-22)",
    "oficialia": null,
@@ -9114,17 +9114,17 @@
     "estado": "pendiente_verificacion"
    },
    "contacto": {
-    "email": null,
-    "email_uso": null,
+    "email": "contacto@guadalajara.gob.mx",
+    "email_uso": "atencion_ciudadana",
     "email_verificado_en": null,
-    "email_fuente_url": null,
+    "email_fuente_url": "https://enlinea.guadalajara.gob.mx/atencionCiudadana/",
     "telefono": null,
     "sitio": "https://guadalajara.gob.mx/organigrama",
     "formulario": null,
     "cuenta_publica_institucional": null,
-    "nota": "Titular con licencia temporal de 40 días aprobada el 2026-12-11 según sitio oficial; la fuente no da fecha de fin. Correo institucional pendiente: dirige el escrito al cargo, por oficialía de partes.",
-    "email_estado": "pendiente_verificacion",
-    "estado": "pendiente_verificacion"
+    "nota": "Titular con licencia temporal de 40 días aprobada el 2026-12-11 según sitio oficial; la fuente no da fecha de fin. Correo visto en el buscador, en su página oficial: ábrela y confírmalo antes de usarlo.",
+    "email_estado": "por_reverificar",
+    "estado": "por_reverificar"
    },
    "secretario_particular": null,
    "oficialia": null,
@@ -9284,17 +9284,17 @@
     "estado": "pendiente_verificacion"
    },
    "contacto": {
-    "email": "juan.frangie@zapopan.gob.mx",
-    "email_uso": "titular",
+    "email": "contacto@zapopan.gob.mx",
+    "email_uso": "general",
     "email_verificado_en": null,
-    "email_fuente_url": null,
+    "email_fuente_url": "https://www.zapopan.gob.mx/v3/telefonos-para-reportes-emergencias",
     "telefono": "3338182200 ext. 1522/1203",
     "sitio": "https://www.zapopan.gob.mx",
     "formulario": null,
     "cuenta_publica_institucional": null,
-    "nota": "La página oficial de contacto lista cuentas /ZapopanGob y @zapopangob sin plataforma confirmada en lo consultado; cuenta pendiente de verificación.",
-    "email_estado": "publicado_sin_url",
-    "estado": "publicado_sin_url"
+    "nota": "Correo visto en el buscador, en su página oficial: ábrela y confírmalo antes de usarlo.",
+    "email_estado": "por_reverificar",
+    "estado": "por_reverificar"
    },
    "secretario_particular": null,
    "oficialia": null,
@@ -9448,17 +9448,17 @@
     "estado": "pendiente_verificacion"
    },
    "contacto": {
-    "email": "presidencia@ixtapaluca.gob.mx",
-    "email_uso": "titular",
+    "email": "buzonciudadano@ixtapaluca.gob.mx",
+    "email_uso": "atencion_ciudadana",
     "email_verificado_en": null,
-    "email_fuente_url": null,
+    "email_fuente_url": "https://ixtapaluca.gob.mx/direccion-de-ecologia/",
     "telefono": null,
     "sitio": "https://www.ixtapaluca.gob.mx",
     "formulario": null,
     "cuenta_publica_institucional": null,
-    "nota": null,
-    "email_estado": "publicado_sin_url",
-    "estado": "publicado_sin_url"
+    "nota": "Correo visto en el buscador, en su página oficial: ábrela y confírmalo antes de usarlo.",
+    "email_estado": "por_reverificar",
+    "estado": "por_reverificar"
    },
    "secretario_particular": null,
    "oficialia": "Luis Alberto López Hernández, Titular de la Oficina de Presidencia (oficina.presidencia@ixtapaluca.gob.mx)",
@@ -9612,17 +9612,17 @@
     "estado": "pendiente_verificacion"
    },
    "contacto": {
-    "email": null,
-    "email_uso": null,
+    "email": "secretaria.ayuntamiento@toluca.gob.mx",
+    "email_uso": "general",
     "email_verificado_en": null,
-    "email_fuente_url": null,
+    "email_fuente_url": "https://www2.toluca.gob.mx/directorio/",
     "telefono": null,
     "sitio": "https://www2.toluca.gob.mx",
     "formulario": null,
     "cuenta_publica_institucional": null,
-    "nota": "Correo institucional pendiente: el directorio oficial no lo publica en lo consultado.",
-    "email_estado": "pendiente_verificacion",
-    "estado": "pendiente_verificacion"
+    "nota": "Correo visto en el buscador, en su página oficial: ábrela y confírmalo antes de usarlo.",
+    "email_estado": "por_reverificar",
+    "estado": "por_reverificar"
    },
    "secretario_particular": null,
    "oficialia": null,
@@ -9735,17 +9735,17 @@
     "estado": "pendiente_verificacion"
    },
    "contacto": {
-    "email": "presidencia@morelia.gob.mx",
-    "email_uso": "titular",
+    "email": "atencionciudadana072@morelia.gob.mx",
+    "email_uso": "atencion_ciudadana",
     "email_verificado_en": null,
-    "email_fuente_url": null,
+    "email_fuente_url": "https://atencionciudadana.morelia.gob.mx/directorio",
     "telefono": "443 322 9511",
     "sitio": "https://atencionciudadana.morelia.gob.mx",
     "formulario": null,
     "cuenta_publica_institucional": null,
-    "nota": null,
-    "email_estado": "publicado_sin_url",
-    "estado": "publicado_sin_url"
+    "nota": "Correo visto en el buscador, en su página oficial: ábrela y confírmalo antes de usarlo.",
+    "email_estado": "por_reverificar",
+    "estado": "por_reverificar"
    },
    "secretario_particular": "Aureliano Javier Mendoza Montaño (aureliano.mendoza@morelia.gob.mx)",
    "oficialia": null,
@@ -10028,17 +10028,17 @@
     "estado": "pendiente_verificacion"
    },
    "contacto": {
-    "email": null,
-    "email_uso": null,
+    "email": "alcalde@monterrey.gob.mx",
+    "email_uso": "titular",
     "email_verificado_en": null,
-    "email_fuente_url": null,
+    "email_fuente_url": "https://portal.monterrey.gob.mx/transparencia/DIRECTORIO%20AYUNTAMIENTO.pdf",
     "telefono": null,
     "sitio": "https://www.monterrey.gob.mx/",
     "formulario": null,
     "cuenta_publica_institucional": null,
-    "nota": "Titular con licencia temporal desde 2026-12-19; puede reincorporarse por aviso escrito. Correo institucional pendiente: dirige el escrito al cargo, por oficialía de partes.",
-    "email_estado": "pendiente_verificacion",
-    "estado": "pendiente_verificacion"
+    "nota": "Titular con licencia temporal desde 2026-12-19; puede reincorporarse por aviso escrito. Correo visto en el buscador, en su página oficial: ábrela y confírmalo antes de usarlo.",
+    "email_estado": "por_reverificar",
+    "estado": "por_reverificar"
    },
    "secretario_particular": null,
    "oficialia": null,
@@ -10315,17 +10315,17 @@
     "estado": "pendiente_verificacion"
    },
    "contacto": {
-    "email": "ana.ramos@culiacan.gob.mx",
-    "email_uso": "titular",
+    "email": "info@culiacan.gob.mx",
+    "email_uso": "general",
     "email_verificado_en": null,
-    "email_fuente_url": null,
+    "email_fuente_url": "https://directorio.culiacan.gob.mx/",
     "telefono": "(667) 758-01-01 ext. 1285",
     "sitio": "https://directorio.culiacan.gob.mx",
     "formulario": null,
     "cuenta_publica_institucional": null,
-    "nota": "Provisional por licencia de Juan de Dios Gámez Mendívil desde 2026-05-01 (Gaceta oficial).",
-    "email_estado": "publicado_sin_url",
-    "estado": "publicado_sin_url"
+    "nota": "Provisional por licencia de Juan de Dios Gámez Mendívil desde 2026-05-01 (Gaceta oficial). Correo visto en el buscador, en su página oficial: ábrela y confírmalo antes de usarlo.",
+    "email_estado": "por_reverificar",
+    "estado": "por_reverificar"
    },
    "secretario_particular": null,
    "oficialia": null,
@@ -10643,17 +10643,17 @@
     "estado": "pendiente_verificacion"
    },
    "contacto": {
-    "email": null,
-    "email_uso": null,
+    "email": "atencionciudadana@xalapa.gob.mx",
+    "email_uso": "atencion_ciudadana",
     "email_verificado_en": null,
-    "email_fuente_url": null,
+    "email_fuente_url": "https://ayuntamiento.xalapa.gob.mx/web/atencion-ciudadana/contacto",
     "telefono": "228 290 1010 (CATAX) / 228 842 1200",
     "sitio": "https://xalapa.gob.mx",
     "formulario": null,
     "cuenta_publica_institucional": null,
-    "nota": "Correo institucional pendiente: no localizado en fuente oficial directa (copias no oficiales citan oficialía de partes; no se contó).",
-    "email_estado": "pendiente_verificacion",
-    "estado": "pendiente_verificacion"
+    "nota": "Correo visto en el buscador, en su página oficial: ábrela y confírmalo antes de usarlo.",
+    "email_estado": "por_reverificar",
+    "estado": "por_reverificar"
    },
    "secretario_particular": null,
    "oficialia": null,
@@ -10684,17 +10684,17 @@
     "estado": "pendiente_verificacion"
    },
    "contacto": {
-    "email": null,
-    "email_uso": null,
+    "email": "info@veracruzmunicipio.gob.mx",
+    "email_uso": "general",
     "email_verificado_en": null,
-    "email_fuente_url": null,
+    "email_fuente_url": "https://gobiernoabierto.veracruzmunicipio.gob.mx/participacion-ciudadana/",
     "telefono": null,
     "sitio": "https://veracruzmunicipio.gob.mx",
     "formulario": null,
     "cuenta_publica_institucional": null,
-    "nota": "Correo institucional pendiente de verificación en fuente oficial.",
-    "email_estado": "pendiente_verificacion",
-    "estado": "pendiente_verificacion"
+    "nota": "Correo visto en el buscador, en su página oficial: ábrela y confírmalo antes de usarlo.",
+    "email_estado": "por_reverificar",
+    "estado": "por_reverificar"
    },
    "secretario_particular": null,
    "oficialia": null,

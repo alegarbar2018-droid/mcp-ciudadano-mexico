@@ -14,7 +14,7 @@ from mcp_ciudadano_mexico.representacion import (DISTRITOS, PADRON,
 from mcp_ciudadano_mexico.territorio import ESTADOS
 
 CAMPOS = {"id", "nombre", "principio", "clave_entidad", "distrito", "circunscripcion",
-          "email", "email_fuente_url", "telefono", "fuente_url", "verificado_en", "nota"}
+          "email", "email_fuente_url", "email_estado", "telefono", "fuente_url", "verificado_en", "nota"}
 LISTAS = {"senadurias": ("sen", {"mayoria", "primera_minoria", "proporcional"}),
           "diputaciones_federales": ("dip", {"mayoria", "proporcional"}),
           "diputaciones_locales": ("loc", {"mayoria", "proporcional"})}
@@ -54,6 +54,9 @@ def validar(padron, distritos=None):
                 errores.append(f"{quien}: falta fuente oficial o fecha")
             if p.get("email") and not oficial(p.get("email_fuente_url")):
                 errores.append(f"{quien}: correo sin página oficial que lo muestre")
+            if "email_estado" in p and not (
+                    p.get("email") and p["email_estado"] == "por_reverificar"):
+                errores.append(f"{quien}: email_estado solo admite por_reverificar, con correo")
             if p.get("email") and not re.fullmatch(r"[^@\s]+@([\w-]+\.)*gob\.mx", p["email"]):
                 errores.append(f"{quien}: correo no institucional")
     for lista in ("diputaciones_federales", "diputaciones_locales"):

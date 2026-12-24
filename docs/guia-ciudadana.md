@@ -280,8 +280,9 @@ Estructura nacional completa no es lo mismo que catálogo completo:
 ## 10. Qué falta
 
 - Cuenta pública y calificaciones compartidas entre personas (§6 y §7).
-- Nombres de las diputaciones locales y de los cabildos, y correos de las
-  diputaciones federales (§1). Los distritos locales ya están.
+- Nombres de las diputaciones locales y de los cabildos, y 168
+  correos de diputaciones federales (§1); los otros 332 están por confirmar.
+  Los distritos locales ya están.
 - Titulares y correos de la mayoría de los municipios (§9): se completan con
   [verificacion-por-estado.md](verificacion-por-estado.md).
 - Autoridad garante y plazos de transparencia de cada entidad (§2): mientras no

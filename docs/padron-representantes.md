@@ -48,6 +48,7 @@ Cada persona:
 | `distrito` | Número; obligatorio en mayoría, salvo Senado |
 | `circunscripcion` | Solo diputación federal proporcional |
 | `email`, `email_fuente_url` | Solo si la página oficial muestra ese correo; nunca deducido por patrón |
+| `email_estado` | Solo `por_reverificar`: se vio en el buscador, en la página oficial, sin poder abrirla. Al comprobarlo, quita el campo y actualiza `verificado_en` |
 | `telefono` | Solo el de la oficina, publicado en fuente oficial |
 | `fuente_url`, `verificado_en` | Obligatorios; sitio `.gob.mx` y fecha |
 

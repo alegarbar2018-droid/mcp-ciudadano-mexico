@@ -30,8 +30,12 @@ recibe 5 registros (`por_agente` lo cambia): con más, deja de abrir páginas.
 
    Sirve uno verificado de atención ciudadana, general, oficialía, secretaría
    particular o de la persona titular; no uno de transparencia. También faltan
-   los correos de las diputaciones federales y de casi todas las dependencias
-   estatales y contralorías: sin ellos no se les puede copiar.
+   los de casi todas las dependencias estatales y contralorías: sin ellos no se
+   les puede copiar.
+
+   Si el sitio oficial no deja entrar, `scripts/aplicar_correos_buscador.py`
+   guarda como `por_reverificar` los que salieron iguales en dos búsquedas
+   independientes, con la página oficial donde aparecen.
 
 2. En Claude Code, abierto en la carpeta del repo, pedir:
 

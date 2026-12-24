@@ -1358,7 +1358,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-3-1",
    "principio": "proporcional",
-   "circunscripcion": 3
+   "circunscripcion": 3,
+   "email": "rocio.abreu@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=391"
   },
   {
    "nombre": "Acosta Islas Anabel",
@@ -1367,7 +1370,10 @@
    "id": "dip-26-6",
    "principio": "mayoria",
    "clave_entidad": "26",
-   "distrito": 6
+   "distrito": 6,
+   "email": "anabel.acosta@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=253"
   },
   {
    "nombre": "Acosta Ruiz José Carlos",
@@ -1376,7 +1382,10 @@
    "id": "dip-09-21",
    "principio": "mayoria",
    "clave_entidad": "09",
-   "distrito": 21
+   "distrito": 21,
+   "email": "jose.acosta@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=59"
   },
   {
    "nombre": "Acosta Trujillo Juana",
@@ -1394,7 +1403,10 @@
    "id": "dip-15-17",
    "principio": "mayoria",
    "clave_entidad": "15",
-   "distrito": 17
+   "distrito": 17,
+   "email": "zaria.aguilera@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/album_foto_tc.pdf"
   },
   {
    "nombre": "Aguirre Gallardo José Javier",
@@ -1412,7 +1424,10 @@
    "id": "dip-23-3",
    "principio": "mayoria",
    "clave_entidad": "23",
-   "distrito": 3
+   "distrito": 3,
+   "email": "luis.aldana@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=232"
   },
   {
    "nombre": "Alonso García Arturo",
@@ -1430,7 +1445,10 @@
    "id": "dip-17-5",
    "principio": "mayoria",
    "clave_entidad": "17",
-   "distrito": 5
+   "distrito": 5,
+   "email": "agustin.alonso@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=180"
   },
   {
    "nombre": "Álvarez López Jesús Emiliano",
@@ -1439,7 +1457,10 @@
    "id": "dip-09-1",
    "principio": "mayoria",
    "clave_entidad": "09",
-   "distrito": 1
+   "distrito": 1,
+   "email": "jesus.alvarez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=539"
   },
   {
    "nombre": "Álvarez Nemer Mónica Angélica",
@@ -1448,7 +1469,10 @@
    "id": "dip-15-34",
    "principio": "mayoria",
    "clave_entidad": "15",
-   "distrito": 34
+   "distrito": 34,
+   "email": "monica.alvarez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=158"
   },
   {
    "nombre": "Álvarez Villaseñor Raúl",
@@ -1457,7 +1481,10 @@
    "id": "dip-14-4",
    "principio": "mayoria",
    "clave_entidad": "14",
-   "distrito": 4
+   "distrito": 4,
+   "email": "raul.alvarez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=108"
   },
   {
    "nombre": "Anaya Martínez Josefina",
@@ -1501,7 +1528,10 @@
    "id": "dip-20-5",
    "principio": "mayoria",
    "clave_entidad": "20",
-   "distrito": 5
+   "distrito": 5,
+   "email": "carol.antonio@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=202"
   },
   {
    "nombre": "Arellano Ávila Giselle Yunueen",
@@ -1509,7 +1539,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-1-2",
    "principio": "proporcional",
-   "circunscripcion": 1
+   "circunscripcion": 1,
+   "email": "giselle.arellano@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=313"
   },
   {
    "nombre": "Armendáriz Guerra Carmen Patricia",
@@ -1517,7 +1550,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-3-2",
    "principio": "proporcional",
-   "circunscripcion": 3
+   "circunscripcion": 3,
+   "email": "carmen.armendariz@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=383"
   },
   {
    "nombre": "Armenta Oliveros Magaly",
@@ -1526,7 +1562,10 @@
    "id": "dip-30-3",
    "principio": "mayoria",
    "clave_entidad": "30",
-   "distrito": 3
+   "distrito": 3,
+   "email": "magaly.armenta@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=274"
   },
   {
    "nombre": "Arreola Lopez Haidyd",
@@ -1535,7 +1574,10 @@
    "id": "dip-14-18",
    "principio": "mayoria",
    "clave_entidad": "14",
-   "distrito": 18
+   "distrito": 18,
+   "email": "haidyd.arreola@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=122"
   },
   {
    "nombre": "Arreola Trinidad Azucena",
@@ -1544,7 +1586,10 @@
    "id": "dip-07-7",
    "principio": "mayoria",
    "clave_entidad": "07",
-   "distrito": 7
+   "distrito": 7,
+   "email": "azucena.arreola@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=23"
   },
   {
    "nombre": "Arzola Vargas Xóchitl Teresa",
@@ -1561,7 +1606,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-4-1",
    "principio": "proporcional",
-   "circunscripcion": 4
+   "circunscripcion": 4,
+   "email": "daniel.asaf@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=428"
   },
   {
    "nombre": "Ávila Anaya Arturo",
@@ -1578,7 +1626,10 @@
    "id": "dip-23-4",
    "principio": "mayoria",
    "clave_entidad": "23",
-   "distrito": 4
+   "distrito": 4,
+   "email": "mildred.avila@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=233"
   },
   {
    "nombre": "Avilés Domínguez Leide",
@@ -1587,7 +1638,10 @@
    "id": "dip-15-25",
    "principio": "mayoria",
    "clave_entidad": "15",
-   "distrito": 25
+   "distrito": 25,
+   "email": "leide.aviles@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/album_foto_tc.pdf"
   },
   {
    "nombre": "Ayala Leyva Ana Elizabeth",
@@ -1596,7 +1650,10 @@
    "id": "dip-25-2",
    "principio": "mayoria",
    "clave_entidad": "25",
-   "distrito": 2
+   "distrito": 2,
+   "email": "ana.ayala@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=242"
   },
   {
    "nombre": "Baldenebro Arredondo Manuel de Jesús",
@@ -1605,7 +1662,10 @@
    "id": "dip-26-1",
    "principio": "mayoria",
    "clave_entidad": "26",
-   "distrito": 1
+   "distrito": 1,
+   "email": "manuel.baldenebro@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=248"
   },
   {
    "nombre": "Barrera Puc Rocío Natalí",
@@ -1623,7 +1683,10 @@
    "id": "dip-17-2",
    "principio": "mayoria",
    "clave_entidad": "17",
-   "distrito": 2
+   "distrito": 2,
+   "email": "ariadna.barrera@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=177"
   },
   {
    "nombre": "Basto González Gabriela del Carmen",
@@ -1632,7 +1695,10 @@
    "id": "dip-04-2",
    "principio": "mayoria",
    "clave_entidad": "04",
-   "distrito": 2
+   "distrito": 2,
+   "email": "gabriela.basto@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=16"
   },
   {
    "nombre": "Bautista Bravo Juan Angel",
@@ -1641,7 +1707,10 @@
    "id": "dip-15-31",
    "principio": "mayoria",
    "clave_entidad": "15",
-   "distrito": 31
+   "distrito": 31,
+   "email": "juan.bautista@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/album_foto_tc.pdf"
   },
   {
    "nombre": "Bautista Peláez María del Carmen",
@@ -1650,7 +1719,10 @@
    "id": "dip-20-9",
    "principio": "mayoria",
    "clave_entidad": "20",
-   "distrito": 9
+   "distrito": 9,
+   "email": "maria.bautista@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=206"
   },
   {
    "nombre": "Benítez Estrada Rufina",
@@ -1658,7 +1730,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-5-1",
    "principio": "proporcional",
-   "circunscripcion": 5
+   "circunscripcion": 5,
+   "email": "rufina.benitez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=475"
   },
   {
    "nombre": "Benítez Tiburcio Mariana",
@@ -1666,7 +1741,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-5-2",
    "principio": "proporcional",
-   "circunscripcion": 5
+   "circunscripcion": 5,
+   "email": "mariana.benitez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=471"
   },
   {
    "nombre": "Blancas Mercado Bruno",
@@ -1683,7 +1761,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-4-2",
    "principio": "proporcional",
-   "circunscripcion": 4
+   "circunscripcion": 4,
+   "email": "cuauhtemoc.blanco@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=422"
   },
   {
    "nombre": "Bonifaz Moedano Raúl Eduardo",
@@ -1701,7 +1782,10 @@
    "id": "dip-05-2",
    "principio": "mayoria",
    "clave_entidad": "05",
-   "distrito": 2
+   "distrito": 2,
+   "email": "francisco.borrego@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=62"
   },
   {
    "nombre": "Brito Zapata Óscar Iván",
@@ -1710,7 +1794,10 @@
    "id": "dip-31-3",
    "principio": "mayoria",
    "clave_entidad": "31",
-   "distrito": 3
+   "distrito": 3,
+   "email": "oscar.brito@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=293"
   },
   {
    "nombre": "Brown Figueredo Hilda Araceli",
@@ -1719,7 +1806,10 @@
    "id": "dip-02-9",
    "principio": "mayoria",
    "clave_entidad": "02",
-   "distrito": 9
+   "distrito": 9,
+   "email": "hilda.brown@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=12"
   },
   {
    "nombre": "Burgos Hernández Anais Miriam",
@@ -1728,7 +1818,10 @@
    "id": "dip-15-33",
    "principio": "mayoria",
    "clave_entidad": "15",
-   "distrito": 33
+   "distrito": 33,
+   "email": "anais.burgos@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=157"
   },
   {
    "nombre": "Caamal Cocom Venustiano",
@@ -1744,7 +1837,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-1-3",
    "principio": "proporcional",
-   "circunscripcion": 1
+   "circunscripcion": 1,
+   "email": "hector.cabada@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=314"
   },
   {
    "nombre": "Calcaneo Constantino Karen Yaiti",
@@ -1761,7 +1857,10 @@
    "id": "dip-11-10",
    "principio": "mayoria",
    "clave_entidad": "11",
-   "distrito": 10
+   "distrito": 10,
+   "email": "alejandro.calderon@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=84"
   },
   {
    "nombre": "Candelaria López Carlos Alfonso",
@@ -1769,7 +1868,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-1-4",
    "principio": "proporcional",
-   "circunscripcion": 1
+   "circunscripcion": 1,
+   "email": "carlos.candelaria@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=310"
   },
   {
    "nombre": "Cárdenas Galván Clara",
@@ -1778,7 +1880,10 @@
    "id": "dip-14-19",
    "principio": "mayoria",
    "clave_entidad": "14",
-   "distrito": 19
+   "distrito": 19,
+   "email": "clara.cardenas@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=123"
   },
   {
    "nombre": "Carranza Gómez Beatriz",
@@ -1787,7 +1892,10 @@
    "id": "dip-14-6",
    "principio": "mayoria",
    "clave_entidad": "14",
-   "distrito": 6
+   "distrito": 6,
+   "email": "beatriz.carranza@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=110"
   },
   {
    "nombre": "Carrasco Godínez Melva",
@@ -1805,7 +1913,10 @@
    "id": "dip-25-6",
    "principio": "mayoria",
    "clave_entidad": "25",
-   "distrito": 6
+   "distrito": 6,
+   "email": "olegaria.carrazco@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=246"
   },
   {
    "nombre": "Carrillo Cubillas Mario Miguel",
@@ -1814,7 +1925,10 @@
    "id": "dip-21-13",
    "principio": "mayoria",
    "clave_entidad": "21",
-   "distrito": 13
+   "distrito": 13,
+   "email": "mario.carrillo@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=220"
   },
   {
    "nombre": "Carvajal Hidalgo Alejandro",
@@ -1823,7 +1937,10 @@
    "id": "dip-21-6",
    "principio": "mayoria",
    "clave_entidad": "21",
-   "distrito": 6
+   "distrito": 6,
+   "email": "alejandro.carvajal@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=213"
   },
   {
    "nombre": "Castellanos Polanco Favio",
@@ -1849,7 +1966,10 @@
    "id": "dip-14-20",
    "principio": "mayoria",
    "clave_entidad": "14",
-   "distrito": 20
+   "distrito": 20,
+   "email": "katia.castillo@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=124"
   },
   {
    "nombre": "Castillo López Eduardo",
@@ -1858,7 +1978,10 @@
    "id": "dip-21-14",
    "principio": "mayoria",
    "clave_entidad": "21",
-   "distrito": 14
+   "distrito": 14,
+   "email": "eduardo.castillo@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=221"
   },
   {
    "nombre": "Castillo Pérez Carlos Alonso",
@@ -1866,7 +1989,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-4-3",
    "principio": "proporcional",
-   "circunscripcion": 4
+   "circunscripcion": 4,
+   "email": "carlos.castillo@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=434"
   },
   {
    "nombre": "Castillo Quintana Elda Esther del Carmen",
@@ -1875,7 +2001,10 @@
    "id": "dip-04-1",
    "principio": "mayoria",
    "clave_entidad": "04",
-   "distrito": 1
+   "distrito": 1,
+   "email": "elda.castillo@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=15"
   },
   {
    "nombre": "Castro Salinas Rosa María",
@@ -1883,7 +2012,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-3-5",
    "principio": "proporcional",
-   "circunscripcion": 3
+   "circunscripcion": 3,
+   "email": "rosamaria.castro@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=381"
   },
   {
    "nombre": "Castro Trenti Fernando Jorge",
@@ -1891,7 +2023,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-1-6",
    "principio": "proporcional",
-   "circunscripcion": 1
+   "circunscripcion": 1,
+   "email": "fernando.castro@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=308"
   },
   {
    "nombre": "Castro Villarreal Antonio Lorenzo",
@@ -1900,7 +2035,10 @@
    "id": "dip-05-7",
    "principio": "mayoria",
    "clave_entidad": "05",
-   "distrito": 7
+   "distrito": 7,
+   "email": "antonio.castro@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=67"
   },
   {
    "nombre": "Cervantes de la Cruz Elizabeth",
@@ -1909,7 +2047,10 @@
    "id": "dip-30-2",
    "principio": "mayoria",
    "clave_entidad": "30",
-   "distrito": 2
+   "distrito": 2,
+   "email": "elizabeth.cervantes@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=273"
   },
   {
    "nombre": "Chávez Rojas Olga Leticia",
@@ -1917,7 +2058,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-2-2",
    "principio": "proporcional",
-   "circunscripcion": 2
+   "circunscripcion": 2,
+   "email": "olga.chavez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=348"
   },
   {
    "nombre": "Cornejo Gómez Astrit Viridiana",
@@ -1926,7 +2070,10 @@
    "id": "dip-13-5",
    "principio": "mayoria",
    "clave_entidad": "13",
-   "distrito": 5
+   "distrito": 5,
+   "email": "astrit.cornejo@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=102"
   },
   {
    "nombre": "Corona Arvizu Armando",
@@ -1935,7 +2082,10 @@
    "id": "dip-15-12",
    "principio": "mayoria",
    "clave_entidad": "15",
-   "distrito": 12
+   "distrito": 12,
+   "email": "armando.corona@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=136"
   },
   {
    "nombre": "Corro Mendoza Margarita",
@@ -1952,7 +2102,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-3-6",
    "principio": "proporcional",
-   "circunscripcion": 3
+   "circunscripcion": 3,
+   "email": "humberto.cossyleon@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=386"
   },
   {
    "nombre": "Crespo Arroyo Ricardo",
@@ -1979,7 +2132,10 @@
    "id": "dip-20-10",
    "principio": "mayoria",
    "clave_entidad": "20",
-   "distrito": 10
+   "distrito": 10,
+   "email": "carmelo.cruz@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=207"
   },
   {
    "nombre": "Cuevas Sánchez Cintia",
@@ -1988,7 +2144,10 @@
    "id": "dip-05-6",
    "principio": "mayoria",
    "clave_entidad": "05",
-   "distrito": 6
+   "distrito": 6,
+   "email": "cintia.cuevas@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=66"
   },
   {
    "nombre": "De La Vega Sánchez Alma Lidia",
@@ -2015,7 +2174,10 @@
    "id": "dip-07-2",
    "principio": "mayoria",
    "clave_entidad": "07",
-   "distrito": 2
+   "distrito": 2,
+   "email": "karina.delrio@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=18"
   },
   {
    "nombre": "Del Valle Ramírez Alejandra",
@@ -2024,7 +2186,10 @@
    "id": "dip-10-2",
    "principio": "mayoria",
    "clave_entidad": "10",
-   "distrito": 2
+   "distrito": 2,
+   "email": "alejandra.delvalle@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=572"
   },
   {
    "nombre": "Díaz Vilchis Catalina",
@@ -2041,7 +2206,10 @@
    "id": "dip-15-28",
    "principio": "mayoria",
    "clave_entidad": "15",
-   "distrito": 28
+   "distrito": 28,
+   "email": "roberto.dominguez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=152"
   },
   {
    "nombre": "Domínguez Serna Yoloczin Lizbeth",
@@ -2050,7 +2218,10 @@
    "id": "dip-12-2",
    "principio": "mayoria",
    "clave_entidad": "12",
-   "distrito": 2
+   "distrito": 2,
+   "email": "yoloczin.dominguez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=91"
   },
   {
    "nombre": "Ealy Díaz María Teresa",
@@ -2066,7 +2237,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-5-4",
    "principio": "proporcional",
-   "circunscripcion": 5
+   "circunscripcion": 5,
+   "email": "sebastian.ebrard@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=972"
   },
   {
    "nombre": "Espino Barrientos Manuel de Jesús",
@@ -2083,7 +2257,10 @@
    "id": "dip-07-6",
    "principio": "mayoria",
    "clave_entidad": "07",
-   "distrito": 6
+   "distrito": 6,
+   "email": "flor.esponda@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=22"
   },
   {
    "nombre": "Estrada Domínguez Francisco Javier",
@@ -2100,7 +2277,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-5-6",
    "principio": "proporcional",
-   "circunscripcion": 5
+   "circunscripcion": 5,
+   "email": "leticia.farfan@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/album_foto_tc.pdf"
   },
   {
    "nombre": "Fernández Cesar Monica",
@@ -2108,7 +2288,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-4-5",
    "principio": "proporcional",
-   "circunscripcion": 4
+   "circunscripcion": 4,
+   "email": "monica.fernandez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=435"
   },
   {
    "nombre": "Fernández Fuentes Luis Humberto",
@@ -2117,7 +2300,10 @@
    "id": "dip-22-6",
    "principio": "mayoria",
    "clave_entidad": "22",
-   "distrito": 6
+   "distrito": 6,
+   "email": "humberto.fernandez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=229"
   },
   {
    "nombre": "Fernández Samaniego José Armando",
@@ -2143,7 +2329,10 @@
    "id": "dip-30-10",
    "principio": "mayoria",
    "clave_entidad": "30",
-   "distrito": 10
+   "distrito": 10,
+   "email": "ana.ferraez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=281"
   },
   {
    "nombre": "Flores Bustamante Juan Ángel",
@@ -2161,7 +2350,10 @@
    "id": "dip-24-7",
    "principio": "mayoria",
    "clave_entidad": "24",
-   "distrito": 7
+   "distrito": 7,
+   "email": "briceyda.garcia@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=240"
   },
   {
    "nombre": "García Hernández Claudia",
@@ -2197,7 +2389,10 @@
    "id": "dip-10-1",
    "principio": "mayoria",
    "clave_entidad": "10",
-   "distrito": 1
+   "distrito": 1,
+   "email": "olivia.garcia@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=71"
   },
   {
    "nombre": "Garfias Alcantara Claudia Leticia",
@@ -2215,7 +2410,10 @@
    "id": "dip-16-1",
    "principio": "mayoria",
    "clave_entidad": "16",
-   "distrito": 1
+   "distrito": 1,
+   "email": "leonel.godoy@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=165"
   },
   {
    "nombre": "Gómez Maldonado Maiella Martha Gabriela",
@@ -2223,7 +2421,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-4-6",
    "principio": "proporcional",
-   "circunscripcion": 4
+   "circunscripcion": 4,
+   "email": "maiella.gomez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=423"
   },
   {
    "nombre": "Gómez Pozos Merilyn",
@@ -2232,7 +2433,10 @@
    "id": "dip-14-11",
    "principio": "mayoria",
    "clave_entidad": "14",
-   "distrito": 11
+   "distrito": 11,
+   "email": "merilyn.gomez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=115"
   },
   {
    "nombre": "González Carrillo Luis Sebastián",
@@ -2250,7 +2454,10 @@
    "id": "dip-21-4",
    "principio": "mayoria",
    "clave_entidad": "21",
-   "distrito": 4
+   "distrito": 4,
+   "email": "juanantonio.gonzalez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=211"
   },
   {
    "nombre": "González Pérez Sandra Beatriz",
@@ -2259,7 +2466,10 @@
    "id": "dip-14-12",
    "principio": "mayoria",
    "clave_entidad": "14",
-   "distrito": 12
+   "distrito": 12,
+   "email": "sandra.gonzalez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=116"
   },
   {
    "nombre": "Graniel Zenteno Rosa Margarita",
@@ -2276,7 +2486,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-3-8",
    "principio": "proporcional",
-   "circunscripcion": 3
+   "circunscripcion": 3,
+   "email": "eleazar.guerrero@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=396"
   },
   {
    "nombre": "Gutiérrez Bocanegra Julio Ernesto",
@@ -2285,7 +2498,10 @@
    "id": "dip-27-1",
    "principio": "mayoria",
    "clave_entidad": "27",
-   "distrito": 1
+   "distrito": 1,
+   "email": "julio.gutierrez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=255"
   },
   {
    "nombre": "Gutiérrez Luna Sergio Carlos",
@@ -2293,7 +2509,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-5-7",
    "principio": "proporcional",
-   "circunscripcion": 5
+   "circunscripcion": 5,
+   "email": "sergio.gutierrez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=474"
   },
   {
    "nombre": "Haces Barba Pedro Miguel",
@@ -2301,7 +2520,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-1-7",
    "principio": "proporcional",
-   "circunscripcion": 1
+   "circunscripcion": 1,
+   "email": "pedro.haces@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=306"
   },
   {
    "nombre": "Hernández Mirón Carlos",
@@ -2310,7 +2532,10 @@
    "id": "dip-09-14",
    "principio": "mayoria",
    "clave_entidad": "09",
-   "distrito": 14
+   "distrito": 14,
+   "email": "carlos.miron@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=52"
   },
   {
    "nombre": "Hernández Pérez César Agustín",
@@ -2319,7 +2544,10 @@
    "id": "dip-15-30",
    "principio": "mayoria",
    "clave_entidad": "15",
-   "distrito": 30
+   "distrito": 30,
+   "email": "cesar.hernandez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=154"
   },
   {
    "nombre": "Hernández Sáenz Claudia Alejandra",
@@ -2337,7 +2565,10 @@
    "id": "dip-15-35",
    "principio": "mayoria",
    "clave_entidad": "15",
-   "distrito": 35
+   "distrito": 35,
+   "email": "arturo.hernandez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=159"
   },
   {
    "nombre": "Herrera Ruiz Gilberto",
@@ -2346,7 +2577,10 @@
    "id": "dip-22-1",
    "principio": "mayoria",
    "clave_entidad": "22",
-   "distrito": 1
+   "distrito": 1,
+   "email": "gilberto.ruiz@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=224"
   },
   {
    "nombre": "Herrera Solórzano Gilberto",
@@ -2355,7 +2589,10 @@
    "id": "dip-02-6",
    "principio": "mayoria",
    "clave_entidad": "02",
-   "distrito": 6
+   "distrito": 6,
+   "email": "gilberto.herrera@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=9"
   },
   {
    "nombre": "Herrera Villavicencio Mónica",
@@ -2364,7 +2601,10 @@
    "id": "dip-30-7",
    "principio": "mayoria",
    "clave_entidad": "30",
-   "distrito": 7
+   "distrito": 7,
+   "email": "monica.herrera@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=278"
   },
   {
    "nombre": "Higareda Segura Lucero",
@@ -2373,7 +2613,10 @@
    "id": "dip-11-13",
    "principio": "mayoria",
    "clave_entidad": "11",
-   "distrito": 13
+   "distrito": 13,
+   "email": "lucero.higareda@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=87"
   },
   {
    "nombre": "Higuera Esquer Alma Manuela",
@@ -2382,7 +2625,10 @@
    "id": "dip-26-7",
    "principio": "mayoria",
    "clave_entidad": "26",
-   "distrito": 7
+   "distrito": 7,
+   "email": "alma.higuera@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=254"
   },
   {
    "nombre": "Jaime Ontiveros Sara",
@@ -2409,7 +2655,10 @@
    "id": "dip-09-3",
    "principio": "mayoria",
    "clave_entidad": "09",
-   "distrito": 3
+   "distrito": 3,
+   "email": "georgina.jimenez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=41"
   },
   {
    "nombre": "Jiménez Vásquez Naty Poob Pijy",
@@ -2418,7 +2667,10 @@
    "id": "dip-20-4",
    "principio": "mayoria",
    "clave_entidad": "20",
-   "distrito": 4
+   "distrito": 4,
+   "email": "naty.jimenez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=201"
   },
   {
    "nombre": "Jiménez J. Jesús",
@@ -2426,7 +2678,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-2-3",
    "principio": "proporcional",
-   "circunscripcion": 2
+   "circunscripcion": 2,
+   "email": "j.jesus.jimenez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=845"
   },
   {
    "nombre": "Juan Carlos Irma",
@@ -2435,7 +2690,10 @@
    "id": "dip-20-2",
    "principio": "mayoria",
    "clave_entidad": "20",
-   "distrito": 2
+   "distrito": 2,
+   "email": "irma.juan@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=199"
   },
   {
    "nombre": "Juárez García Yessica",
@@ -2453,7 +2711,10 @@
    "id": "dip-27-4",
    "principio": "mayoria",
    "clave_entidad": "27",
-   "distrito": 4
+   "distrito": 4,
+   "email": "jaime.lastra@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=258"
   },
   {
    "nombre": "Licerio Valdes Hilda Magdalena",
@@ -2462,7 +2723,10 @@
    "id": "dip-05-8",
    "principio": "mayoria",
    "clave_entidad": "05",
-   "distrito": 8
+   "distrito": 8,
+   "email": "hilda.licerio@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=68"
   },
   {
    "nombre": "Lobo Román Víctor Hugo",
@@ -2470,7 +2734,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-5-8",
    "principio": "proporcional",
-   "circunscripcion": 5
+   "circunscripcion": 5,
+   "email": "victor.lobo@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=466"
   },
   {
    "nombre": "López Gorosave Rocío",
@@ -2479,7 +2746,10 @@
    "id": "dip-02-4",
    "principio": "mayoria",
    "clave_entidad": "02",
-   "distrito": 4
+   "distrito": 4,
+   "email": "rocio.lopez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=7"
   },
   {
    "nombre": "López Orozco Diana Isela",
@@ -2495,7 +2765,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-3-9",
    "principio": "proporcional",
-   "circunscripcion": 3
+   "circunscripcion": 3,
+   "email": "herminia.lopez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=387"
   },
   {
    "nombre": "López Vela Jaime Genaro",
@@ -2511,7 +2784,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-2-4",
    "principio": "proporcional",
-   "circunscripcion": 2
+   "circunscripcion": 2,
+   "email": "amalia.lopez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=346"
   },
   {
    "nombre": "Luévano Cantú María Soledad",
@@ -2520,7 +2796,10 @@
    "id": "dip-32-1",
    "principio": "mayoria",
    "clave_entidad": "32",
-   "distrito": 1
+   "distrito": 1,
+   "email": "maria.luevano@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=297"
   },
   {
    "nombre": "Maldonado Chavarín Alberto",
@@ -2529,7 +2808,10 @@
    "id": "dip-14-16",
    "principio": "mayoria",
    "clave_entidad": "14",
-   "distrito": 16
+   "distrito": 16,
+   "email": "alberto.maldonado@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=120"
   },
   {
    "nombre": "Marin Rangel Ivan",
@@ -2538,7 +2820,10 @@
    "id": "dip-15-9",
    "principio": "mayoria",
    "clave_entidad": "15",
-   "distrito": 9
+   "distrito": 9,
+   "email": "ivan.marin@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/album_foto_tc.pdf"
   },
   {
    "nombre": "Martínez Montaño Karina Isabel",
@@ -2572,7 +2857,10 @@
    "id": "dip-09-9",
    "principio": "mayoria",
    "clave_entidad": "09",
-   "distrito": 9
+   "distrito": 9,
+   "email": "roberto.mejia@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=547"
   },
   {
    "nombre": "Mendoza Arce Fernando",
@@ -2580,7 +2868,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-5-10",
    "principio": "proporcional",
-   "circunscripcion": 5
+   "circunscripcion": 5,
+   "email": "fernando.mendoza@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=462"
   },
   {
    "nombre": "Mendoza Ramírez Eunice Abigail",
@@ -2588,7 +2879,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-4-9",
    "principio": "proporcional",
-   "circunscripcion": 4
+   "circunscripcion": 4,
+   "email": "eunice.mendoza@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=429"
   },
   {
    "nombre": "Mendoza Ruiz Jacobo",
@@ -2597,7 +2891,10 @@
    "id": "dip-26-5",
    "principio": "mayoria",
    "clave_entidad": "26",
-   "distrito": 5
+   "distrito": 5,
+   "email": "jacobo.mendoza@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=252"
   },
   {
    "nombre": "Michel López Marcela",
@@ -2606,7 +2903,10 @@
    "id": "dip-14-14",
    "principio": "mayoria",
    "clave_entidad": "14",
-   "distrito": 14
+   "distrito": 14,
+   "email": "marcela.michel@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=118"
   },
   {
    "nombre": "Mier Acolt Jorge Alberto",
@@ -2624,7 +2924,10 @@
    "id": "dip-21-8",
    "principio": "mayoria",
    "clave_entidad": "21",
-   "distrito": 8
+   "distrito": 8,
+   "email": "carlos.mier@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=215"
   },
   {
    "nombre": "Millán Contreras Iván",
@@ -2633,7 +2936,10 @@
    "id": "dip-15-21",
    "principio": "mayoria",
    "clave_entidad": "15",
-   "distrito": 21
+   "distrito": 21,
+   "email": "ivan.millan@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=145"
   },
   {
    "nombre": "Milland Pérez Beatriz",
@@ -2642,7 +2948,10 @@
    "id": "dip-27-5",
    "principio": "mayoria",
    "clave_entidad": "27",
-   "distrito": 5
+   "distrito": 5,
+   "email": "beatriz.milland@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=259"
   },
   {
    "nombre": "Mollinedo Cano Tey",
@@ -2651,7 +2960,10 @@
    "id": "dip-27-6",
    "principio": "mayoria",
    "clave_entidad": "27",
-   "distrito": 6
+   "distrito": 6,
+   "email": "tey.mollinedo@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=260"
   },
   {
    "nombre": "Monreal Ávila Ricardo",
@@ -2659,7 +2971,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-2-5",
    "principio": "proporcional",
-   "circunscripcion": 2
+   "circunscripcion": 2,
+   "email": "ricardo.monreal@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=341"
   },
   {
    "nombre": "Mora Eguiluz Celeste",
@@ -2693,7 +3008,10 @@
    "id": "dip-06-1",
    "principio": "mayoria",
    "clave_entidad": "06",
-   "distrito": 1
+   "distrito": 1,
+   "email": "leoncio.moran@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=69"
   },
   {
    "nombre": "Moreno Guerra Evangelina",
@@ -2719,7 +3037,10 @@
    "id": "dip-02-3",
    "principio": "mayoria",
    "clave_entidad": "02",
-   "distrito": 3
+   "distrito": 3,
+   "email": "lisbeth.moreno@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=6"
   },
   {
    "nombre": "Moreno Rivera Julio César",
@@ -2727,7 +3048,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-4-11",
    "principio": "proporcional",
-   "circunscripcion": 4
+   "circunscripcion": 4,
+   "email": "julio.moreno@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=430"
   },
   {
    "nombre": "Moreno Villatoro Rosario del Carmen",
@@ -2736,7 +3060,10 @@
    "id": "dip-07-11",
    "principio": "mayoria",
    "clave_entidad": "07",
-   "distrito": 11
+   "distrito": 11,
+   "email": "rosario.moreno@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=27"
   },
   {
    "nombre": "Murguía Lardizábal Daniel",
@@ -2745,7 +3072,10 @@
    "id": "dip-08-1",
    "principio": "mayoria",
    "clave_entidad": "08",
-   "distrito": 1
+   "distrito": 1,
+   "email": "daniel.murguia@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=30"
   },
   {
    "nombre": "Muñiz Cabrera Kenia Gisell",
@@ -2753,7 +3083,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-3-10",
    "principio": "proporcional",
-   "circunscripcion": 3
+   "circunscripcion": 3,
+   "email": "kenia.muniz@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=382"
   },
   {
    "nombre": "Narro Céspedes José",
@@ -2770,7 +3103,10 @@
    "id": "dip-28-6",
    "principio": "mayoria",
    "clave_entidad": "28",
-   "distrito": 6
+   "distrito": 6,
+   "email": "blanca.narro@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=266"
   },
   {
    "nombre": "Natale López Juan Carlos",
@@ -2787,7 +3123,10 @@
    "id": "dip-15-13",
    "principio": "mayoria",
    "clave_entidad": "15",
-   "distrito": 13
+   "distrito": 13,
+   "email": "alma.navarrete@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=637"
   },
   {
    "nombre": "Navarro Pérez Beatriz Andrea",
@@ -2796,7 +3135,10 @@
    "id": "dip-18-2",
    "principio": "mayoria",
    "clave_entidad": "18",
-   "distrito": 2
+   "distrito": 2,
+   "email": "beatriz.navarro@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=182"
   },
   {
    "nombre": "Olguín Serna Julia Arcelia",
@@ -2805,7 +3147,10 @@
    "id": "dip-32-2",
    "principio": "mayoria",
    "clave_entidad": "32",
-   "distrito": 2
+   "distrito": 2,
+   "email": "julia.olguin@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=298"
   },
   {
    "nombre": "Olivares Cerda Arturo",
@@ -2813,7 +3158,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-4-12",
    "principio": "proporcional",
-   "circunscripcion": 4
+   "circunscripcion": 4,
+   "email": "arturo.olivares@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=424"
   },
   {
    "nombre": "Oliver Cen Luis Arturo",
@@ -2821,7 +3169,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-3-12",
    "principio": "proporcional",
-   "circunscripcion": 3
+   "circunscripcion": 3,
+   "email": "luis.oliver@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=384"
   },
   {
    "nombre": "Orozco Caballero María del Rosario",
@@ -2839,7 +3190,10 @@
    "id": "dip-16-4",
    "principio": "mayoria",
    "clave_entidad": "16",
-   "distrito": 4
+   "distrito": 4,
+   "email": "rosa.ortega@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=168"
   },
   {
    "nombre": "Oseguera Kernion Adrián",
@@ -2847,7 +3201,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-2-8",
    "principio": "proporcional",
-   "circunscripcion": 2
+   "circunscripcion": 2,
+   "email": "adrian.oseguera@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=351"
   },
   {
    "nombre": "Osorio Ferral Bertha",
@@ -2855,7 +3212,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-3-13",
    "principio": "proporcional",
-   "circunscripcion": 3
+   "circunscripcion": 3,
+   "email": "bertha.osorio@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=397"
   },
   {
    "nombre": "P. Ángeles Moreno Tatiana Tonantzin",
@@ -2890,7 +3250,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-1-10",
    "principio": "proporcional",
-   "circunscripcion": 1
+   "circunscripcion": 1,
+   "email": "carlos.palacios@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=312"
   },
   {
    "nombre": "Palomar González Mayra Dolores",
@@ -2898,7 +3261,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-1-11",
    "principio": "proporcional",
-   "circunscripcion": 1
+   "circunscripcion": 1,
+   "email": "mayra.palomar@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=305"
   },
   {
    "nombre": "Perea Cruz Jesús Irugami",
@@ -2907,7 +3273,10 @@
    "id": "dip-09-5",
    "principio": "mayoria",
    "clave_entidad": "09",
-   "distrito": 5
+   "distrito": 5,
+   "email": "irugami.perea@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=543"
   },
   {
    "nombre": "Pérez Bernabe Jaime Humberto",
@@ -2916,7 +3285,10 @@
    "id": "dip-30-6",
    "principio": "mayoria",
    "clave_entidad": "30",
-   "distrito": 6
+   "distrito": 6,
+   "email": "jaime.perez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=277"
   },
   {
    "nombre": "Pérez Popoca María Fabiola Karina",
@@ -2925,7 +3297,10 @@
    "id": "dip-21-10",
    "principio": "mayoria",
    "clave_entidad": "21",
-   "distrito": 10
+   "distrito": 10,
+   "email": "karina.perez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=217"
   },
   {
    "nombre": "Peña Vidal Iván",
@@ -2942,7 +3317,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-5-11",
    "principio": "proporcional",
-   "circunscripcion": 5
+   "circunscripcion": 5,
+   "email": "josealejandro.pena@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=970"
   },
   {
    "nombre": "Piceno Carina",
@@ -2968,7 +3346,10 @@
    "id": "dip-25-4",
    "principio": "mayoria",
    "clave_entidad": "25",
-   "distrito": 4
+   "distrito": 4,
+   "email": "felicita.pompa@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=244"
   },
   {
    "nombre": "Porras Baylón Any Marilú",
@@ -2977,7 +3358,10 @@
    "id": "dip-18-1",
    "principio": "mayoria",
    "clave_entidad": "18",
-   "distrito": 1
+   "distrito": 1,
+   "email": "any.porras@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=181"
   },
   {
    "nombre": "Prieto Gallardo Ernesto Alejandro",
@@ -2986,7 +3370,10 @@
    "id": "dip-11-8",
    "principio": "mayoria",
    "clave_entidad": "11",
-   "distrito": 8
+   "distrito": 8,
+   "email": "ernesto.prieto@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=82"
   },
   {
    "nombre": "Pujol Irastorza Jesús Antonio",
@@ -2995,7 +3382,10 @@
    "id": "dip-26-2",
    "principio": "mayoria",
    "clave_entidad": "26",
-   "distrito": 2
+   "distrito": 2,
+   "email": "jesus.pujol@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=249"
   },
   {
    "nombre": "Quiroz Gallegos Adriana Belinda",
@@ -3004,7 +3394,10 @@
    "id": "dip-19-8",
    "principio": "mayoria",
    "clave_entidad": "19",
-   "distrito": 8
+   "distrito": 8,
+   "email": "adriana.quiroz@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=191"
   },
   {
    "nombre": "Ramírez Cisneros Jessica",
@@ -3013,7 +3406,10 @@
    "id": "dip-30-14",
    "principio": "mayoria",
    "clave_entidad": "30",
-   "distrito": 14
+   "distrito": 14,
+   "email": "jessica.ramirez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=285"
   },
   {
    "nombre": "Ramírez Cuéllar Alfonso",
@@ -3021,7 +3417,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-5-12",
    "principio": "proporcional",
-   "circunscripcion": 5
+   "circunscripcion": 5,
+   "email": "alfonso.ramirez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=464"
   },
   {
    "nombre": "Ramírez Guzmán Emilio Ramón",
@@ -3030,7 +3429,10 @@
    "id": "dip-07-5",
    "principio": "mayoria",
    "clave_entidad": "07",
-   "distrito": 5
+   "distrito": 5,
+   "email": "emilio.ramirez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=21"
   },
   {
    "nombre": "Rendón Gómez Juan Guillermo",
@@ -3039,7 +3441,10 @@
    "id": "dip-09-7",
    "principio": "mayoria",
    "clave_entidad": "09",
-   "distrito": 7
+   "distrito": 7,
+   "email": "juan.rendon@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=45"
   },
   {
    "nombre": "Reyes Cabrera Norma Sirley",
@@ -3056,7 +3461,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-3-15",
    "principio": "proporcional",
-   "circunscripcion": 3
+   "circunscripcion": 3,
+   "email": "sonia.rincon@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=389"
   },
   {
    "nombre": "Rivera Vivanco Claudia",
@@ -3116,7 +3524,10 @@
    "id": "dip-13-7",
    "principio": "mayoria",
    "clave_entidad": "13",
-   "distrito": 7
+   "distrito": 7,
+   "email": "mariadelaluz.rubio@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=104"
   },
   {
    "nombre": "Ruiz López Alma Laura",
@@ -3125,7 +3536,10 @@
    "id": "dip-02-1",
    "principio": "mayoria",
    "clave_entidad": "02",
-   "distrito": 1
+   "distrito": 1,
+   "email": "alma.ruiz@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=4"
   },
   {
    "nombre": "Ruiz Páez Montserrat",
@@ -3134,7 +3548,10 @@
    "id": "dip-15-20",
    "principio": "mayoria",
    "clave_entidad": "15",
-   "distrito": 20
+   "distrito": 20,
+   "email": "montserrat.ruiz@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=144"
   },
   {
    "nombre": "Saiden Quiroz Jessica",
@@ -3143,7 +3560,10 @@
    "id": "dip-31-6",
    "principio": "mayoria",
    "clave_entidad": "31",
-   "distrito": 6
+   "distrito": 6,
+   "email": "jessica.saiden@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=296"
   },
   {
    "nombre": "Salgado Ponce Magda Erika",
@@ -3160,7 +3580,10 @@
    "id": "dip-02-2",
    "principio": "mayoria",
    "clave_entidad": "02",
-   "distrito": 2
+   "distrito": 2,
+   "email": "nancy.sanchez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=5"
   },
   {
    "nombre": "Sánchez Barrios Carlos",
@@ -3178,7 +3601,10 @@
    "id": "dip-09-13",
    "principio": "mayoria",
    "clave_entidad": "09",
-   "distrito": 13
+   "distrito": 13,
+   "email": "javier.sanchez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=51"
   },
   {
    "nombre": "Sánchez López Gloria",
@@ -3196,7 +3622,10 @@
    "id": "dip-31-2",
    "principio": "mayoria",
    "clave_entidad": "31",
-   "distrito": 2
+   "distrito": 2,
+   "email": "jorgeluis.sanchez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=292"
   },
   {
    "nombre": "Sánchez Cordero Dávila Olga María",
@@ -3204,7 +3633,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-4-14",
    "principio": "proporcional",
-   "circunscripcion": 4
+   "circunscripcion": 4,
+   "email": "olga.sanchezcordero@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=431"
   },
   {
    "nombre": "Santander Soto Gissel",
@@ -3213,7 +3645,10 @@
    "id": "dip-21-1",
    "principio": "mayoria",
    "clave_entidad": "21",
-   "distrito": 1
+   "distrito": 1,
+   "email": "gissel.santander@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=208"
   },
   {
    "nombre": "Savala Díaz Rosalinda",
@@ -3230,7 +3665,10 @@
    "id": "dip-09-11",
    "principio": "mayoria",
    "clave_entidad": "09",
-   "distrito": 11
+   "distrito": 11,
+   "email": "elena.segura@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=49"
   },
   {
    "nombre": "Sepúlveda García Nadia Yadira",
@@ -3238,7 +3676,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-1-12",
    "principio": "proporcional",
-   "circunscripcion": 1
+   "circunscripcion": 1,
+   "email": "nadia.sepulveda@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=309"
   },
   {
    "nombre": "Shember Domínguez Delhi Miroslava",
@@ -3247,7 +3688,10 @@
    "id": "dip-16-5",
    "principio": "mayoria",
    "clave_entidad": "16",
-   "distrito": 5
+   "distrito": 5,
+   "email": "delhi.shember@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=169"
   },
   {
    "nombre": "Sibaja Mendoza Aciel",
@@ -3255,7 +3699,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-3-17",
    "principio": "proporcional",
-   "circunscripcion": 3
+   "circunscripcion": 3,
+   "email": "aciel.sibaja@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=390"
   },
   {
    "nombre": "Silva Santiago María Damaris",
@@ -3263,7 +3710,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-5-14",
    "principio": "proporcional",
-   "circunscripcion": 5
+   "circunscripcion": 5,
+   "email": "damaris.silva@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=463"
   },
   {
    "nombre": "Solache González Maribel",
@@ -3271,7 +3721,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-4-15",
    "principio": "proporcional",
-   "circunscripcion": 4
+   "circunscripcion": 4,
+   "email": "maribel.solache@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=427"
   },
   {
    "nombre": "Suárez Montes de Oca Roselia",
@@ -3279,7 +3732,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-5-15",
    "principio": "proporcional",
-   "circunscripcion": 5
+   "circunscripcion": 5,
+   "email": "roselia.suarez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=467"
   },
   {
    "nombre": "Taja Ramírez Javier",
@@ -3288,7 +3744,10 @@
    "id": "dip-12-4",
    "principio": "mayoria",
    "clave_entidad": "12",
-   "distrito": 4
+   "distrito": 4,
+   "email": "javier.taja@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=93"
   },
   {
    "nombre": "Tenorio Adame Paola",
@@ -3306,7 +3765,10 @@
    "id": "dip-15-29",
    "principio": "mayoria",
    "clave_entidad": "15",
-   "distrito": 29
+   "distrito": 29,
+   "email": "gerardo.ulloa@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=153"
   },
   {
    "nombre": "Urbina Castañeda Rosa Irene",
@@ -3315,7 +3777,10 @@
    "id": "dip-07-12",
    "principio": "mayoria",
    "clave_entidad": "07",
-   "distrito": 12
+   "distrito": 12,
+   "email": "rosa.urbina@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=28"
   },
   {
    "nombre": "Valdepeñas González Gabriela",
@@ -3324,7 +3789,10 @@
    "id": "dip-15-19",
    "principio": "mayoria",
    "clave_entidad": "15",
-   "distrito": 19
+   "distrito": 19,
+   "email": "gabriela.valdepenas@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=143"
   },
   {
    "nombre": "Valdés Peña Jesús",
@@ -3332,7 +3800,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-4-16",
    "principio": "proporcional",
-   "circunscripcion": 4
+   "circunscripcion": 4,
+   "email": "jesus.valdes@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=436"
   },
   {
    "nombre": "Valencia de la Mora Gricelda",
@@ -3341,7 +3812,10 @@
    "id": "dip-06-2",
    "principio": "mayoria",
    "clave_entidad": "06",
-   "distrito": 2
+   "distrito": 2,
+   "email": "gricelda.valencia@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=70"
   },
   {
    "nombre": "Varela Domínguez Juan Carlos",
@@ -3350,7 +3824,10 @@
    "id": "dip-15-36",
    "principio": "mayoria",
    "clave_entidad": "15",
-   "distrito": 36
+   "distrito": 36,
+   "email": "juan.varela@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=160"
   },
   {
    "nombre": "Vargas Meraz Teresita de Jesús",
@@ -3367,7 +3844,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-2-11",
    "principio": "proporcional",
-   "circunscripcion": 2
+   "circunscripcion": 2,
+   "email": "antares.vazquez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=342"
   },
   {
    "nombre": "Vazquez Arellano Manuel",
@@ -3384,7 +3864,10 @@
    "id": "dip-29-2",
    "principio": "mayoria",
    "clave_entidad": "29",
-   "distrito": 2
+   "distrito": 2,
+   "email": "raymundo.vazquez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=270"
   },
   {
    "nombre": "Vázquez García Dionicia",
@@ -3393,7 +3876,10 @@
    "id": "dip-15-2",
    "principio": "mayoria",
    "clave_entidad": "15",
-   "distrito": 2
+   "distrito": 2,
+   "email": "dionicia.vazquez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=126"
   },
   {
    "nombre": "Vázquez Ruíz Miriam de los Angeles",
@@ -3402,7 +3888,10 @@
    "id": "dip-20-1",
    "principio": "mayoria",
    "clave_entidad": "20",
-   "distrito": 1
+   "distrito": 1,
+   "email": "miriam.vazquez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=198"
   },
   {
    "nombre": "Vázquez Vázquez Alfredo",
@@ -3419,7 +3908,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-1-13",
    "principio": "proporcional",
-   "circunscripcion": 1
+   "circunscripcion": 1,
+   "email": "adasa.saray@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=301"
   },
   {
    "nombre": "Velazco Bautista Aremy",
@@ -3428,7 +3920,10 @@
    "id": "dip-24-1",
    "principio": "mayoria",
    "clave_entidad": "24",
-   "distrito": 1
+   "distrito": 1,
+   "email": "aremy.v.bautista@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=234"
   },
   {
    "nombre": "Velázquez Vallejo Francisco Javier",
@@ -3437,7 +3932,10 @@
    "id": "dip-30-5",
    "principio": "mayoria",
    "clave_entidad": "30",
-   "distrito": 5
+   "distrito": 5,
+   "email": "javier.velazquez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=276"
   },
   {
    "nombre": "Velázquez Vázquez Marcela",
@@ -3446,7 +3944,10 @@
    "id": "dip-16-7",
    "principio": "mayoria",
    "clave_entidad": "16",
-   "distrito": 7
+   "distrito": 7,
+   "email": "marcela.velazquez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=171"
   },
   {
    "nombre": "Vences Valencia Julieta Kristal",
@@ -3454,7 +3955,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-4-18",
    "principio": "proporcional",
-   "circunscripcion": 4
+   "circunscripcion": 4,
+   "email": "julieta.vences@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=425"
   },
   {
    "nombre": "Villacis Palacios Zoraya",
@@ -3463,7 +3967,10 @@
    "id": "dip-30-12",
    "principio": "mayoria",
    "clave_entidad": "30",
-   "distrito": 12
+   "distrito": 12,
+   "email": "zoraya.villacis@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=783"
   },
   {
    "nombre": "Villalpando Riquelme Julieta",
@@ -3472,7 +3979,10 @@
    "id": "dip-15-6",
    "principio": "mayoria",
    "clave_entidad": "15",
-   "distrito": 6
+   "distrito": 6,
+   "email": "julieta.villalpando@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=130"
   },
   {
    "nombre": "Villanueva Moo Jazmín Yaneli",
@@ -3508,7 +4018,10 @@
    "id": "dip-25-7",
    "principio": "mayoria",
    "clave_entidad": "25",
-   "distrito": 7
+   "distrito": 7,
+   "email": "merary.villegas@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=247"
   },
   {
    "nombre": "Vitela Rodríguez Alma Marina",
@@ -3516,7 +4029,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-1-14",
    "principio": "proporcional",
-   "circunscripcion": 1
+   "circunscripcion": 1,
+   "email": "alma.vitela@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=303"
   },
   {
    "nombre": "Xix Euan Elda María",
@@ -3525,7 +4041,10 @@
    "id": "dip-23-2",
    "principio": "mayoria",
    "clave_entidad": "23",
-   "distrito": 2
+   "distrito": 2,
+   "email": "elda.xix@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=231"
   },
   {
    "nombre": "Zagal Ramírez Xóchitl Nashielly",
@@ -3534,7 +4053,10 @@
    "id": "dip-15-7",
    "principio": "mayoria",
    "clave_entidad": "15",
-   "distrito": 7
+   "distrito": 7,
+   "email": "xochitl.zagal@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=131"
   },
   {
    "nombre": "Zebadúa Alva Joaquín",
@@ -3543,7 +4065,10 @@
    "id": "dip-07-4",
    "principio": "mayoria",
    "clave_entidad": "07",
-   "distrito": 4
+   "distrito": 4,
+   "email": "joaquin.zebadua@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=20"
   },
   {
    "nombre": "Zenteno Santaella Pedro Mario",
@@ -3552,7 +4077,10 @@
    "id": "dip-15-37",
    "principio": "mayoria",
    "clave_entidad": "15",
-   "distrito": 37
+   "distrito": 37,
+   "email": "pedro.zenteno@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=161"
   },
   {
    "nombre": "Zúñiga Cerón Marisela",
@@ -3561,7 +4089,10 @@
    "id": "dip-09-22",
    "principio": "mayoria",
    "clave_entidad": "09",
-   "distrito": 22
+   "distrito": 22,
+   "email": "marisela.zuniga@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=60"
   },
   {
    "nombre": "Anaya Llamas José Guillermo",
@@ -3579,7 +4110,10 @@
    "id": "dip-24-5",
    "principio": "mayoria",
    "clave_entidad": "24",
-   "distrito": 5
+   "distrito": 5,
+   "email": "david.azuara@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=238"
   },
   {
    "nombre": "Balderas Trejo Ana María",
@@ -3587,7 +4121,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-5-16",
    "principio": "proporcional",
-   "circunscripcion": 5
+   "circunscripcion": 5,
+   "email": "ana.balderas@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=482"
   },
   {
    "nombre": "Becerra Moreno Monica",
@@ -3596,7 +4133,10 @@
    "id": "dip-01-2",
    "principio": "mayoria",
    "clave_entidad": "01",
-   "distrito": 2
+   "distrito": 2,
+   "email": "monica.becerra@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=2"
   },
   {
    "nombre": "Borboa Becerra Omar Antonio",
@@ -3621,7 +4161,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-4-19",
    "principio": "proporcional",
-   "circunscripcion": 4
+   "circunscripcion": 4,
+   "email": "fidel.chimal@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=940"
   },
   {
    "nombre": "Cortés Mendoza David Alejandro",
@@ -3630,7 +4173,10 @@
    "id": "dip-16-10",
    "principio": "mayoria",
    "clave_entidad": "16",
-   "distrito": 10
+   "distrito": 10,
+   "email": "david.cortes@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=174"
   },
   {
    "nombre": "Damián Retes César Israel",
@@ -3638,7 +4184,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-1-15",
    "principio": "proporcional",
-   "circunscripcion": 1
+   "circunscripcion": 1,
+   "email": "cesar.damian@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=317"
   },
   {
    "nombre": "Döring Casar Federico",
@@ -3647,7 +4196,10 @@
    "id": "dip-09-15",
    "principio": "mayoria",
    "clave_entidad": "09",
-   "distrito": 15
+   "distrito": 15,
+   "email": "federico.doring@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=53"
   },
   {
    "nombre": "Espinosa Sánchez Paola Milagros",
@@ -3664,7 +4216,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-3-18",
    "principio": "proporcional",
-   "circunscripcion": 3
+   "circunscripcion": 3,
+   "email": "abril.ferreyro@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=403"
   },
   {
    "nombre": "García Jimeno Alcocer Ma. Lorena",
@@ -3673,7 +4228,10 @@
    "id": "dip-22-3",
    "principio": "mayoria",
    "clave_entidad": "22",
-   "distrito": 3
+   "distrito": 3,
+   "email": "lorena.garcia@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=226"
   },
   {
    "nombre": "Garza de la Garza Samantha Margarita",
@@ -3690,7 +4248,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-5-17",
    "principio": "proporcional",
-   "circunscripcion": 5
+   "circunscripcion": 5,
+   "email": "teresa.ginez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=480"
   },
   {
    "nombre": "Gómez Cárdenas Annia Sarahí",
@@ -3699,7 +4260,10 @@
    "id": "dip-19-6",
    "principio": "mayoria",
    "clave_entidad": "19",
-   "distrito": 6
+   "distrito": 6,
+   "email": "annia.gomez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=189"
   },
   {
    "nombre": "González Alonso Carmen Rocío",
@@ -3707,7 +4271,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-1-16",
    "principio": "proporcional",
-   "circunscripcion": 1
+   "circunscripcion": 1,
+   "email": "carmen.alonso@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=320"
   },
   {
    "nombre": "Granados Trespalacios María Angélica",
@@ -3724,7 +4291,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-4-20",
    "principio": "proporcional",
-   "circunscripcion": 4
+   "circunscripcion": 4,
+   "email": "miguel.guevara@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=942"
   },
   {
    "nombre": "Gutiérrez Garza Blanca Leticia",
@@ -3732,7 +4302,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-2-13",
    "principio": "proporcional",
-   "circunscripcion": 2
+   "circunscripcion": 2,
+   "email": "blanca.gutierrez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=359"
   },
   {
    "nombre": "Gutiérrez Valtierra Diana Estefanía",
@@ -3741,7 +4314,10 @@
    "id": "dip-11-7",
    "principio": "mayoria",
    "clave_entidad": "11",
-   "distrito": 7
+   "distrito": 7,
+   "email": "estefania.gutierrez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=81"
   },
   {
    "nombre": "Guzmán Avilés María del Rosario",
@@ -3757,7 +4333,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-4-21",
    "principio": "proporcional",
-   "circunscripcion": 4
+   "circunscripcion": 4,
+   "email": "asael.hernandez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=456"
   },
   {
    "nombre": "Hinojosa Pérez José Manuel",
@@ -3765,7 +4344,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-5-18",
    "principio": "proporcional",
-   "circunscripcion": 5
+   "circunscripcion": 5,
+   "email": "jose.hinojosa@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=479"
   },
   {
    "nombre": "Huerta Villegas Genoveva",
@@ -3773,7 +4355,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-4-22",
    "principio": "proporcional",
-   "circunscripcion": 4
+   "circunscripcion": 4,
+   "email": "genoveva.huerta@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=443"
   },
   {
    "nombre": "Iñiguez Franco José Mario",
@@ -3782,7 +4367,10 @@
    "id": "dip-14-3",
    "principio": "mayoria",
    "clave_entidad": "14",
-   "distrito": 3
+   "distrito": 3,
+   "email": "jose.iniguez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=107"
   },
   {
    "nombre": "Jiménez Angulo Julia Licet",
@@ -3799,7 +4387,10 @@
    "id": "dip-10-4",
    "principio": "mayoria",
    "clave_entidad": "10",
-   "distrito": 4
+   "distrito": 4,
+   "email": "patricia.jimenez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=74"
   },
   {
    "nombre": "Lixa Abimerhi José Elías",
@@ -3807,7 +4398,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-3-20",
    "principio": "proporcional",
-   "circunscripcion": 3
+   "circunscripcion": 3,
+   "email": "elias.lixa@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=402"
   },
   {
    "nombre": "López Rabadán Kenia",
@@ -3815,7 +4409,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-4-23",
    "principio": "proporcional",
-   "circunscripcion": 4
+   "circunscripcion": 4,
+   "email": "kenia.lopez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=439"
   },
   {
    "nombre": "Luna Ayala Noemí Berenice",
@@ -3823,7 +4420,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-2-14",
    "principio": "proporcional",
-   "circunscripcion": 2
+   "circunscripcion": 2,
+   "email": "noemi.luna@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=363"
   },
   {
    "nombre": "Márquez Alcalá Laura Cristina",
@@ -3832,7 +4432,10 @@
    "id": "dip-11-6",
    "principio": "mayoria",
    "clave_entidad": "11",
-   "distrito": 6
+   "distrito": 6,
+   "email": "laura.marquez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=80"
   },
   {
    "nombre": "Márquez Becerra Alan Sahir",
@@ -3840,7 +4443,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-2-15",
    "principio": "proporcional",
-   "circunscripcion": 2
+   "circunscripcion": 2,
+   "email": "alan.marquez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=358"
   },
   {
    "nombre": "Martínez Cázares Germán",
@@ -3848,7 +4454,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-5-20",
    "principio": "proporcional",
-   "circunscripcion": 5
+   "circunscripcion": 5,
+   "email": "german.martinez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=481"
   },
   {
    "nombre": "Martínez López Paulo Gonzalo",
@@ -3857,7 +4466,10 @@
    "id": "dip-01-3",
    "principio": "mayoria",
    "clave_entidad": "01",
-   "distrito": 3
+   "distrito": 3,
+   "email": "paulo.martinez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=3"
   },
   {
    "nombre": "Martínez Terrazas Víctor Adrián",
@@ -3873,7 +4485,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-2-16",
    "principio": "proporcional",
-   "circunscripcion": 2
+   "circunscripcion": 2,
+   "email": "elizabeth.alvarez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=357"
   },
   {
    "nombre": "Monraz Ibarra Miguel Angel",
@@ -3881,7 +4496,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-1-17",
    "principio": "proporcional",
-   "circunscripcion": 1
+   "circunscripcion": 1,
+   "email": "miguel.monraz@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=323"
   },
   {
    "nombre": "Moya Bastón Martha Amalia",
@@ -3890,7 +4508,10 @@
    "id": "dip-15-22",
    "principio": "mayoria",
    "clave_entidad": "15",
-   "distrito": 22
+   "distrito": 22,
+   "email": "martha.moya@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=146"
   },
   {
    "nombre": "Nader Nasrallah Jesús Antonio",
@@ -3908,7 +4529,10 @@
    "id": "dip-19-1",
    "principio": "mayoria",
    "clave_entidad": "19",
-   "distrito": 1
+   "distrito": 1,
+   "email": "homero.ninoderivera@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=184"
   },
   {
    "nombre": "Olguín Díaz Nancy Aracely",
@@ -3916,7 +4540,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-2-17",
    "principio": "proporcional",
-   "circunscripcion": 2
+   "circunscripcion": 2,
+   "email": "nancy.olguin@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=355"
   },
   {
    "nombre": "Ortiz Pérez Liliana",
@@ -3924,7 +4551,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-4-25",
    "principio": "proporcional",
-   "circunscripcion": 4
+   "circunscripcion": 4,
+   "email": "liliana.ortiz@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=441"
   },
   {
    "nombre": "Palacios Kuri Tania",
@@ -3932,7 +4562,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-5-21",
    "principio": "proporcional",
-   "circunscripcion": 5
+   "circunscripcion": 5,
+   "email": "tania.palacios@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=478"
   },
   {
    "nombre": "Pelayo Covarrubias Francisco",
@@ -3956,7 +4589,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-1-19",
    "principio": "proporcional",
-   "circunscripcion": 1
+   "circunscripcion": 1,
+   "email": "veronica.perez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=322"
   },
   {
    "nombre": "Quiñones Garrido Claudia",
@@ -3973,7 +4609,10 @@
    "id": "dip-11-5",
    "principio": "mayoria",
    "clave_entidad": "11",
-   "distrito": 5
+   "distrito": 5,
+   "email": "ector.ramirez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=79"
   },
   {
    "nombre": "Rementería Del Puerto Julen",
@@ -3989,7 +4628,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-2-19",
    "principio": "proporcional",
-   "circunscripcion": 2
+   "circunscripcion": 2,
+   "email": "cesar.rendon@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=352"
   },
   {
    "nombre": "Rodríguez Barroso Diego Angel",
@@ -4007,7 +4649,10 @@
    "id": "dip-31-4",
    "principio": "mayoria",
    "clave_entidad": "31",
-   "distrito": 4
+   "distrito": 4,
+   "email": "isabel.rodriguez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=294"
   },
   {
    "nombre": "Rodríguez Torres Luis Agustín",
@@ -4023,7 +4668,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-2-20",
    "principio": "proporcional",
-   "circunscripcion": 2
+   "circunscripcion": 2,
+   "email": "jose.rubalcava@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=856"
   },
   {
    "nombre": "Rubio Fernández Paulina",
@@ -4040,7 +4688,10 @@
    "id": "dip-11-11",
    "principio": "mayoria",
    "clave_entidad": "11",
-   "distrito": 11
+   "distrito": 11,
+   "email": "miguel.salim@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=85"
   },
   {
    "nombre": "Sánchez Rodríguez Ernesto",
@@ -4065,7 +4716,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-5-22",
    "principio": "proporcional",
-   "circunscripcion": 5
+   "circunscripcion": 5,
+   "email": "armando.tejeda@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/album_foto_tc.pdf"
   },
   {
    "nombre": "Téllez Hernández Héctor Saúl",
@@ -4074,7 +4728,10 @@
    "id": "dip-09-19",
    "principio": "mayoria",
    "clave_entidad": "09",
-   "distrito": 19
+   "distrito": 19,
+   "email": "hectorsaul.tellez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=57"
   },
   {
    "nombre": "Torres Cofiño Marcelo de Jesús",
@@ -4082,7 +4739,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-2-21",
    "principio": "proporcional",
-   "circunscripcion": 2
+   "circunscripcion": 2,
+   "email": "marcelo.torres@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=362"
   },
   {
    "nombre": "Torres Graciano Fernando",
@@ -4099,7 +4759,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-1-22",
    "principio": "proporcional",
-   "circunscripcion": 1
+   "circunscripcion": 1,
+   "email": "eva.vasquez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=315"
   },
   {
    "nombre": "Vázquez Jiménez Alonso de Jesús",
@@ -4161,7 +4824,10 @@
    "id": "dip-22-2",
    "principio": "mayoria",
    "clave_entidad": "22",
-   "distrito": 2
+   "distrito": 2,
+   "email": "ricardo.astudillo@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=225"
   },
   {
    "nombre": "Ávila Villegas Eruviel",
@@ -4169,7 +4835,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-5-23",
    "principio": "proporcional",
-   "circunscripcion": 5
+   "circunscripcion": 5,
+   "email": "eruviel.avila@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=492"
   },
   {
    "nombre": "Avilés Álvarez Alejandro",
@@ -4186,7 +4855,10 @@
    "id": "dip-24-3",
    "principio": "mayoria",
    "clave_entidad": "24",
-   "distrito": 3
+   "distrito": 3,
+   "email": "oscar.bautista@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=236"
   },
   {
    "nombre": "Benavides Cobos Gabriela",
@@ -4194,7 +4866,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-5-24",
    "principio": "proporcional",
-   "circunscripcion": 5
+   "circunscripcion": 5,
+   "email": "gabriela.benavides@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=491"
   },
   {
    "nombre": "Bolaños-Cacho Cué Raúl",
@@ -4203,7 +4878,10 @@
    "id": "dip-20-8",
    "principio": "mayoria",
    "clave_entidad": "20",
-   "distrito": 8
+   "distrito": 8,
+   "email": "raul.bolanos@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=205"
   },
   {
    "nombre": "Braña Mojica José",
@@ -4212,7 +4890,10 @@
    "id": "dip-28-5",
    "principio": "mayoria",
    "clave_entidad": "28",
-   "distrito": 5
+   "distrito": 5,
+   "email": "jose.brana@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=265"
   },
   {
    "nombre": "Cabrera Lagunas Ma. del Carmen",
@@ -4221,7 +4902,10 @@
    "id": "dip-12-3",
    "principio": "mayoria",
    "clave_entidad": "12",
-   "distrito": 3
+   "distrito": 3,
+   "email": "madelcarmen.cabrera@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=92"
   },
   {
    "nombre": "Canturosas Villarreal Carlos Enrique",
@@ -4230,7 +4914,10 @@
    "id": "dip-28-1",
    "principio": "mayoria",
    "clave_entidad": "28",
-   "distrito": 1
+   "distrito": 1,
+   "email": "carlos.canturosas@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=261"
   },
   {
    "nombre": "Carbajal Méndez Liliana",
@@ -4255,7 +4942,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-1-23",
    "principio": "proporcional",
-   "circunscripcion": 1
+   "circunscripcion": 1,
+   "email": "alejandra.chedraui@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=330"
   },
   {
    "nombre": "Cruz Peláez Fatima Almendra",
@@ -4264,7 +4954,10 @@
    "id": "dip-21-2",
    "principio": "mayoria",
    "clave_entidad": "21",
-   "distrito": 2
+   "distrito": 2,
+   "email": "fatima.cruz@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=209"
   },
   {
    "nombre": "Cuanalo Araujo Jesús Martín",
@@ -4273,7 +4966,10 @@
    "id": "dip-15-38",
    "principio": "mayoria",
    "clave_entidad": "15",
-   "distrito": 38
+   "distrito": 38,
+   "email": "jesus.cuanalo@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/album_foto_tc.pdf"
   },
   {
    "nombre": "de la Garza Villarreal Héctor Alfonso",
@@ -4282,7 +4978,10 @@
    "id": "dip-19-12",
    "principio": "mayoria",
    "clave_entidad": "19",
-   "distrito": 12
+   "distrito": 12,
+   "email": "hector.delagarza@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=195"
   },
   {
    "nombre": "De La Mora Torreblanca Marco Antonio",
@@ -4291,7 +4990,10 @@
    "id": "dip-12-8",
    "principio": "mayoria",
    "clave_entidad": "12",
-   "distrito": 8
+   "distrito": 8,
+   "email": "marco.delamora@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=97"
   },
   {
    "nombre": "De Los Santos Flores Casandra Prisilla",
@@ -4300,7 +5002,10 @@
    "id": "dip-28-3",
    "principio": "mayoria",
    "clave_entidad": "28",
-   "distrito": 3
+   "distrito": 3,
+   "email": "casandra.delossantos@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=263"
   },
   {
    "nombre": "Delgado Carrillo Felipe Miguel",
@@ -4308,7 +5013,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-4-26",
    "principio": "proporcional",
-   "circunscripcion": 4
+   "circunscripcion": 4,
+   "email": "felipe.delgado@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=450"
   },
   {
    "nombre": "Durán Reveles José Luis",
@@ -4317,7 +5025,10 @@
    "id": "dip-15-24",
    "principio": "mayoria",
    "clave_entidad": "15",
-   "distrito": 24
+   "distrito": 24,
+   "email": "joseluis.duran@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=148"
   },
   {
    "nombre": "Espino Suárez Mayra",
@@ -4325,7 +5036,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-1-24",
    "principio": "proporcional",
-   "circunscripcion": 1
+   "circunscripcion": 1,
+   "email": "mayra.espino@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=331"
   },
   {
    "nombre": "Farias Bailon Francisco Javier",
@@ -4341,7 +5055,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-4-27",
    "principio": "proporcional",
-   "circunscripcion": 4
+   "circunscripcion": 4,
+   "email": "nayeli.fernandez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=451"
   },
   {
    "nombre": "Fernández Martínez José Luis",
@@ -4350,7 +5067,10 @@
    "id": "dip-24-2",
    "principio": "mayoria",
    "clave_entidad": "24",
-   "distrito": 2
+   "distrito": 2,
+   "email": "joseluis.fernandez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=235"
   },
   {
    "nombre": "Fonseca Galicia Celia Esther",
@@ -4375,7 +5095,10 @@
    "id": "dip-21-9",
    "principio": "mayoria",
    "clave_entidad": "21",
-   "distrito": 9
+   "distrito": 9,
+   "email": "jose.gali@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=216"
   },
   {
    "nombre": "Gallardo García Fausto",
@@ -4410,7 +5133,10 @@
    "id": "dip-07-10",
    "principio": "mayoria",
    "clave_entidad": "07",
-   "distrito": 10
+   "distrito": 10,
+   "email": "deliamaria.gonzalez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=26"
   },
   {
    "nombre": "Guevara Garza Carlos Alberto",
@@ -4419,7 +5145,10 @@
    "id": "dip-19-7",
    "principio": "mayoria",
    "clave_entidad": "19",
-   "distrito": 7
+   "distrito": 7,
+   "email": "alberto.guevara@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=190"
   },
   {
    "nombre": "Guzmán González Denisse",
@@ -4437,7 +5166,10 @@
    "id": "dip-15-23",
    "principio": "mayoria",
    "clave_entidad": "15",
-   "distrito": 23
+   "distrito": 23,
+   "email": "jose.hernandez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=647"
   },
   {
    "nombre": "Hernández Rodríguez Blanca Estela",
@@ -4446,7 +5178,10 @@
    "id": "dip-30-13",
    "principio": "mayoria",
    "clave_entidad": "30",
-   "distrito": 13
+   "distrito": 13,
+   "email": "blanca.hernandez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=284"
   },
   {
    "nombre": "Herrera Borunda Javier Octavio",
@@ -4454,7 +5189,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-3-26",
    "principio": "proporcional",
-   "circunscripcion": 3
+   "circunscripcion": 3,
+   "email": "javier.herrera@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=411"
   },
   {
    "nombre": "Huerta Romero Azucena",
@@ -4463,7 +5201,10 @@
    "id": "dip-15-40",
    "principio": "mayoria",
    "clave_entidad": "15",
-   "distrito": 40
+   "distrito": 40,
+   "email": "azucena.huerta@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=164"
   },
   {
    "nombre": "López Hernández Mario Alberto",
@@ -4481,7 +5222,10 @@
    "id": "dip-09-17",
    "principio": "mayoria",
    "clave_entidad": "09",
-   "distrito": 17
+   "distrito": 17,
+   "email": "carlos.a.madrazo@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=55"
   },
   {
    "nombre": "Madrid Pérez Ricardo",
@@ -4489,7 +5233,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-4-29",
    "principio": "proporcional",
-   "circunscripcion": 4
+   "circunscripcion": 4,
+   "email": "ricardo.madrid@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=452"
   },
   {
    "nombre": "Mendoza Mondragón María Luisa",
@@ -4498,7 +5245,10 @@
    "id": "dip-15-1",
    "principio": "mayoria",
    "clave_entidad": "15",
-   "distrito": 1
+   "distrito": 1,
+   "email": "marialuisa.mendoza@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=125"
   },
   {
    "nombre": "Miranda Barrera Luis Enrique",
@@ -4507,7 +5257,10 @@
    "id": "dip-15-26",
    "principio": "mayoria",
    "clave_entidad": "15",
-   "distrito": 26
+   "distrito": 26,
+   "email": "luis.miranda@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=150"
   },
   {
    "nombre": "Montemayor Castillo Santy",
@@ -4524,7 +5277,10 @@
    "id": "dip-12-6",
    "principio": "mayoria",
    "clave_entidad": "12",
-   "distrito": 6
+   "distrito": 6,
+   "email": "maria.nava@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=95"
   },
   {
    "nombre": "Noyola Cervantes Ma. Leonor",
@@ -4532,7 +5288,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-2-25",
    "principio": "proporcional",
-   "circunscripcion": 2
+   "circunscripcion": 2,
+   "email": "leonor.noyola@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=371"
   },
   {
    "nombre": "Núñez Aguilar Ernesto",
@@ -4541,7 +5300,10 @@
    "id": "dip-16-8",
    "principio": "mayoria",
    "clave_entidad": "16",
-   "distrito": 8
+   "distrito": 8,
+   "email": "ernesto.nunez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=172"
   },
   {
    "nombre": "Pedroza Jiménez Héctor",
@@ -4557,7 +5319,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-2-26",
    "principio": "proporcional",
-   "circunscripcion": 2
+   "circunscripcion": 2,
+   "email": "carlos.puente@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=370"
   },
   {
    "nombre": "Puertos Chimalhua Jonathan",
@@ -4566,7 +5331,10 @@
    "id": "dip-30-18",
    "principio": "mayoria",
    "clave_entidad": "30",
-   "distrito": 18
+   "distrito": 18,
+   "email": "jonathan.puertos@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=789"
   },
   {
    "nombre": "Quiroga Treviño Luis Orlando",
@@ -4584,7 +5352,10 @@
    "id": "dip-14-17",
    "principio": "mayoria",
    "clave_entidad": "14",
-   "distrito": 17
+   "distrito": 17,
+   "email": "antoniodej.ramirez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=121"
   },
   {
    "nombre": "Ruiz Olloqui Borunda Carlos Joaquín",
@@ -4611,7 +5382,10 @@
    "id": "dip-15-18",
    "principio": "mayoria",
    "clave_entidad": "15",
-   "distrito": 18
+   "distrito": 18,
+   "email": "claudia.sanchez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=142"
   },
   {
    "nombre": "Santana González Ana Erika",
@@ -4619,7 +5393,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-1-25",
    "principio": "proporcional",
-   "circunscripcion": 1
+   "circunscripcion": 1,
+   "email": "ana.santana@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=329"
   },
   {
    "nombre": "Scherer Pareyón Julio Javier",
@@ -4627,7 +5404,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-3-28",
    "principio": "proporcional",
-   "circunscripcion": 3
+   "circunscripcion": 3,
+   "email": "julio.scherer@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=409"
   },
   {
    "nombre": "Silva Andraca Ruth Maricela",
@@ -4637,7 +5417,10 @@
    "principio": "mayoria",
    "clave_entidad": "09",
    "distrito": 8,
-   "nota": "Su ficha oficial dice: Suplente de Ana María Lomeli Robles (https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=546)"
+   "nota": "Su ficha oficial dice: Suplente de Ana María Lomeli Robles (https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=546)",
+   "email": "ruth.silva@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=546"
   },
   {
    "nombre": "Trujillo Trujillo Karina Alejandra",
@@ -4654,7 +5437,10 @@
    "id": "dip-24-6",
    "principio": "mayoria",
    "clave_entidad": "24",
-   "distrito": 6
+   "distrito": 6,
+   "email": "juan.valladares@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=239"
   },
   {
    "nombre": "Villarreal Solis Gerardo",
@@ -4681,7 +5467,10 @@
    "id": "dip-17-3",
    "principio": "mayoria",
    "clave_entidad": "17",
-   "distrito": 3
+   "distrito": 3,
+   "email": "cindy.winkler@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=178"
   },
   {
    "nombre": "Aguilar Gil Lilia",
@@ -4690,7 +5479,10 @@
    "id": "dip-08-3",
    "principio": "mayoria",
    "clave_entidad": "08",
-   "distrito": 3
+   "distrito": 3,
+   "email": "lilia.aguilar@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=32"
   },
   {
    "nombre": "Aguilar López José Alejandro",
@@ -4699,7 +5491,10 @@
    "id": "dip-29-1",
    "principio": "mayoria",
    "clave_entidad": "29",
-   "distrito": 1
+   "distrito": 1,
+   "email": "jalejandro.aguilar@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=269"
   },
   {
    "nombre": "Albores Gleason Roberto Armando",
@@ -4708,7 +5503,10 @@
    "id": "dip-07-8",
    "principio": "mayoria",
    "clave_entidad": "07",
-   "distrito": 8
+   "distrito": 8,
+   "email": "roberto.albores@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=24"
   },
   {
    "nombre": "Barreras Samaniego Diana Karina",
@@ -4717,7 +5515,10 @@
    "id": "dip-26-3",
    "principio": "mayoria",
    "clave_entidad": "26",
-   "distrito": 3
+   "distrito": 3,
+   "email": "diana.barreras@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=250"
   },
   {
    "nombre": "Benavides Castañeda José Alberto",
@@ -4726,7 +5527,10 @@
    "id": "dip-09-2",
    "principio": "mayoria",
    "clave_entidad": "09",
-   "distrito": 2
+   "distrito": 2,
+   "email": "jose.benavides@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=40"
   },
   {
    "nombre": "Bernal Martínez Mary Carmen",
@@ -4735,7 +5539,10 @@
    "id": "dip-16-3",
    "principio": "mayoria",
    "clave_entidad": "16",
-   "distrito": 3
+   "distrito": 3,
+   "email": "mary.bernal@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=167"
   },
   {
    "nombre": "Castillo Gabino Diana",
@@ -4744,7 +5551,10 @@
    "id": "dip-15-3",
    "principio": "mayoria",
    "clave_entidad": "15",
-   "distrito": 3
+   "distrito": 3,
+   "email": "diana.castillo@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=127"
   },
   {
    "nombre": "Corral Ordóñez Jesús Roberto",
@@ -4753,7 +5563,10 @@
    "id": "dip-08-7",
    "principio": "mayoria",
    "clave_entidad": "08",
-   "distrito": 7
+   "distrito": 7,
+   "email": "jesus.corral@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=36"
   },
   {
    "nombre": "Cruz Jiménez Martha Aracely",
@@ -4761,7 +5574,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-3-30",
    "principio": "proporcional",
-   "circunscripcion": 3
+   "circunscripcion": 3,
+   "email": "martha.cruz@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=399"
   },
   {
    "nombre": "De la Luz Rivas María Isidra",
@@ -4769,7 +5585,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-5-27",
    "principio": "proporcional",
-   "circunscripcion": 5
+   "circunscripcion": 5,
+   "email": "maria.delaluz@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=494"
   },
   {
    "nombre": "del Muro García Ana Luisa",
@@ -4795,7 +5614,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-1-26",
    "principio": "proporcional",
-   "circunscripcion": 1
+   "circunscripcion": 1,
+   "email": "greycy.duran@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=332"
   },
   {
    "nombre": "Elizondo Guerra Olga Juliana",
@@ -4830,7 +5652,10 @@
    "id": "dip-15-5",
    "principio": "mayoria",
    "clave_entidad": "15",
-   "distrito": 5
+   "distrito": 5,
+   "email": "patricia.galindo@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=129"
   },
   {
    "nombre": "Garay Loredo Irma Yordana",
@@ -4839,7 +5664,10 @@
    "id": "dip-29-3",
    "principio": "mayoria",
    "clave_entidad": "29",
-   "distrito": 3
+   "distrito": 3,
+   "email": "irma.garay@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=271"
   },
   {
    "nombre": "García García Margarita",
@@ -4857,7 +5685,10 @@
    "id": "dip-25-3",
    "principio": "mayoria",
    "clave_entidad": "25",
-   "distrito": 3
+   "distrito": 3,
+   "email": "jesus.garcia@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=243"
   },
   {
    "nombre": "Gloria López José",
@@ -4866,7 +5697,10 @@
    "id": "dip-19-14",
    "principio": "mayoria",
    "clave_entidad": "19",
-   "distrito": 14
+   "distrito": 14,
+   "email": "jose.gloria@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=197"
   },
   {
    "nombre": "Gómez Alarcón Amarante Gonzalo",
@@ -4874,7 +5708,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-1-27",
    "principio": "proporcional",
-   "circunscripcion": 1
+   "circunscripcion": 1,
+   "email": "amarante.gomez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=333"
   },
   {
    "nombre": "González Naveda Adrián",
@@ -4883,7 +5720,10 @@
    "id": "dip-30-9",
    "principio": "mayoria",
    "clave_entidad": "30",
-   "distrito": 9
+   "distrito": 9,
+   "email": "adrian.gonzalez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=280"
   },
   {
    "nombre": "González Soto Santiago",
@@ -4892,7 +5732,10 @@
    "id": "dip-19-5",
    "principio": "mayoria",
    "clave_entidad": "19",
-   "distrito": 5
+   "distrito": 5,
+   "email": "santiago.gonzalez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=188"
   },
   {
    "nombre": "Guízar Macías Francisco Javier",
@@ -4901,7 +5744,10 @@
    "id": "dip-14-1",
    "principio": "mayoria",
    "clave_entidad": "14",
-   "distrito": 1
+   "distrito": 1,
+   "email": "francisco.guizar@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=105"
   },
   {
    "nombre": "Herrera Natividad Olga Lidia",
@@ -4917,7 +5763,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-2-28",
    "principio": "proporcional",
-   "circunscripcion": 2
+   "circunscripcion": 2,
+   "email": "rosalia.leon@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=353"
   },
   {
    "nombre": "López Carrillo Vanessa",
@@ -4953,7 +5802,10 @@
    "id": "dip-15-16",
    "principio": "mayoria",
    "clave_entidad": "15",
-   "distrito": 16
+   "distrito": 16,
+   "email": "emilio.manzanilla@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=140"
   },
   {
    "nombre": "Martínez Ruiz Maribel",
@@ -4970,7 +5822,10 @@
    "id": "dip-15-32",
    "principio": "mayoria",
    "clave_entidad": "15",
-   "distrito": 32
+   "distrito": 32,
+   "email": "enrique.martinez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=156"
   },
   {
    "nombre": "Mejía Berdeja Ricardo Sóstenes",
@@ -4978,7 +5833,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-2-29",
    "principio": "proporcional",
-   "circunscripcion": 2
+   "circunscripcion": 2,
+   "email": "ricardo.mejia@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=375"
   },
   {
    "nombre": "Merino Escamilla Nora Yessica",
@@ -4987,7 +5845,10 @@
    "id": "dip-21-12",
    "principio": "mayoria",
    "clave_entidad": "21",
-   "distrito": 12
+   "distrito": 12,
+   "email": "nora.escamilla@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=219"
   },
   {
    "nombre": "Montalvo Luna José Luis",
@@ -4996,7 +5857,10 @@
    "id": "dip-15-39",
    "principio": "mayoria",
    "clave_entidad": "15",
-   "distrito": 39
+   "distrito": 39,
+   "email": "jose.montalvo@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=163"
   },
   {
    "nombre": "Morelos Rodríguez Carlos",
@@ -5005,7 +5869,10 @@
    "id": "dip-07-1",
    "principio": "mayoria",
    "clave_entidad": "07",
-   "distrito": 1
+   "distrito": 1,
+   "email": "carlos.morelos@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=17"
   },
   {
    "nombre": "Moreno Hernández Brígido Ramiro",
@@ -5014,7 +5881,10 @@
    "id": "dip-05-1",
    "principio": "mayoria",
    "clave_entidad": "05",
-   "distrito": 1
+   "distrito": 1,
+   "email": "brigido.moreno@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=61"
   },
   {
    "nombre": "Núñez Monreal Magdalena del Socorro",
@@ -5049,7 +5919,10 @@
    "id": "dip-09-20",
    "principio": "mayoria",
    "clave_entidad": "09",
-   "distrito": 20
+   "distrito": 20,
+   "email": "ana.rojo@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=58"
   },
   {
    "nombre": "Sánchez González José Luis",
@@ -5075,7 +5948,10 @@
    "id": "dip-15-27",
    "principio": "mayoria",
    "clave_entidad": "15",
-   "distrito": 27
+   "distrito": 27,
+   "email": "wblester.santiago@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=151"
   },
   {
    "nombre": "Téllez Marín José Luis",
@@ -5109,7 +5985,10 @@
    "id": "dip-15-10",
    "principio": "mayoria",
    "clave_entidad": "15",
-   "distrito": 10
+   "distrito": 10,
+   "email": "luis.vilchis@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=134"
   },
   {
    "nombre": "Abramo Masso Yerico",
@@ -5135,7 +6014,10 @@
    "id": "dip-01-1",
    "principio": "mayoria",
    "clave_entidad": "01",
-   "distrito": 1
+   "distrito": 1,
+   "email": "humberto.ambriz@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=1"
   },
   {
    "nombre": "Arredondo Ramos Abigail",
@@ -5151,7 +6033,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-5-30",
    "principio": "proporcional",
-   "circunscripcion": 5
+   "circunscripcion": 5,
+   "email": "leticia.barrera@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=486"
   },
   {
    "nombre": "Betanzos Cortes Israel",
@@ -5176,7 +6061,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-3-34",
    "principio": "proporcional",
-   "circunscripcion": 3
+   "circunscripcion": 3,
+   "email": "christian.castro@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=406"
   },
   {
    "nombre": "Ceja García Xitlalic",
@@ -5193,7 +6081,10 @@
    "id": "dip-08-9",
    "principio": "mayoria",
    "clave_entidad": "08",
-   "distrito": 9
+   "distrito": 9,
+   "email": "noel.chavez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=38"
   },
   {
    "nombre": "Domínguez Domínguez César Alejandro",
@@ -5228,7 +6119,10 @@
    "id": "dip-19-10",
    "principio": "mayoria",
    "clave_entidad": "19",
-   "distrito": 10
+   "distrito": 10,
+   "email": "ana.gonzalez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=193"
   },
   {
    "nombre": "Guerra Castillo Marcela",
@@ -5244,7 +6138,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-2-32",
    "principio": "proporcional",
-   "circunscripcion": 2
+   "circunscripcion": 2,
+   "email": "fuensanta.guerrero@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=369"
   },
   {
    "nombre": "Gutiérrez Arroyo Hugo Eduardo",
@@ -5252,7 +6149,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-5-31",
    "principio": "proporcional",
-   "circunscripcion": 5
+   "circunscripcion": 5,
+   "email": "hugo.gutierrez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=487"
   },
   {
    "nombre": "Gutiérrez Mancilla Carlos Eduardo",
@@ -5260,7 +6160,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-4-34",
    "principio": "proporcional",
-   "circunscripcion": 4
+   "circunscripcion": 4,
+   "email": "carlos.gutierrez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=449"
   },
   {
    "nombre": "Jasso Nieto Ofelia Socorro",
@@ -5268,7 +6171,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-5-32",
    "principio": "proporcional",
-   "circunscripcion": 5
+   "circunscripcion": 5,
+   "email": "ofelia.jasso@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=476"
   },
   {
    "nombre": "Kalionchiz De la Fuente Theodoros",
@@ -5277,7 +6183,10 @@
    "id": "dip-05-3",
    "principio": "mayoria",
    "clave_entidad": "05",
-   "distrito": 3
+   "distrito": 3,
+   "email": "theodoros.kalionchiz@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=63"
   },
   {
    "nombre": "Lara Calderón Emilio",
@@ -5285,7 +6194,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-3-35",
    "principio": "proporcional",
-   "circunscripcion": 3
+   "circunscripcion": 3,
+   "email": "emilio.lara@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=408"
   },
   {
    "nombre": "Martínez García Verónica",
@@ -5302,7 +6214,10 @@
    "id": "dip-08-5",
    "principio": "mayoria",
    "clave_entidad": "08",
-   "distrito": 5
+   "distrito": 5,
+   "email": "juan.melendez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=34"
   },
   {
    "nombre": "Moreira Valdez Rubén Ignacio",
@@ -5318,7 +6233,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-1-29",
    "principio": "proporcional",
-   "circunscripcion": 1
+   "circunscripcion": 1,
+   "email": "juan.deharo@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=828"
   },
   {
    "nombre": "Navarro Acevedo Nadia",
@@ -5342,7 +6260,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-5-33",
    "principio": "proporcional",
-   "circunscripcion": 5
+   "circunscripcion": 5,
+   "email": "victor.palma@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=485"
   },
   {
    "nombre": "Piñón Rivera Lorena",
@@ -5350,7 +6271,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-3-36",
    "principio": "proporcional",
-   "circunscripcion": 3
+   "circunscripcion": 3,
+   "email": "lorena.pinon@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=405"
   },
   {
    "nombre": "Rejón Lara Ariana del Rocio",
@@ -5358,7 +6282,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-3-37",
    "principio": "proporcional",
-   "circunscripcion": 3
+   "circunscripcion": 3,
+   "email": "ariana.rejon@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=407"
   },
   {
    "nombre": "Ruíz Moreno Laura Ivonne",
@@ -5366,7 +6293,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-5-34",
    "principio": "proporcional",
-   "circunscripcion": 5
+   "circunscripcion": 5,
+   "email": "laura.ruiz@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=490"
   },
   {
    "nombre": "Sánchez Sánchez Luis Gerardo",
@@ -5375,7 +6305,10 @@
    "id": "dip-11-1",
    "principio": "mayoria",
    "clave_entidad": "11",
-   "distrito": 1
+   "distrito": 1,
+   "email": "luisgerardo.sanchez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=75"
   },
   {
    "nombre": "Sandoval Hernández Mónica Elizabeth",
@@ -5384,7 +6317,10 @@
    "id": "dip-09-12",
    "principio": "mayoria",
    "clave_entidad": "09",
-   "distrito": 12
+   "distrito": 12,
+   "email": "monica.sandoval@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=50"
   },
   {
    "nombre": "Suárez Licona Emilio",
@@ -5392,7 +6328,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-5-35",
    "principio": "proporcional",
-   "circunscripcion": 5
+   "circunscripcion": 5,
+   "email": "emilio.suarez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=489"
   },
   {
    "nombre": "Yañez Cuellar Arturo",
@@ -5400,7 +6339,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-1-31",
    "principio": "proporcional",
-   "circunscripcion": 1
+   "circunscripcion": 1,
+   "email": "arturo.yanez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=324"
   },
   {
    "nombre": "Zamora Gastélum Mario",
@@ -5408,7 +6350,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-1-32",
    "principio": "proporcional",
-   "circunscripcion": 1
+   "circunscripcion": 1,
+   "email": "mario.zamora@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=326"
   },
   {
    "nombre": "Alonso Que Erubiel Lorenzo",
@@ -5416,7 +6361,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-2-35",
    "principio": "proporcional",
-   "circunscripcion": 2
+   "circunscripcion": 2,
+   "email": "erubiel.alonso@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=368"
   },
   {
    "nombre": "Ballesteros Mancilla Laura Irais",
@@ -5424,7 +6372,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-5-36",
    "principio": "proporcional",
-   "circunscripcion": 5
+   "circunscripcion": 5,
+   "email": "laura.ballesteros@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=497"
   },
   {
    "nombre": "Calzada Mercado Mario",
@@ -5441,7 +6392,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-1-33",
    "principio": "proporcional",
-   "circunscripcion": 1
+   "circunscripcion": 1,
+   "email": "gustavo.dehoyos@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=337"
   },
   {
    "nombre": "Flores Elizondo Patricia",
@@ -5449,7 +6403,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-1-34",
    "principio": "proporcional",
-   "circunscripcion": 1
+   "circunscripcion": 1,
+   "email": "patricia.flores@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=338"
   },
   {
    "nombre": "Gaona Domínguez Eduardo",
@@ -5506,7 +6463,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-4-37",
    "principio": "proporcional",
-   "circunscripcion": 4
+   "circunscripcion": 4,
+   "email": "mariana.jimenez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=445"
   },
   {
    "nombre": "Longoria López Paola Michell",
@@ -5514,7 +6474,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-2-37",
    "principio": "proporcional",
-   "circunscripcion": 2
+   "circunscripcion": 2,
+   "email": "paola.longoria@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=378"
   },
   {
    "nombre": "Lozoya Santillán Jorge Alfredo",
@@ -5538,7 +6501,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-1-37",
    "principio": "proporcional",
-   "circunscripcion": 1
+   "circunscripcion": 1,
+   "email": "patricia.mercado@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=334"
   },
   {
    "nombre": "Muñoz Moreno Anayeli",
@@ -5546,7 +6512,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-2-38",
    "principio": "proporcional",
-   "circunscripcion": 2
+   "circunscripcion": 2,
+   "email": "anayeli.munoz@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=380"
   },
   {
    "nombre": "Núñez Sánchez Gloria Elizabeth",
@@ -5554,7 +6523,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-1-38",
    "principio": "proporcional",
-   "circunscripcion": 1
+   "circunscripcion": 1,
+   "email": "gloria.nunez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=340"
   },
   {
    "nombre": "Ortega Pacheco Ivonne Aracelly",
@@ -5562,7 +6534,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-3-40",
    "principio": "proporcional",
-   "circunscripcion": 3
+   "circunscripcion": 3,
+   "email": "ivonne.ortega@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=418"
   },
   {
    "nombre": "Pérez Gabino Gildardo",
@@ -5570,7 +6545,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-5-38",
    "principio": "proporcional",
-   "circunscripcion": 5
+   "circunscripcion": 5,
+   "email": "gildardo.perez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=496"
   },
   {
    "nombre": "Ramírez Reyes Gibrán",
@@ -5594,7 +6572,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-5-39",
    "principio": "proporcional",
-   "circunscripcion": 5
+   "circunscripcion": 5,
+   "email": "juan.ruiz@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=500"
   },
   {
    "nombre": "Ruiz Massieu Salinas Claudia",
@@ -5602,7 +6583,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-4-39",
    "principio": "proporcional",
-   "circunscripcion": 4
+   "circunscripcion": 4,
+   "email": "claudia.ruizmassieu@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=457"
   },
   {
    "nombre": "Salas Rodríguez Claudia Gabriela",
@@ -5610,7 +6594,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-1-39",
    "principio": "proporcional",
-   "circunscripcion": 1
+   "circunscripcion": 1,
+   "email": "claudia.salas@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=336"
   },
   {
    "nombre": "Sánchez Rivera Miguel Ángel",
@@ -5626,7 +6613,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-1-40",
    "principio": "proporcional",
-   "circunscripcion": 1
+   "circunscripcion": 1,
+   "email": "pablo.vazquez@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=316"
   },
   {
    "nombre": "Vidales Vargas Ochoa Alfonso Armando",
@@ -5642,7 +6632,10 @@
    "verificado_en": "2026-12-24",
    "id": "dip-rp-4-40",
    "principio": "proporcional",
-   "circunscripcion": 4
+   "circunscripcion": 4,
+   "email": "juan.zavala@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=458"
   },
   {
    "nombre": "Mendoza Arias Guadalupe Araceli",
@@ -5651,7 +6644,10 @@
    "id": "dip-16-9",
    "principio": "mayoria",
    "clave_entidad": "16",
-   "distrito": 9
+   "distrito": 9,
+   "email": "araceli.mendoza@diputados.gob.mx",
+   "email_estado": "por_reverificar",
+   "email_fuente_url": "https://sitl.diputados.gob.mx/LXVI_leg/curricula.php?dipt=173"
   }
  ],
  "diputaciones_locales": []

@@ -167,8 +167,10 @@ La misma consulta, como la envía un programa:
   de fuentes oficiales. Cada una trae su enlace: ábrelo si vas a apoyarte en
   ella.
 - **Tus representantes, hasta donde consta.** Trae las 500 diputaciones
-  federales y las 128 senadurías; 115 senadurías tienen correo oficial y las
-  diputaciones federales aún no. También trae los 679 distritos locales, pero
+  federales y las 128 senadurías; 115 senadurías tienen correo oficial
+  comprobado y 332 diputaciones federales, uno por confirmar: se vio en el
+  buscador, en la página de la Cámara, pero no se pudo abrir. El escrito da el
+  enlace para comprobarlo y no lo pone solo en «Para» ni en «CC». También trae los 679 distritos locales, pero
   sin nombres: faltan los de los congresos locales y los cabildos
   ([cómo se arma](docs/padron-representantes.md)). Si tu municipio tiene varios
   distritos, hace falta la sección electoral: la colonia no basta. Puede haber
