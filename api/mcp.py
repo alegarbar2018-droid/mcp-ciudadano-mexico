@@ -23,7 +23,7 @@ class handler(BaseHTTPRequestHandler):
         # Raíz: sitio Mapa completo de México (site/index.html en el repo).
         # /mcp GET: info del servidor MCP.
         path = (self.path or "/").split("?")[0]
-        if path in ("/", "/site", "/site/", "/site/index.html", "/index.html"):
+        if "vista=sitio" in (self.path or "") or path in ("/", "/site", "/site/", "/site/index.html", "/index.html"):
             try:
                 with open(os.path.join(os.path.dirname(__file__), "..", "site", "index.html"), "rb") as f:
                     body = f.read()

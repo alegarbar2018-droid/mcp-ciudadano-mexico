@@ -1,1 +1,1 @@
-{"functions":{"api/mcp.py":{"includeFiles":"{src,site}/**"}},"rewrites":[{"destination":"/api/mcp","source":"/mcp"},{"destination":"/api/mcp","source":"/"}]}
+{"functions":{"api/mcp.py":{"includeFiles":"{src,site}/**"}},"rewrites":[{"destination":"/api/mcp","source":"/mcp"},{"destination":"/api/mcp?vista=sitio","source":"/"},{"destination":"/api/mcp?vista=sitio","source":"/mapa"}]}
