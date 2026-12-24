@@ -1,8 +1,10 @@
 # Verificar y completar funcionarios por estado
 
 Varios agentes Haiku por entidad revisan quién ocupa cada cargo y qué correo
-institucional publica. Uno busca, otro abre la fuente e intenta refutarlo, y un
-script sin IA decide qué entra al catálogo.
+institucional publica. Uno abre páginas oficiales y busca licencias o
+suplencias; otro intenta refutarlo con esa u otra fuente oficial y repite la
+búsqueda de relevos; un script sin IA decide qué entra al catálogo. Cada agente
+recibe 5 registros (`por_agente` lo cambia): con más, deja de abrir páginas.
 
 **Requisito:** una red que pueda abrir sitios `gob.mx`. Sin ella, usa
 `abrir: false`: solo salen candidatos y ninguno entra al catálogo.
@@ -24,8 +26,8 @@ script sin IA decide qué entra al catálogo.
    > Ejecuta el workflow `funcionarios-por-estado` con `abrir: true`, la fecha
    > de hoy y los lotes de `lotes/indice.json`. Empieza solo con Nayarit (18).
 
-   Conviene probar un estado antes de lanzar los 32: la prueba de Nayarit, solo
-   con búsqueda, usó unos 290 mil tokens de Haiku en 2 lotes.
+   Conviene probar un estado y medir su costo antes de lanzar los 32: Nayarit,
+   solo con búsqueda, usó unos 800 mil tokens de Haiku.
 
 3. Aplicar lo confirmado y reconstruir:
 
