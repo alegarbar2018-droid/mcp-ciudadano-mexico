@@ -33,7 +33,8 @@
         "formulario": null,
         "telefono": "55 5568 8722 / 800 468 8722",
         "cuenta_publica_institucional": "X: @Profeco / @AtencionProfeco; Facebook: ProfecoOficial",
-        "cuenta_estado": "verificado_en_fuente_oficial"
+        "cuenta_estado": "verificado_en_fuente_oficial",
+        "email_uso": "atencion_ciudadana"
       },
       "foto": {
         "url": null,
@@ -78,7 +79,8 @@
         "formulario": null,
         "telefono": "55 53 400 999",
         "cuenta_publica_institucional": "X: @CondusefMX; Facebook: /Condusefoficial; Instagram: @condusefoficial",
-        "cuenta_estado": "verificado_en_fuente_oficial"
+        "cuenta_estado": "verificado_en_fuente_oficial",
+        "email_uso": "atencion_ciudadana"
       },
       "foto": {
         "url": null,
@@ -123,7 +125,8 @@
         "formulario": "https://www.atencionciudadana.cndh.org.mx",
         "telefono": "800 715 2000 / 55 5681 8125",
         "cuenta_publica_institucional": null,
-        "cuenta_estado": "pendiente_verificacion"
+        "cuenta_estado": "pendiente_verificacion",
+        "email_uso": "general"
       },
       "foto": {
         "url": null,
@@ -161,14 +164,15 @@
       },
       "contacto": {
         "email": "inetelmx@ine.mx",
-        "email_estado": "verificado",
+        "email_estado": "por_reverificar",
         "email_fuente_url": "https://ine.mx/ecwd_calendar/lic-guadalupe-taddei-zavala/?date=2024-1-9&t=day",
         "email_verificado_en": "2026-12-24",
         "sitio": "https://ine.mx",
         "formulario": null,
         "telefono": "800 433 2000",
         "cuenta_publica_institucional": null,
-        "cuenta_estado": "pendiente_verificacion"
+        "cuenta_estado": "pendiente_verificacion",
+        "email_uso": "atencion_ciudadana"
       },
       "foto": {
         "url": null,
@@ -176,10 +180,9 @@
         "nota": "Sin URL de foto oficial de la misma persona extraída y verificada en esta pasada; no usar foto de terceros."
       },
       "fuente": "INE sitio oficial",
-      "fuente_url": "https://ine.mx/ecwd_calendar/lic-guadalupe-taddei-zavala/?date=2024-1-9&t=day",
+      "fuente_url": "https://centralelectoral.ine.mx/2026/10/28/blanca-y-cruz-nueva-consejera-presidenta-provisional-del-ine",
       "verificado_en": "2026-12-24",
-      "nota": "INETEL correo institucional publicado. Cartografía/distritación en cartografia.ine.mx/sige8 (corte oct 2026). Corrección verificada 2026-12-24: Guadalupe Taddei Zavala renunció; Blanca Yassahara Cruz García es Consejera Presidenta provisional desde 2026-10-27 según INE Central Electoral.",
-      "fuente_url_titular": "https://centralelectoral.ine.mx/2026/10/28/blanca-y-cruz-nueva-consejera-presidenta-provisional-del-ine"
+      "nota": "El correo sale de una página de enero de 2024: confírmalo. Cartografía/distritación en cartografia.ine.mx/sige8 (corte oct 2026). Corrección verificada 2026-12-24: Guadalupe Taddei Zavala renunció; Blanca Yassahara Cruz García es Consejera Presidenta provisional desde 2026-10-27 según INE Central Electoral."
     },
     {
       "id": "fed-transparencia-pueblo",
@@ -207,14 +210,15 @@
       },
       "contacto": {
         "email": "atencion.conecta@transparencia.gob.mx",
-        "email_estado": "verificado",
+        "email_estado": "por_reverificar",
         "email_fuente_url": "https://transparencia.gob.mx/boletines/boletin003-2025.html",
         "email_verificado_en": "2026-12-24",
         "sitio": "https://transparencia.gob.mx/home.html",
         "formulario": null,
         "telefono": "800 835 4324",
         "cuenta_publica_institucional": null,
-        "cuenta_estado": "pendiente_verificacion"
+        "cuenta_estado": "pendiente_verificacion",
+        "email_uso": "atencion_ciudadana"
       },
       "foto": {
         "url": null,
@@ -224,7 +228,7 @@
       "fuente": "Transparencia para el Pueblo, sitio oficial; instalación Consejo 2025 y sesión sep 2026",
       "fuente_url": "https://transparencia.gob.mx/boletines/boletin001-2025.html",
       "verificado_en": "2026-12-24",
-      "nota": "INAI extinto por reforma de simplificación; Transparencia para el Pueblo es autoridad garante federal sectorizada a SABG, creada mar 2025. No es sucesor único de todo el INAI: datos personales quedaron en Unidad de Protección de Datos Personales de SABG y hay autoridades garantes por poder/sector. Recurso de revisión: recursos.revision@transparencia.gob.mx y oficialía Insurgentes Sur 3211 PB, Coyoacán, 9-15h según sitio oficial."
+      "nota": "El correo sale de un boletín de 2025: confírmalo. INAI extinto por reforma de simplificación; Transparencia para el Pueblo es autoridad garante federal sectorizada a SABG, creada mar 2025. No es sucesor único de todo el INAI: datos personales quedaron en Unidad de Protección de Datos Personales de SABG y hay autoridades garantes por poder/sector. Recurso de revisión: recursos.revision@transparencia.gob.mx y oficialía Insurgentes Sur 3211 PB, Coyoacán, 9-15h según sitio oficial."
     },
     {
       "id": "fed-sabg",
@@ -259,7 +263,8 @@
         "formulario": "https://sidec.buengobierno.gob.mx/",
         "telefono": "800 112 8700 / 55 2000 2000",
         "cuenta_publica_institucional": null,
-        "cuenta_estado": "pendiente_verificacion"
+        "cuenta_estado": "pendiente_verificacion",
+        "email_uso": "tema_especifico"
       },
       "foto": {
         "url": null,
@@ -296,14 +301,15 @@
       },
       "contacto": {
         "email": "asf@asf.gob.mx",
-        "email_estado": "verificado",
+        "email_estado": "por_reverificar",
         "email_fuente_url": "https://www.asf.gob.mx/uploads/72_Boletines_de_prensa/NI_ASF_32-24_1.pdf",
         "email_verificado_en": "2026-12-24",
         "sitio": "https://www.asf.gob.mx",
         "formulario": null,
         "telefono": null,
         "cuenta_publica_institucional": null,
-        "cuenta_estado": "pendiente_verificacion"
+        "cuenta_estado": "pendiente_verificacion",
+        "email_uso": "general"
       },
       "foto": {
         "url": null,
@@ -313,7 +319,8 @@
       "fuente": "ASF boletines oficiales",
       "fuente_url": "https://www.asf.gob.mx/uploads/72_Boletines_de_prensa/NI_ASF_3425.pdf",
       "verificado_en": "2026-12-24",
-      "nota": "Correo institucional en membrete oficial ASF. Sistema de Participación Ciudadana para irregularidades."
+      "nota": "El nombre sale de un boletín de la ASF de 2025 y el correo, de uno de 2024: confirma ambos en su sitio. Sistema de Participación Ciudadana para irregularidades.",
+      "titular_estado": "pendiente_confirmacion_oficial"
     },
     {
       "id": "fed-fgr",
@@ -347,7 +354,8 @@
         "formulario": null,
         "telefono": "800 890 9780",
         "cuenta_publica_institucional": null,
-        "cuenta_estado": "pendiente_verificacion"
+        "cuenta_estado": "pendiente_verificacion",
+        "email_uso": "quejas_oic"
       },
       "foto": {
         "url": null,
@@ -385,14 +393,15 @@
       },
       "contacto": {
         "email": "uetransparencia@conagua.gob.mx",
-        "email_estado": "verificado",
+        "email_estado": "por_reverificar",
         "email_fuente_url": "https://files.conagua.gob.mx/transparencia/documentos/Directorio_UnidadTransparencia_2025.pdf",
         "email_verificado_en": "2026-12-24",
         "sitio": "https://www.gob.mx/conagua",
         "formulario": null,
         "telefono": "55 5174 4000",
         "cuenta_publica_institucional": null,
-        "cuenta_estado": "pendiente_verificacion"
+        "cuenta_estado": "pendiente_verificacion",
+        "email_uso": "transparencia"
       },
       "foto": {
         "url": null,
@@ -402,7 +411,7 @@
       "fuente": "DOF convenios 2026 y directorio Unidad de Transparencia CONAGUA",
       "fuente_url": "https://dof.gob.mx/nota_detalle.php?codigo=5788987&fecha=29/05/2026",
       "verificado_en": "2026-12-24",
-      "nota": "Correo verificado es Unidad de Transparencia, no atención general. SMN: ventanillaunica.smn@conagua.gob.mx. Ventanillas CIS por entidad en app.conagua.gob.mx con correos de personal: no cargar como correo general."
+      "nota": "El correo es de la Unidad de Transparencia, no de atención general, y sale de un directorio de 2025: confírmalo. SMN: ventanillaunica.smn@conagua.gob.mx. Ventanillas CIS por entidad en app.conagua.gob.mx con correos de personal: no cargar como correo general."
     },
     {
       "id": "fed-cfe",
@@ -444,7 +453,7 @@
         "nota": "Sin URL de foto oficial de la misma persona extraída y verificada en esta pasada; no usar foto de terceros."
       },
       "fuente": "CFE boletines oficiales y gobierno estatal 2026",
-      "fuente_url": "https://www.cfe.gob.mx/cdn/2019/Archivos/Boletines/1 - BOLE - ComparenciaDG vff.pdf",
+      "fuente_url": "https://www.cfe.gob.mx/cdn/2019/Archivos/Boletines/1%20-%20BOLE%20-%20ComparenciaDG%20vff.pdf",
       "verificado_en": "2026-12-24",
       "nota": "Correo pendiente: solo se halló en sitios no oficiales, no se carga. Cuentas en membrete oficial."
     },
@@ -474,13 +483,14 @@
       "contacto": {
         "email": "transparencia.atdt@transformaciondigital.gob.mx",
         "email_estado": "verificado",
-        "email_fuente_url": "https://banavim.mujeres.gob.mx/docs/ATDT_Aviso de Privacidad Integral Llave MX.pdf",
+        "email_fuente_url": "https://banavim.mujeres.gob.mx/docs/ATDT_Aviso%20de%20Privacidad%20Integral%20Llave%20MX.pdf",
         "email_verificado_en": "2026-12-24",
         "sitio": "https://www.gob.mx/atdt/",
         "formulario": null,
         "telefono": "079",
         "cuenta_publica_institucional": null,
-        "cuenta_estado": "pendiente_verificacion"
+        "cuenta_estado": "pendiente_verificacion",
+        "email_uso": "transparencia"
       },
       "foto": {
         "url": null,
@@ -568,7 +578,8 @@
         "formulario": null,
         "telefono": "079",
         "cuenta_publica_institucional": null,
-        "cuenta_estado": "pendiente_verificacion"
+        "cuenta_estado": "pendiente_verificacion",
+        "email_uso": "denuncia"
       },
       "foto": {
         "url": null,
@@ -613,7 +624,8 @@
         "formulario": null,
         "telefono": "800 033 5050 / 55 5080 5200",
         "cuenta_publica_institucional": null,
-        "cuenta_estado": "pendiente_verificacion"
+        "cuenta_estado": "pendiente_verificacion",
+        "email_uso": "tema_especifico"
       },
       "foto": {
         "url": null,
@@ -650,14 +662,15 @@
       },
       "contacto": {
         "email": "atnder@imss.gob.mx",
-        "email_estado": "verificado",
+        "email_estado": "por_reverificar",
         "email_fuente_url": "https://uat-www.imss.gob.mx/sites/all/statics/i2f_news/IMSS.%20Boletin.%20093.pdf",
         "email_verificado_en": "2026-12-24",
         "sitio": "https://www.imss.gob.mx",
         "formulario": null,
         "telefono": "800 623 2323",
         "cuenta_publica_institucional": null,
-        "cuenta_estado": "pendiente_verificacion"
+        "cuenta_estado": "pendiente_verificacion",
+        "email_uso": "atencion_ciudadana"
       },
       "foto": {
         "url": null,
@@ -667,7 +680,7 @@
       "fuente": "IMSS / Gobierno de México, dic 2026",
       "fuente_url": "https://www.gob.mx/imss/en",
       "verificado_en": "2026-12-24",
-      "nota": "Correo tal como publicado en boletín oficial IMSS (chat atnder@imss.gob.mx); verificar ortografía antes de envío masivo. Unidad de Atención a la Derechohabiencia: Gabriela Paredes Orozco según boletín 2025."
+      "nota": "Usa primero el 800 623 2323 y el sitio oficial. El correo salió de una copia de prueba del sitio del IMSS y puede tener un error de escritura: confírmalo antes de usarlo. Unidad de Atención a la Derechohabiencia: Gabriela Paredes Orozco según boletín 2025."
     },
     {
       "id": "fed-issste",
@@ -701,7 +714,8 @@
         "formulario": null,
         "telefono": "079",
         "cuenta_publica_institucional": "X: @ISSSTE_MX",
-        "cuenta_estado": "verificado_en_fuente_oficial"
+        "cuenta_estado": "verificado_en_fuente_oficial",
+        "email_uso": "atencion_ciudadana"
       },
       "foto": {
         "url": null,
@@ -745,7 +759,8 @@
         "formulario": "https://contacto.sep.gob.mx/index.html",
         "telefono": "800 288 6688 / 079 opción 8",
         "cuenta_publica_institucional": null,
-        "cuenta_estado": "pendiente_verificacion"
+        "cuenta_estado": "pendiente_verificacion",
+        "email_uso": "quejas_oic"
       },
       "foto": {
         "url": null,
@@ -755,7 +770,7 @@
       "fuente": "SEP gob.mx y materiales oficiales 2026",
       "fuente_url": "https://www.gob.mx/sep/prensa/310912",
       "verificado_en": "2026-12-24",
-      "nota": "Correo de quejas OIC publicado en materiales oficiales 2025-2026; también quejas@sep.gob.mx en páginas SEP antiguas. Contacto ciudadano formulario contacto.sep.gob.mx."
+      "nota": "Para atención ciudadana usa primero el formulario oficial (contacto.sep.gob.mx). Correo de quejas OIC publicado en materiales oficiales 2025-2026; también quejas@sep.gob.mx en páginas SEP antiguas."
     },
     {
       "id": "fed-salud",
@@ -782,14 +797,15 @@
       },
       "contacto": {
         "email": "peticionesciudadanas@salud.gob.mx",
-        "email_estado": "verificado",
+        "email_estado": "por_reverificar",
         "email_fuente_url": "http://www.transparencia.salud.gob.mx/transparencia/proteccion_datos/AvisosPrivacidad/AVISO_DE_PRIVACIDAD_ACTUALIZACIxN_2023_VF.pdf",
         "email_verificado_en": "2026-12-24",
         "sitio": "https://www.gob.mx/salud",
         "formulario": null,
         "telefono": "079",
         "cuenta_publica_institucional": "X: @SSalud_mx; Facebook: facebook.com/SecretariadeSaludMX; Instagram: ssalud_mx",
-        "cuenta_estado": "verificado_en_fuente_oficial"
+        "cuenta_estado": "verificado_en_fuente_oficial",
+        "email_uso": "atencion_ciudadana"
       },
       "foto": {
         "url": null,
@@ -833,7 +849,8 @@
         "formulario": null,
         "telefono": "074 CAPUFE / 088 Guardia Nacional / 911",
         "cuenta_publica_institucional": null,
-        "cuenta_estado": "pendiente_verificacion"
+        "cuenta_estado": "pendiente_verificacion",
+        "email_uso": "atencion_ciudadana"
       },
       "foto": {
         "url": null,
@@ -932,7 +949,8 @@
       "fuente": "SEGOB orden del día nov 2025 y DOF 2026",
       "fuente_url": "https://comisionacionaldebusqueda.segob.gob.mx/wp-content/uploads/2025/11/Orden-del-dia.pdf?x89243",
       "verificado_en": "2026-12-24",
-      "nota": "Titular según documento oficial SEGOB 2025; reconfirmar en directorio 2026. Correo general pendiente."
+      "nota": "Titular según documento oficial SEGOB 2025; reconfirmar en directorio 2026. Correo general pendiente.",
+      "titular_estado": "pendiente_confirmacion_oficial"
     },
     {
       "id": "fed-prodecon",
@@ -965,7 +983,8 @@
         "formulario": null,
         "telefono": "079",
         "cuenta_publica_institucional": null,
-        "cuenta_estado": "pendiente_verificacion"
+        "cuenta_estado": "pendiente_verificacion",
+        "email_uso": "atencion_ciudadana"
       },
       "foto": {
         "url": null,
@@ -1051,7 +1070,8 @@
         "formulario": null,
         "telefono": "800 717 2942 / 800 911 7877 / 079",
         "cuenta_publica_institucional": null,
-        "cuenta_estado": "pendiente_verificacion"
+        "cuenta_estado": "pendiente_verificacion",
+        "email_uso": "atencion_ciudadana"
       },
       "foto": {
         "url": null,
@@ -1094,7 +1114,8 @@
         "formulario": null,
         "telefono": "55 5420 7000 / 800 711 0658",
         "cuenta_publica_institucional": null,
-        "cuenta_estado": "pendiente_verificacion"
+        "cuenta_estado": "pendiente_verificacion",
+        "email_uso": "atencion_ciudadana"
       },
       "foto": {
         "url": null,
@@ -1139,7 +1160,8 @@
         "formulario": null,
         "telefono": "55 5036 0000",
         "cuenta_publica_institucional": null,
-        "cuenta_estado": "pendiente_verificacion"
+        "cuenta_estado": "pendiente_verificacion",
+        "email_uso": "transparencia"
       },
       "foto": {
         "url": null,

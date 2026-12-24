@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Pruebas
+        run: python -m unittest discover -s tests
+
+      - name: Validar los datos del catálogo
+        run: |
+          python scripts/validate_datos.py
+          python scripts/validate_catalogo_jev.py
+
+      - name: Construir el paquete e instalarlo aparte
+        run: |
+          python -m pip wheel --no-deps --wheel-dir dist .
+          python -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install dist/*.whl
+
+      - name: Probar el paquete instalado
+        working-directory: ${{ runner.temp }}
+        env:
+          MCP_CIUDADANO_DB: ${{ runner.temp }}/casos.sqlite3
+        run: |
+          cat > mensajes.jsonl <<'FIN'
+          {"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18"}}
+          {"jsonrpc":"2.0","method":"notifications/initialized"}
+          {"jsonrpc":"2.0","id":2,"method":"tools/list"}
+          {"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"identificar_competencia","arguments":{"descripcion":"Hay un bache","estado":"Jalisco","municipio":"Guadalajara"}}}
+          {"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"crear_caso","arguments":{"tipo":"reportar","titulo":"Bache","descripcion":"Hay un bache"}}}
+          FIN
+          venv/bin/mcp-ciudadano-mexico < mensajes.jsonl > respuestas.jsonl
+          python - <<'FIN'
+          import json
+          with open("respuestas.jsonl", encoding="utf-8") as archivo:
+              respuestas = [json.loads(linea) for linea in archivo]
+          assert [r["id"] for r in respuestas] == [1, 2, 3, 4], respuestas
+          assert respuestas[1]["result"]["tools"]
+          for r in respuestas[2:]:
+              assert r["result"]["isError"] is False, r
+          FIN

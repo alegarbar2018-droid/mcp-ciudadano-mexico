@@ -1,0 +1,29 @@
+name: Me mandó con quien no era, o la carta quedó mal
+description: La autoridad no era la correcta, o el escrito tiene un error.
+title: "Orientación: "
+labels: ["orientación"]
+body:
+  - type: markdown
+    attributes:
+      value: "Si hay peligro, llama al **911**; aquí no atendemos emergencias. Esto lo puede leer cualquiera: **no pongas tu nombre, domicilio, folios ni un caso delicado que te identifique**."
+  - type: textarea
+    id: frase
+    attributes:
+      label: ¿Qué escribiste?
+      description: Cámbialo si te identifica.
+    validations: {required: true}
+  - type: input
+    id: lugar
+    attributes:
+      label: Estado y municipio
+    validations: {required: true}
+  - type: textarea
+    id: respuesta
+    attributes:
+      label: ¿Qué te respondió?
+    validations: {required: true}
+  - type: textarea
+    id: correcto
+    attributes:
+      label: ¿A quién le tocaba, o qué debía decir?
+      description: Si tienes una página oficial que lo diga, agrégala.

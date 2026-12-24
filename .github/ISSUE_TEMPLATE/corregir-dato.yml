@@ -1,0 +1,30 @@
+name: Corregir un dato
+description: Un nombre, correo, teléfono o cargo está mal, viejo o falta.
+title: "Dato: "
+labels: ["datos"]
+body:
+  - type: markdown
+    attributes:
+      value: "Gracias por ayudar. Esto lo puede leer cualquiera: **no pongas tu nombre, domicilio, folios ni datos de otras personas**."
+  - type: input
+    id: lugar
+    attributes:
+      label: ¿De qué institución y lugar?
+      placeholder: Ayuntamiento de Tijuana, Baja California
+    validations: {required: true}
+  - type: textarea
+    id: dato
+    attributes:
+      label: ¿Qué dice y qué debería decir?
+    validations: {required: true}
+  - type: input
+    id: fuente
+    attributes:
+      label: Página oficial donde consta
+      description: Sin una página oficial no podemos cambiarlo. Solo se aceptan contactos institucionales, nunca personales.
+      placeholder: https://www.tijuana.gob.mx/...
+    validations: {required: true}
+  - type: input
+    id: fecha
+    attributes:
+      label: ¿Qué día la viste?

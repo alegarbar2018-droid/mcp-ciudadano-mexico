@@ -1,0 +1,50 @@
+{
+ "registros": {
+  "ent-18-movilidad": {
+   "contacto": {
+    "email": "sec.movilidad@nayarit.gob.mx",
+    "email_fuente_url": "https://www.semovi.nayarit.gob.mx/directorio/",
+    "email_uso": null,
+    "email_verificado_en": "2026-12-24"
+   },
+   "estado": "Nayarit",
+   "fuente": "Sitio oficial (semovi.nayarit.gob.mx)",
+   "fuente_url": "https://www.semovi.nayarit.gob.mx/directorio/",
+   "nombre": "Secretaría de Movilidad / Transporte estatal (Nayarit)",
+   "rol": "Titular de la Secretaría de Movilidad del Estado de Nayarit",
+   "temas": [
+    "transporte"
+   ],
+   "titular": "Sistiel Karime Buhaya Lora",
+   "verificado_en": "2026-12-24"
+  },
+  "mun-18014": {
+   "contacto": {
+    "email": "presidencia.samao@nayarit.gob.mx",
+    "email_fuente_url": "https://santamariadeloro.nayarit.gob.mx/index.php/ayuntamiento/cabildo",
+    "email_uso": null,
+    "email_verificado_en": "2026-12-24"
+   },
+   "fuente": "Sitio oficial (santamariadeloro.nayarit.gob.mx)",
+   "fuente_url": "https://santamariadeloro.nayarit.gob.mx/index.php/ayuntamiento/cabildo",
+   "rol": "Presidente Municipal",
+   "titular": "Rodrigo Polanco Sojo",
+   "verificado_en": "2026-12-24"
+  },
+  "mun-18018": {
+   "fuente": "Sitio oficial (tuxpan.gob.mx)",
+   "fuente_url": "https://tuxpan.gob.mx/cabildo/",
+   "rol": "Presidente Municipal",
+   "titular": "Gabriel Correa Alvarado",
+   "verificado_en": "2026-12-24"
+  },
+  "mun-18020": {
+   "contacto": {
+    "email": "presidencia@bahiadebanderas.gob.mx",
+    "email_fuente_url": "https://www.bahiadebanderas.gob.mx/",
+    "email_uso": null,
+    "email_verificado_en": "2026-12-24"
+   }
+  }
+ }
+}

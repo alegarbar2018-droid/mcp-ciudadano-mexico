@@ -1,0 +1,184 @@
+{
+  "registros": {
+    "mun-02002": {
+      "contacto": {
+        "email": "contacto@mexicali.gob.mx",
+        "email_uso": "atencion_ciudadana",
+        "email_fuente_url": "https://www.mexicali.gob.mx/portalmexicali/dependencia/atencion-ciudadana",
+        "email_estado": "por_reverificar"
+      },
+      "nota": "Correo visto en el buscador, en su página oficial: ábrela y confírmalo antes de usarlo."
+    },
+    "mun-02004": {
+      "contacto": {
+        "email": "tatiende@tijuana.gob.mx",
+        "email_uso": "atencion_ciudadana",
+        "email_fuente_url": "https://t-atiende.tijuana.gob.mx/",
+        "email_estado": "por_reverificar"
+      },
+      "nota": "Correo visto en el buscador, en su página oficial: ábrela y confírmalo antes de usarlo."
+    },
+    "mun-05030": {
+      "contacto": {
+        "email": "atencionciudadana@presidenciasaltillo.gob.mx",
+        "email_uso": "atencion_ciudadana",
+        "email_fuente_url": "https://saltillo.gob.mx/dependencias/atencion-ciudadana/",
+        "email_estado": "por_reverificar"
+      },
+      "nota": "Correo visto en el buscador, en su página oficial: ábrela y confírmalo antes de usarlo."
+    },
+    "mun-07101": {
+      "contacto": {
+        "email": "contacto@tuxtla.gob.mx",
+        "email_uso": "general",
+        "email_fuente_url": "https://tuxtla.gob.mx/1Form-Contacto",
+        "email_estado": "por_reverificar"
+      },
+      "nota": "Correo visto en el buscador, en su página oficial: ábrela y confírmalo antes de usarlo."
+    },
+    "mun-09003": {
+      "contacto": {
+        "email": "alcaldecoyoacan@cdmx.gob.mx",
+        "email_uso": "titular",
+        "email_fuente_url": "https://coyoacan.cdmx.gob.mx/directorio/alcaldia.php",
+        "email_estado": "por_reverificar"
+      },
+      "nota": "Correo visto en el buscador, en su página oficial: ábrela y confírmalo antes de usarlo. Otro canal: SUAC/Locatel."
+    },
+    "mun-09006": {
+      "contacto": {
+        "email": "cesaciztacalco@cdmx.gob.mx",
+        "email_uso": "atencion_ciudadana",
+        "email_fuente_url": "https://www.iztacalco.cdmx.gob.mx/cesac",
+        "email_estado": "por_reverificar"
+      },
+      "nota": "Correo visto en el buscador, en su página oficial: ábrela y confírmalo antes de usarlo. Otro canal: SUAC/Locatel."
+    },
+    "mun-09012": {
+      "contacto": {
+        "email": "cesac@tlalpan.cdmx.gob.mx",
+        "email_uso": "atencion_ciudadana",
+        "email_fuente_url": "https://tlalpan.cdmx.gob.mx/cesac/",
+        "email_estado": "por_reverificar"
+      },
+      "nota": "Correo visto en el buscador, en su página oficial: ábrela y confírmalo antes de usarlo. Otro canal: SUAC/Locatel."
+    },
+    "mun-09013": {
+      "contacto": {
+        "email": "cesacxochimilco@cdmx.gob.mx",
+        "email_uso": "atencion_ciudadana",
+        "email_fuente_url": "https://www.xochimilco.cdmx.gob.mx/cesac-2/",
+        "email_estado": "por_reverificar"
+      },
+      "nota": "Correo visto en el buscador, en su página oficial: ábrela y confírmalo antes de usarlo. Otro canal: SUAC/Locatel."
+    },
+    "mun-09015": {
+      "contacto": {
+        "email": "cesac@alcaldiacuauhtemoc.mx",
+        "email_uso": "atencion_ciudadana",
+        "email_fuente_url": "https://alcaldiacuauhtemoc.mx/inicio/cesac/",
+        "email_estado": "por_reverificar"
+      },
+      "nota": "Correo visto en el buscador, en su página oficial: ábrela y confírmalo antes de usarlo. Otro canal: SUAC/Locatel."
+    },
+    "mun-11007": {
+      "contacto": {
+        "email": "atencion.ciudadana@celaya.gob.mx",
+        "email_uso": "atencion_ciudadana",
+        "email_fuente_url": "https://www.celaya.gob.mx/dependencia/atencion-ciudadana/",
+        "email_estado": "por_reverificar"
+      },
+      "nota": "Correo visto en el buscador, en su página oficial: ábrela y confírmalo antes de usarlo."
+    },
+    "mun-11017": {
+      "contacto": {
+        "email": "contactodigital072@irapuato.gob.mx",
+        "email_uso": "atencion_ciudadana",
+        "email_fuente_url": "https://www.irapuato.gob.mx/atencionciudadana/",
+        "email_estado": "por_reverificar"
+      },
+      "nota": "Correo visto en el buscador, en su página oficial: ábrela y confírmalo antes de usarlo."
+    },
+    "mun-14039": {
+      "contacto": {
+        "email": "contacto@guadalajara.gob.mx",
+        "email_uso": "atencion_ciudadana",
+        "email_fuente_url": "https://enlinea.guadalajara.gob.mx/atencionCiudadana/",
+        "email_estado": "por_reverificar"
+      },
+      "nota": "Titular con licencia temporal de 40 días aprobada el 2026-12-11 según sitio oficial; la fuente no da fecha de fin. Correo visto en el buscador, en su página oficial: ábrela y confírmalo antes de usarlo."
+    },
+    "mun-14120": {
+      "contacto": {
+        "email": "contacto@zapopan.gob.mx",
+        "email_uso": "general",
+        "email_fuente_url": "https://www.zapopan.gob.mx/v3/telefonos-para-reportes-emergencias",
+        "email_estado": "por_reverificar"
+      },
+      "nota": "Correo visto en el buscador, en su página oficial: ábrela y confírmalo antes de usarlo."
+    },
+    "mun-15039": {
+      "contacto": {
+        "email": "buzonciudadano@ixtapaluca.gob.mx",
+        "email_uso": "atencion_ciudadana",
+        "email_fuente_url": "https://ixtapaluca.gob.mx/direccion-de-ecologia/",
+        "email_estado": "por_reverificar"
+      },
+      "nota": "Correo visto en el buscador, en su página oficial: ábrela y confírmalo antes de usarlo."
+    },
+    "mun-15106": {
+      "contacto": {
+        "email": "secretaria.ayuntamiento@toluca.gob.mx",
+        "email_uso": "general",
+        "email_fuente_url": "https://www2.toluca.gob.mx/directorio/",
+        "email_estado": "por_reverificar"
+      },
+      "nota": "Correo visto en el buscador, en su página oficial: ábrela y confírmalo antes de usarlo."
+    },
+    "mun-16053": {
+      "contacto": {
+        "email": "atencionciudadana072@morelia.gob.mx",
+        "email_uso": "atencion_ciudadana",
+        "email_fuente_url": "https://atencionciudadana.morelia.gob.mx/directorio",
+        "email_estado": "por_reverificar"
+      },
+      "nota": "Correo visto en el buscador, en su página oficial: ábrela y confírmalo antes de usarlo."
+    },
+    "mun-19039": {
+      "contacto": {
+        "email": "alcalde@monterrey.gob.mx",
+        "email_uso": "titular",
+        "email_fuente_url": "https://portal.monterrey.gob.mx/transparencia/DIRECTORIO%20AYUNTAMIENTO.pdf",
+        "email_estado": "por_reverificar"
+      },
+      "nota": "Titular con licencia temporal desde 2026-12-19; puede reincorporarse por aviso escrito. Correo visto en el buscador, en su página oficial: ábrela y confírmalo antes de usarlo."
+    },
+    "mun-25006": {
+      "contacto": {
+        "email": "info@culiacan.gob.mx",
+        "email_uso": "general",
+        "email_fuente_url": "https://directorio.culiacan.gob.mx/",
+        "email_estado": "por_reverificar"
+      },
+      "nota": "Provisional por licencia de Juan de Dios Gámez Mendívil desde 2026-05-01 (Gaceta oficial). Correo visto en el buscador, en su página oficial: ábrela y confírmalo antes de usarlo."
+    },
+    "mun-30087": {
+      "contacto": {
+        "email": "atencionciudadana@xalapa.gob.mx",
+        "email_uso": "atencion_ciudadana",
+        "email_fuente_url": "https://ayuntamiento.xalapa.gob.mx/web/atencion-ciudadana/contacto",
+        "email_estado": "por_reverificar"
+      },
+      "nota": "Correo visto en el buscador, en su página oficial: ábrela y confírmalo antes de usarlo."
+    },
+    "mun-30193": {
+      "contacto": {
+        "email": "info@veracruzmunicipio.gob.mx",
+        "email_uso": "general",
+        "email_fuente_url": "https://gobiernoabierto.veracruzmunicipio.gob.mx/participacion-ciudadana/",
+        "email_estado": "por_reverificar"
+      },
+      "nota": "Correo visto en el buscador, en su página oficial: ábrela y confírmalo antes de usarlo."
+    }
+  }
+}

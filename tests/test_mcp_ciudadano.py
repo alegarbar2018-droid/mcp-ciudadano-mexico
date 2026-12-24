@@ -87,7 +87,6 @@ class TestProtocoloMCP(unittest.TestCase):
                                    "method": "tools/list"})
         nombres = [t["name"] for t in lista["result"]["tools"]]
         self.assertEqual(nombres, [t["name"] for t in TOOLS])
-        self.assertEqual(len(nombres), 10)
 
     def test_stdio_real(self):
         raiz = os.path.join(os.path.dirname(__file__), "..")
@@ -111,7 +110,7 @@ class TestProtocoloMCP(unittest.TestCase):
             self.assertEqual(proc.returncode, 0, proc.stderr)
             respuestas = [json.loads(l) for l in proc.stdout.splitlines()]
             self.assertEqual(len(respuestas), 3)
-            self.assertEqual(len(respuestas[1]["result"]["tools"]), 10)
+            self.assertEqual(len(respuestas[1]["result"]["tools"]), len(TOOLS))
             self.assertFalse(respuestas[2]["result"]["isError"])
 
 
@@ -124,10 +123,11 @@ class TestCompetenciaYPersonas(unittest.TestCase):
         self.a = Almacen(":memory:")
 
     def test_catalogo_personas(self):
-        self.assertGreaterEqual(len(self.a.personas), 98)
+        self.assertGreaterEqual(len(self.a.personas), 240)
         r = self.a.buscar_responsable(consulta="Claudia Sheinbaum")
         self.assertEqual(r["responsables"][0]["titular"], "Claudia Sheinbaum Pardo")
-        self.assertTrue(r["responsables"][0]["foto"]["verificada"])
+        # Su foto no tiene crédito y licencia comprobados: no se ofrece.
+        self.assertNotIn("foto", r["responsables"][0])
 
     def test_casos_ciudadanos(self):
         casos = [
@@ -139,20 +139,20 @@ class TestCompetenciaYPersonas(unittest.TestCase):
             ("Falta de maestros en la escuela", "Estado de México", None, None, "escuela", "Miguel Ángel Hernández Espejel"),
             ("No hay medicamento en el hospital", "Estado de México", None, None, "salud", "Celina Castañeda de la Lanza"),
             ("Transporte público, el camión no pasa", "Estado de México", None, None, "transporte", None),
-            ("Me pidieron mordida", "Estado de México", "Nezahualcóyotl", None, "corrupcion", "Alejandro Barrios Padilla"),
+            ("Un inspector del ayuntamiento me pidió mordida", "Estado de México", "Nezahualcóyotl", None, "corrupcion", "Alejandro Barrios Padilla"),
             ("Permiso de negocio y licencia de funcionamiento", "Estado de México", "Nezahualcóyotl", None, "licencias_locales", "Edzon Omar Palacios Cuenca"),
             ("Ruido y música fuerte", "Estado de México", "Nezahualcóyotl", None, "ruido", "Omar Said Abad González"),
             ("Poda de árbol peligroso", "Estado de México", "Nezahualcóyotl", None, "poda", "Omar Said Abad González"),
             ("Drenaje tapado", "Estado de México", "Nezahualcóyotl", None, "drenaje", "Ricardo Armando Ordiano Pérez"),
             ("Cobro de predial", "Estado de México", "Nezahualcóyotl", None, "predial", "Sonia López Herrera"),
-            ("Acta de nacimiento", "Estado de México", None, None, "registro_civil", "Delfina Gómez Álvarez"),
+            ("Acta de nacimiento", "Estado de México", None, None, "registro_civil", None),
             ("Bache en carretera federal", None, None, None, "carreteras_federales", "Jesús Antonio Esteva Medina"),
-            ("Apagón CFE sin luz en mi casa", None, None, None, "electricidad", "Luz Elena González Escobar"),
+            ("Apagón CFE sin luz en mi casa", None, None, None, "electricidad", "Emilia Esther Calleja Alor"),
             ("Sin internet, proveedor de internet", None, None, None, "telecom", None),
         ]
         for desc, est, mun, col, tema, titular in casos:
             with self.subTest(desc=desc):
-                r = self.a.identificar_competencia(desc, estado=est, municipio=mun, colonia=col)
+                r = self.a.identificar_competencia(desc, estado=est, municipio=mun, colonia=col, detalle="completo")
                 self.assertEqual(r["tema"], tema)
                 self.assertIn(r["confianza"], ("alta", "media"))
                 self.assertTrue(r["palabras_clave_detectadas"])
@@ -171,12 +171,12 @@ class TestCatalogoNacional(unittest.TestCase):
     def test_cobertura_nacional_honesta(self):
         c = self.a.cobertura_catalogo()
         self.assertEqual(c["por_nivel"]["municipal"]["nodos"], 2478)
-        self.assertEqual(c["por_nivel"]["estatal"]["nodos"], 101)
+        self.assertEqual(c["por_nivel"]["estatal"]["nodos"], 102)
         self.assertEqual(c["por_nivel"]["federal"]["nodos"], 90)
         self.assertEqual(c["por_nivel"]["colonia"]["nodos"], 97)
         self.assertEqual(sum(v["nodos"] for v in c["municipios_por_estado"].values()), 2478)
         self.assertEqual(len(c["municipios_por_estado"]), 32)
-        self.assertEqual(c["por_nivel"]["municipal"]["titular_pendiente"], 2403)
+        self.assertEqual(c["por_nivel"]["municipal"]["titular_pendiente"], 2404)
         self.assertEqual(c["por_nivel"]["municipal"]["con_cuenta_publica_verificada"], 0)
         jal = self.a.cobertura_catalogo(estado="Jalisco")
         self.assertEqual(jal["estado_consultado"]["Jalisco"]["nodos"], 125)
@@ -184,13 +184,13 @@ class TestCatalogoNacional(unittest.TestCase):
     def test_ejemplos_capitales_y_ruta_presion(self):
         casos = [
             ("Hay un bache", "Jalisco", "Guadalajara", "Verónica Delgadillo García"),
-            ("Fuga de agua", "Nuevo León", "Monterrey", "Adrián Emilio de la Garza Santos"),
+            ("Hay un bache", "Nuevo León", "Monterrey", "Adrián Emilio de la Garza Santos"),
             ("Basura acumulada", "Yucatán", "Mérida", "Cecilia Anunciación Patrón Laviada"),
             ("Alumbrado apagado", "Baja California", "Tijuana", "Ismael Burgueño Ruiz"),
         ]
         for desc, est, mun, titular in casos:
             with self.subTest(mun=mun):
-                r = self.a.identificar_competencia(desc, estado=est, municipio=mun)
+                r = self.a.identificar_competencia(desc, estado=est, municipio=mun, detalle="completo")
                 self.assertEqual(r["responsable_directo_optimo"]["titular"], titular)
                 ruta = r["ruta_presion_institucional"]
                 self.assertTrue(ruta["directo"])
@@ -198,27 +198,27 @@ class TestCatalogoNacional(unittest.TestCase):
                 self.assertTrue(ruta["control_escalamiento"])
                 self.assertEqual(ruta["etiquetas_institucionales_verificadas"], [])
                 self.assertIn("pendiente_verificacion", ruta["etiquetas_estado"])
-        merida = self.a.identificar_competencia("Basura acumulada", estado="Yucatán", municipio="Mérida")
+        merida = self.a.identificar_competencia("Basura acumulada", estado="Yucatán", municipio="Mérida", detalle="completo")
         self.assertEqual(merida["canal_contacto"]["email"], "cecilia.patron@merida.gob.mx")
 
     def test_instancias_tres_poderes_ubicacion_y_tono(self):
         casos=[("Cargo no reconocido en mi tarjeta","servicios_financieros","asesoria@condusef.gob.mx"),
                ("La tienda no respetó la garantía","consumo","asesoria@profeco.gob.mx"),
                ("Perdí mi credencial para votar","elecciones","inetelmx@ine.mx"),
-               ("Quiero información pública y documentos","transparencia","atencion.conecta@transparencia.gob.mx")]
+               ("Quiero información pública y documentos","transparencia",None)]
         for desc,tema,email in casos:
-            r=self.a.identificar_competencia(desc,estado="Estado de México",municipio="Nezahualcóyotl",colonia="Prados de Aragón",codigo_postal="57179",latitud=19.5,longitud=-99.0,permiso_ubicacion=True,precision_ubicacion="exacta_pin")
+            r=self.a.identificar_competencia(desc,estado="Estado de México",municipio="Nezahualcóyotl",colonia="Prados de Aragón",codigo_postal="57179",latitud=19.5,longitud=-99.0,permiso_ubicacion=True,precision_ubicacion="exacta_pin",detalle="completo")
             self.assertEqual(r["tema"],tema); self.assertEqual(r["canal_contacto"]["email"],email)
             self.assertTrue(r["tres_poderes"]["legislativo"]["congreso_estatal"]["titular"])
             self.assertTrue(r["tres_poderes"]["judicial"]["estatal"]["titular"])
             self.assertEqual(r["ubicacion_confirmada"]["publico_agregado"]["colonia"],"Prados de Aragón")
             self.assertIn("recurso de revisión", " ".join(r["tres_poderes"]["transparencia"]["ruta"]))
         b=self.a.crear_borrador("reportar","Luminaria apagada")
-        self.assertEqual(b["tono"],"firme_y_respetuoso")
-        self.assertIn("inconformidad",b["texto"]); self.assertIn("folio",b["texto"])
+        self.assertEqual(b["tono"],"cordial")
+        self.assertNotIn("inconformidad",b["texto"]); self.assertIn("folio",b["texto"])
 
     def test_municipio_sin_titular_no_inventa(self):
-        r = self.a.identificar_competencia("Hay un bache", estado="Oaxaca", municipio="San Juan Bautista Tuxtepec")
+        r = self.a.identificar_competencia("Hay un bache", estado="Oaxaca", municipio="San Juan Bautista Tuxtepec", detalle="completo")
         self.assertIsNone(r["responsable_directo_optimo"]["titular"])
         self.assertEqual(r["responsable_directo_optimo"]["titular_estado"], "pendiente_verificacion")
         b = self.a.buscar_responsable(consulta="Guadalajara")

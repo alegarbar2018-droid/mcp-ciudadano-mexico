@@ -1,342 +1,472 @@
 #!/usr/bin/env python3
-"""Pipeline nacional verificable del MCP Ciudadano de México.
+"""Genera catalogo_nacional.json a partir de las fuentes de data/.
 
-Fuentes:
-- INEGI Catálogo Único de Claves Geoestadísticas (API gaia, mgem por entidad):
-  32 entidades y municipios/alcaldías con clave, cabecera y población Censo 2020.
-- Space mapa-completo-de-mexico (data/mapa-overview-2026-12-24.json):
-  nodos federales/estatales con titular/foto/contacto verificados o pendientes.
-- personas.json: 98 titulares verificados (federal, gubernaturas, CDMX, Neza).
-- data/mapa-colonias-neza-2026-12-24.json: 97 colonias piloto SEPOMEX.
-- data/prioritarios_verificados.json: capitales/grandes verificados en sitio
-  oficial municipal, con nota de licencia/suplencia cuando consta.
+Entradas, de la más antigua a la más reciente (la última manda):
+- inegi-mgem.json: municipios y alcaldías del Catálogo Único del INEGI.
+- mapa-overview-*.json y mapa-colonias-neza-*.json: nodos federales y
+  estatales, y colonias piloto de Nezahualcóyotl.
+- personas_mapa.json: alcaldías de CDMX y presidencia de Nezahualcóyotl.
+- prioritarios_verificados.json y fragmento_*.json: registros revisados.
+- fragmento_correos_buscador.json: correos por confirmar, vistos en el
+  buscador (aplicar_correos_buscador.py).
+- fragmento_verificacion_estados.json: lo aprobado por aplicar_verificacion.py.
 
-Nunca inventa titulares, correos, fotos ni cuentas públicas: lo que no consta
-en fuente queda null + estado pendiente_verificacion. No envía mensajes.
-Salida: src/mcp_ciudadano_mexico/catalogo_nacional.json.gz (compacto).
-Uso: python3 scripts/build_catalogo_nacional.py [--sin-red usa data/inegi-mgem.json]
+Nunca inventa titulares, correos, fotos ni cuentas: lo que no consta queda
+null y pendiente_verificacion. En los fragmentos, una clave con null BORRA el
+dato y una clave ausente lo conserva: así se corrige o retira un registro.
+
+Uso: python3 scripts/build_catalogo_nacional.py [--sin-red] [--fecha AAAA-MM-DD]
+     (lo normal es correr scripts/pipeline.py, que hace todos los pasos)
 """
-import gzip, json, os, sys, urllib.request
-from collections import Counter
+import argparse
+import json
+import os
+import urllib.request
 from datetime import date
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA = os.path.join(ROOT, "data")
-SRC = os.path.join(ROOT, "src", "mcp_ciudadano_mexico")
+from fuentes import (DATA, ESTADOS, ESTADOS_EMAIL, ESTADOS_TITULAR, SRC,
+                     estado_email, estado_titular, norm)
+
+SALIDA = os.path.join(SRC, "catalogo_nacional.json")
 INEGI = "https://gaia.inegi.org.mx/wscatgeo/v2/mgem/{:02d}"
 INEGI_DOC = "https://inegi.org.mx/servicios/catalogounico.html"
-HOY = "2026-12-24"
+FUENTE_INEGI = ("INEGI — Catálogo Único de Claves Geoestadísticas (API gaia); "
+                "población Censo 2020")
+NOTA_INEGI = (
+    "Nodo territorial INEGI. Titular, correo, foto y cuenta pública se "
+    "verifican por fases en sitio oficial; mientras tanto ruta: oficialía de "
+    "partes del ayuntamiento/alcaldía y gobierno estatal como coadyuvante.")
 VERSION = "0.5.0"
 
-CAPITALES = {  # nombre de municipio capital por clave de entidad (CDMX: alcaldías)
- "01":"Aguascalientes","02":"Mexicali","03":"La Paz","04":"Campeche",
- "05":"Saltillo","06":"Colima","07":"Tuxtla Gutiérrez","08":"Chihuahua",
- "10":"Durango","11":"Guanajuato","12":"Chilpancingo de los Bravo",
- "13":"Pachuca de Soto","14":"Guadalajara","15":"Toluca","16":"Morelia",
- "17":"Cuernavaca","18":"Tepic","19":"Monterrey","20":"Oaxaca de Juárez",
- "21":"Puebla","22":"Querétaro","23":"Othón P. Blanco","24":"San Luis Potosí",
- "25":"Culiacán","26":"Hermosillo","27":"Centro","28":"Victoria",
- "29":"Tlaxcala","30":"Xalapa","31":"Mérida","32":"Zacatecas"}
+# Municipio capital por clave de entidad (en CDMX no hay: son alcaldías).
+CAPITALES = {
+    "01": "Aguascalientes", "02": "Mexicali", "03": "La Paz", "04": "Campeche",
+    "05": "Saltillo", "06": "Colima", "07": "Tuxtla Gutiérrez",
+    "08": "Chihuahua", "10": "Durango", "11": "Guanajuato",
+    "12": "Chilpancingo de los Bravo", "13": "Pachuca de Soto",
+    "14": "Guadalajara", "15": "Toluca", "16": "Morelia", "17": "Cuernavaca",
+    "18": "Tepic", "19": "Monterrey", "20": "Oaxaca de Juárez", "21": "Puebla",
+    "22": "Querétaro", "23": "Othón P. Blanco", "24": "San Luis Potosí",
+    "25": "Culiacán", "26": "Hermosillo", "27": "Centro", "28": "Victoria",
+    "29": "Tlaxcala", "30": "Xalapa", "31": "Mérida", "32": "Zacatecas",
+}
+TEMAS_MUNICIPALES = [
+    "agua_municipal", "drenaje", "alumbrado", "baches", "basura",
+    "seguridad_local", "licencias_locales", "ruido", "poda", "predial",
+    "parques_mercados", "corrupcion", "transparencia"]
+# Ids del fragmento federal que no son "fed-" + id del nodo.
+MAPA_FED = {"fed-sabg": "anticorrupcion", "fed-camara-diputados": "diputados"}
 
-TEMAS_MUNICIPALES = ["agua_municipal","drenaje","alumbrado","baches","basura",
- "seguridad_local","licencias_locales","ruido","poda","predial",
- "parques_mercados","corrupcion","transparencia"]
+CLAVES_EMAIL = ("email", "email_fuente_url", "email_verificado_en",
+                "email_uso", "email_estado")
+CLAVES_CONTACTO = ("telefono", "sitio", "formulario",
+                   "cuenta_publica_institucional")
+CLAVES_OPCIONALES = ("secretario_particular", "oficialia", "secretaria_general",
+                     "en_funciones", "vigente_hasta", "nota")
+CLAVES_REGISTRO = {
+    "id", "nivel", "poder", "territorio", "estado", "clave_entidad",
+    "nombre", "rol", "temas", "titular", "titular_estado", "contacto", "foto",
+    "fuente", "fuente_url", "verificado_en", *CLAVES_OPCIONALES}
 
-def load(p, default=None):
-    try:
-        with open(p, encoding="utf-8") as f: return json.load(f)
-    except Exception:
-        return default
 
-def fetch_inegi():
-    cache = os.path.join(DATA, "inegi-mgem.json")
-    if "--sin-red" in sys.argv and os.path.exists(cache):
-        return load(cache)
-    out = {}
-    for ent in range(1, 33):
-        url = INEGI.format(ent)
-        req = urllib.request.Request(url, headers={"User-Agent": "mcp-ciudadano-mexico/0.3 (+open source; catalogo transparente)"})
+def leer(nombre, obligatorio=True):
+    ruta = os.path.join(DATA, nombre)
+    if not obligatorio and not os.path.exists(ruta):
+        return {}
+    with open(ruta, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def escribir(ruta, doc):
+    with open(ruta, "w", encoding="utf-8") as f:
+        json.dump(doc, f, ensure_ascii=False, separators=(",", ":"))
+
+
+def leer_inegi(sin_red, fecha):
+    """{'descargado_en': fecha, '01': [filas], ...}"""
+    if sin_red:
+        return leer("inegi-mgem.json")
+    out = {"descargado_en": fecha or date.today().isoformat()}
+    for clave in ESTADOS:
+        req = urllib.request.Request(
+            INEGI.format(int(clave)),
+            headers={"User-Agent": "mcp-ciudadano-mexico/0.5 (+open source)"})
         with urllib.request.urlopen(req, timeout=60) as r:
-            datos = json.load(r)
-        out[f"{ent:02d}"] = datos.get("datos", [])
-        print(f"{ent:02d}: {len(out[f'{ent:02d}'])}")
-    os.makedirs(DATA, exist_ok=True)
-    with open(cache, "w", encoding="utf-8") as f:
+            out[clave] = json.load(r)["datos"]
+        print(f"{clave}: {len(out[clave])}")
+    with open(os.path.join(DATA, "inegi-mgem.json"), "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False)
     return out
 
+
+# --- Un nodo y cómo se le aplica un registro -------------------------------
+
+def foto_pendiente():
+    return {"verificada": False, "estado": "pendiente_verificacion"}
+
+
+def contacto_vacio(**conocido):
+    claves = (*CLAVES_EMAIL, *CLAVES_CONTACTO)
+    return {**dict.fromkeys(claves), **conocido}
+
+
 def nodo_base(**kw):
-    n = {"id":None,"nombre":None,"nivel":None,"poder":None,"rol":None,
-         "titular":None,"titular_estado":"pendiente_verificacion",
-         "territorio":None,"estado":None,"clave_entidad":None,"cvegeo":None,
-         "cabecera":None,"poblacion":None,"temas":[],"palabras_clave":[],
-         "foto":{"verificada":False,"estado":"pendiente_verificacion"},
-         "contacto":{"email":None,"email_estado":"pendiente_verificacion",
-                     "telefono":None,"sitio":None,"formulario":None,
-                     "cuenta_publica_institucional":None,
-                     "cuenta_estado":"pendiente_verificacion"},
-         "fuente":None,"fuente_url":None,"verificado_en":None,"fase":None,
-         "secretario_particular":None,"oficialia":None,"secretaria_general":None,
-         "email_fuente_url":None,"email_verificado_en":None,"legislativo":None,
-         "prioridad":None,"nota":None}
-    n.update(kw); return n
+    n = {"id": None, "nombre": None, "nivel": None, "poder": None, "rol": None,
+         "titular": None, "titular_estado": None, "territorio": None,
+         "estado": None, "clave_entidad": None, "cvegeo": None,
+         "cabecera": None, "poblacion": None, "temas": [],
+         "palabras_clave": [], "foto": foto_pendiente(),
+         "contacto": contacto_vacio(), "fuente": None, "fuente_url": None,
+         "verificado_en": None, "fase": None, "prioridad": None,
+         **dict.fromkeys(CLAVES_OPCIONALES)}
+    n.update(kw)
+    return n
 
-def main():
-    inegi = fetch_inegi()
-    overview = load(os.path.join(DATA, "mapa-overview-2026-12-24.json"), {})
-    colonias_raw = load(os.path.join(DATA, "mapa-colonias-neza-2026-12-24.json"), {})
-    personas_doc = load(os.path.join(SRC, "personas.json"), {})
-    personas = personas_doc.get("personas", [])
-    prioritarios = load(os.path.join(DATA, "prioritarios_verificados.json"), {})
-    frag_mun = load(os.path.join(DATA, "fragmento_capitales_grandes.json"), {})
-    frag_est = load(os.path.join(DATA, "fragmento_estatal.json"), {})
-    frag_fed = load(os.path.join(DATA, "fragmento_federal_legislativo.json"), {})
 
-    # Entidades desde nodos estatales del mapa (gobierno/congreso/judicial)
-    entidades, nodos = {}, []
-    for n in overview.get("nodes", []):
-        if n.get("level") == "estatal" and n.get("stateCode") and len(n["id"])==6:
-            entidades[n["stateCode"]] = n["name"]
-    # respaldo: nombres INEGI conocidos por el mapa aunque falte nodo raíz
-    for n in overview.get("nodes", []):
-        foto = {"verificada": bool(n.get("photoVerifiedAt")),
-                "estado": "verificada" if n.get("photoVerifiedAt") else "pendiente_verificacion",
-                "credito": n.get("photoCredit"), "fuente_url": n.get("photoSourceUrl"),
-                "verificada_en": n.get("photoVerifiedAt")}
+def foto_norm(f, fecha=None):
+    """Una foto solo cuenta como verificada con imagen, crédito y página."""
+    if not f:
+        return foto_pendiente()
+    foto = {"credito": f.get("credito"), "fuente_url": f.get("fuente_url"),
+            "verificada_en": f.get("verificada_en") or fecha}
+    if not foto["credito"] or not foto["fuente_url"]:
+        return foto_pendiente()
+    if not f.get("url"):
+        return {"verificada": False, "estado": "referencia_sin_imagen", **foto}
+    return {"verificada": True, "estado": "verificada", "url": f["url"], **foto}
+
+
+def olvidar_titular(n):
+    """Otra persona en el cargo: no hereda correo, teléfono, foto ni equipo.
+
+    Solo sobreviven el sitio y el formulario, que son de la institución.
+    """
+    c = n["contacto"]
+    n["contacto"] = contacto_vacio(sitio=c["sitio"], formulario=c["formulario"])
+    n["foto"] = foto_pendiente()
+    n.update(dict.fromkeys(CLAVES_OPCIONALES))
+
+
+def aplicar_contacto(n, c, fecha):
+    anterior = n["contacto"]["email"]
+    if anterior and "email" in c and c["email"] != anterior:
+        n["nota"] = None  # hablaba del correo anterior
+    for clave in CLAVES_CONTACTO:
+        if clave in c:
+            n["contacto"][clave] = c[clave] or None
+    if "email" in c:
+        # El correo y su evidencia viajan juntos: nunca se mezclan dos fuentes.
+        n["contacto"].update({k: c.get(k) or None for k in CLAVES_EMAIL})
+        if c.get("email_fuente_url") and not c.get("email_verificado_en"):
+            n["contacto"]["email_verificado_en"] = fecha
+
+
+def aplicar(n, ov):
+    """Aplica un registro de una fuente a su nodo (ver regla de null arriba)."""
+    desconocidas = set(ov) - CLAVES_REGISTRO
+    contacto = ov.get("contacto") or {}
+    desconocidas |= set(contacto) - {*CLAVES_EMAIL, *CLAVES_CONTACTO, "cuenta_estado"}
+    if desconocidas:
+        raise ValueError(f"{n['id']}: claves desconocidas {sorted(desconocidas)}")
+    if "titular" in ov:
+        otra_persona = norm(ov["titular"]) != norm(n["titular"])
+        relevo = n["titular"] and ov["titular"] and otra_persona
+        if relevo and not ov.get("rol"):  # no heredar el rol de la anterior
+            raise ValueError(f"{n['id']}: cambia la persona y falta su rol")
+        if n["titular"] and otra_persona:
+            olvidar_titular(n)
+        if otra_persona or n["titular_estado"]:
+            n["nota"] = None  # decía que faltaba el titular o confirmarlo
+        n["titular"] = ov["titular"] or None
+        n["titular_estado"] = ov.get("titular_estado")
+    for clave in ("nombre", "rol", "temas"):
+        if ov.get(clave):
+            n[clave] = ov[clave]
+    aplicar_contacto(n, contacto, ov.get("verificado_en"))
+    for clave in CLAVES_OPCIONALES:  # después: el correo nuevo borra la nota
+        if clave in ov:
+            n[clave] = ov[clave] or None
+    if "foto" in ov:
+        foto = foto_norm(ov["foto"], ov.get("verificado_en"))
+        # Un fragmento con foto "pendiente" no borra la referencia del mapa.
+        if ov["foto"] is None or foto["verificada"]:
+            n["foto"] = foto
+    if ov.get("fuente_url"):
+        for clave in ("fuente", "fuente_url", "verificado_en"):
+            n[clave] = ov.get(clave)
+
+
+def fijar_estados(n):
+    """Calcula los niveles de evidencia con lo que quedó en el nodo."""
+    c = n["contacto"]
+    n["titular_estado"] = estado_titular(
+        n["titular"], n["fuente_url"], n["titular_estado"])
+    c["email_estado"] = estado_email(
+        c["email"], c["email_fuente_url"], c["email_verificado_en"],
+        c["email_estado"])
+    c["cuenta_estado"] = ("verificado" if c["cuenta_publica_institucional"]
+                          else "pendiente_verificacion")
+
+
+# --- Lectura de cada fuente ------------------------------------------------
+
+def nodos_del_mapa(mapa):
+    nodos = []
+    for o in mapa["nodes"]:
+        estado = ESTADOS[o["stateCode"]] if o["level"] == "estatal" else None
+        es_gobierno_estatal = estado and o["id"] == f"ent-{o['stateCode']}"
         nodos.append(nodo_base(
-            id=n["id"], nombre=n["name"], nivel=n["level"], poder=n.get("branch"),
-            rol=n.get("titularRole"), titular=n.get("titular"),
-            titular_estado="verificado" if n.get("titular") else "pendiente_verificacion",
-            territorio=n["name"] if n["level"]=="estatal" else "México",
-            estado=n["name"] if n["level"]=="estatal" else None,
-            clave_entidad=n.get("stateCode"), temas=[n["topic"]] if n.get("topic") else [],
-            foto=foto,
-            contacto={"email":n.get("email"),
-                      "email_estado":"verificado" if n.get("email") else "pendiente_verificacion",
-                      "telefono":n.get("phone"),"sitio":n.get("website"),
-                      "formulario":n.get("formUrl"),
-                      "cuenta_publica_institucional":None,
-                      "cuenta_estado":"pendiente_verificacion"},
-            fuente=n.get("sourceLabel"), fuente_url=n.get("sourceUrl"),
-            verificado_en=n.get("verifiedAt"), fase=n.get("phase"),
-            nota=n.get("contactNote")))
+            id=o["id"], nombre=estado if es_gobierno_estatal else o["name"],
+            nivel=o["level"], poder=o["branch"], rol=o["titularRole"],
+            titular=o["titular"], territorio=estado or "México", estado=estado,
+            clave_entidad=o["stateCode"],
+            temas=[o["topic"]] if o["topic"] else [],
+            foto=foto_norm({"credito": o["photoCredit"],
+                            "fuente_url": o["photoSourceUrl"]},
+                           o["photoVerifiedAt"]),
+            contacto=contacto_vacio(sitio=o["website"], telefono=o["phone"],
+                                    formulario=o["formUrl"]),
+            fuente=o["sourceLabel"], fuente_url=o["sourceUrl"],
+            verificado_en=o["verifiedAt"], fase=o["phase"],
+            nota=o["contactNote"]))
+    return nodos
 
 
-    # --- Ampliación verificada 2026-12-24: congresos/judiciarios, secretarías
-    # estatales e instancias federales. Solo fuente oficial; correo solo
-    # publicado con URL exacta; sin patrones inferidos ni correos personales.
-    def contacto_norm(c):
-        c = c or {}
-        email = c.get("email") or c.get("correo")
-        cuentas = c.get("cuentas_publicas") or []
-        cuenta = c.get("cuenta_publica_institucional") or (cuentas[0] if cuentas else None)
-        return {"email": email,
-                "email_estado": "verificado" if email else "pendiente_verificacion",
-                "telefono": c.get("telefono"), "sitio": c.get("sitio"),
-                "formulario": c.get("formulario"),
-                "cuenta_publica_institucional": cuenta,
-                "cuenta_estado": "verificado" if cuenta else "pendiente_verificacion"}
-    def foto_norm(f):
-        if isinstance(f, dict):
-            return {"verificada": bool(f.get("verificada") or f.get("url")),
-                    "estado": "verificada" if (f.get("verificada") or f.get("url")) else "pendiente_verificacion",
-                    "url": f.get("url"), "credito": f.get("credito"),
-                    "fuente_url": f.get("fuente_url") or f.get("url"),
-                    "verificada_en": f.get("verificada_en") or f.get("fecha")}
-        if isinstance(f, str) and f.startswith("http"):
-            return {"verificada": True, "estado": "verificada", "url": f,
-                    "fuente_url": f, "verificada_en": HOY}
-        return {"verificada": False, "estado": "pendiente_verificacion"}
-    def aplicar(n, ov):
-        if not ov: return
-        c = ov.get("contacto") or {}
-        if ov.get("titular"):
-            n["titular"] = ov["titular"]; n["titular_estado"] = "verificado"
-        if ov.get("rol"): n["rol"] = ov["rol"]
-        if ov.get("nombre"): n["nombre"] = ov["nombre"]
-        if ov.get("temas"): n["temas"] = ov["temas"]
-        n["contacto"].update({k: v for k, v in contacto_norm(c).items() if v is not None})
-        if not n["contacto"].get("email"):
-            n["contacto"]["email_estado"] = "pendiente_verificacion"
-        _foto = foto_norm(ov.get("foto"))
-        if _foto.get("verificada"): n["foto"] = _foto
-        for k in ("secretario_particular", "oficialia", "secretaria_general"):
-            if ov.get(k): n[k] = ov[k]
-        n["email_fuente_url"] = c.get("email_fuente_url") or c.get("correo_fuente_url") or ov.get("email_fuente_url")
-        n["email_verificado_en"] = c.get("email_verificado_en") or (HOY if n["contacto"].get("email") else None)
-        n["fuente"] = ov.get("fuente") or n.get("fuente")
-        n["fuente_url"] = ov.get("fuente_url") or n.get("fuente_url")
-        n["verificado_en"] = ov.get("verificado_en") or HOY
-        if ov.get("nota"): n["nota"] = ov["nota"]
-    por_nodo = {n["id"]: n for n in nodos}
-    for clave, datos in (frag_est.get("congresos_judiciarios") or {}).items():
-        if not isinstance(datos, dict): continue
-        aplicar(por_nodo.get(f"ent-{clave}-congreso"), datos.get("congreso"))
-        aplicar(por_nodo.get(f"ent-{clave}-judicial"), datos.get("judicial"))
-    for ov in frag_est.get("nodos_nuevos") or []:
-        if ov["id"] in por_nodo:
-            aplicar(por_nodo[ov["id"]], ov); continue
-        n = nodo_base(id=ov["id"], nombre=ov.get("nombre"), nivel=ov.get("nivel", "estatal"),
-            poder=(ov.get("poder") or "ejecutivo").lower(), rol=ov.get("rol"),
-            territorio=ov.get("territorio"), estado=ov.get("estado"),
-            clave_entidad=ov.get("clave_entidad"), temas=ov.get("temas") or [], fase=2)
-        aplicar(n, ov); nodos.append(n); por_nodo[n["id"]] = n
-    MAPA_FED = {"fed-sabg": "anticorrupcion", "fed-camara-diputados": "diputados",
-                "fed-senado": "senado"}
-    for ov in frag_fed.get("nodos_nuevos") or []:
-        destino = MAPA_FED.get(ov["id"], ov["id"].removeprefix("fed-"))
-        if destino in por_nodo:
-            aplicar(por_nodo[destino], ov); continue
-        n = nodo_base(id=destino, nombre=ov.get("nombre"), nivel="federal",
-            poder=(ov.get("poder") or "ejecutivo").lower(), rol=ov.get("rol"),
-            territorio=ov.get("territorio") or "México", temas=ov.get("temas") or [], fase=1)
-        aplicar(n, ov); nodos.append(n); por_nodo[destino] = n
-    legislativo = frag_fed.get("legislativo")
-
-    # Municipios/alcaldías INEGI: nodo territorial aunque titular pendiente
+def nodos_municipales(inegi):
     municipios = []
-    for clave, filas in sorted(inegi.items()):
-        estado = entidades.get(clave, clave)
-        for r in filas:
+    for clave, estado in ESTADOS.items():
+        for r in inegi[clave]:
             pob = int(r["pob_total"]) if str(r.get("pob_total") or "").isdigit() else None
-            es_capital = CAPITALES.get(clave) == r["nomgeo"]
-            prioridad = "capital" if es_capital else ("grande_500k" if (pob or 0) >= 500000 else None)
+            prioridad = None
+            if CAPITALES.get(clave) == r["nomgeo"]:
+                prioridad = "capital"
+            elif (pob or 0) >= 500000:
+                prioridad = "grande_500k"
             municipios.append(nodo_base(
                 id=f"mun-{r['cvegeo']}", nombre=r["nomgeo"], nivel="municipal",
                 poder="ejecutivo",
-                rol="Alcalde/alcaldesa" if clave=="09" else "Presidente o presidenta municipal",
+                rol=("Alcalde/alcaldesa" if clave == "09"
+                     else "Presidente o presidenta municipal"),
                 territorio=f"{r['nomgeo']}, {estado}", estado=estado,
                 clave_entidad=clave, cvegeo=r["cvegeo"],
                 cabecera=r.get("nom_cab"), poblacion=pob,
                 temas=TEMAS_MUNICIPALES, prioridad=prioridad, fase=3,
-                fuente="INEGI — Catálogo Único de Claves Geoestadísticas (API gaia); población Censo 2020",
-                fuente_url=INEGI_DOC, verificado_en=HOY,
-                nota="Nodo territorial INEGI. Titular, correo, foto y cuenta pública se verifican por fases en sitio oficial; mientras tanto ruta: oficialía de partes del ayuntamiento/alcaldía y gobierno estatal como coadyuvante."))
-    por_id = {m["id"]: m for m in municipios}
-    por_cvegeo = {m["cvegeo"]: m for m in municipios}
+                fuente=FUENTE_INEGI, fuente_url=INEGI_DOC,
+                verificado_en=inegi["descargado_en"], nota=NOTA_INEGI))
+    return municipios
 
-    # Personas verificadas municipales (CDMX + Neza) enriquecen su municipio
-    # y áreas Neza quedan como personas en personas.json; aquí solo cabecera.
-    for per in personas:
-        if per.get("nivel") != "municipal": continue
-        for m in municipios:
-            if m["id"] == per.get("id"):
-                c = per.get("contacto") or {}
-                m.update(titular=per["nombre"], titular_estado="verificado",
-                         rol=per.get("rol") or m["rol"],
-                         foto=per.get("foto") or m["foto"],
-                         fuente=per.get("fuente") or m["fuente"],
-                         fuente_url=per.get("fuente_url") or m["fuente_url"],
-                         verificado_en=per.get("verificado_en") or HOY)
-                m["contacto"].update(email=c.get("email"),
-                    email_estado="verificado" if c.get("email") else "pendiente_verificacion",
-                    telefono=c.get("telefono"), sitio=c.get("sitio"),
-                    formulario=c.get("formulario"))
-                m["nota"] = c.get("nota") or m["nota"]
-                break
 
-    # Prioritarios verificados en sitio oficial (capitales/grandes)
-    for cvegeo, ov in prioritarios.items():
-        m = por_cvegeo.get(cvegeo)
-        if not m: continue
-        m.update(titular=ov.get("titular"), titular_estado="verificado",
-                 rol=ov.get("rol") or m["rol"], fuente=ov.get("fuente"),
-                 fuente_url=ov.get("fuente_url"), verificado_en=ov.get("verificado_en", HOY),
-                 nota=ov.get("nota") or m["nota"])
-        if ov.get("foto"): m["foto"] = ov["foto"]
-        m["contacto"].update(ov.get("contacto") or {})
-
-    for cvegeo, ov in (frag_mun.get("municipios") or {}).items():
-        m = por_cvegeo.get(cvegeo)
-        if m: aplicar(m, ov)
-
-    # Colonias piloto Neza (SEPOMEX vía mapa)
-    colonias = []
-    for n in colonias_raw.get("results", []):
-        colonias.append(nodo_base(
-            id=n["id"], nombre=n["name"], nivel="colonia", poder="municipal",
+def nodos_colonia(colonias):
+    return [{
+        **nodo_base(
+            id=o["id"], nombre=o["name"], nivel="colonia", poder="municipal",
             rol="Responsable: Ayuntamiento de Nezahualcóyotl (área por tema)",
-            territorio=f"{n['name']}, Nezahualcóyotl, Estado de México",
-            estado="Estado de México", clave_entidad="15", cvegeo=n.get("cvegeo"),
-            temas=TEMAS_MUNICIPALES, fase=4, fuente=n.get("sourceLabel"),
-            fuente_url=n.get("sourceUrl"), verificado_en=n.get("verifiedAt"),
-            nota=n.get("contactNote")))
-        colonias[-1]["codigo_postal"] = n.get("postalCode")
-        colonias[-1]["municipio_id"] = n.get("parentId")
-        colonias[-1]["contacto"]["sitio"] = n.get("website")
-        colonias[-1]["contacto"]["telefono"] = n.get("phone")
+            territorio=f"{o['name']}, Nezahualcóyotl, {ESTADOS['15']}",
+            estado=ESTADOS["15"], clave_entidad="15", cvegeo=o["cvegeo"],
+            temas=TEMAS_MUNICIPALES, fase=4, fuente=o["sourceLabel"],
+            fuente_url=o["sourceUrl"], verificado_en=o["verifiedAt"],
+            nota=o["contactNote"],
+            contacto=contacto_vacio(sitio=o["website"], telefono=o["phone"])),
+        "codigo_postal": o["postalCode"], "municipio_id": o["parentId"],
+    } for o in colonias["results"]]
 
+
+def registro_de_persona(p):
+    """Una persona municipal de personas_mapa.json como registro de nodo."""
+    c = dict(p["contacto"])
+    c.pop("estado", None)
+    return {"titular": p["nombre"], "rol": p["rol"], "nota": c.pop("nota"),
+            "contacto": c, "fuente": p["fuente"], "fuente_url": p["fuente_url"],
+            "verificado_en": p["verificado_en"]}
+
+
+def registros():
+    """(archivo, id de nodo, registro) de todas las fuentes, en orden."""
+    archivo = "personas_mapa.json"
+    for p in leer(archivo)["personas"]:
+        if p["nivel"] == "municipal" and "-area-" not in p["id"]:
+            yield archivo, p["id"], registro_de_persona(p)
+    archivo = "prioritarios_verificados.json"
+    for cvegeo, ov in leer(archivo).items():
+        yield archivo, f"mun-{cvegeo}", ov
+    archivo = "fragmento_capitales_grandes.json"
+    for cvegeo, ov in leer(archivo)["municipios"].items():
+        yield archivo, f"mun-{cvegeo}", ov
+    archivo = "fragmento_estatal.json"
+    estatal = leer(archivo)
+    for clave, d in estatal["congresos_judiciarios"].items():
+        for organo in ("congreso", "judicial"):
+            yield archivo, f"ent-{clave}-{organo}", d[organo]
+    for ov in estatal["nodos_nuevos"]:
+        yield archivo, ov["id"], ov
+    archivo = "fragmento_federal_legislativo.json"
+    for ov in leer(archivo)["nodos_nuevos"]:
+        yield archivo, MAPA_FED.get(ov["id"], ov["id"].removeprefix("fed-")), ov
+    archivo = "fragmento_correos_buscador.json"
+    for id_, ov in leer(archivo, obligatorio=False).get("registros", {}).items():
+        yield archivo, id_, ov
+    archivo = "fragmento_verificacion_estados.json"
+    for id_, ov in sorted(leer(archivo, obligatorio=False).get("registros", {}).items()):
+        yield archivo, id_, ov
+
+
+def nodo_nuevo(id_, ov):
+    """Institución que no venía en el mapa: el registro debe decir cuál es."""
+    if not ov.get("nombre") or id_.startswith("mun-"):
+        raise ValueError(f"{id_}: no existe en el catálogo y el registro no la describe")
+    clave = id_[4:6] if id_.startswith("ent-") else None
+    return nodo_base(
+        id=id_, nivel="estatal" if clave else "federal",
+        poder=norm(ov.get("poder") or "ejecutivo"),
+        territorio=ESTADOS[clave] if clave else "México",
+        estado=ESTADOS[clave] if clave else None, clave_entidad=clave,
+        fase=2 if clave else 1)
+
+
+# --- Cobertura y salida ----------------------------------------------------
+
+def cuenta(filas):
+    """Conteos de un grupo de nodos (dicts completos o compactados)."""
+    def total(condicion):
+        return sum(1 for r in filas if condicion(r))
+
+    def email(estado):
+        return total(lambda r: r["contacto"]["email_estado"] == estado)
+
+    def titular(estado):
+        return total(lambda r: r["titular_estado"] == estado)
+
+    n = len(filas)
+    con_titular = titular("verificado") + titular("fuente_secundaria")
+    con_correo = n - email("pendiente_verificacion")
+    con_foto = total(lambda r: r["foto"]["verificada"])
+    con_cuenta = total(lambda r: r["contacto"]["cuenta_estado"] == "verificado")
+    return {
+        "nodos": n, "con_titular": con_titular,
+        "titular_verificado": titular("verificado"),
+        "titular_fuente_secundaria": titular("fuente_secundaria"),
+        "titular_por_confirmar": titular("pendiente_confirmacion_oficial"),
+        "titular_pendiente": n - con_titular,
+        "con_correo_institucional": con_correo,
+        "correo_verificado": email("verificado"),
+        "correo_por_reverificar": email("por_reverificar"),
+        "correo_publicado_sin_url": email("publicado_sin_url"),
+        "correo_pendiente": n - con_correo,
+        "con_foto_verificada": con_foto, "foto_pendiente": n - con_foto,
+        "con_sitio": total(lambda r: r["contacto"].get("sitio")),
+        "con_cuenta_publica_verificada": con_cuenta,
+        "cuenta_pendiente": n - con_cuenta}
+
+
+def faltantes(por_nivel):
+    municipal = por_nivel["municipal"]
+    cuentas = sum(x["con_cuenta_publica_verificada"] for x in por_nivel.values())
+    return {
+        "fase_1_federal": (
+            f"{por_nivel['federal']['titular_pendiente']} nodos federales sin titular "
+            "confirmado, y correos o cuentas que no constan en directorio oficial."),
+        "fase_2_estatal": (
+            "Secretarías estatales por tema del resto de entidades, correos, cuentas y "
+            "fotos pendientes, y representantes legislativos locales por distrito cuando "
+            "un dataset oficial lo permita."),
+        "fase_3_municipal": (
+            f"Titular de {municipal['titular_pendiente']} municipios y alcaldías, y su "
+            "correo, foto y cuenta; primero capitales y municipios de 500 mil habitantes "
+            "o más, luego el resto por población."),
+        "fase_4_colonias": (
+            f"Solo hay {por_nivel['colonia']['nodos']} colonias piloto de Nezahualcóyotl "
+            "(SEPOMEX); falta el resto del país."),
+        "cuentas_publicas": (
+            f"{cuentas} instituciones tienen cuenta pública verificada en sitio oficial; "
+            "las demás quedan vacías hasta verificarlas."),
+        "legislativo_territorio": (
+            "Diputado federal por sección INE→distrito; senadores por entidad; diputados "
+            "locales por distrito local. Padrón completo 500+128 y distritos locales: "
+            "datasets oficiales identificados, extracción completa pendiente; nunca "
+            "inferir por municipio/colonia.")}
+
+
+def cobertura(nodos, municipios, colonias, legislativo, fecha):
     todos = nodos + municipios + colonias
-    def cuenta(rows):
-        return {"nodos":len(rows),
-                "con_titular":sum(1 for r in rows if r["titular"]),
-                "titular_pendiente":sum(1 for r in rows if not r["titular"]),
-                "con_correo_institucional":sum(1 for r in rows if r["contacto"]["email"]),
-                "correo_pendiente":sum(1 for r in rows if not r["contacto"]["email"]),
-                "con_foto_verificada":sum(1 for r in rows if r["foto"].get("verificada")),
-                "foto_pendiente":sum(1 for r in rows if not r["foto"].get("verificada")),
-                "con_sitio":sum(1 for r in rows if r["contacto"]["sitio"]),
-                "con_cuenta_publica_verificada":sum(1 for r in rows if r["contacto"]["cuenta_publica_institucional"]),
-                "cuenta_pendiente":sum(1 for r in rows if not r["contacto"]["cuenta_publica_institucional"])}
-    por_nivel = {niv: cuenta([r for r in todos if r["nivel"]==niv])
-                 for niv in ("federal","estatal","municipal","colonia")}
-    por_estado = {}
-    for clave in sorted(inegi):
-        rows = [m for m in municipios if m["clave_entidad"]==clave]
-        por_estado[entidades.get(clave, clave)] = {"clave":clave, **cuenta(rows)}
-    cobertura = {
-        "generado_en": HOY, "version_catalogo": VERSION,
+    por_nivel = {nivel: cuenta([r for r in todos if r["nivel"] == nivel])
+                 for nivel in ("federal", "estatal", "municipal", "colonia")}
+    return {
+        "generado_en": fecha, "version_catalogo": VERSION,
         "total_nodos": len(todos), "por_nivel": por_nivel,
-        "municipios_por_estado": por_estado,
-        "personas_verificadas_personas_json": len(personas),
-        "personas_con_correo_institucional": sum(1 for x in personas if (x.get("contacto") or {}).get("email")),
-        "personas_con_foto_verificada": sum(1 for x in personas if (x.get("foto") or {}).get("verificada")),
-        "nota_correos": "por_nivel cuenta nodos territoriales; personas.json trae además áreas Neza con correo institucional verificado (14 personas con correo en total).",
+        "municipios_por_estado": {
+            estado: {"clave": clave, **cuenta(
+                [m for m in municipios if m["clave_entidad"] == clave])}
+            for clave, estado in ESTADOS.items()},
+        "significado_estados": {"titular_estado": ESTADOS_TITULAR,
+                                "email_estado": ESTADOS_EMAIL},
         "legislativo": legislativo,
-        "correos_verificados_nuevos_2026_12_24": {
-            "municipal_capitales_grandes": sum(1 for v in (frag_mun.get("municipios") or {}).values() if (v.get("contacto") or {}).get("email")),
-            "estatal_congresos_judiciarios_secretarias": sum(1 for d in (frag_est.get("congresos_judiciarios") or {}).values() if isinstance(d, dict) for x in (d.get("congreso"), d.get("judicial")) if x and ((x.get("contacto") or {}).get("correo") or (x.get("contacto") or {}).get("email"))) + sum(1 for x in frag_est.get("nodos_nuevos") or [] if (x.get("contacto") or {}).get("correo")),
-            "federal_instancias": sum(1 for x in frag_fed.get("nodos_nuevos") or [] if (x.get("contacto") or {}).get("email"))},
-        "capitales_marcadas": sum(1 for m in municipios if m["prioridad"]=="capital"),
-        "grandes_500k": sum(1 for m in municipios if m["prioridad"]=="grande_500k"),
-        "faltantes_por_fase": {
-            "fase_1_federal": "Titulares de órganos/dependencias sin titular en mapa y correos/cuentas institucionales no publicados en directorio oficial.",
-            "fase_2_estatal": "Secretarías estatales por tema del resto de entidades, correos/cuentas/fotos pendientes y representantes legislativos locales por distrito cuando dataset oficial lo permita.",
-            "fase_3_municipal": f"Titular/correo/foto/cuenta de {por_nivel['municipal']['titular_pendiente']} municipios/alcaldías; prioridad capitales y >=500 mil habitantes, luego resto por población.",
-            "fase_4_colonias": "Colonias solo piloto Nezahualcóyotl (97 SEPOMEX); resto del país por entidad con SEPOMEX/INEGI localidades.",
-            "cuentas_publicas": "Ninguna cuenta pública institucional cargada sin verificación en sitio oficial; etiquetas de presión quedan vacías hasta verificar.",
-            "legislativo_territorio": "Diputado federal por sección INE→distrito; senadores por entidad; diputados locales por distrito local. Padrón completo 500+128 y distritos locales: datasets oficiales identificados, extracción completa pendiente; nunca inferir por municipio/colonia."},
-        "fuentes": ["INEGI Catálogo Único de Claves Geoestadísticas (API gaia)",
-                    "Space mapa-completo-de-mexico (nodos federales/estatales, colonias Neza SEPOMEX)",
-                    "personas.json (98 titulares verificados)",
-                    "Sitios oficiales municipales de prioritarios verificados"],
+        "capitales_marcadas": sum(m["prioridad"] == "capital" for m in municipios),
+        "grandes_500k": sum(m["prioridad"] == "grande_500k" for m in municipios),
+        "faltantes_por_fase": faltantes(por_nivel),
         "reglas": ["Sin titulares, correos personales, fotos ni cuentas inventadas",
-                   "Correo solo institucional verificado en fuente oficial",
+                   "Correo solo institucional; email_estado dice con qué evidencia",
                    "Cuenta pública solo institucional verificada; nunca personal",
                    "Acuse automático no cuenta como respuesta",
                    "No se envían mensajes a autoridades"]}
-    def compacto(r):
-        r=dict(r)
-        if r["nivel"] in ("municipal","colonia"):
-            r.pop("temas",None); r.pop("palabras_clave",None)
-            if not r["titular"]:
-                r.pop("nota",None); r.pop("fuente",None); r.pop("fuente_url",None)
-        for k in list(r):
-            if r[k] is None: r.pop(k)
-        r["foto"]={k:v for k,v in r["foto"].items() if v is not None}
-        r["contacto"]={k:v for k,v in r["contacto"].items() if v is not None}
-        return r
-    doc = {"cobertura": cobertura, "entidades": entidades,
-           "nodos_federales_estatales": [compacto(r) for r in nodos],
-           "municipios": [compacto(r) for r in municipios],
-           "colonias": [compacto(r) for r in colonias]}
-    out = os.path.join(SRC, "catalogo_nacional.json.gz")
-    with gzip.open(out, "wt", encoding="utf-8") as f:
-        json.dump(doc, f, ensure_ascii=False, separators=(",", ":"))
-    with open(os.path.join(SRC, "catalogo_nacional.json"), "w", encoding="utf-8") as f:
-        json.dump(doc, f, ensure_ascii=False, separators=(",", ":"))
-    print(json.dumps(cobertura, ensure_ascii=False, indent=2))
-    print("bytes", os.path.getsize(out))
+
+
+def sin_nulos(d):
+    return {k: v for k, v in d.items() if v is not None}
+
+
+def compacto(n):
+    """Quita nulos y lo que catalogo.normalizar() repone al cargar."""
+    n = {**n, "foto": sin_nulos(n["foto"]), "contacto": sin_nulos(n["contacto"])}
+    # También en la raíz del nodo, donde estaban en versiones anteriores.
+    for clave in ("email_fuente_url", "email_verificado_en"):
+        n[clave] = n["contacto"].get(clave)
+    if n["nivel"] in ("municipal", "colonia"):
+        del n["temas"], n["palabras_clave"]
+    if n["nivel"] == "municipal" and n["fuente_url"] == INEGI_DOC:
+        n["fuente"] = n["fuente_url"] = n["nota"] = None
+    return sin_nulos(n)
+
+
+def construir(inegi, fecha=None):
+    nodos = nodos_del_mapa(leer("mapa-overview-2026-12-24.json"))
+    municipios = nodos_municipales(inegi)
+    colonias = nodos_colonia(leer("mapa-colonias-neza-2026-12-24.json"))
+    por_id = {n["id"]: n for n in nodos + municipios}
+    for archivo, id_, ov in registros():
+        if id_ not in por_id:
+            por_id[id_] = nodo_nuevo(id_, ov)
+            nodos.append(por_id[id_])
+        try:
+            aplicar(por_id[id_], ov)
+        except ValueError as e:
+            raise ValueError(f"{archivo}: {e}") from None
+    todos = nodos + municipios + colonias
+    for n in todos:
+        fijar_estados(n)
+    # Sin --fecha, el corte es la evidencia más reciente: mismas fuentes,
+    # mismo resultado, sin importar el día en que se corra.
+    fecha = fecha or max(n["verificado_en"] for n in todos if n["verificado_en"])
+    legislativo = leer("fragmento_federal_legislativo.json")["legislativo"]
+    return {
+        "cobertura": cobertura(nodos, municipios, colonias, legislativo, fecha),
+        "entidades": ESTADOS,
+        "nodos_federales_estatales": [compacto(n) for n in nodos],
+        "municipios": [compacto(n) for n in municipios],
+        "colonias": [compacto(n) for n in colonias]}
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--sin-red", action="store_true",
+                   help="usa data/inegi-mgem.json en vez de descargar del INEGI")
+    p.add_argument("--fecha", type=lambda t: date.fromisoformat(t).isoformat(),
+                   help="fecha de corte; por omisión, la de la evidencia más reciente")
+    a = p.parse_args(argv)
+    doc = construir(leer_inegi(a.sin_red, a.fecha), a.fecha)
+    escribir(SALIDA, doc)
+    print(json.dumps({"nodos": doc["cobertura"]["total_nodos"],
+                      "generado_en": doc["cobertura"]["generado_en"]}))
+
 
 if __name__ == "__main__":
     main()
