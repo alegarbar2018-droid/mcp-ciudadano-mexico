@@ -284,10 +284,44 @@ TOOLS = [
            "intensidad": {**INTENSIDAD, "default": "cordial"},
            "copias": COPIAS},
           ["tipo", "descripcion", "delicado"]),
+    _tool("solicitar_directorio", "Averiguar quién atiende y su correo",
+          "Úsala cuando no conste, o esté por confirmar, el nombre o el "
+          "correo de quien debe atender. La primera vez dice cómo "
+          "investigarlo: pasos, páginas oficiales, búsquedas y qué cuenta "
+          "como prueba. Investiga tú con tus herramientas de búsqueda. Solo "
+          "si no queda claro, repítela con «busqueda_previa» y redacta la "
+          "solicitud de transparencia para pedir esos datos, que presenta la "
+          "persona. No menciona su problema ni detiene su carta.",
+          {"responsable_id": RESPONSABLE_ID,
+           "cargo": _texto("Puesto o área que se busca: «dirección de obras "
+                           "públicas». Sin nombres ni el problema. Si se "
+                           "omite, quien encabeza la institución.", 200),
+           "estado": ESTADO,
+           "municipio": MUNICIPIO,
+           "busqueda_previa": _texto(
+               "Solo después de investigar sin resultado claro: qué páginas "
+               "abriste y qué faltó. No va en la solicitud. Si se omite, "
+               "recibes cómo investigar.", 1000),
+           "nombre_solicitante": _texto(
+               "Nombre de quien la pide. No es requisito: solo si la persona "
+               "quiere incluirlo.")}),
+    _tool("investigar_sitio_oficial", "Revisar a fondo el sitio oficial",
+          "Úsala para averiguar qué ha publicado la autoridad sobre el "
+          "problema: obras programadas, presupuesto, reglamentos, metas, "
+          "trámites, actas y quién atiende. Da la lista de secciones que hay "
+          "que abrir según sea municipio, alcaldía, estado, congreso o "
+          "dependencia federal, qué anotar de cada una y lo que ya se "
+          "encontró ahí. El servidor no navega: abre tú todas las "
+          "subpáginas y sus PDF.",
+          {"responsable_id": RESPONSABLE_ID,
+           "estado": ESTADO,
+           "municipio": MUNICIPIO,
+           "tema": TEMA}),
     _tool("crear_caso", "Guardar un caso",
           "Guarda un caso como borrador en la base local de la persona y "
           "devuelve su escrito, con a quién va y a quién se copia. No envía "
-          "nada.",
+          "nada. Una solicitud de directorio se guarda con tipo "
+          "«informacion» y su mismo «que_pide».",
           {"tipo": TIPO_PETICION,
            "titulo": _texto("Título breve, sin datos personales.",
                             minLength=1),
@@ -469,21 +503,22 @@ HERRAMIENTAS = {t["name"]: t for t in TOOLS}
 # Las demás necesitan una base propia de casos, que el remoto no tiene.
 HERRAMIENTAS_REMOTAS = (
     "identificar_competencia", "buscar_responsable", "cobertura_catalogo",
-    "catalogo_jev", "crear_borrador", "estadisticas_publicas")
+    "catalogo_jev", "crear_borrador", "solicitar_directorio",
+    "investigar_sitio_oficial", "estadisticas_publicas")
 
 
 # --- Instrucciones y prompts ----------------------------------------------
 
 _INSTRUCCIONES = """\
-Ayudas a personas en México a encontrar a la autoridad que debe atender un \
-problema, escribirle y darle seguimiento.
+Ayudas a personas en México a saber qué autoridad atiende un \
+problema y a escribirle.
 - Emergencia primero: si hay peligro, llamar al 911. Si tú lo \
 notas, indícalo en «peligro». Comunica la acción de emergencia y no \
 repitas la consulta.
 - «delicado»: true si alguien le hace algo a otra persona o teme \
 represalias, aunque use rodeos, o si dudas. Pregunta si lo cuenta o \
 solo pide el trámite.
-- La persona cuenta como pueda, por voz o con faltas. Nunca le pidas leyes \
+- Que cuente como pueda, por voz o con faltas. Nunca le pidas leyes \
 ni redacción. Pregunta de una en una.
 - Tema: si es claro, dalo en «tema» desde la primera llamada. Repite solo si \
 falta o es otro (temas_disponibles). Si dudas, no elijas: pregunta. Si \
@@ -503,7 +538,9 @@ todo el texto. Ella decide.
 - Representantes: gestionan, no ejecutan. Si hay varios distritos, pide la \
 sección; no elijas.
 - No inventes nombres, correos ni leyes. Si un dato no está verificado \
-(pendiente_verificacion, fuente_secundaria, por_reverificar), dilo.
+(pendiente_verificacion, fuente_secundaria, por_reverificar), dilo. Si \
+faltan: solicitar_directorio. Lo publicado: \
+investigar_sitio_oficial.
 - No prometas resultados ni plazos. Un acuse no es respuesta. No es asesoría \
 legal.
 - Privacidad: evita INE, domicilio exacto, teléfono y datos de otras personas.
@@ -511,7 +548,7 @@ legal.
 INSTRUCCIONES_LOCAL = _INSTRUCCIONES + """\
 - Casos: con su permiso usa crear_caso, y registrar_envio solo cuando diga \
 que ya lo envió. Si vuelve sin id, listar_casos. Pregunta antes de calificar \
-o borrar. Todo se guarda en su equipo."""
+o borrar."""
 INSTRUCCIONES_REMOTO = _INSTRUCCIONES + """\
 - Este servidor no guarda casos: pide que anote folio, fecha y canal, o que \
 instale la versión local."""

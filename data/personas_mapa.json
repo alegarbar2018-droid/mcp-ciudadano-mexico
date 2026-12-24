@@ -2368,17 +2368,19 @@
         "fecha": null
       },
       "contacto": {
-        "email": null,
-        "email_verificado_en": null,
+        "email": "adolfopresidente@neza.gob.mx",
+        "email_verificado_en": "2026-12-24",
         "telefono": "55 5716 9070",
         "sitio": "https://www.neza.gob.mx",
         "formulario": null,
-        "nota": "Correo institucional pendiente; usar teléfono/oficialía.",
-        "estado": "pendiente_verificacion"
+        "nota": "Correo publicado en la página oficial de la presidencia municipal.",
+        "email_uso": "titular",
+        "email_fuente_url": "https://www.neza.gob.mx/presidente/",
+        "email_estado": "verificado"
       },
-      "fuente": "Directorio oficial H. Ayuntamiento de Nezahualcóyotl consultado 2026-12-23 vía Space mapa-completo-de-mexico",
-      "fuente_url": "https://www.neza.gob.mx",
-      "verificado_en": "2026-12-23",
+      "fuente": "Página oficial de la presidencia municipal, consultada 2026-12-24",
+      "fuente_url": "https://www.neza.gob.mx/presidente/",
+      "verificado_en": "2026-12-24",
       "origen": "Space mapa-completo-de-mexico searchnodes Nezahualcóyotl"
     },
     {
@@ -2397,16 +2399,19 @@
         "fecha": null
       },
       "contacto": {
-        "email": null,
-        "email_verificado_en": null,
+        "email": "odapas@neza.gob.mx",
+        "email_verificado_en": "2026-12-24",
         "telefono": "55 2000 6600 ext. 1002 · emergencias y pipas 55 5743 4343",
         "sitio": "https://www.odapasnezahualcoyotl.gob.mx",
         "formulario": null,
-        "nota": "Correo institucional pendiente; usar teléfono/oficialía."
+        "nota": "Correo publicado en el directorio de organismos del ayuntamiento.",
+        "email_uso": "general",
+        "email_estado": "verificado",
+        "email_fuente_url": "https://www.neza.gob.mx/organismos.php"
       },
-      "fuente": "Directorio oficial H. Ayuntamiento de Nezahualcóyotl consultado 2026-12-23 vía Space mapa-completo-de-mexico",
-      "fuente_url": "https://www.odapasnezahualcoyotl.gob.mx",
-      "verificado_en": "2026-12-23",
+      "fuente": "Directorio oficial del H. Ayuntamiento de Nezahualcóyotl, consultado 2026-12-24",
+      "fuente_url": "https://www.neza.gob.mx/organismos.php",
+      "verificado_en": "2026-12-24",
       "origen": "Space mapa-completo-de-mexico searchnodes Nezahualcóyotl"
     },
     {
@@ -2426,18 +2431,18 @@
       },
       "contacto": {
         "email": "serviciospublicos@neza.gob.mx",
-        "email_verificado_en": "2026-12-23",
+        "email_verificado_en": "2026-12-24",
         "telefono": "55 5716 9070 ext. 1701",
-        "sitio": "https://www.nezahualcoyotl.gob.mx/direcciones.php",
+        "sitio": "https://www.neza.gob.mx/direcciones.php",
         "formulario": null,
         "nota": "Correo institucional verificado en directorio oficial.",
         "email_uso": "titular",
-        "email_fuente_url": "https://www.nezahualcoyotl.gob.mx/direcciones.php",
+        "email_fuente_url": "https://www.neza.gob.mx/direcciones.php",
         "email_estado": "verificado"
       },
-      "fuente": "Directorio oficial H. Ayuntamiento de Nezahualcóyotl consultado 2026-12-23 vía Space mapa-completo-de-mexico",
-      "fuente_url": "https://www.nezahualcoyotl.gob.mx/direcciones.php",
-      "verificado_en": "2026-12-23",
+      "fuente": "Directorio oficial del H. Ayuntamiento de Nezahualcóyotl, consultado 2026-12-24",
+      "fuente_url": "https://www.neza.gob.mx/direcciones.php",
+      "verificado_en": "2026-12-24",
       "origen": "Space mapa-completo-de-mexico searchnodes Nezahualcóyotl"
     },
     {
@@ -2457,18 +2462,18 @@
       },
       "contacto": {
         "email": "direccionobraspublicas@nezahualcoyotl.gob.mx",
-        "email_verificado_en": "2026-12-23",
+        "email_verificado_en": "2026-12-24",
         "telefono": "55 5716 9070 ext. 1802",
-        "sitio": "https://www.nezahualcoyotl.gob.mx/direcciones.php",
+        "sitio": "https://www.neza.gob.mx/direcciones.php",
         "formulario": null,
         "nota": "Correo institucional verificado en directorio oficial.",
         "email_uso": "titular",
-        "email_fuente_url": "https://www.nezahualcoyotl.gob.mx/direcciones.php",
+        "email_fuente_url": "https://www.neza.gob.mx/direcciones.php",
         "email_estado": "verificado"
       },
-      "fuente": "Directorio oficial H. Ayuntamiento de Nezahualcóyotl consultado 2026-12-23 vía Space mapa-completo-de-mexico",
-      "fuente_url": "https://www.nezahualcoyotl.gob.mx/direcciones.php",
-      "verificado_en": "2026-12-23",
+      "fuente": "Directorio oficial del H. Ayuntamiento de Nezahualcóyotl, consultado 2026-12-24",
+      "fuente_url": "https://www.neza.gob.mx/direcciones.php",
+      "verificado_en": "2026-12-24",
       "origen": "Space mapa-completo-de-mexico searchnodes Nezahualcóyotl"
     },
     {
@@ -2488,18 +2493,18 @@
       },
       "contacto": {
         "email": "dgsc@nezahualcoyotl.gob.mx",
-        "email_verificado_en": "2026-12-23",
+        "email_verificado_en": "2026-12-24",
         "telefono": "55 5716 9070 ext. 102",
-        "sitio": "https://www.nezahualcoyotl.gob.mx/direcciones.php",
+        "sitio": "https://www.neza.gob.mx/direcciones.php",
         "formulario": null,
         "nota": "Correo institucional verificado en directorio oficial.",
         "email_uso": "titular",
-        "email_fuente_url": "https://www.nezahualcoyotl.gob.mx/direcciones.php",
+        "email_fuente_url": "https://www.neza.gob.mx/direcciones.php",
         "email_estado": "verificado"
       },
-      "fuente": "Directorio oficial H. Ayuntamiento de Nezahualcóyotl consultado 2026-12-23 vía Space mapa-completo-de-mexico",
-      "fuente_url": "https://www.nezahualcoyotl.gob.mx/direcciones.php",
-      "verificado_en": "2026-12-23",
+      "fuente": "Directorio oficial del H. Ayuntamiento de Nezahualcóyotl, consultado 2026-12-24",
+      "fuente_url": "https://www.neza.gob.mx/direcciones.php",
+      "verificado_en": "2026-12-24",
       "origen": "Space mapa-completo-de-mexico searchnodes Nezahualcóyotl"
     },
     {
@@ -2519,18 +2524,18 @@
       },
       "contacto": {
         "email": "dmovilidad@nezahualcoyotl.gob.mx",
-        "email_verificado_en": "2026-12-23",
+        "email_verificado_en": "2026-12-24",
         "telefono": "55 5716 9070 ext. 1804",
-        "sitio": "https://www.nezahualcoyotl.gob.mx/direcciones.php",
+        "sitio": "https://www.neza.gob.mx/direcciones.php",
         "formulario": null,
         "nota": "Correo institucional verificado en directorio oficial.",
         "email_uso": "titular",
-        "email_fuente_url": "https://www.nezahualcoyotl.gob.mx/direcciones.php",
+        "email_fuente_url": "https://www.neza.gob.mx/direcciones.php",
         "email_estado": "verificado"
       },
-      "fuente": "Directorio oficial H. Ayuntamiento de Nezahualcóyotl consultado 2026-12-23 vía Space mapa-completo-de-mexico",
-      "fuente_url": "https://www.nezahualcoyotl.gob.mx/direcciones.php",
-      "verificado_en": "2026-12-23",
+      "fuente": "Directorio oficial del H. Ayuntamiento de Nezahualcóyotl, consultado 2026-12-24",
+      "fuente_url": "https://www.neza.gob.mx/direcciones.php",
+      "verificado_en": "2026-12-24",
       "origen": "Space mapa-completo-de-mexico searchnodes Nezahualcóyotl"
     },
     {
@@ -2550,18 +2555,18 @@
       },
       "contacto": {
         "email": "desarrollourbano@nezahualcoyotl.gob.mx",
-        "email_verificado_en": "2026-12-23",
+        "email_verificado_en": "2026-12-24",
         "telefono": "55 5716 9070 ext. 1804",
-        "sitio": "https://www.nezahualcoyotl.gob.mx/direcciones.php",
+        "sitio": "https://www.neza.gob.mx/direcciones.php",
         "formulario": null,
         "nota": "Correo institucional verificado en directorio oficial.",
         "email_uso": "titular",
-        "email_fuente_url": "https://www.nezahualcoyotl.gob.mx/direcciones.php",
+        "email_fuente_url": "https://www.neza.gob.mx/direcciones.php",
         "email_estado": "verificado"
       },
-      "fuente": "Directorio oficial H. Ayuntamiento de Nezahualcóyotl consultado 2026-12-23 vía Space mapa-completo-de-mexico",
-      "fuente_url": "https://www.nezahualcoyotl.gob.mx/direcciones.php",
-      "verificado_en": "2026-12-23",
+      "fuente": "Directorio oficial del H. Ayuntamiento de Nezahualcóyotl, consultado 2026-12-24",
+      "fuente_url": "https://www.neza.gob.mx/direcciones.php",
+      "verificado_en": "2026-12-24",
       "origen": "Space mapa-completo-de-mexico searchnodes Nezahualcóyotl"
     },
     {
@@ -2581,18 +2586,18 @@
       },
       "contacto": {
         "email": "medioambiente@nezahualcoyotl.gob.mx",
-        "email_verificado_en": "2026-12-23",
+        "email_verificado_en": "2026-12-24",
         "telefono": "55 5716 9070",
-        "sitio": "https://www.nezahualcoyotl.gob.mx/direcciones.php",
+        "sitio": "https://www.neza.gob.mx/direcciones.php",
         "formulario": null,
         "nota": "Correo institucional verificado en directorio oficial.",
         "email_uso": "titular",
-        "email_fuente_url": "https://www.nezahualcoyotl.gob.mx/direcciones.php",
+        "email_fuente_url": "https://www.neza.gob.mx/direcciones.php",
         "email_estado": "verificado"
       },
-      "fuente": "Directorio oficial H. Ayuntamiento de Nezahualcóyotl consultado 2026-12-23 vía Space mapa-completo-de-mexico",
-      "fuente_url": "https://www.nezahualcoyotl.gob.mx/direcciones.php",
-      "verificado_en": "2026-12-23",
+      "fuente": "Directorio oficial del H. Ayuntamiento de Nezahualcóyotl, consultado 2026-12-24",
+      "fuente_url": "https://www.neza.gob.mx/direcciones.php",
+      "verificado_en": "2026-12-24",
       "origen": "Space mapa-completo-de-mexico searchnodes Nezahualcóyotl"
     },
     {
@@ -2612,18 +2617,18 @@
       },
       "contacto": {
         "email": "gobierno@nezahualcoyotl.gob.mx",
-        "email_verificado_en": "2026-12-23",
+        "email_verificado_en": "2026-12-24",
         "telefono": "55 5716 9070 ext. 2202",
-        "sitio": "https://www.nezahualcoyotl.gob.mx/direcciones.php",
+        "sitio": "https://www.neza.gob.mx/direcciones.php",
         "formulario": null,
         "nota": "Correo institucional verificado en directorio oficial.",
         "email_uso": "titular",
-        "email_fuente_url": "https://www.nezahualcoyotl.gob.mx/direcciones.php",
+        "email_fuente_url": "https://www.neza.gob.mx/direcciones.php",
         "email_estado": "verificado"
       },
-      "fuente": "Directorio oficial H. Ayuntamiento de Nezahualcóyotl consultado 2026-12-23 vía Space mapa-completo-de-mexico",
-      "fuente_url": "https://www.nezahualcoyotl.gob.mx/direcciones.php",
-      "verificado_en": "2026-12-23",
+      "fuente": "Directorio oficial del H. Ayuntamiento de Nezahualcóyotl, consultado 2026-12-24",
+      "fuente_url": "https://www.neza.gob.mx/direcciones.php",
+      "verificado_en": "2026-12-24",
       "origen": "Space mapa-completo-de-mexico searchnodes Nezahualcóyotl"
     },
     {
@@ -2642,16 +2647,19 @@
         "fecha": null
       },
       "contacto": {
-        "email": null,
-        "email_verificado_en": null,
+        "email": "mdrendon@nezahualcoyotl.gob.mx",
+        "email_verificado_en": "2026-12-24",
         "telefono": "55 5716 9070 ext. 1202",
-        "sitio": "https://www.nezahualcoyotl.gob.mx/direcciones.php",
+        "sitio": "https://www.neza.gob.mx/direcciones.php",
         "formulario": null,
-        "nota": "Correo institucional pendiente; usar teléfono/oficialía."
+        "nota": "Correo institucional verificado en directorio oficial.",
+        "email_uso": "titular",
+        "email_estado": "verificado",
+        "email_fuente_url": "https://www.neza.gob.mx/direcciones.php"
       },
-      "fuente": "Directorio oficial H. Ayuntamiento de Nezahualcóyotl consultado 2026-12-23 vía Space mapa-completo-de-mexico",
-      "fuente_url": "https://www.nezahualcoyotl.gob.mx/direcciones.php",
-      "verificado_en": "2026-12-23",
+      "fuente": "Directorio oficial del H. Ayuntamiento de Nezahualcóyotl, consultado 2026-12-24",
+      "fuente_url": "https://www.neza.gob.mx/direcciones.php",
+      "verificado_en": "2026-12-24",
       "origen": "Space mapa-completo-de-mexico searchnodes Nezahualcóyotl"
     },
     {
@@ -2671,18 +2679,18 @@
       },
       "contacto": {
         "email": "contraloriainterna@nezahualcoyotl.gob.mx",
-        "email_verificado_en": "2026-12-23",
+        "email_verificado_en": "2026-12-24",
         "telefono": "55 5716 9070 ext. 2302",
-        "sitio": "https://www.nezahualcoyotl.gob.mx/direcciones.php",
+        "sitio": "https://www.neza.gob.mx/direcciones.php",
         "formulario": null,
         "nota": "Correo institucional verificado en directorio oficial.",
         "email_uso": "titular",
-        "email_fuente_url": "https://www.nezahualcoyotl.gob.mx/direcciones.php",
+        "email_fuente_url": "https://www.neza.gob.mx/direcciones.php",
         "email_estado": "verificado"
       },
-      "fuente": "Directorio oficial H. Ayuntamiento de Nezahualcóyotl consultado 2026-12-23 vía Space mapa-completo-de-mexico",
-      "fuente_url": "https://www.nezahualcoyotl.gob.mx/direcciones.php",
-      "verificado_en": "2026-12-23",
+      "fuente": "Directorio oficial del H. Ayuntamiento de Nezahualcóyotl, consultado 2026-12-24",
+      "fuente_url": "https://www.neza.gob.mx/direcciones.php",
+      "verificado_en": "2026-12-24",
       "origen": "Space mapa-completo-de-mexico searchnodes Nezahualcóyotl"
     },
     {
@@ -2702,18 +2710,18 @@
       },
       "contacto": {
         "email": "transparencia@neza.gob.mx",
-        "email_verificado_en": "2026-12-23",
+        "email_verificado_en": "2026-12-24",
         "telefono": "55 5716 9070 ext. 2901",
-        "sitio": "https://www.nezahualcoyotl.gob.mx/direcciones.php",
+        "sitio": "https://www.neza.gob.mx/unidades.php",
         "formulario": null,
         "nota": "Correo institucional verificado en directorio oficial.",
         "email_uso": "transparencia",
-        "email_fuente_url": "https://www.nezahualcoyotl.gob.mx/unidades.php",
+        "email_fuente_url": "https://www.neza.gob.mx/unidades.php",
         "email_estado": "verificado"
       },
-      "fuente": "Directorio oficial H. Ayuntamiento de Nezahualcóyotl consultado 2026-12-23 vía Space mapa-completo-de-mexico",
-      "fuente_url": "https://www.nezahualcoyotl.gob.mx/direcciones.php",
-      "verificado_en": "2026-12-23",
+      "fuente": "Directorio oficial del H. Ayuntamiento de Nezahualcóyotl, consultado 2026-12-24",
+      "fuente_url": "https://www.neza.gob.mx/unidades.php",
+      "verificado_en": "2026-12-24",
       "origen": "Space mapa-completo-de-mexico searchnodes Nezahualcóyotl"
     },
     {
@@ -2733,18 +2741,18 @@
       },
       "contacto": {
         "email": "tesoreriamunicipal@neza.gob.mx",
-        "email_verificado_en": "2026-12-23",
+        "email_verificado_en": "2026-12-24",
         "telefono": "55 5716 9070 ext. 1502",
-        "sitio": "https://www.nezahualcoyotl.gob.mx/direcciones.php",
+        "sitio": "https://www.neza.gob.mx/direcciones.php",
         "formulario": null,
         "nota": "Correo institucional verificado en directorio oficial.",
         "email_uso": "titular",
-        "email_fuente_url": "https://www.nezahualcoyotl.gob.mx/direcciones.php",
+        "email_fuente_url": "https://www.neza.gob.mx/direcciones.php",
         "email_estado": "verificado"
       },
-      "fuente": "Directorio oficial H. Ayuntamiento de Nezahualcóyotl consultado 2026-12-23 vía Space mapa-completo-de-mexico",
-      "fuente_url": "https://www.nezahualcoyotl.gob.mx/direcciones.php",
-      "verificado_en": "2026-12-23",
+      "fuente": "Directorio oficial del H. Ayuntamiento de Nezahualcóyotl, consultado 2026-12-24",
+      "fuente_url": "https://www.neza.gob.mx/direcciones.php",
+      "verificado_en": "2026-12-24",
       "origen": "Space mapa-completo-de-mexico searchnodes Nezahualcóyotl"
     },
     {
@@ -2764,18 +2772,18 @@
       },
       "contacto": {
         "email": "dbienestar@nezahualcoyotl.gob.mx",
-        "email_verificado_en": "2026-12-23",
+        "email_verificado_en": "2026-12-24",
         "telefono": "55 5716 9070",
-        "sitio": "https://www.nezahualcoyotl.gob.mx/direcciones.php",
+        "sitio": "https://www.neza.gob.mx/direcciones.php",
         "formulario": null,
         "nota": "Correo institucional verificado en directorio oficial.",
         "email_uso": "titular",
-        "email_fuente_url": "https://www.nezahualcoyotl.gob.mx/direcciones.php",
+        "email_fuente_url": "https://www.neza.gob.mx/direcciones.php",
         "email_estado": "verificado"
       },
-      "fuente": "Directorio oficial H. Ayuntamiento de Nezahualcóyotl consultado 2026-12-23 vía Space mapa-completo-de-mexico",
-      "fuente_url": "https://www.nezahualcoyotl.gob.mx/direcciones.php",
-      "verificado_en": "2026-12-23",
+      "fuente": "Directorio oficial del H. Ayuntamiento de Nezahualcóyotl, consultado 2026-12-24",
+      "fuente_url": "https://www.neza.gob.mx/direcciones.php",
+      "verificado_en": "2026-12-24",
       "origen": "Space mapa-completo-de-mexico searchnodes Nezahualcóyotl"
     },
     {
@@ -2795,18 +2803,18 @@
       },
       "contacto": {
         "email": "deducacion@nezahualcoyotl.gob.mx",
-        "email_verificado_en": "2026-12-23",
+        "email_verificado_en": "2026-12-24",
         "telefono": "55 5716 9070 ext. 2102",
-        "sitio": "https://www.nezahualcoyotl.gob.mx/direcciones.php",
+        "sitio": "https://www.neza.gob.mx/direcciones.php",
         "formulario": null,
         "nota": "Correo institucional verificado en directorio oficial.",
         "email_uso": "titular",
-        "email_fuente_url": "https://www.nezahualcoyotl.gob.mx/direcciones.php",
+        "email_fuente_url": "https://www.neza.gob.mx/direcciones.php",
         "email_estado": "verificado"
       },
-      "fuente": "Directorio oficial H. Ayuntamiento de Nezahualcóyotl consultado 2026-12-23 vía Space mapa-completo-de-mexico",
-      "fuente_url": "https://www.nezahualcoyotl.gob.mx/direcciones.php",
-      "verificado_en": "2026-12-23",
+      "fuente": "Directorio oficial del H. Ayuntamiento de Nezahualcóyotl, consultado 2026-12-24",
+      "fuente_url": "https://www.neza.gob.mx/direcciones.php",
+      "verificado_en": "2026-12-24",
       "origen": "Space mapa-completo-de-mexico searchnodes Nezahualcóyotl"
     },
     {
@@ -2826,18 +2834,18 @@
       },
       "contacto": {
         "email": "direcciondelasmujeres@nezahualcoyotl.gob.mx",
-        "email_verificado_en": "2026-12-23",
+        "email_verificado_en": "2026-12-24",
         "telefono": "55 5735 1752",
-        "sitio": "https://www.nezahualcoyotl.gob.mx/direcciones.php",
+        "sitio": "https://www.neza.gob.mx/direcciones.php",
         "formulario": null,
         "nota": "Correo institucional verificado en directorio oficial.",
         "email_uso": "titular",
-        "email_fuente_url": "https://www.nezahualcoyotl.gob.mx/direcciones.php",
+        "email_fuente_url": "https://www.neza.gob.mx/direcciones.php",
         "email_estado": "verificado"
       },
-      "fuente": "Directorio oficial H. Ayuntamiento de Nezahualcóyotl consultado 2026-12-23 vía Space mapa-completo-de-mexico",
-      "fuente_url": "https://www.nezahualcoyotl.gob.mx/direcciones.php",
-      "verificado_en": "2026-12-23",
+      "fuente": "Directorio oficial del H. Ayuntamiento de Nezahualcóyotl, consultado 2026-12-24",
+      "fuente_url": "https://www.neza.gob.mx/direcciones.php",
+      "verificado_en": "2026-12-24",
       "origen": "Space mapa-completo-de-mexico searchnodes Nezahualcóyotl"
     },
     {
@@ -2857,19 +2865,391 @@
       },
       "contacto": {
         "email": "derechoshumanos@nezahualcoyotl.gob.mx",
-        "email_verificado_en": "2026-12-23",
+        "email_verificado_en": "2026-12-24",
         "telefono": "55 5716 9070 ext. 2801",
-        "sitio": "https://www.nezahualcoyotl.gob.mx/direcciones.php",
+        "sitio": "https://www.neza.gob.mx/direcciones.php",
         "formulario": null,
         "nota": "Correo institucional verificado en directorio oficial.",
         "email_uso": "titular",
-        "email_fuente_url": "https://www.nezahualcoyotl.gob.mx/direcciones.php",
+        "email_fuente_url": "https://www.neza.gob.mx/direcciones.php",
         "email_estado": "verificado"
       },
-      "fuente": "Directorio oficial H. Ayuntamiento de Nezahualcóyotl consultado 2026-12-23 vía Space mapa-completo-de-mexico",
-      "fuente_url": "https://www.nezahualcoyotl.gob.mx/direcciones.php",
-      "verificado_en": "2026-12-23",
+      "fuente": "Directorio oficial del H. Ayuntamiento de Nezahualcóyotl, consultado 2026-12-24",
+      "fuente_url": "https://www.neza.gob.mx/direcciones.php",
+      "verificado_en": "2026-12-24",
       "origen": "Space mapa-completo-de-mexico searchnodes Nezahualcóyotl"
+    },
+    {
+      "id": "mun-15058-area-dif",
+      "nombre": "Guadalupe Gabriela Herrera Ayala",
+      "rol": "Directora del DIF Municipal",
+      "institucion": "DIF de Nezahualcóyotl",
+      "nivel": "municipal",
+      "poder": "municipal",
+      "territorio": "Nezahualcóyotl, Estado de México",
+      "tema": "Asistencia a familias",
+      "desde": null,
+      "foto": {
+        "verificada": false,
+        "credito": null,
+        "fecha": null
+      },
+      "contacto": {
+        "email": "dif@neza.gob.mx",
+        "email_verificado_en": "2026-12-24",
+        "telefono": "55 9338 6161",
+        "sitio": "https://www.neza.gob.mx/organismos.php",
+        "formulario": null,
+        "nota": "Correo institucional verificado en directorio oficial.",
+        "email_uso": "titular",
+        "email_fuente_url": "https://www.neza.gob.mx/organismos.php",
+        "email_estado": "verificado"
+      },
+      "fuente": "Directorio oficial del H. Ayuntamiento de Nezahualcóyotl, consultado 2026-12-24",
+      "fuente_url": "https://www.neza.gob.mx/organismos.php",
+      "verificado_en": "2026-12-24",
+      "origen": "Sitio oficial del ayuntamiento, recorrido con scripts/recorrer_sitio.py"
+    },
+    {
+      "id": "mun-15058-area-consejeria-juridica",
+      "nombre": "Mario Chavarría Espejel",
+      "rol": "Consejero Jurídico",
+      "institucion": "Consejería Jurídica de Nezahualcóyotl",
+      "nivel": "municipal",
+      "poder": "municipal",
+      "territorio": "Nezahualcóyotl, Estado de México",
+      "tema": "Asuntos jurídicos del ayuntamiento",
+      "desde": null,
+      "foto": {
+        "verificada": false,
+        "credito": null,
+        "fecha": null
+      },
+      "contacto": {
+        "email": "cjuridica@nezahualcoyotl.gob.mx",
+        "email_verificado_en": "2026-12-24",
+        "telefono": "55 5716 9070 ext. 2602",
+        "sitio": "https://www.neza.gob.mx/direcciones.php",
+        "formulario": null,
+        "nota": "Correo institucional verificado en directorio oficial.",
+        "email_uso": "titular",
+        "email_fuente_url": "https://www.neza.gob.mx/direcciones.php",
+        "email_estado": "verificado"
+      },
+      "fuente": "Directorio oficial del H. Ayuntamiento de Nezahualcóyotl, consultado 2026-12-24",
+      "fuente_url": "https://www.neza.gob.mx/direcciones.php",
+      "verificado_en": "2026-12-24",
+      "origen": "Sitio oficial del ayuntamiento, recorrido con scripts/recorrer_sitio.py"
+    },
+    {
+      "id": "mun-15058-area-administracion",
+      "nombre": "Jorge Jesús Martínez Flores",
+      "rol": "Director de Administración",
+      "institucion": "Dirección de Administración de Nezahualcóyotl",
+      "nivel": "municipal",
+      "poder": "municipal",
+      "territorio": "Nezahualcóyotl, Estado de México",
+      "tema": "Compras y personal del ayuntamiento",
+      "desde": null,
+      "foto": {
+        "verificada": false,
+        "credito": null,
+        "fecha": null
+      },
+      "contacto": {
+        "email": "administracion@neza.gob.mx",
+        "email_verificado_en": "2026-12-24",
+        "telefono": "55 5716 9070 ext. 1901",
+        "sitio": "https://www.neza.gob.mx/direcciones.php",
+        "formulario": null,
+        "nota": "Correo institucional verificado en directorio oficial.",
+        "email_uso": "titular",
+        "email_fuente_url": "https://www.neza.gob.mx/direcciones.php",
+        "email_estado": "verificado"
+      },
+      "fuente": "Directorio oficial del H. Ayuntamiento de Nezahualcóyotl, consultado 2026-12-24",
+      "fuente_url": "https://www.neza.gob.mx/direcciones.php",
+      "verificado_en": "2026-12-24",
+      "origen": "Sitio oficial del ayuntamiento, recorrido con scripts/recorrer_sitio.py"
+    },
+    {
+      "id": "mun-15058-area-comunicacion",
+      "nombre": "Mauricio Mejía Rojas",
+      "rol": "Director de Comunicación Social",
+      "institucion": "Dirección de Comunicación Social de Nezahualcóyotl",
+      "nivel": "municipal",
+      "poder": "municipal",
+      "territorio": "Nezahualcóyotl, Estado de México",
+      "tema": "Difusión del ayuntamiento",
+      "desde": null,
+      "foto": {
+        "verificada": false,
+        "credito": null,
+        "fecha": null
+      },
+      "contacto": {
+        "email": "comunicacion@nezahualcoyotl.gob.mx",
+        "email_verificado_en": "2026-12-24",
+        "telefono": "55 5716 9070 ext. 2402",
+        "sitio": "https://www.neza.gob.mx/direcciones.php",
+        "formulario": null,
+        "nota": "Correo institucional verificado en directorio oficial.",
+        "email_uso": "titular",
+        "email_fuente_url": "https://www.neza.gob.mx/direcciones.php",
+        "email_estado": "verificado"
+      },
+      "fuente": "Directorio oficial del H. Ayuntamiento de Nezahualcóyotl, consultado 2026-12-24",
+      "fuente_url": "https://www.neza.gob.mx/direcciones.php",
+      "verificado_en": "2026-12-24",
+      "origen": "Sitio oficial del ayuntamiento, recorrido con scripts/recorrer_sitio.py"
+    },
+    {
+      "id": "mun-15058-area-cultura",
+      "nombre": "Juan Martín Pérez Chávez",
+      "rol": "Director de Cultura",
+      "institucion": "Dirección de Cultura de Nezahualcóyotl",
+      "nivel": "municipal",
+      "poder": "municipal",
+      "territorio": "Nezahualcóyotl, Estado de México",
+      "tema": "Cultura municipal",
+      "desde": null,
+      "foto": {
+        "verificada": false,
+        "credito": null,
+        "fecha": null
+      },
+      "contacto": {
+        "email": "nezacultura@neza.gob.mx",
+        "email_verificado_en": "2026-12-24",
+        "telefono": "55 5035 0721",
+        "sitio": "https://www.neza.gob.mx/direcciones.php",
+        "formulario": null,
+        "nota": "Correo institucional verificado en directorio oficial.",
+        "email_uso": "titular",
+        "email_fuente_url": "https://www.neza.gob.mx/direcciones.php",
+        "email_estado": "verificado"
+      },
+      "fuente": "Directorio oficial del H. Ayuntamiento de Nezahualcóyotl, consultado 2026-12-24",
+      "fuente_url": "https://www.neza.gob.mx/direcciones.php",
+      "verificado_en": "2026-12-24",
+      "origen": "Sitio oficial del ayuntamiento, recorrido con scripts/recorrer_sitio.py"
+    },
+    {
+      "id": "mun-15058-area-fomento-economico",
+      "nombre": "María Guadalupe Pérez Hernández",
+      "rol": "Directora de Fomento Económico y Turismo",
+      "institucion": "Dirección de Fomento Económico y Turismo de Nezahualcóyotl",
+      "nivel": "municipal",
+      "poder": "municipal",
+      "territorio": "Nezahualcóyotl, Estado de México",
+      "tema": "Negocios y empleo local",
+      "desde": null,
+      "foto": {
+        "verificada": false,
+        "credito": null,
+        "fecha": null
+      },
+      "contacto": {
+        "email": "feconomico@nezahualcoyotl.gob.mx",
+        "email_verificado_en": "2026-12-24",
+        "telefono": "55 5716 9070 ext. 2701",
+        "sitio": "https://www.neza.gob.mx/direcciones.php",
+        "formulario": null,
+        "nota": "Correo institucional verificado en directorio oficial.",
+        "email_uso": "titular",
+        "email_fuente_url": "https://www.neza.gob.mx/direcciones.php",
+        "email_estado": "verificado"
+      },
+      "fuente": "Directorio oficial del H. Ayuntamiento de Nezahualcóyotl, consultado 2026-12-24",
+      "fuente_url": "https://www.neza.gob.mx/direcciones.php",
+      "verificado_en": "2026-12-24",
+      "origen": "Sitio oficial del ayuntamiento, recorrido con scripts/recorrer_sitio.py"
+    },
+    {
+      "id": "mun-15058-area-relaciones-publicas",
+      "nombre": "Roberto Pérez Ortiz",
+      "rol": "Director de Relaciones Públicas",
+      "institucion": "Dirección de Relaciones Públicas de Nezahualcóyotl",
+      "nivel": "municipal",
+      "poder": "municipal",
+      "territorio": "Nezahualcóyotl, Estado de México",
+      "tema": "Relaciones públicas del ayuntamiento",
+      "desde": null,
+      "foto": {
+        "verificada": false,
+        "credito": null,
+        "fecha": null
+      },
+      "contacto": {
+        "email": "relacionespublicas@nezahualcoyotl.gob.mx",
+        "email_verificado_en": "2026-12-24",
+        "telefono": "55 5716 9070",
+        "sitio": "https://www.neza.gob.mx/direcciones.php",
+        "formulario": null,
+        "nota": "Correo institucional verificado en directorio oficial.",
+        "email_uso": "titular",
+        "email_fuente_url": "https://www.neza.gob.mx/direcciones.php",
+        "email_estado": "verificado"
+      },
+      "fuente": "Directorio oficial del H. Ayuntamiento de Nezahualcóyotl, consultado 2026-12-24",
+      "fuente_url": "https://www.neza.gob.mx/direcciones.php",
+      "verificado_en": "2026-12-24",
+      "origen": "Sitio oficial del ayuntamiento, recorrido con scripts/recorrer_sitio.py"
+    },
+    {
+      "id": "mun-15058-area-unidad-administrativa",
+      "nombre": "David Gerson García Calderón",
+      "rol": "Director de la Unidad Administrativa Nezahualcóyotl",
+      "institucion": "Unidad Administrativa Nezahualcóyotl",
+      "nivel": "municipal",
+      "poder": "municipal",
+      "territorio": "Nezahualcóyotl, Estado de México",
+      "tema": "Atención municipal fuera del palacio",
+      "desde": null,
+      "foto": {
+        "verificada": false,
+        "credito": null,
+        "fecha": null
+      },
+      "contacto": {
+        "email": "uadmin@nezahualcoyotl.gob.mx",
+        "email_verificado_en": "2026-12-24",
+        "telefono": "55 1710 7823",
+        "sitio": "https://www.neza.gob.mx/unidades.php",
+        "formulario": null,
+        "nota": "Correo institucional verificado en directorio oficial.",
+        "email_uso": "titular",
+        "email_fuente_url": "https://www.neza.gob.mx/unidades.php",
+        "email_estado": "verificado"
+      },
+      "fuente": "Directorio oficial del H. Ayuntamiento de Nezahualcóyotl, consultado 2026-12-24",
+      "fuente_url": "https://www.neza.gob.mx/unidades.php",
+      "verificado_en": "2026-12-24",
+      "origen": "Sitio oficial del ayuntamiento, recorrido con scripts/recorrer_sitio.py"
+    },
+    {
+      "id": "mun-15058-area-simplificacion-digital",
+      "nombre": "Miriam López Pérez",
+      "rol": "Titular de la Unidad de Simplificación y Digitalización",
+      "institucion": "Unidad de Simplificación y Digitalización de Nezahualcóyotl",
+      "nivel": "municipal",
+      "poder": "municipal",
+      "territorio": "Nezahualcóyotl, Estado de México",
+      "tema": "Mejora de trámites municipales",
+      "desde": null,
+      "foto": {
+        "verificada": false,
+        "credito": null,
+        "fecha": null
+      },
+      "contacto": {
+        "email": "unidadsimydig@neza.gob.mx",
+        "email_verificado_en": "2026-12-24",
+        "telefono": "55 5716 9070",
+        "sitio": "https://www.neza.gob.mx/unidades.php",
+        "formulario": null,
+        "nota": "Correo institucional verificado en directorio oficial.",
+        "email_uso": "titular",
+        "email_fuente_url": "https://www.neza.gob.mx/unidades.php",
+        "email_estado": "verificado"
+      },
+      "fuente": "Directorio oficial del H. Ayuntamiento de Nezahualcóyotl, consultado 2026-12-24",
+      "fuente_url": "https://www.neza.gob.mx/unidades.php",
+      "verificado_en": "2026-12-24",
+      "origen": "Sitio oficial del ayuntamiento, recorrido con scripts/recorrer_sitio.py"
+    },
+    {
+      "id": "mun-15058-area-deporte",
+      "nombre": "Sarahí Morales Valadez",
+      "rol": "Directora del Instituto Municipal de Cultura Física y Deporte",
+      "institucion": "Instituto Municipal de Cultura Física y Deporte de Nezahualcóyotl",
+      "nivel": "municipal",
+      "poder": "municipal",
+      "territorio": "Nezahualcóyotl, Estado de México",
+      "tema": "Deporte municipal",
+      "desde": null,
+      "foto": {
+        "verificada": false,
+        "credito": null,
+        "fecha": null
+      },
+      "contacto": {
+        "email": "imcufidene@nezahualcoyotl.gob.mx",
+        "email_verificado_en": "2026-12-24",
+        "telefono": "55 2232 8192 ext. 205",
+        "sitio": "https://www.neza.gob.mx/institutos.php",
+        "formulario": null,
+        "nota": "Correo institucional verificado en directorio oficial.",
+        "email_uso": "titular",
+        "email_fuente_url": "https://www.neza.gob.mx/institutos.php",
+        "email_estado": "verificado"
+      },
+      "fuente": "Directorio oficial del H. Ayuntamiento de Nezahualcóyotl, consultado 2026-12-24",
+      "fuente_url": "https://www.neza.gob.mx/institutos.php",
+      "verificado_en": "2026-12-24",
+      "origen": "Sitio oficial del ayuntamiento, recorrido con scripts/recorrer_sitio.py"
+    },
+    {
+      "id": "mun-15058-area-juventud",
+      "nombre": "Fransia Monserrat Loza Rivera",
+      "rol": "Directora del Instituto Municipal de la Juventud",
+      "institucion": "Instituto Municipal de la Juventud de Nezahualcóyotl",
+      "nivel": "municipal",
+      "poder": "municipal",
+      "territorio": "Nezahualcóyotl, Estado de México",
+      "tema": "Juventud municipal",
+      "desde": null,
+      "foto": {
+        "verificada": false,
+        "credito": null,
+        "fecha": null
+      },
+      "contacto": {
+        "email": "insjuve@nezahualcoyotl.gob.mx",
+        "email_verificado_en": "2026-12-24",
+        "telefono": "55 5765 8243",
+        "sitio": "https://www.neza.gob.mx/institutos.php",
+        "formulario": null,
+        "nota": "Correo institucional verificado en directorio oficial.",
+        "email_uso": "titular",
+        "email_fuente_url": "https://www.neza.gob.mx/institutos.php",
+        "email_estado": "verificado"
+      },
+      "fuente": "Directorio oficial del H. Ayuntamiento de Nezahualcóyotl, consultado 2026-12-24",
+      "fuente_url": "https://www.neza.gob.mx/institutos.php",
+      "verificado_en": "2026-12-24",
+      "origen": "Sitio oficial del ayuntamiento, recorrido con scripts/recorrer_sitio.py"
+    },
+    {
+      "id": "mun-15058-area-planeacion",
+      "nombre": "Enrique Gutiérrez Munguía",
+      "rol": "Director del Instituto Municipal de Planeación",
+      "institucion": "Instituto Municipal de Planeación de Nezahualcóyotl",
+      "nivel": "municipal",
+      "poder": "municipal",
+      "territorio": "Nezahualcóyotl, Estado de México",
+      "tema": "Metas y evaluación de programas municipales",
+      "desde": null,
+      "foto": {
+        "verificada": false,
+        "credito": null,
+        "fecha": null
+      },
+      "contacto": {
+        "email": "planeacion@neza.gob.mx",
+        "email_verificado_en": "2026-12-24",
+        "telefono": "55 5716 9070 ext. 2502",
+        "sitio": "https://www.neza.gob.mx/institutos.php",
+        "formulario": null,
+        "nota": "Correo institucional verificado en directorio oficial.",
+        "email_uso": "titular",
+        "email_fuente_url": "https://www.neza.gob.mx/institutos.php",
+        "email_estado": "verificado"
+      },
+      "fuente": "Directorio oficial del H. Ayuntamiento de Nezahualcóyotl, consultado 2026-12-24",
+      "fuente_url": "https://www.neza.gob.mx/institutos.php",
+      "verificado_en": "2026-12-24",
+      "origen": "Sitio oficial del ayuntamiento, recorrido con scripts/recorrer_sitio.py"
     }
   ]
 }

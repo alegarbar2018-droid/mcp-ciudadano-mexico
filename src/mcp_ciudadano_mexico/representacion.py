@@ -19,6 +19,9 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 PADRON = os.path.join(BASE, "representantes.json")
 DISTRITOS = os.path.join(BASE, "distritos_ine.json")
 
+with open(os.path.join(BASE, "cabildos.json"), encoding="utf-8") as _f:
+    _CABILDOS = json.load(_f)["cabildos"]
+
 AYUDA = {
     "cabildo": {
         "pueden": ["Votar el presupuesto y las obras del municipio",
@@ -221,6 +224,11 @@ def representantes(clave_entidad=None, cvegeo=None, seccion=None,
                   and p.get("principio") != "proporcional"]
     cabildo = {"quienes": "Regidurías y sindicatura del ayuntamiento",
                **AYUDA["cabildo"]}
+    if conocido := cabildo_de(f"mun-{cvegeo}"):
+        cabildo["integrantes"] = (
+            f"Constan {len(conocido['integrantes'])}, con correo: vienen en "
+            "crear_borrador y en investigar_sitio_oficial.")
+        cabildo["fuente_url"] = conocido["fuente_url"]
     if clave_entidad == "09":
         cabildo = {"quienes": "Concejalías de la alcaldía", **AYUDA["concejo"]}
     local = _por_distrito(padron, "diputaciones_locales", clave_entidad,
@@ -239,6 +247,18 @@ def representantes(clave_entidad=None, cvegeo=None, seccion=None,
         "avisos": avisos,
         "nota": NOTA,
     }
+
+
+def cabildo_de(municipio_id):
+    """Sindicaturas y regidurías de ese ayuntamiento, o None.
+
+    Todas o ninguna: aquí no se elige a nadie. Al terminar su periodo dejan
+    de darse.
+    """
+    cabildo = _CABILDOS.get(municipio_id)
+    if not cabildo or hoy() > date.fromisoformat(cabildo["hasta"]):
+        return None
+    return cabildo
 
 
 _CARGOS = {"sen": "Senaduría", "dip": "Diputación federal",

@@ -267,7 +267,9 @@ class ResponsablesMixin:
             "responsables": [self._ficha_corta(r) for r in elegidos],
             "avisos": avisos,
             "municipios_posibles": lugar["municipios_posibles"],
-            **representa, "nota": NOTA}
+            **representa,
+            **self._aviso_si_falta([r["id"] for r in elegidos]),
+            "nota": NOTA}
 
     @staticmethod
     def _representantes(lugar, ubicacion=None):
@@ -282,6 +284,12 @@ class ResponsablesMixin:
             ubicacion.get("seccion_electoral"),
             ubicacion.get("distrito_federal"),
             ubicacion.get("distrito_local"))
+
+    @staticmethod
+    def _distrito_unico(representan):
+        """La diputación local, solo si ya se sabe cuál es."""
+        opciones = representan.get("diputacion_local", {}).get("opciones", [])
+        return opciones[0]["id"] if len(opciones) == 1 else None
 
     @staticmethod
     def _ficha_corta(registro):
@@ -350,6 +358,11 @@ class ResponsablesMixin:
         respuesta["tres_poderes"] = self._tres_poderes(
             lugar, tema, ficha_breve)
         respuesta["representantes"] = self._representantes(lugar, ubicacion)
+        por_pedir = not emergencia and self._datos_por_pedir(
+            directo and directo["id"],
+            self._distrito_unico(respuesta["representantes"]), tema=tema)
+        if por_pedir:
+            respuesta["datos_por_pedir"] = por_pedir
         respuesta["ubicacion"] = sin_vacios(ubicacion)
         respuesta["nota"] = NOTA
         if detalle != "completo":

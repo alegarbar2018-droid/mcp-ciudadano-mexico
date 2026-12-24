@@ -10,7 +10,8 @@ import re
 from .catalogo import (AVISO_CORREO_SIN_USO, de_estado, estado_correo,
                        sin_vacios)
 from .escritos import TIPOS_CASO
-from .representacion import es_representante, organo_de_representante
+from .representacion import (cabildo_de, es_representante,
+                             organo_de_representante)
 from .responsables import INSTANCIAS
 from .temas import TEMAS
 
@@ -268,14 +269,16 @@ class DestinatariosMixin:
                 linea_para = ""
         motivo = self._sin_copias(e, responsable, copias, privado,
                                   dato_personal)
-        falta = None
+        falta = cabildo = None
         if not motivo:
             grupos, falta = self._grupos_de_copia(
                 responsable, e.tema, lugar, e.intensidad, seccion,
                 e.corrupcion)
             self._repartir(grupos, responsable, e, bool(linea_para), listas)
             if responsable["id"].startswith("mun-") and not e.corrupcion:
-                listas["sin_correo"].append(self._cabildo(responsable))
+                cabildo = cabildo_de(responsable["id"][:9])
+                if not cabildo:
+                    listas["sin_correo"].append(self._cabildo(responsable))
             if not lugar["clave"] or (
                     not lugar["municipio"] and not listas["con_correo"]):
                 falta = ("Con el municipio y el estado se puede copiar a más "
@@ -293,6 +296,7 @@ class DestinatariosMixin:
             "asunto": asunto,
             "sin_copias_porque": motivo, "falta_para_copiar": falta,
             "tambien_puedes_escribir_a": otras,
+            "cabildo": cabildo and self._al_cabildo(cabildo),
             "aviso_privacidad": AVISO_PRIVACIDAD if copiados else None,
             "como_enviarlo": self._como_enviarlo(
                 e, para, linea_para, copiados, listas["sin_correo"],
@@ -330,6 +334,22 @@ class DestinatariosMixin:
                 self._entrada({**o, **self.resolver_responsable(o["id"])},
                               "También representa a tu estado.", e.tipo)[0]
                 for o in otras if o and o["id"] != rid]}
+
+    @staticmethod
+    def _al_cabildo(cabildo):
+        """Todo el cabildo, para que la persona decida: no va solo en copia.
+        """
+        personas = cabildo["integrantes"]
+        return {
+            "por_que": "Representa al lugar y puede llevar tu petición a "
+                       "sesión. No ejecuta obras.",
+            "como": f"Son {len(personas)}. Tú decides si les escribes. "
+                    "Mándalo a todas las personas del cabildo, sin elegir "
+                    "por partido, y con el folio si ya lo tienes.",
+            "linea": ", ".join(p["email"] for p in personas),
+            "integrantes": [f"{p['nombre']}, {p['cargo']}" for p in personas],
+            "fuente_url": cabildo["fuente_url"],
+            "verificado_en": cabildo["verificado_en"]}
 
     def _cabildo(self, responsable):
         municipio = self.catalogo_nacional.nodo(responsable["id"][:9])

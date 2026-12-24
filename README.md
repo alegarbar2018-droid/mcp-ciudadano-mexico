@@ -138,6 +138,8 @@ La misma consulta, como la envía un programa:
 | `buscar_responsable` | Buscar instituciones, cargos y titulares | sí | sí |
 | `cobertura_catalogo` | Ver qué tan completo está el catálogo | sí | sí |
 | `crear_borrador` | Redactar una petición, reporte, propuesta o solicitud, y saber a quién mandarla y copiarla | sí | sí |
+| `solicitar_directorio` | Averiguar quién atiende y su correo: primero, cómo investigarlo; si no aparece, la solicitud de transparencia | sí | sí |
+| `investigar_sitio_oficial` | Revisar a fondo el sitio oficial: qué secciones abrir, qué anotar y lo que ya se encontró | sí | sí |
 | `catalogo_jev` | Clasificar un problema; para integradores | sí | sí |
 | `estadisticas_publicas` | Contar casos enviados, respondidos, resueltos y vencidos | solo avisa que no hay casos | sí |
 | `crear_caso` | Guardar un caso y recibir su escrito | no | sí |
@@ -151,6 +153,13 @@ La misma consulta, como la envía un programa:
 | `preparar_seguimiento` | Redactar un recordatorio, con el tono que toca | no | sí |
 | `calificar_caso` | Calificar la atención, si tú quieres | no | sí |
 | `eliminar_caso` | Borrar un caso para siempre | no | sí |
+
+## Skill
+
+[`ciudadano-mexico`](.claude/skills/ciudadano-mexico/SKILL.md) enseña a un
+asistente a usar todo junto: entender el problema, investigar a fondo el sitio
+oficial, redactar y decir a quién copiar. Claude Code la reconoce al abrir este
+repositorio; en otro proyecto, copia esa carpeta en `~/.claude/skills/`.
 
 ## Lo que todavía no hace
 
@@ -167,7 +176,10 @@ La misma consulta, como la envía un programa:
   hay dudas, se muestra la fecha más temprana. En transparencia federal, una
   prórroga justificada dura hasta 10 días hábiles más (artículo 134).
 - **Casi ningún municipio tiene un correo útil todavía.** El escrito dice
-  entonces por qué otro canal entregarlo; nunca se deduce un correo.
+  entonces por qué otro canal entregarlo; nunca se deduce un correo. Con
+  `solicitar_directorio` tu asistente sabe dónde investigarlo y, si no aparece,
+  te redacta la solicitud de transparencia. La presentas tú, y lo que se
+  encuentre no llega solo al catálogo.
 - **Un escrito no es una denuncia penal** ni detiene ningún plazo. Reconoce
   muchas formas de contar un delito, no todas: léelo antes de enviarlo.
 - **Las leyes cambian.** Las citas se cotejaron con el texto oficial de la
@@ -178,7 +190,8 @@ La misma consulta, como la envía un programa:
   comprobado y 332 diputaciones federales, uno por confirmar: se vio en el
   buscador, en la página de la Cámara, pero no se pudo abrir. El escrito da el
   enlace para comprobarlo y no lo pone solo en «Para» ni en «CC». También trae los 679 distritos locales, pero
-  sin nombres: faltan los de los congresos locales y los cabildos
+  sin nombres: faltan los de los congresos locales y casi todos los
+  cabildos (ya está el de Nezahualcóyotl)
   ([cómo se arma](docs/padron-representantes.md)). Si tu municipio tiene varios
   distritos, hace falta la sección electoral: la colonia no basta. Puede haber
   suplencias recientes: confirma en la fuente.
@@ -228,5 +241,15 @@ dice además qué tan firme es su evidencia, con fuente y fecha.
 - **Sitio:** `site/index.html`, estático; ver [docs/sitio.md](docs/sitio.md).
 - **Colaborar:** [CONTRIBUTING.md](CONTRIBUTING.md). Las reglas del proyecto
   están en la [guía ciudadana](docs/guia-ciudadana.md).
+
+## Otros proyectos
+
+- [legismex](https://github.com/lehcimhdz/legismex) (Michel Cano, licencia MIT):
+  se comparó su lista de fuentes con la de la Cámara de Diputados para reunir el
+  periódico oficial de las 32 entidades. No se copió su código. No trae nombres
+  ni correos de quienes atienden.
+- [QuienEsQuien.wiki](https://github.com/ProjectPODER/quienesquien) (PODER): se
+  revisó y no se usa. Su repositorio no declara licencia y solo trae datos de
+  prueba de 2018.
 
 Licencia Apache-2.0; ver [LICENSE](LICENSE).

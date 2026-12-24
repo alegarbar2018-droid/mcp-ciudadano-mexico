@@ -116,6 +116,7 @@ class Escrito:
     corrupcion: bool = False     # piden dinero, sin importar el tema
     una_casa: bool = False       # un cobro o corte propio, no de la zona
     datos_propios: bool = False  # pide sus datos, no información pública
+    directorio: bool = False     # quiere saber quién ocupa un cargo
     otro_tema: str = None        # si contó dos problemas
     por_corregir: bool = False   # traía un insulto o una amenaza
     menor: bool = False          # hay una niña, un niño o adolescente
@@ -126,6 +127,7 @@ class Escrito:
     sin_revisar: bool = False    # el asistente no dijo si es delicado
     por_confirmar: bool = False  # no queda claro si alguien le hizo algo
     mordedura: bool = False      # un animal ya mordió a alguien
+    municipio_id: str = None     # donde ocurre, aunque no conste el área
     escuela_propia: bool = False  # señala a quien atiende a su hija o hijo
     datos_de_menor: bool = False  # el relato lo identificaba y no se copió
     va_aparte: str = None        # quién investiga lo que no es del servicio
@@ -378,6 +380,9 @@ def _dice(palabras, texto):
 
 
 def _aplica(norma, e, texto):
+    if norma.get("solo_vigilancia") or (
+            norma.get("solo_directorio") and not e.directorio):
+        return False
     if (e.tipo in norma.get("excepto_tipos", ())
             or e.responsable_id in norma.get("excepto_responsables", ())):
         return False
@@ -403,6 +408,9 @@ def fundamentos_de(e):
     texto = norm(f"{e.titulo or ''} {e.hechos}")
     generales = [f for f in FUNDAMENTOS
                  if f["temas"] == ["*"] and _aplica(f, e, texto)]
+    if e.directorio:
+        return generales[:1] + [f for f in generales
+                                if f.get("solo_directorio")]
     if e.informacion:
         # Para sus propios datos sí debe acreditar quién es.
         return generales[:1 if e.datos_propios else 2]
@@ -885,12 +893,22 @@ _DOCUMENTOS = (
       "Reportes recibidos y atendidos, sin datos personales.",
       "Área y cargo responsables.")),
 )
+AVISO_BUSCA_ANTES = (
+    "Este dato puede estar ya publicado. Antes de presentar la solicitud, "
+    "investígalo: solicitar_directorio dice dónde.")
+_DEL_DIRECTORIO = ("directorio", (
+    "Nombre completo, cargo y fecha de alta de quien hoy ocupa ese puesto.",
+    "Su teléfono, domicilio para recibir correspondencia y correo "
+    "electrónico, todos oficiales.",
+    "La dirección de internet del directorio completo."))
 _DOCUMENTOS_GENERALES = ("", ("Los documentos donde conste esa información.",
                               "Área y cargo responsables."))
 
 
 def _tipo_de_documentos(e):
     """(materia en pocas palabras, documentos que suelen existir)."""
+    if e.directorio:
+        return _DEL_DIRECTORIO
     # «Cuándo me van a pagar» no pide contratos.
     texto = re.sub(r"\bme (?:\w+ ){0,3}pag\w+", "", norm(e.hechos))
     return next(((materia, docs) for patron, materia, docs in _DOCUMENTOS
@@ -930,6 +948,11 @@ def _redactar_informacion(e):
         return _redactar_datos_propios(e)
     ley = ("la Ley General de Transparencia y Acceso a la Información Pública"
            if e.nivel == "federal" else "la ley de transparencia aplicable")
+    if e.directorio:
+        # Obliga a los tres niveles: por eso aquí sí se cita en municipios.
+        ley = ("el artículo 65, fracción VI, de la Ley General de "
+               "Transparencia y Acceso a la Información Pública, que hace "
+               "público el directorio con estos datos")
     detalles = [f"Lugar relacionado: {_sin_punto(e.lugar)}." if e.lugar
                 else "",
                 f"Periodo: {_sin_punto(e.desde_cuando)}."
@@ -947,6 +970,8 @@ def _redactar_informacion(e):
         "" if _basta_la_lista(e) else
         "En particular, pido:\n" + _enumerar(documentos_pedidos(e)),
         "\n".join(d for d in detalles if d),
+        "No pido datos personales, solo los oficiales del cargo."
+        if e.directorio else "",
         "Pido el folio de esta solicitud y la fecha límite de respuesta. Si "
         "la información la tiene otra institución, pido que me digan cuál. "
         "Si algo no es claro, pido que me lo pregunten.",
@@ -1122,7 +1147,7 @@ def preguntas(e, falta_seccion=False, falta_institucion=None):
     elif e.falta_punto:
         posibles.append("¿En qué calle y colonia es, o qué hay cerca?")
     if e.informacion:
-        if not e.desde_cuando:
+        if not e.desde_cuando and not e.directorio:
             posibles.append("¿De qué fechas quieres la información?")
         if e.institucion.startswith("["):
             posibles.append("¿Qué oficina crees que hizo la obra o lleva ese "
@@ -1183,6 +1208,11 @@ def estrategia(e, copias=""):
     if e.datos_propios:
         return ("Son datos personales, no información pública: va solo a la "
                 "Unidad de Transparencia y te pedirán acreditar quién eres.")
+    if e.directorio:
+        return ("Estos datos son públicos: no tienes que decir quién eres ni "
+                "para qué los quieres. La ley general da hasta cinco días "
+                "para decirte dónde están si ya se publicaron, y hasta "
+                "veinte, con una prórroga de diez, para contestar.")
     if e.informacion:
         return ("La solicitud es neutra y va solo a la Unidad de "
                 "Transparencia. No tienes que explicar para qué la quieres.")
@@ -1301,7 +1331,7 @@ def aviso_redaccion(e, malo=()):
         return (f"{NO_ASI} Trae {' y '.join(malo)}. Explícaselo a la persona "
                 "con respeto. Redacta tú en «hechos» lo que sí sirve (qué "
                 "pasa, dónde y desde cuándo), sin eso, y vuelve a redactar.")
-    if not e.redactado:
+    if not e.redactado and not (e.directorio and e.que_pide):
         return ("Estos hechos van casi como los contó la persona. Redáctalos "
                 "con claridad en «hechos», sin agregar ni quitar nada, y pon "
                 "un «asunto» específico y lo que pide en «que_pide». "

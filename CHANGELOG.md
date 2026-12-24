@@ -7,6 +7,35 @@ con `cobertura_catalogo`.
 
 ### Para la persona que lo usa
 
+- Herramienta nueva `solicitar_directorio`: si no consta quién atiende o su
+  correo, primero dice cómo investigarlo (qué área, dónde y qué cuenta como
+  prueba). Si no queda claro, redacta la solicitud de transparencia para
+  pedirlo, con la ley que hace público ese directorio. Los
+  resultados y las cartas avisan cuándo conviene, salvo en una emergencia o un
+  asunto delicado. En la página es un botón.
+- Si se trata de una obra o un programa social, explica cómo vigilarlo entre
+  vecinos (contraloría social), con su ley y sus límites.
+- Usa documentos que casi nadie consulta: si el ayuntamiento publicó un
+  compromiso o la obligación de tener algo en su página, lo ofrece junto a la
+  carta con cita y enlace. Empieza con tres de Nezahualcóyotl.
+- Herramienta nueva `investigar_sitio_oficial`: para revisar a fondo el sitio
+  de un municipio, alcaldía, estado, congreso o dependencia. Da las secciones
+  que hay que abrir, qué anotar y lo que ya se encontró. Empieza con
+  Nezahualcóyotl.
+- Nezahualcóyotl: el directorio se cotejó con su página oficial. Se agregaron
+  doce áreas y los correos de la presidencia, de ODAPAS y de la Secretaría del
+  Ayuntamiento.
+- Cabildo de Nezahualcóyotl: sus dos sindicaturas y doce regidurías con correo
+  oficial. Se ofrecen aparte de las copias, todas o ninguna y sin decir su
+  partido. No aparecen en delitos ni asuntos delicados.
+- Skill `ciudadano-mexico` (`.claude/skills/`): el camino completo, de entender
+  el problema a investigar el sitio oficial, redactar y saber a quién copiar.
+- `scripts/recorrer_sitio.py` recorre un sitio oficial, despacio y sin evadir
+  bloqueos, y guarda la lista de sus páginas y documentos.
+- Al investigar un cargo, pide abrir los PDF oficiales: organigrama, gaceta,
+  reglamento y programa de obra.
+- Periódico oficial de las 32 entidades, según la Cámara de Diputados y
+  comparado con legismex.
 - Escritos: ya no hace falta saber redactar ni conocer leyes. El escrito se
   arma con lo que contó la persona, pide lo que toca en ese tema, cita una o
   dos normas explicadas en una frase y omite lo que no se sabe, en lugar de
@@ -27,7 +56,7 @@ con `cobertura_catalogo`.
   solo el trámite, lo delicado no va en la carta ni se guarda en el caso.
 - En un asunto delicado, avisa si el texto deja saber quién dio la información
   («según mi cuñado, que trabaja ahí») y pide quitarlo antes de enviar.
-- Las 26 citas de leyes se cotejaron con el PDF oficial de la Cámara de
+- Las 29 citas de leyes se cotejaron con el PDF oficial de la Cámara de
   Diputados; `scripts/cotejar_leyes.py` lo repite y avisa si una ley cambió.
 - Transparencia federal: una prórroga dura hasta 10 días hábiles más (artículo
   134). Si la autoridad avisa más, se dice que se pasa del máximo.

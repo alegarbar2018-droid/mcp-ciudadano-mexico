@@ -1,0 +1,49 @@
+{
+ "nota": "Documentos que publica cada autoridad y que casi nadie consulta. Solo entran los que alguien abrió y leyó completos en su sitio oficial. «de» es el responsable del catálogo y vale para sus áreas.",
+ "documentos": [
+  {
+   "id": "neza-decalogo-2026",
+   "tipo": "compromiso",
+   "de": "mun-15058",
+   "excepto": [
+    "mun-15058-area-odapas"
+   ],
+   "nombre": "Decálogo del Servidor Público de Nezahualcóyotl",
+   "cita": "El servidor público debe cumplir siempre en tiempo y forma con su trabajo",
+   "nota_interna": "Punto 9. También dice que quien lo aplique «tiene derecho a ser reconocido». ODAPAS es un organismo aparte y el decálogo no lo nombra.",
+   "fuente_url": "https://www.neza.gob.mx/contraloria/archivos/Decalogo%202026/DECALOGO%2006%2005%202026.pdf",
+   "fecha_documento": "2026-05-06",
+   "consultado_en": "2026-12-24",
+   "para_agregar_a_la_carta": "El Decálogo del Servidor Público de Nezahualcóyotl pide «cumplir siempre en tiempo y forma»: atender esta petición es una buena oportunidad de mostrarlo."
+  },
+  {
+   "id": "neza-contraloria-social-informe",
+   "tipo": "formato_vigilancia",
+   "de": "mun-15058",
+   "nombre": "Informe final del Comité de Contraloría Social",
+   "cita": "PREGUNTAS QUE DEBERÁN RESPONDER LOS INTEGRANTES DEL COMITÉ CIUDADANO DE CONTRALORÍA SOCIAL",
+   "cuidado": "Es de muestra: dice «formato sin validez oficial». Sirve para ver qué se revisa; pide el válido en la contraloría.",
+   "fuente_url": "https://www.neza.gob.mx/contraloria/archivos/Contralor%C3%ADa%20Social%202026/INFORME%20FINAL.pdf",
+   "fecha_documento": "2026-06-05",
+   "consultado_en": "2026-12-24"
+  },
+  {
+   "id": "neza-lineamientos-evaluacion-2026",
+   "tipo": "debe_publicar",
+   "de": "mun-15058",
+   "nombre": "Lineamientos para la Evaluación de Programas 2026, disposición Vigésima Cuarta",
+   "cita": "deberán dar a conocer de forma permanente a través de la página de Internet del Municipio, en un lugar visible y de fácil acceso, los documentos y resultados de todas las evaluaciones aplicadas a los Programas presupuestarios que ejecutan",
+   "que_incluye": [
+    "Las metas e indicadores de cada programa («Matriz de Indicadores para Resultados»).",
+    "Las evaluaciones completas y su resumen.",
+    "Las reglas de operación, si el programa las tiene.",
+    "El convenio donde el área se compromete a mejorar."
+   ],
+   "cuidado": "Habla de programas del ayuntamiento, no de cada obra. Si algo no está en su página, pídelo por transparencia y menciona esta regla.",
+   "nota_interna": "La Contraloría Municipal supervisa que se publiquen las metas (Décima Primera y Tercero transitorio, 1). Que deban publicarlo no prueba que ya esté.",
+   "fuente_url": "https://www.neza.gob.mx/Planeacion/archivos/2026/01%20Lineamientos%20de%20evaluaci%C3%B3n%202026.pdf",
+   "fecha_documento": "2026-04-28",
+   "consultado_en": "2026-12-24"
+  }
+ ]
+}

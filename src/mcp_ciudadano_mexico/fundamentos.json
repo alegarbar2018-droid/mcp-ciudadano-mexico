@@ -626,6 +626,72 @@
     "quiero entrar"
    ],
    "ultima_reforma": "2026-01-15"
+  },
+  {
+   "id": "lgtaip-65-vi",
+   "norma": "Ley General de Transparencia y Acceso a la Información Pública",
+   "articulo": "Artículo 65, fracción VI",
+   "que_dice": "Cada institución pública debe publicar su directorio: nombre, cargo, teléfono, domicilio y correo oficiales de quienes atienden al público o tienen un puesto de jefatura.",
+   "en_la_carta": "el artículo 65, fracción VI, de la Ley General de Transparencia y Acceso a la Información Pública",
+   "cita": "El directorio de todas las personas servidoras públicas, a partir del nivel de jefe de departamento o su equivalente, o de menor nivel, cuando se brinde atención al público [...] El directorio deberá incluir, al menos el nombre, cargo o nombramiento asignado, nivel del puesto en la estructura orgánica, fecha de alta en el cargo, número telefónico, domicilio para recibir correspondencia y dirección de correo electrónico oficiales",
+   "fuente_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LGTAIP.pdf",
+   "consultado_en": "2026-12-24",
+   "temas": [
+    "*"
+   ],
+   "niveles": [
+    "federal",
+    "estatal",
+    "municipal"
+   ],
+   "solo_tipos": [
+    "informacion"
+   ],
+   "solo_directorio": true,
+   "cuidado": "Son datos del cargo, no de la persona: no alcanza a su domicilio, teléfono o correo particulares.",
+   "nota_interna": "Obliga a los poderes de los tres niveles de gobierno (artículos 1 y 3, fracción XIX).",
+   "ultima_reforma": "2025-03-20"
+  },
+  {
+   "id": "lgds-69",
+   "norma": "Ley General de Desarrollo Social",
+   "articulo": "Artículo 69",
+   "que_dice": "Las personas beneficiarias pueden organizarse para revisar que un programa social cumpla sus metas y use bien el dinero.",
+   "en_la_carta": "el artículo 69 de la Ley General de Desarrollo Social",
+   "cita": "Se reconoce a la Contraloría Social como el mecanismo de las personas beneficiarias, de manera organizada, para verificar el cumplimiento de las metas y la correcta aplicación de los recursos públicos asignados a los programas de desarrollo social",
+   "fuente_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LGDS.pdf",
+   "consultado_en": "2026-12-24",
+   "temas": [
+    "programas_sociales"
+   ],
+   "niveles": [
+    "federal",
+    "estatal",
+    "municipal"
+   ],
+   "solo_vigilancia": true,
+   "cuidado": "Habla de programas de desarrollo social, no de cualquier trámite o servicio.",
+   "ultima_reforma": "2026-01-15"
+  },
+  {
+   "id": "lcf-33",
+   "norma": "Ley de Coordinación Fiscal",
+   "articulo": "Artículo 33, apartado B, fracción II, incisos a) y b)",
+   "que_dice": "En las obras del fondo federal para infraestructura social, el estado, el municipio o la alcaldía debe publicar costo, lugar y metas, y promover que la comunidad las vigile.",
+   "en_la_carta": "el artículo 33 de la Ley de Coordinación Fiscal",
+   "cita": "los montos que reciban, las obras y acciones a realizar, el costo de cada una, su ubicación, metas y beneficiarios [...] Promover la participación de las comunidades beneficiarias en su destino, aplicación y vigilancia",
+   "fuente_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LCF.pdf",
+   "consultado_en": "2026-12-24",
+   "temas": [
+    "*"
+   ],
+   "niveles": [
+    "estatal",
+    "municipal"
+   ],
+   "solo_vigilancia": true,
+   "cuidado": "Solo es seguro para obras pagadas con ese fondo (FAIS). En las demás depende de cada estado: pregunta de dónde sale el dinero.",
+   "ultima_reforma": "2024-01-03"
   }
  ]
 }

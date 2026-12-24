@@ -277,6 +277,55 @@ class ConductaTest(unittest.TestCase):
         self.assertIn("corchetes", salida["aviso"])
         self.assertIs(salida["delicado"], False)
 
+    def test_primero_busca_y_luego_pide_por_transparencia(self):
+        salida = self.correr("""
+          const vistas = [];
+          contestar = (args, url, busca) => { vistas.push(args); return busca ? {
+            responsable: {id: 'mun-1', nombre: 'Ayuntamiento'},
+            datos_por_pedir: {no_consta: {'mun-1': 'nombre y correo', 'loc-1-2': 'nombre'}},
+            representantes: {diputacion_local: {opciones: [{id: 'loc-1-2', distrito: 2}]}},
+          } : !args.busqueda_previa ? {texto: null, tu_carta: 'Tu carta no espera',
+            investigar_primero: {puesto: 'Presidencia', institucion: 'Ayuntamiento',
+              correo_por_comprobar: {correo: 'x@y.gob.mx', fuente_url: 'https://y.gob.mx/'},
+              donde_buscar: [{que: 'Su sitio', url: 'https://sitio.gob.mx/'}],
+              busquedas: ['Ayuntamiento & directorio'], es_concluyente_si: ['Abriste la página']}
+          } : {tipo: 'informacion', texto: 'Directorio', estrategia: 'Son públicos',
+               destinatarios: {para: {cargo: 'Ayuntamiento'}},
+               mientras_contestan: {tu_carta: 'No detengas tu carta',
+                 donde_buscar: [{que: 'Periódico oficial', url: 'https://po.gob.mx/'}]}}; };
+          await enviar('mi problema secreto');
+          salida.resultado = resultado(); salida.org = elemento('org').innerHTML;
+          let preguntas = 0;
+          globalThis.confirm = () => { preguntas++; return false; };
+          const pedir = (id, buscado) => elemento('escrito').onclick({target: {dataset: {pedir: id, buscado}}});
+          await pedir(undefined);
+          vistas.length = 0;
+          await pedir('mun-1');
+          salida.plan = elemento('escrito').innerHTML;
+          await pedir('mun-1', '1');
+          salida.vistas = [...vistas]; salida.carta = elemento('escrito').innerHTML;
+          await pedir('loc-1-2');
+          salida.preguntas = preguntas; salida.total = vistas.length;
+        """)
+        self.assertIn("Buscar su nombre y correo",
+                      salida["resultado"])
+        self.assertIn('data-pedir="loc-1-2"', salida["org"])
+        for texto in ("Primero, búscalo", "https://sitio.gob.mx/",
+                      "x@y.gob.mx", "q=Ayuntamiento%20%26%20directorio",
+                      "Tu carta no espera", 'data-buscado="1"'):
+            self.assertIn(texto, salida["plan"])
+        # Solo viaja la oficina, y no se inventa qué páginas revisó.
+        self.assertEqual(salida["vistas"], [
+            {"responsable_id": "mun-1"},
+            {"responsable_id": "mun-1", "busqueda_previa": "La persona dijo "
+             "en la página que ya buscó y no lo encontró."}])
+        for texto in ("Tu solicitud de transparencia", "No detengas tu carta",
+                      "https://po.gob.mx/",
+                      "https://www.plataformadetransparencia.org.mx"):
+            self.assertIn(texto, salida["carta"])
+        # Con una carta abierta pregunta antes de cerrarla.
+        self.assertEqual((salida["preguntas"], salida["total"]), (1, 2))
+
     def test_usa_el_mcp_publico_solo_si_no_hay_uno_propio(self):
         salida = self.correr("""
           const casos = {

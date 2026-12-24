@@ -1,0 +1,119 @@
+"""Lo que la autoridad ya publicó y la vigilancia entre vecinos."""
+
+import json
+import os
+import re
+import sys
+import unittest
+from urllib.parse import urlsplit
+
+sys.path.insert(0, os.path.dirname(__file__))
+from test_directorio import ConAlmacen as Base  # antes: también abre src
+
+from mcp_ciudadano_mexico import publicos, senales
+
+NEZA = {"estado": "Edomex", "municipio": "Neza", "delicado": False}
+CLAVES = ("compromiso_publico", "contraloria_social", "debe_estar_publicado")
+OBRA = "Dejaron a medias la obra de pavimentación de mi calle"
+
+
+class TestDocumentos(unittest.TestCase):
+    def test_cada_uno_trae_cita_enlace_oficial_y_fechas(self):
+        ids = [d["id"] for d in publicos.DOCUMENTOS]
+        self.assertEqual(len(ids), len(set(ids)))
+        for d in publicos.DOCUMENTOS:
+            with self.subTest(d["id"]):
+                self.assertIn(d["tipo"], publicos.TIPOS_DE_DOCUMENTO)
+                self.assertTrue(d["nombre"] and d["cita"])
+                url = urlsplit(d["fuente_url"])
+                self.assertEqual(url.scheme, "https")
+                self.assertTrue(url.hostname.endswith(".gob.mx"))
+                for fecha in ("fecha_documento", "consultado_en"):
+                    self.assertRegex(d[fecha], r"^\d{4}-\d\d-\d\d$")
+                self.assertLessEqual(d["fecha_documento"], d["consultado_en"])
+
+
+class TestCarta(Base):
+    def carta(self, texto, tipo="arreglar", **mas):
+        return self.a.crear_borrador(tipo, texto, **{**NEZA, **mas})
+
+    def test_el_compromiso_se_ofrece_sin_cambiar_la_carta(self):
+        b = self.carta("Hay un bache enorme")
+        self.assertIn("tiempo y forma",
+                      b["compromiso_publico"]["para_agregar_a_la_carta"])
+        self.assertNotIn("Decálogo", b["texto"])
+        self.assertNotIn("nota_interna", json.dumps(b))
+        self.assertNotIn("contraloria_social", b)
+
+    def test_no_se_ofrece_donde_no_toca(self):
+        for caso in (
+                self.carta("Hay un bache enorme", municipio="Toluca"),
+                self.carta("Hay un bache enorme", intensidad="formal"),
+                self.carta("No hay agua en mi colonia",
+                           responsable_id="mun-15058-area-odapas")):
+            self.assertNotIn("compromiso_publico", caso)
+
+    def test_en_un_delito_no_sale_nada(self):
+        for texto in ("Un policía me pidió dinero por la obra de mi calle",
+                      "Me amenazaron por quejarme de la obra pública"):
+            b = self.carta(texto, "reportar", delicado=True,
+                           quiere_denunciar=True)
+            for clave in CLAVES:
+                self.assertNotIn(clave, b, texto)
+
+    def test_una_obra_se_puede_vigilar_entre_vecinos(self):
+        b = self.carta(OBRA, "reportar")
+        c = b["contraloria_social"]
+        self.assertIn("Ley de Coordinación Fiscal", c["leyes"][0]["norma"])
+        self.assertIn("depende de cada estado", c["leyes"][0]["cuidado"])
+        self.assertIn("sin validez oficial", c["formato"]["cuidado"])
+        self.assertIn("evaluaciones", b["debe_estar_publicado"]["cita"])
+        fuera = self.carta(OBRA, "reportar", municipio="Toluca")
+        self.assertNotIn("formato", fuera["contraloria_social"])
+        self.assertNotIn("debe_estar_publicado", fuera)
+
+    def test_un_programa_social_cita_su_ley_y_no_la_de_obras(self):
+        b = self.carta("No me llegó el apoyo", "reportar",
+                       tema="programas_sociales")
+        ley = b["contraloria_social"]["leyes"][0]["norma"]
+        self.assertIn("Artículo 69", ley)
+        # El programa es federal: lo que publica Neza no lo obliga.
+        self.assertNotIn("debe_estar_publicado", b)
+
+    def test_esas_leyes_no_se_cuelan_en_la_carta(self):
+        for tema in ("programas_sociales", "baches"):
+            b = self.carta(OBRA, tema=tema, intensidad="formal")
+            normas = " ".join(n["norma"] for n in b["por_que_estas_leyes"])
+            self.assertNotRegex(normas, "Coordinación Fiscal|Artículo 69")
+
+    def test_al_pedir_informacion_dice_que_ya_debe_estar_publicado(self):
+        b = self.carta("Quiero saber las metas de los programas",
+                       "informacion", responsable_id="mun-15058")
+        self.assertIn("debe_estar_publicado", b)
+        b = self.carta("Quiero saber cuánto costó el parque", "informacion",
+                       responsable_id="mun-15058")
+        self.assertNotIn("debe_estar_publicado", b)
+
+
+class TestPalabras(unittest.TestCase):
+    def test_solo_obras_del_gobierno(self):
+        for texto in ("la obra quedó mal", "Repavimentaron y ya se hundió",
+                      "abandonaron las obras del parque"):
+            self.assertTrue(senales.habla_de_obra(texto), texto)
+        for texto in ("fui a Obras Públicas", "la obra de mi vecino",
+                      "una obra de teatro", "falta mano de obra", "", None):
+            self.assertFalse(senales.habla_de_obra(texto), texto)
+
+
+class TestInvestigar(Base):
+    def test_pide_abrir_los_pdf(self):
+        b = self.a.solicitar_directorio(responsable_id="mun-15058-area-"
+                                        "obras-publicas")["investigar_primero"]
+        for parte in ("PDF", "gaceta", "página", "no abriste"):
+            self.assertIn(parte, b["en_los_pdf"])
+        self.assertTrue(any(re.search("filetype:pdf", q)
+                            for q in b["busquedas"]))
+
+
+if __name__ == "__main__":
+    unittest.main()

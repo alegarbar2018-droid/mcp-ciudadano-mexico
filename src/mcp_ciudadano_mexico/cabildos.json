@@ -1,0 +1,96 @@
+{
+ "nota": "Sindicaturas y regidurías con el correo que publica su ayuntamiento. No se registra el partido de nadie. Van todas las personas o ninguna.",
+ "cabildos": {
+  "mun-15058": {
+   "fuente_url": "https://www.neza.gob.mx/cabildo.php",
+   "verificado_en": "2026-12-24",
+   "hasta": "2027-12-31",
+   "integrantes": [
+    {
+     "cargo": "Primera Síndica",
+     "nombre": "Karen Guerrero Suarez",
+     "email": "1sindica@neza.gob.mx",
+     "telefono": "55 5716 9070 ext. 1301"
+    },
+    {
+     "cargo": "Segunda Síndica",
+     "nombre": "Norma Julieta Bautista López",
+     "email": "2sindica@neza.gob.mx",
+     "telefono": "55 5716 9070 ext. 1302"
+    },
+    {
+     "cargo": "Primer Regidor",
+     "nombre": "J Francisco Javier Cortés Saldaña",
+     "email": "1regidor@neza.gob.mx",
+     "telefono": "55 5716 9070 ext. 1401"
+    },
+    {
+     "cargo": "Segunda Regidora",
+     "nombre": "Verónica Romero Tapia",
+     "email": "2regidora@neza.gob.mx",
+     "telefono": "55 5716 9070 ext. 1402"
+    },
+    {
+     "cargo": "Tercer Regidor",
+     "nombre": "Jaime Luis Enrique Ruiz Díaz",
+     "email": "3regidor@neza.gob.mx",
+     "telefono": "55 5716 9070 ext. 1403"
+    },
+    {
+     "cargo": "Cuarta Regidora",
+     "nombre": "Joaquina Navarrete Contreras",
+     "email": "4regidora@neza.gob.mx",
+     "telefono": "55 5716 9070 ext. 1404"
+    },
+    {
+     "cargo": "Quinto Regidor",
+     "nombre": "Francisco Alejandro Cabrera Hermosillo",
+     "email": "5regidor@neza.gob.mx",
+     "telefono": "55 5716 9070 ext. 1405"
+    },
+    {
+     "cargo": "Sexta Regidora",
+     "nombre": "María de los Ángeles Orozco Díaz",
+     "email": "6regidora@neza.gob.mx",
+     "telefono": "55 5716 9070 ext. 1406"
+    },
+    {
+     "cargo": "Séptimo Regidor",
+     "nombre": "Antonio Heredia Martínez",
+     "email": "7regidor@neza.gob.mx",
+     "telefono": "55 5716 9070 ext. 1407"
+    },
+    {
+     "cargo": "Octavo Regidor",
+     "nombre": "Enrique Cruz Gallardo",
+     "email": "8regidor@neza.gob.mx",
+     "telefono": "55 5716 9070 ext. 1408"
+    },
+    {
+     "cargo": "Novena Regidora",
+     "nombre": "María Leticia Perales Sánchez",
+     "email": "9regidora@neza.gob.mx",
+     "telefono": "55 5716 9070 ext. 1409"
+    },
+    {
+     "cargo": "Décima Regidora",
+     "nombre": "Rafaela Aydee Esquivel Canseco",
+     "email": "10regidora@neza.gob.mx",
+     "telefono": "55 5716 9070 ext. 1410"
+    },
+    {
+     "cargo": "Décima Primera Regidora",
+     "nombre": "Eva María Espinosa Casasola",
+     "email": "11regidora@neza.gob.mx",
+     "telefono": "55 5716 9070 ext. 1411"
+    },
+    {
+     "cargo": "Décima Segunda Regidora",
+     "nombre": "Fabiola Rincón Flores",
+     "email": "12regidora@neza.gob.mx",
+     "telefono": "55 5716 9070 ext. 1412"
+    }
+   ]
+  }
+ }
+}
