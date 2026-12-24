@@ -29,10 +29,15 @@ personales.
 - Si el tema no es seguro (`confianza_tema` distinta de `alta`), ofrece las
   `alternativas` como botones que repiten la búsqueda con el parámetro
   `tema`; el texto de la persona va igual. En una emergencia no se ofrecen.
-- Organigrama horizontal: Ejecutivo, Legislativo,
-  Judicial e instancias (PROFECO, CONDUSEF, CNDH, INE, transparencia…) en
-  filas que bajan un nivel, con titular/correo institucional verificado o
-  `pendiente_verificacion`. Nada inventado ni personal.
+- Diseño: la carta es una hoja con una copia de color por cada persona que la
+  recibe, y la lista «Con copia a» usa los mismos colores. La letra (Archivo,
+  licencia SIL OFL 1.1) va dentro del archivo para no llamar a otro servidor.
+- El naranja se reserva para lo que falta confirmar. Quién dirige cada poder
+  (Ejecutivo, Legislativo, Judicial e instancias) va plegado, debajo de quién
+  representa al lugar. Nada inventado ni personal.
+- Accesibilidad: cada error sale junto a su campo y lleva ahí el foco; al
+  terminar, el foco pasa al resultado. Al cambiar la página, revisa contraste,
+  teclado y que quepa a 320 px.
 - La orientación usa reglas por palabras clave y el catálogo verificado. El
   sitio no envía el texto a ninguna IA: Jev solo actúa en `catalogo_jev`, que
   el sitio no llama (ver [jev-openrouter.md](jev-openrouter.md)).

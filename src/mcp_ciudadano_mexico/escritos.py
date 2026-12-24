@@ -365,8 +365,8 @@ def _para(pedido):
 # ---------- fundamento ----------
 _DATOS_LEYES = leer_json("fundamentos.json")
 FUNDAMENTOS = _DATOS_LEYES["fundamentos"]
-AVISO_LEYES = ("Estas citas se vieron en resultados de búsqueda de fuentes "
-               "oficiales y falta cotejarlas con el documento completo: abre "
+AVISO_LEYES = ("Citas cotejadas con el texto oficial de la Cámara de "
+               "Diputados el 24 de diciembre de 2026. Las leyes cambian: abre "
                "el enlace si vas a apoyarte en una.")
 
 

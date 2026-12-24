@@ -164,15 +164,15 @@ La misma consulta, como la envía un programa:
   confianza es baja, agrega detalles o confirma con la institución.
 - **Los plazos suelen ser referencias** para dar seguimiento. Solo se llama
   legal a un plazo que trae su fundamento; confírmalo antes de impugnar. Si
-  hay dudas, se muestra la fecha más temprana. No está verificado cuánto puede
-  durar una prórroga: pregúntalo a la Unidad de Transparencia.
+  hay dudas, se muestra la fecha más temprana. En transparencia federal, una
+  prórroga justificada dura hasta 10 días hábiles más (artículo 134).
 - **Casi ningún municipio tiene un correo útil todavía.** El escrito dice
   entonces por qué otro canal entregarlo; nunca se deduce un correo.
 - **Un escrito no es una denuncia penal** ni detiene ningún plazo. Reconoce
   muchas formas de contar un delito, no todas: léelo antes de enviarlo.
-- **Las leyes citadas falta cotejarlas.** Se vieron en resultados de búsqueda
-  de fuentes oficiales. Cada una trae su enlace: ábrelo si vas a apoyarte en
-  ella.
+- **Las leyes cambian.** Las citas se cotejaron con el texto oficial de la
+  Cámara de Diputados el 24 de diciembre de 2026. Cada una trae su enlace:
+  ábrelo si vas a apoyarte en ella.
 - **Tus representantes, hasta donde consta.** Trae las 500 diputaciones
   federales y las 128 senadurías; 115 senadurías tienen correo oficial
   comprobado y 332 diputaciones federales, uno por confirmar: se vio en el

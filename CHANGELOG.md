@@ -27,6 +27,14 @@ con `cobertura_catalogo`.
   solo el trámite, lo delicado no va en la carta ni se guarda en el caso.
 - En un asunto delicado, avisa si el texto deja saber quién dio la información
   («según mi cuñado, que trabaja ahí») y pide quitarlo antes de enviar.
+- Las 26 citas de leyes se cotejaron con el PDF oficial de la Cámara de
+  Diputados; `scripts/cotejar_leyes.py` lo repite y avisa si una ley cambió.
+- Transparencia federal: una prórroga dura hasta 10 días hábiles más (artículo
+  134). Si la autoridad avisa más, se dice que se pasa del máximo.
+- La página se rediseñó: el formulario va primero, la carta se ve como hoja
+  con sus copias y la autoridad responsable es lo más grande del resultado.
+  Los errores salen junto a su campo. Sin fallas en la revisión automática de
+  accesibilidad (axe, WCAG 2.1 AA) a 1280, 390 y 320 px.
 - La página ya hace la carta: pregunta primero si el asunto es delicado, deja
   elegir a la autoridad o a quien te representa, y la carta se puede editar,
   copiar, imprimir o abrir en el correo. El nombre no sale del navegador. Si la
@@ -150,7 +158,7 @@ con `cobertura_catalogo`.
 ### Datos
 
 - `fundamentos.json`: 26 normas con cita, fuente, fecha, temas y nivel; el
-  validador las revisa. Falta cotejarlas con el documento oficial.
+  validador las revisa.
 - `lista_trabajo_funcionarios.py --sin-correo` ordena por población los
   municipios sin un correo útil.
 - `aplicar_verificacion.py` es más estricto: no acepta correos parciales,

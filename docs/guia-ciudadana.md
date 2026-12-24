@@ -287,8 +287,4 @@ Estructura nacional completa no es lo mismo que catálogo completo:
   [verificacion-por-estado.md](verificacion-por-estado.md).
 - Autoridad garante y plazos de transparencia de cada entidad (§2): mientras no
   consten en fuente oficial, se dicen pendientes.
-- Cuánto puede durar una prórroga en transparencia federal: falta confirmarlo
-  en fuente oficial.
-- Cotejar con el documento oficial las normas de `fundamentos.json` (§5): se
-  vieron en resultados de búsqueda y no se abrió cada documento.
 - Réplica del piloto de Prados de Aragón en otras colonias (§4).

@@ -8,6 +8,7 @@ import unittest
 sys.path.insert(0, os.path.dirname(__file__))
 from test_escritos import HOY, Base  # antes: también abre src y scripts
 
+import cotejar_leyes
 import validate_datos as vd
 from mcp_ciudadano_mexico import destinatarios, escritos, senales
 from mcp_ciudadano_mexico.temas import TEMAS
@@ -299,6 +300,24 @@ class TestDatosEInformacion(Base):
 
 
 class TestCopiasYLeyes(Base):
+    def test_el_cotejo_de_leyes_nota_un_cambio(self):
+        """El texto de la ley no va en el repo: aquí se prueba el programa."""
+        ley = ("Última Reforma DOF 15-12-2025\nArtículo 90. Otra cosa.\n"
+               "Artículo 91. Las denuncias podrán\n3 de 90\nser anónimas.\n"
+               "Artículo 92. Fin.")
+        dato = {"articulo": "Artículo 91", "ultima_reforma": "2025-12-15",
+                "cita": "Las denuncias podrán ser anónimas."}
+        self.assertIsNone(cotejar_leyes.problema(dato, ley))
+        for cambio, dice in (({"ultima_reforma": "2025-12-14"}, "cambió"),
+                             ({"articulo": "Artículo 92"}, "no está"),
+                             ({"cita": "Podrán ser secretas"}, "no está")):
+            self.assertIn(dice, cotejar_leyes.problema(
+                {**dato, **cambio}, ley))
+        for x in escritos.FUNDAMENTOS:
+            self.assertTrue(x["fuente_url"].startswith(
+                "https://www.diputados.gob.mx/LeyesBiblio/pdf/"), x["id"])
+            self.assertRegex(x["ultima_reforma"], r"^\d{4}-\d\d-\d\d$")
+
     def test_dice_cuantas_senadurias_faltan(self):
         b = self.a.crear_borrador(
             "arreglar", "El puente está dañado", "mun-04002", tema="vialidad",

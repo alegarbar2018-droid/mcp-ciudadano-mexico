@@ -49,6 +49,7 @@ CELDA_MINIMA = 5  # casos por grupo para poder publicar la cuenta
 PLAZO_REFERENCIA_DIAS = 20  # naturales; operativo, no es un plazo legal
 # Solicitudes de información a autoridades federales, en días hábiles.
 PLAZO_INFORMACION_FEDERAL = 20
+PRORROGA_INFORMACION_FEDERAL = 10  # lo más que permite el art. 134
 PLAZO_RECURSO_FEDERAL = 15
 FUENTE_PLAZO_FEDERAL = (
     "Ley General de Transparencia y Acceso a la Información Pública "
@@ -396,11 +397,16 @@ def _plazo_informado(aviso, vence_ley):
     # habiles None: no se dijo. Contado en días hábiles, termina después.
     tope = _sumar_dias(recibido, dias, habiles in (None, 1))
     if vence_ley and limite > vence_ley:
+        maximo = sumar_habiles(vence_ley, PRORROGA_INFORMACION_FEDERAL)
+        duda = (f"La autoridad avisó otra fecha, el {_fecha_larga(tope)}. La "
+                "ley le permite tardar hasta 10 días hábiles más si lo "
+                "justifica y te avisa antes de que venza el plazo (art. 134): "
+                f"a más tardar, el {_fecha_larga(maximo)} (fecha estimada). ")
+        if tope > maximo:
+            duda += "La fecha que te dieron se pasa de ese máximo. "
         return _plazo(
-            "legal", vence_ley, FUENTE_PLAZO_FEDERAL, tope,
-            f"La autoridad avisó otra fecha, el {_fecha_larga(tope)}. Aquí no "
-            "está verificado cuánto puede durar una prórroga ni cómo se "
-            "cuenta: confírmalo con la Unidad de Transparencia, porque de esa "
+            "legal", vence_ley, FUENTE_PLAZO_FEDERAL, min(tope, maximo),
+            duda + "Confírmalo con la Unidad de Transparencia, porque de esa "
             "fecha depende el recurso de revisión.")
     return _plazo(
         "informado", limite, "Plazo que informó la autoridad, en días "

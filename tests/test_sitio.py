@@ -138,13 +138,16 @@ class ConductaTest(unittest.TestCase):
             salida[vieja] = resultado();
           }
           enviar('bache'); await enviar('', 80);
-          salida.vacia = resultado();
+          salida.vacia = elemento('desc-error').textContent;
+          salida.enfocado = enfocado; salida.vieja = resultado();
         """)
         for vieja in ("bache", "falla"):
             self.assertIn("Llama al 911", salida[vieja])
             self.assertNotIn("VIEJA", salida[vieja])
             self.assertNotIn("Failed", salida[vieja])
+        # El error va junto a su campo, con el foco ahí.
         self.assertIn("Describe el problema", salida["vacia"])
+        self.assertEqual((salida["enfocado"], salida["vieja"]), ("desc", ""))
 
     def test_los_errores_se_entienden_y_recuerdan_el_911(self):
         salida = self.correr("""

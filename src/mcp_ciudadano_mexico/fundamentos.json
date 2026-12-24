@@ -1,6 +1,6 @@
 {
- "nota": "Citas literales de documentos oficiales vistas en resultados de búsqueda el 2026-12-24. Falta abrir cada documento y cotejar el texto, el número y la última reforma antes de publicarlas como verificadas.",
- "evidencia": "resultado_de_busqueda",
+ "nota": "Citas cotejadas el 2026-12-24 con el PDF completo de cada ley en www.diputados.gob.mx: texto, artículo, fracción y última reforma. Para repetirlo: scripts/cotejar_leyes.py.",
+ "evidencia": "documento_oficial",
  "fundamentos": [
   {
    "id": "cpeum-8",
@@ -28,7 +28,8 @@
     "cfe",
     "pemex"
    ],
-   "nota_interna": "No inventar un plazo en días. CFE y Pemex quedan fuera: actúan como empresas públicas y no consta que este artículo las obligue en el servicio."
+   "nota_interna": "No inventar un plazo en días. CFE y Pemex quedan fuera: actúan como empresas públicas y no consta que este artículo las obligue en el servicio.",
+   "ultima_reforma": "2026-10-07"
   },
   {
    "id": "cpeum-6",
@@ -51,7 +52,8 @@
     "informacion"
    ],
    "cuidado": "Sirve para pedir documentos o datos que ya existen, no para pedir que arreglen algo.",
-   "nota_interna": "Sirve para documentos o datos que ya existen."
+   "nota_interna": "Sirve para documentos o datos que ya existen.",
+   "ultima_reforma": "2026-10-07"
   },
   {
    "id": "lgtaip-14",
@@ -60,7 +62,7 @@
    "que_dice": "No te pueden exigir que expliques por qué quieres la información ni qué harás con ella.",
    "en_la_carta": "la Ley General de Transparencia y Acceso a la Información Pública (artículo 14)",
    "cita": "El ejercicio del derecho de acceso a la información no podrá ser restringido ni estará condicionado a que la persona solicitante acredite interés alguno, ni a que justifique el uso que hará de la información solicitada.",
-   "fuente_url": "https://www.diputados.gob.mx/LeyesBiblio/ref/lgtaip/LGTAIP_orig_20mar25.pdf",
+   "fuente_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LGTAIP.pdf",
    "consultado_en": "2026-12-24",
    "temas": [
     "*"
@@ -71,7 +73,8 @@
    "solo_tipos": [
     "informacion"
    ],
-   "nota_interna": "Es la ley publicada el 20-03-2025; en la de 2015 la regla tenía otro número. En estados y municipios se menciona la ley de transparencia aplicable."
+   "nota_interna": "Es la ley publicada el 20-03-2025; en la de 2015 la regla tenía otro número. En estados y municipios se menciona la ley de transparencia aplicable.",
+   "ultima_reforma": "2025-03-20"
   },
   {
    "id": "cpeum-115-agua",
@@ -80,7 +83,7 @@
    "que_dice": "El agua potable y el drenaje están a cargo del municipio, aunque los preste un organismo.",
    "en_la_carta": "el artículo 115 constitucional, que pone el agua potable y el drenaje a cargo del municipio",
    "cita": "Agua potable, drenaje, alcantarillado, tratamiento y disposición de sus aguas residuales",
-   "fuente_url": "https://www.scjn.gob.mx/sites/default/files/cpeum/documento/2020-06/CPEUM-115.pdf",
+   "fuente_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf",
    "consultado_en": "2026-12-24",
    "temas": [
     "agua_municipal",
@@ -92,8 +95,8 @@
    "excepto_entidades": [
     "09"
    ],
-   "otra_fuente_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf",
-   "nota_interna": "No usar en la Ciudad de México."
+   "nota_interna": "No usar en la Ciudad de México.",
+   "ultima_reforma": "2026-10-07"
   },
   {
    "id": "cpeum-115-alumbrado",
@@ -102,7 +105,7 @@
    "que_dice": "El alumbrado de calles y parques está a cargo del municipio.",
    "en_la_carta": "el artículo 115 constitucional, que pone el alumbrado público a cargo del municipio",
    "cita": "Los Municipios tendrán a su cargo las funciones y servicios públicos siguientes: [...] b) Alumbrado público",
-   "fuente_url": "https://dof.gob.mx/nota_detalle.php?codigo=5750419&fecha=27%2F02%2F2025",
+   "fuente_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf",
    "consultado_en": "2026-12-24",
    "temas": [
     "alumbrado"
@@ -113,7 +116,8 @@
    "excepto_entidades": [
     "09"
    ],
-   "cuidado": "La luz de una casa es asunto de la CFE."
+   "cuidado": "La luz de una casa es asunto de la CFE.",
+   "ultima_reforma": "2026-10-07"
   },
   {
    "id": "cpeum-115-basura",
@@ -122,7 +126,7 @@
    "que_dice": "Recoger la basura y mantener limpias las calles está a cargo del municipio.",
    "en_la_carta": "el artículo 115 constitucional, que pone la limpia y la recolección de basura a cargo del municipio",
    "cita": "Limpia, recolección, traslado, tratamiento y disposición final de residuos",
-   "fuente_url": "https://www.scjn.gob.mx/sites/default/files/cpeum/documento/2020-06/CPEUM-115.pdf",
+   "fuente_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf",
    "consultado_en": "2026-12-24",
    "temas": [
     "basura"
@@ -133,8 +137,8 @@
    "excepto_entidades": [
     "09"
    ],
-   "otra_fuente_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf",
-   "nota_interna": "No usar en la Ciudad de México."
+   "nota_interna": "No usar en la Ciudad de México.",
+   "ultima_reforma": "2026-10-07"
   },
   {
    "id": "cpeum-115-calles",
@@ -143,7 +147,7 @@
    "que_dice": "Las calles, los parques y los jardines están a cargo del municipio.",
    "en_la_carta": "el artículo 115 constitucional, que pone las calles, los parques y los jardines a cargo del municipio",
    "cita": "Calles, parques y jardines y su equipamiento",
-   "fuente_url": "https://www.scjn.gob.mx/sites/default/files/cpeum/documento/2020-06/CPEUM-115.pdf",
+   "fuente_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf",
    "consultado_en": "2026-12-24",
    "temas": [
     "baches"
@@ -154,7 +158,6 @@
    "excepto_entidades": [
     "09"
    ],
-   "otra_fuente_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf",
    "cuidado": "No vale para carreteras federales o estatales.",
    "salvo_que_diga": [
     "carretera",
@@ -162,7 +165,8 @@
     "libramiento",
     "caseta"
    ],
-   "nota_interna": "No usar en la Ciudad de México."
+   "nota_interna": "No usar en la Ciudad de México.",
+   "ultima_reforma": "2026-10-07"
   },
   {
    "id": "cpeum-115-parques",
@@ -171,7 +175,7 @@
    "que_dice": "Los parques y los jardines, con su equipamiento, están a cargo del municipio.",
    "en_la_carta": "el artículo 115 constitucional, que pone los parques y los jardines a cargo del municipio",
    "cita": "Calles, parques y jardines y su equipamiento",
-   "fuente_url": "https://www.scjn.gob.mx/sites/default/files/cpeum/documento/2020-06/CPEUM-115.pdf",
+   "fuente_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf",
    "consultado_en": "2026-12-24",
    "temas": [
     "parques_mercados"
@@ -182,7 +186,6 @@
    "excepto_entidades": [
     "09"
    ],
-   "otra_fuente_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf",
    "si_dice": [
     "parque*",
     "jardin*",
@@ -191,7 +194,8 @@
     "plaza*"
    ],
    "cuidado": "No habla de mercados.",
-   "nota_interna": "Solo se usa si el texto trata de un parque o jardín."
+   "nota_interna": "Solo se usa si el texto trata de un parque o jardín.",
+   "ultima_reforma": "2026-10-07"
   },
   {
    "id": "cpeum-115-seguridad",
@@ -200,7 +204,7 @@
    "que_dice": "La policía preventiva municipal y el tránsito están a cargo del municipio.",
    "en_la_carta": "el artículo 115 constitucional, que pone la policía preventiva y el tránsito a cargo del municipio",
    "cita": "Seguridad pública, en los términos del artículo 21 de esta Constitución, policía preventiva municipal y tránsito",
-   "fuente_url": "https://www.scjn.gob.mx/sites/default/files/cpeum/documento/2020-06/CPEUM-115.pdf",
+   "fuente_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf",
    "consultado_en": "2026-12-24",
    "temas": [
     "seguridad_local"
@@ -212,7 +216,7 @@
     "09"
    ],
    "cuidado": "Sirve para pedir vigilancia, no para denunciar un delito.",
-   "otra_fuente_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf"
+   "ultima_reforma": "2026-10-07"
   },
   {
    "id": "cpeum-115-transito",
@@ -221,7 +225,7 @@
    "que_dice": "El tránsito está a cargo del municipio, junto con la policía preventiva.",
    "en_la_carta": "el artículo 115 constitucional, que pone la policía preventiva y el tránsito a cargo del municipio",
    "cita": "Seguridad pública, en los términos del artículo 21 de esta Constitución, policía preventiva municipal y tránsito",
-   "fuente_url": "https://www.scjn.gob.mx/sites/default/files/cpeum/documento/2020-06/CPEUM-115.pdf",
+   "fuente_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf",
    "consultado_en": "2026-12-24",
    "temas": [
     "vialidad"
@@ -233,7 +237,6 @@
     "09"
    ],
    "cuidado": "Sirve para pedir atención vial, no para obras como un puente o una banqueta.",
-   "otra_fuente_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf",
    "si_dice": [
     "semaforo*",
     "transito",
@@ -246,7 +249,8 @@
     "autopista",
     "libramiento",
     "caseta"
-   ]
+   ],
+   "ultima_reforma": "2026-10-07"
   },
   {
    "id": "cpeum-4-agua",
@@ -254,8 +258,8 @@
    "articulo": "Artículo 4o. (derecho al agua)",
    "que_dice": "Toda persona tiene derecho a contar con agua suficiente, limpia y que pueda pagar.",
    "en_la_carta": "el artículo 4o. constitucional, que reconoce el derecho al agua suficiente y salubre",
-   "cita": "toda persona tiene derecho al acceso, disposición y saneamiento de agua para consumo personal y doméstico en forma suficiente, salubre, aceptable y asequible",
-   "fuente_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf_mov/Constitucion_Politica.pdf",
+   "cita": "Toda persona tiene derecho al acceso, disposición y saneamiento de agua para consumo personal y doméstico en forma suficiente, salubre, aceptable y asequible",
+   "fuente_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf",
    "consultado_en": "2026-12-24",
    "temas": [
     "agua_municipal",
@@ -267,7 +271,8 @@
     "municipal"
    ],
    "cuidado": "Que puedas pagarla no quiere decir que sea gratuita.",
-   "nota_interna": "No citar cantidades en litros."
+   "nota_interna": "No citar cantidades en litros.",
+   "ultima_reforma": "2026-10-07"
   },
   {
    "id": "cpeum-4-movilidad",
@@ -276,7 +281,7 @@
    "que_dice": "Toda persona tiene derecho a moverse con seguridad vial, accesibilidad y calidad.",
    "en_la_carta": "el artículo 4o. constitucional, que reconoce el derecho a la movilidad con seguridad vial",
    "cita": "Toda persona tiene derecho a la movilidad en condiciones de seguridad vial, accesibilidad, eficiencia, sostenibilidad, calidad, inclusión e igualdad.",
-   "fuente_url": "https://www.dof.gob.mx/nota_detalle.php?codigo=5608174&fecha=18/12/2020&print=true",
+   "fuente_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf",
    "consultado_en": "2026-12-24",
    "temas": [
     "baches",
@@ -289,7 +294,8 @@
     "federal",
     "estatal",
     "municipal"
-   ]
+   ],
+   "ultima_reforma": "2026-10-07"
   },
   {
    "id": "cpeum-4-salud",
@@ -298,7 +304,7 @@
    "que_dice": "Toda persona tiene derecho a la protección de la salud.",
    "en_la_carta": "el artículo 4o. constitucional, que reconoce el derecho a la protección de la salud",
    "cita": "Toda Persona tiene derecho a la protección de la salud.",
-   "fuente_url": "https://www.gob.mx/salud/articulos/constitucion-politica-de-los-estados-unidos-mexicano-articulo-4",
+   "fuente_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf",
    "consultado_en": "2026-12-24",
    "temas": [
     "salud",
@@ -309,7 +315,8 @@
     "estatal",
     "municipal"
    ],
-   "cuidado": "No promete un plazo ni un medicamento concreto."
+   "cuidado": "No promete un plazo ni un medicamento concreto.",
+   "ultima_reforma": "2026-10-07"
   },
   {
    "id": "cpeum-4-ambiente",
@@ -317,8 +324,8 @@
    "articulo": "Artículo 4o. (medio ambiente sano)",
    "que_dice": "Toda persona tiene derecho a un medio ambiente sano.",
    "en_la_carta": "el artículo 4o. constitucional, que reconoce el derecho a un medio ambiente sano",
-   "cita": "toda persona tiene derecho a un medio ambiente sano",
-   "fuente_url": "https://www.scjn.gob.mx/asaber/transcripcion/la-constitucion/articulo-4.pdf",
+   "cita": "Toda persona tiene derecho a un medio ambiente sano",
+   "fuente_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf",
    "consultado_en": "2026-12-24",
    "temas": [
     "medio_ambiente",
@@ -329,7 +336,8 @@
     "estatal",
     "municipal"
    ],
-   "cuidado": "Cuenta lo que viste, sin acusar a nadie de causar el daño si no tienes pruebas."
+   "cuidado": "Cuenta lo que viste, sin acusar a nadie de causar el daño si no tienes pruebas.",
+   "ultima_reforma": "2026-10-07"
   },
   {
    "id": "cpeum-4-ninez",
@@ -337,8 +345,8 @@
    "articulo": "Artículo 4o. (interés superior de la niñez)",
    "que_dice": "Toda autoridad debe poner por delante los derechos de niñas, niños y adolescentes.",
    "en_la_carta": "el artículo 4o. constitucional, que protege el interés superior de la niñez",
-   "cita": "en todas las decisiones y actuaciones del Estado se velará y cumplirá con el principio del interés superior de la niñez, garantizando de manera plena sus derechos",
-   "fuente_url": "https://www.scjn.gob.mx/asaber/transcripcion/la-constitucion/articulo-4.pdf",
+   "cita": "En todas las decisiones y actuaciones del Estado se velará y cumplirá con el principio del interés superior de la niñez, garantizando de manera plena sus derechos",
+   "fuente_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf",
    "consultado_en": "2026-12-24",
    "temas": [
     "ninez"
@@ -349,7 +357,8 @@
     "municipal"
    ],
    "cuidado": "No pongas el nombre ni datos que identifiquen a la niña o al niño.",
-   "nota_interna": "No escribir el nombre ni datos que identifiquen a la niña o al niño."
+   "nota_interna": "No escribir el nombre ni datos que identifiquen a la niña o al niño.",
+   "ultima_reforma": "2026-10-07"
   },
   {
    "id": "cpeum-4-violencias",
@@ -358,7 +367,7 @@
    "que_dice": "Toda persona tiene derecho a vivir sin violencia.",
    "en_la_carta": "el artículo 4o. constitucional, que reconoce el derecho a una vida libre de violencias",
    "cita": "Toda persona tiene derecho a vivir una vida libre de violencias, el Estado tiene deberes reforzados de protección con las mujeres, adolescentes, niñas y niños.",
-   "fuente_url": "https://dof.gob.mx/nota_detalle.php?codigo=5743185&fecha=15%2F11%2F2024&print=true",
+   "fuente_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf",
    "consultado_en": "2026-12-24",
    "temas": [
     "violencia_familiar"
@@ -368,7 +377,8 @@
     "estatal",
     "municipal"
    ],
-   "cuidado": "El escrito no sustituye la denuncia ni la orden de protección."
+   "cuidado": "El escrito no sustituye la denuncia ni la orden de protección.",
+   "ultima_reforma": "2026-10-07"
   },
   {
    "id": "cpeum-1-discriminacion",
@@ -377,7 +387,7 @@
    "que_dice": "Nadie puede ser discriminado por su origen, género, edad, discapacidad, condición social, salud, religión u opiniones, entre otros motivos.",
    "en_la_carta": "el artículo 1o. constitucional, que prohíbe la discriminación",
    "cita": "Queda prohibida toda discriminación motivada por origen étnico o nacional, el género, la edad, las discapacidades, la condición social, las condiciones de salud, la religión, las opiniones",
-   "fuente_url": "https://www.diputados.gob.mx/LeyesBiblio/doc/CPEUM.doc",
+   "fuente_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf",
    "consultado_en": "2026-12-24",
    "temas": [
     "discriminacion"
@@ -387,7 +397,8 @@
     "estatal",
     "municipal"
    ],
-   "nota_interna": "La cita está cortada: la lista de motivos sigue."
+   "nota_interna": "La cita está cortada: la lista de motivos sigue.",
+   "ultima_reforma": "2026-10-07"
   },
   {
    "id": "cpeum-1-derechos",
@@ -405,7 +416,8 @@
     "federal",
     "estatal",
     "municipal"
-   ]
+   ],
+   "ultima_reforma": "2026-10-07"
   },
   {
    "id": "cpeum-17",
@@ -414,7 +426,7 @@
    "que_dice": "Tienes derecho a que los tribunales resuelvan tu asunto en los plazos que marca la ley.",
    "en_la_carta": "el artículo 17 constitucional, que reconoce el derecho a que los tribunales resuelvan en los plazos de ley",
    "cita": "Toda persona tiene derecho a que se le administre justicia por tribunales que estarán expeditos para impartirla en los plazos y términos que fijen las leyes",
-   "fuente_url": "https://www.scjn.gob.mx/sites/default/files/cpeum/documento/cpeum.pdf",
+   "fuente_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf",
    "consultado_en": "2026-12-24",
    "temas": [
     "justicia"
@@ -432,7 +444,8 @@
     "jueces",
     "sentencia*"
    ],
-   "cuidado": "Solo para asuntos en juzgados o tribunales."
+   "cuidado": "Solo para asuntos en juzgados o tribunales.",
+   "ultima_reforma": "2026-10-07"
   },
   {
    "id": "lge-7",
@@ -485,7 +498,8 @@
     "colegio",
     "colegiatura*"
    ],
-   "cuidado": "Solo escuelas públicas."
+   "cuidado": "Solo escuelas públicas.",
+   "ultima_reforma": "2026-01-15"
   },
   {
    "id": "lgv-7",
@@ -494,7 +508,7 @@
    "que_dice": "La víctima tiene derecho a pedir y recibir ayuda a tiempo y gratis.",
    "en_la_carta": "el artículo 7 de la Ley General de Víctimas, que reconoce el derecho a recibir ayuda oportuna y gratuita",
    "cita": "solicitar y a recibir ayuda, asistencia y atención en forma oportuna, rápida, equitativa, gratuita y efectiva",
-   "fuente_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf_mov/Ley_General_de_Victimas.pdf",
+   "fuente_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LGV.pdf",
    "consultado_en": "2026-12-24",
    "temas": [
     "extorsion",
@@ -505,7 +519,8 @@
     "estatal",
     "municipal"
    ],
-   "nota_interna": "Citar solo el artículo, sin fracción."
+   "nota_interna": "Citar solo el artículo, sin fracción.",
+   "ultima_reforma": "2024-04-01"
   },
   {
    "id": "lgra-91",
@@ -514,7 +529,7 @@
    "que_dice": "Puedes denunciar sin dar tu nombre. Si lo das, quien investiga debe mantenerlo confidencial.",
    "en_la_carta": "el artículo 91 de la Ley General de Responsabilidades Administrativas, que permite denunciar y protege la identidad de quien denuncia",
    "cita": "Las denuncias podrán ser anónimas. En su caso, las autoridades investigadoras mantendrán con carácter de confidencial la identidad de las personas que denuncien las presuntas infracciones.",
-   "fuente_url": "http://www.diputados.gob.mx/LeyesBiblio/pdf/LGRA.pdf",
+   "fuente_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LGRA.pdf",
    "consultado_en": "2026-12-24",
    "temas": [
     "corrupcion"
@@ -525,7 +540,8 @@
     "municipal"
    ],
    "cuidado": "Que tu nombre sea confidencial no garantiza que nadie se entere: no pongas detalles que te delaten.",
-   "nota_interna": "No prometer protección contra represalias."
+   "nota_interna": "No prometer protección contra represalias.",
+   "ultima_reforma": "2025-12-15"
   },
   {
    "id": "lfpc-7",
@@ -534,7 +550,7 @@
    "que_dice": "Todo proveedor debe respetar los precios, garantías, plazos y condiciones que ofreció.",
    "en_la_carta": "el artículo 7 de la Ley Federal de Protección al Consumidor, que obliga a respetar lo ofrecido",
    "cita": "Todo proveedor está obligado a informar y a respetar los precios, tarifas, garantías, cantidades, calidades, medidas, intereses, cargos, términos, restricciones, plazos, fechas, modalidades, reservaciones y demás condiciones",
-   "fuente_url": "http://www.diputados.gob.mx/LeyesBiblio/pdf/LFPC.pdf",
+   "fuente_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPC.pdf",
    "consultado_en": "2026-12-24",
    "temas": [
     "consumo"
@@ -543,7 +559,8 @@
     "federal"
    ],
    "cuidado": "Es para reclamar a una empresa ante PROFECO, no por un servicio público.",
-   "nota_interna": "La cita está cortada al final."
+   "nota_interna": "La cita está cortada al final.",
+   "ultima_reforma": "2025-12-12"
   },
   {
    "id": "lmtr-185",
@@ -552,7 +569,7 @@
    "que_dice": "Quien usa telefonía, internet o televisión de paga tiene los derechos de esta ley y los de la ley del consumidor.",
    "en_la_carta": "el artículo 185 de la Ley en Materia de Telecomunicaciones y Radiodifusión, que protege a quienes usan estos servicios",
    "cita": "Los usuarios gozarán de los derechos previstos en esta Ley y en la Ley Federal de Protección al Consumidor, así como en las demás disposiciones aplicables.",
-   "fuente_url": "https://sidof.segob.gob.mx/notas/docFuente/5763167",
+   "fuente_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LMTR.pdf",
    "consultado_en": "2026-12-24",
    "temas": [
     "telecom"
@@ -560,7 +577,8 @@
    "niveles": [
     "federal"
    ],
-   "nota_interna": "Es la ley publicada el 16-07-2025; no citar la anterior."
+   "nota_interna": "Es la ley publicada el 16-07-2025; no citar la anterior.",
+   "ultima_reforma": "2025-07-16"
   },
   {
    "id": "lpdusf-50bis",
@@ -569,7 +587,7 @@
    "que_dice": "Puedes elegir entre reclamar en la unidad especializada del banco o en CONDUSEF.",
    "en_la_carta": "el artículo 50 Bis de la Ley de Protección y Defensa al Usuario de Servicios Financieros, que permite elegir dónde reclamar",
    "cita": "Los Usuarios podrán a su elección presentar su consulta o reclamación ante la Unidad Especializada de la Institución Financiera de que se trate o ante la Comisión Nacional.",
-   "fuente_url": "http://www.diputados.gob.mx/LeyesBiblio//pdf/LPDUSF.pdf",
+   "fuente_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LPDUSF.pdf",
    "consultado_en": "2026-12-24",
    "temas": [
     "servicios_financieros"
@@ -577,7 +595,8 @@
    "niveles": [
     "federal"
    ],
-   "cuidado": "Tú eliges. La CONDUSEF recomienda reclamar primero en la unidad especializada (UNE) y guardar el folio."
+   "cuidado": "Tú eliges. La CONDUSEF recomienda reclamar primero en la unidad especializada (UNE) y guardar el folio.",
+   "ultima_reforma": "2025-11-14"
   },
   {
    "id": "lgds-10",
@@ -605,7 +624,8 @@
     "no me aceptan",
     "solicite entrar",
     "quiero entrar"
-   ]
+   ],
+   "ultima_reforma": "2026-01-15"
   }
  ]
 }

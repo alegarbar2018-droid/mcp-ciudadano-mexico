@@ -201,7 +201,7 @@ class TestFechasYPlazos(CasoBase):
         self.assertEqual(self.totales()["vencidos_sin_respuesta"], 0)
 
     def test_una_prorroga_no_mueve_la_fecha_del_recurso(self):
-        """No consta su tope: vale la fecha más temprana y se avisa."""
+        """Vale la fecha más temprana; la ley permite 10 días hábiles más."""
         caso_id = self.solicitud()
         r = self.responder(caso_id, "acuse_con_folio", "2026-11-03",
                            plazo_informado_dias=300,
@@ -209,16 +209,21 @@ class TestFechasYPlazos(CasoBase):
         s = r["caso"]["seguimiento"]
         self.assertEqual((s["tipo_plazo"], s["fecha_limite_estimada"]),
                          ("legal", "2026-12-01"))
-        self.assertEqual(s["fecha_limite_mas_tardia"], "2027-08-30")
+        self.assertEqual(s["fecha_limite_mas_tardia"], "2026-12-15")
         self.assertEqual(s["limite_recurso"]["fecha_estimada"], "2026-12-22")
         for texto in (r["avisos"][0], s["siguiente_paso"]):
-            self.assertIn("no está verificado cuánto puede durar", texto)
-        self.assertNotIn("hasta 10", s["fuente_plazo"])
-        # Tampoco se acusa a la autoridad mientras haya duda.
-        self.assertIs(s["supera_plazo"], False)
-        self.assertEqual(self.totales()["vencidos_sin_respuesta"], 0)
-        self.assertNotIn("terminó", self.a.preparar_seguimiento(
-            caso_id)["texto"])
+            self.assertIn("hasta 10 días hábiles más", texto)
+            self.assertIn("30 de agosto de 2027", texto)
+            self.assertIn("se pasa de ese máximo", texto)
+        # No se acusa a la autoridad mientras la prórroga pueda valer.
+        with self.el_dia(2026, 12, 15):
+            self.assertIs(self.seguimiento(caso_id)["supera_plazo"], False)
+            self.assertEqual(self.totales()["vencidos_sin_respuesta"], 0)
+            self.assertNotIn("terminó", self.a.preparar_seguimiento(
+                caso_id)["texto"])
+        with self.el_dia(2026, 12, 16):
+            self.assertIs(self.seguimiento(caso_id)["supera_plazo"], True)
+            self.assertEqual(self.totales()["vencidos_sin_respuesta"], 1)
 
     def test_con_prorroga_no_se_dice_que_el_recurso_ya_termino(self):
         caso_id = self.solicitud()
