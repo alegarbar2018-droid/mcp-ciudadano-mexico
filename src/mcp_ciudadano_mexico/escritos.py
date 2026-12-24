@@ -1262,7 +1262,14 @@ def avisos_de_cuidado(e, copias, control=None):
         avisos.append(
             "Puedes quitar tu nombre y tu medio de respuesta. Sin un medio no "
             "podrán contestarte ni pedirte más datos. Quita también de los "
-            "hechos lo que te delate, como «vivo enfrente».")
+            "hechos lo que te delate, como «vivo enfrente», y lo que señale a "
+            "la víctima o a otra persona: algo que solo ella sabe, o que solo "
+            "le pasó a ella.")
+        if not e.menor and senales.delata_a_quien_conto(e.hechos):
+            avisos.insert(
+                0, "No lo envíes así: el texto deja saber quién te lo contó, "
+                "y podrían tomar represalias. Escribe los hechos sin decir "
+                "de dónde los supiste, por ejemplo «Se comenta que…».")
     if e.menor:
         avisos.insert(
             0, "Primero la seguridad; el escrito va después. No pongas en él "

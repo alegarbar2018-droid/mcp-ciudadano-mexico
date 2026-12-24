@@ -112,7 +112,13 @@ PARTES = {
         "Lo que contó la persona, redactado por ti con claridad y buena "
         "ortografía. No agregues, quites ni exageres nada, y confírmalo con "
         "ella. No repitas aquí lo que va en «que_pide», «desde_cuando» o "
-        "«ubicacion».", 3000),
+        "«ubicacion». Si es delicado, no pongas nada que delate a la persona, "
+        "a quien se lo contó ni a la víctima: ni parentesco, trabajo o casa, "
+        "ni un hecho único («a una vecina le pidió…», «ella me contó», «a "
+        "quien reclamó le mataron sus animales»), ni planes de salida. Dilo "
+        "en general: «condiciona el agua a cambio de favores», «se comenta "
+        "que ya se pagó». Si solo pide el trámite, tampoco insinúes la causa "
+        "(«de un día para otro», «sin pagos»).", 3000),
     "desde_cuando": _texto(
         "Desde cuándo pasa, como lo dijo: «hace 3 meses», «desde enero». En "
         "una solicitud de información, el periodo que interesa.", 200),
@@ -146,6 +152,15 @@ PARTES = {
                        "represalias: la carta sale sobria y sin copias. "
                        "false si es una falla, un trámite o una idea: sale "
                        "con copias. Si dudas, pregúntale; mientras, true."},
+    "quiere_denunciar": {
+        "type": "boolean",
+        "description": "Solo si delicado=true, y solo después de "
+                       "preguntárselo. true: quiere contarlo a la autoridad, "
+                       "sabiendo que podrían deducir quién habló. false: solo "
+                       "quiere el trámite o la reparación; entonces hechos, "
+                       "asunto y que_pide van sin nada delicado. Si no se lo "
+                       "has preguntado, omítelo: no se redacta y te digo qué "
+                       "preguntar."},
     "ofrece_fotos": _confirmacion("dijo que tiene fotos y puede enviarlas"),
     "ofrece_reconocer": _confirmacion(
         "quiere ofrecer que compartirá el buen resultado con su colonia"),
@@ -462,11 +477,12 @@ HERRAMIENTAS_REMOTAS = (
 _INSTRUCCIONES = """\
 Ayudas a personas en México a encontrar a la autoridad que debe atender un \
 problema, escribirle y darle seguimiento.
-- Emergencia primero: si hay peligro, lo primero es llamar al 911. Si tú lo \
+- Emergencia primero: si hay peligro, llamar al 911. Si tú lo \
 notas, indícalo en «peligro». Comunica la acción de emergencia y no \
 repitas la consulta.
 - «delicado»: true si alguien le hace algo a otra persona o teme \
-represalias, aunque use rodeos («se porta raro con mi niña»), o si dudas.
+represalias, aunque use rodeos, o si dudas. Pregunta si lo cuenta o \
+solo pide el trámite.
 - La persona cuenta como pueda, por voz o con faltas. Nunca le pidas leyes \
 ni redacción. Pregunta de una en una.
 - Tema: si es claro, dalo en «tema» desde la primera llamada. Repite solo si \

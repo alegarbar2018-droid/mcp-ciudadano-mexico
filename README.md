@@ -99,8 +99,9 @@ Escríbele a tu asistente como hablas:
 3. **A quién va.** Te da las líneas *Para* y *CC* listas para pegar: la
    autoridad responsable y copia a quienes pueden ayudar, como las senadurías
    de tu estado. Solo usa correos verificados. Quien recibe copia ve tu nombre
-   y todo el texto: tú decides. Los asuntos delicados salen sin copias, y si
-   señalas a una autoridad te dice quién más puede recibir tu escrito.
+   y todo el texto: tú decides. En los asuntos delicados te pregunta antes si
+   quieres contarlos; salen sin copias, y si señalas a una autoridad te dice
+   quién más puede recibir tu escrito.
 4. **El envío lo haces tú**, por el canal oficial. Anota el folio.
 5. **El caso** (versión local). Cuando confirmas que ya lo enviaste,
    `crear_caso` y `registrar_envio` lo guardan con fecha y folio.

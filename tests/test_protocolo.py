@@ -268,7 +268,13 @@ class TestIndicaciones(unittest.TestCase):
                  if c != "titulo" or nombre == "crear_caso"}
             self.assertIn("delicado",
                           error_de(servidor.procesar(llamar(nombre, d))))
-            r = servidor.procesar(llamar(nombre, {**d, "delicado": True}))
+            d["delicado"] = True
+            r = servidor.procesar(llamar(nombre, d))
+            r = r["result"]["structuredContent"]
+            self.assertIsNone(r["texto"], nombre)
+            self.assertIn("quiere_denunciar", r["antes_de_redactar"])
+            r = servidor.procesar(llamar(
+                nombre, {**d, "quiere_denunciar": True}))
             r = r["result"]["structuredContent"]
             self.assertFalse(r["destinatarios"]["linea_cc"], nombre)
 

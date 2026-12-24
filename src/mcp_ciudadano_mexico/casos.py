@@ -74,6 +74,24 @@ _PELIGROS_PERSONALES = {
 _PARTES = ("hechos", "desde_cuando", "a_quien_afecta", "intentos_previos",
            "que_pide", "ubicacion", "asunto", "beneficio")
 _DECIDE = ("ofrece_reconocer", "ofrece_fotos", "copias", "delicado")
+_ANTES_DE_CONTARLO = (
+    "Todavía no hay escrito, a propósito: contarlo puede exponerla, porque "
+    "quien lo hizo podría deducir quién habló. Pregúntale y repite la misma "
+    "llamada con «quiere_denunciar».")
+_AUN_DELICADO = (
+    "Todavía no hay escrito: si solo quiere el trámite, lo delicado no va en "
+    "la carta. Da en «hechos», «asunto» y «que_pide» solo la falla o el "
+    "trámite, sin quién lo hizo, amenazas ni sospechas.")
+_OPCIONES_DELICADO = (
+    "Solo el trámite o la reparación: quiere_denunciar=false, y nada "
+    "delicado en los campos que se copian.",
+    "Contarlo a la autoridad que puede investigarlo: quiere_denunciar=true, "
+    "sin datos que delaten a nadie.",
+    "Avisar sin dar su nombre: el 089 recibe denuncias anónimas. Si hay "
+    "peligro ahora, 911.")
+_SOLO_TRAMITE = (
+    "El escrito pide solo el trámite, como decidió la persona. Lo delicado no "
+    "aparece ni se guarda. Si después quiere denunciarlo, va en otro escrito.")
 
 
 def _hoy():
@@ -1355,10 +1373,24 @@ class CasosMixin:
     def crear_borrador(self, tipo, descripcion, responsable_id=None,
                        nombre_solicitante=None, ubicacion=None,
                        peligro=None, tema=None, estado=None, municipio=None,
-                       seccion=None, intensidad="cordial", **contado):
+                       seccion=None, intensidad="cordial",
+                       quiere_denunciar=None, **contado):
         _opcion(tipo, "tipo", TIPOS_CASO)
         _opcion(intensidad, "intensidad", INTENSIDADES)
         descripcion = _texto(descripcion, "descripcion", obligatorio=True)
+        if contado.get("delicado") is True and quiere_denunciar is not True:
+            pausa, limpio, emergencia = self._antes_de_contarlo(
+                quiere_denunciar, peligro, descripcion=descripcion,
+                ubicacion=ubicacion, **contado)
+            if pausa:
+                return pausa
+            salida = self.crear_borrador(
+                tipo, responsable_id=responsable_id,
+                nombre_solicitante=nombre_solicitante, tema=tema,
+                estado=estado, municipio=municipio, seccion=seccion,
+                intensidad=intensidad, **limpio)
+            return {**salida, "emergencia": emergencia,
+                    "avisos": [_SOLO_TRAMITE, *salida["avisos"]]}
         nombre = _texto(nombre_solicitante, "nombre_solicitante")
         estado, municipio = _texto(estado, "estado"), _texto(
             municipio, "municipio")
@@ -1418,13 +1450,61 @@ class CasosMixin:
                     "envía mensajes a autoridades. No es asesoría legal.",
         }
 
+    @staticmethod
+    def _antes_de_contarlo(quiere_denunciar, peligro, **contado):
+        """(pausa, campos sin lo delicado, emergencia).
+
+        Lo delicado no se escribe hasta que la persona lo decide. Si solo
+        quiere el trámite, lo que contó de más no pasa a la carta ni a la
+        base.
+        """
+        emergencia = detectar_emergencia(
+            f"{contado['descripcion']}. {contado.get('hechos') or ''}",
+            peligro)
+        copiable = ". ".join(
+            t for c, t in contado.items()
+            if c != "descripcion" and isinstance(t, str))
+        if quiere_denunciar is False and contado.get("hechos") and not (
+                senales.hay_delito(copiable)
+                or senales.conviene_confirmar(copiable)
+                or senales.delata_a_quien_conto(copiable)
+                or _peligros(detectar_emergencia(copiable))
+                & _PELIGROS_PERSONALES):
+            return None, {**contado, "descripcion": contado["hechos"],
+                          "delicado": False,
+                          "copias": contado.get("copias") or False}, emergencia
+        return {
+            "emergencia": emergencia, "texto": None,
+            "antes_de_redactar": _ANTES_DE_CONTARLO
+            if quiere_denunciar is None else _AUN_DELICADO,
+            "pregunta": "¿Quieres que la carta cuente eso, o solo que pida "
+                        "lo que necesitas? Quien lo hizo podría deducir quién "
+                        "habló.",
+            "opciones": list(_OPCIONES_DELICADO),
+            "si_no_es_delicado": "Si te equivocaste y es una falla o un "
+                                 "trámite común, repite con delicado=false.",
+        }, None, emergencia
+
     # ---------- casos ----------
     def crear_caso(self, tipo, titulo, descripcion, tema=None,
                    responsable_id=None, estado=None, municipio=None,
                    seccion=None, idempotency_key=None, peligro=None,
-                   **contado):
+                   quiere_denunciar=None, **contado):
         """Guarda el caso y devuelve también su primer escrito."""
         _opcion(tipo, "tipo", TIPOS_CASO)
+        if contado.get("delicado") is True and quiere_denunciar is not True:
+            pausa, limpio, emergencia = self._antes_de_contarlo(
+                quiere_denunciar, peligro, descripcion=_texto(
+                    descripcion, "descripcion", obligatorio=True),
+                titulo=_texto(titulo, "titulo", obligatorio=True), **contado)
+            if pausa:
+                return {**pausa, "guardado": False}
+            salida = self.crear_caso(
+                tipo, tema=tema, responsable_id=responsable_id,
+                estado=estado, municipio=municipio, seccion=seccion,
+                idempotency_key=idempotency_key, **limpio)
+            return {**salida, "emergencia": emergencia,
+                    "avisos": [_SOLO_TRAMITE, *salida["avisos"]]}
         datos = {
             "tipo": tipo,
             "titulo": _texto(titulo, "titulo", obligatorio=True),

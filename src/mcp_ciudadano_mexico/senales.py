@@ -303,3 +303,19 @@ def hay_danos_a_personas(texto):
     return bool(re.search(
         r"\b(?:herid|lesion|lastim|falleci|muri|muert|enferm|hospitaliz|"
         r"atropell|fractur)\w*", norm(texto)))
+
+
+_QUIEN = (r"mi (?:\w+ )?(?:cunad[oa]|prim[oa]|herman[oa]|espos[oa]|marido|"
+          r"tio|tia|sobrin[oa]|papa|mama|hij[oa]|yerno|nuera|suegr[oa]|"
+          r"compadre|comadre|amig[oa]|vecin[oa]|conocid[oa]|companer[oa]|"
+          r"novi[oa]|pareja)")
+_DELATA = re.compile(
+    rf"\b(?:segun|dice|me (?:dijo|conto|platico|cuenta)|"
+    rf"(?:supe|entere) por|lo sabe) {_QUIEN}\b|"
+    rf"\b{_QUIEN} (?:\w+ ){{0,2}}?(?:trabaja|trabajaba|labora|dice|dijo|"
+    r"conto|cuenta|platico|vio|sabe|es (?:policia|empleado|empleada))\b")
+
+
+def delata_a_quien_conto(texto):
+    """¿El relato deja saber quién dio la información?"""
+    return bool(_DELATA.search(norm(texto or "")))

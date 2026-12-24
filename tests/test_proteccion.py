@@ -89,7 +89,8 @@ class TestDelicados(Base):
     def test_la_marca_del_asistente_vale_en_todo_el_caso(self):
         relato = "ahi pasan cosas en la noche"
         self.assertTrue(lineas(self.todos("alumbrado", relato)[0])[1])
-        for salida in self.todos("alumbrado", relato, delicado=True):
+        for salida in self.todos("alumbrado", relato, delicado=True,
+                                 quiere_denunciar=True):
             self.assertEqual(lineas(salida)[1], "")
             self.assertNotIn("Solicito su apoyo", salida["texto"]
                              if "texto" in salida else str(salida["escrito"]))
@@ -160,6 +161,71 @@ class TestDelicados(Base):
             **NEZA)
         self.assertEqual(lineas(b), ("", ""))
         self.assertIn("Fiscalía", b["destinatarios"]["como_enviarlo"])
+
+
+class TestAntesDeContarlo(Base):
+    RELATO = ("ya no aguanto los perros sueltos del vecino. fui a decirle y me "
+              "enseño lo que trae fajado y pregunto a que hora llega mi señora")
+    DATOS = {"tema": "fauna", "delicado": True, **NEZA}
+
+    def pide(self, nombre, **datos):
+        if nombre == "crear_caso":
+            datos["titulo"] = "Perros sueltos"
+        return getattr(self.a, nombre)(
+            "arreglar", descripcion=self.RELATO, **self.DATOS, **datos)
+
+    def test_no_hay_escrito_hasta_que_la_persona_decide(self):
+        for nombre in ("crear_borrador", "crear_caso"):
+            for datos in ({}, {"quiere_denunciar": False},
+                          {"quiere_denunciar": False, "hechos":
+                           "El vecino me amenazó con una pistola."}):
+                r = self.pide(nombre, **datos)
+                self.assertIsNone(r["texto"], (nombre, datos))
+                self.assertNotIn("destinatarios", r)
+        self.assertEqual(self.a.listar_casos()["casos"], [])
+
+    def test_solo_el_tramite_deja_fuera_y_sin_guardar_lo_delicado(self):
+        limpio = {"quiere_denunciar": False,
+                  "hechos": "Hay perros sueltos en la calle.",
+                  "que_pide": "recoger a los perros sueltos"}
+        b = self.pide("crear_borrador", **limpio)
+        c = self.pide("crear_caso", **limpio)
+        self.a.registrar_envio(c["id"], "ventanilla", "F-1", True,
+                               "2026-10-01")
+        s = self.a.preparar_seguimiento(c["id"])
+        for salida in (b, c, s, self.a.consultar_caso(c["id"])):
+            self.assertNotRegex(str(salida), "fajado|mi señora")
+        self.assertIn("perros sueltos", b["texto"])
+        self.assertEqual({lineas(x)[1] for x in (b, c, s)}, {""})
+
+    def test_la_emergencia_se_dice_aunque_no_haya_escrito(self):
+        r = self.a.crear_borrador(
+            "reportar", "se me hace raro lo de mi vecina", delicado=True,
+            peligro="violencia_familiar")
+        self.assertEqual(next(iter(r)), "emergencia")
+        self.assertIn("911", str(r["emergencia"]))
+
+
+class TestQuienLoConto(Base):
+    def avisa(self, hechos, **datos):
+        r = self.a.crear_borrador(
+            "reportar", "aviso", hechos=hechos, tema="corrupcion",
+            delicado=True, quiere_denunciar=True,
+            **NEZA, **datos)
+        return any("quién te lo contó" in a for a in r["avisos"])
+
+    def test_avisa_si_el_texto_delata_a_quien_dio_la_informacion(self):
+        for hechos in (
+                "Según mi cuñado, la obra ya se pagó completa.",
+                "Mi cuñado trabaja en la constructora y la mitad regresó.",
+                "Me contó mi vecina que venden permisos.",
+                "Lo supe por mi hermano, que es policía."):
+            self.assertTrue(self.avisa(hechos), hechos)
+        for hechos in (
+                "Se comenta que la obra ya se pagó completa.",
+                "Me pidieron dinero para dejar salir a mi hermano.",
+                "Temo por mi hijo. Le cobran por usar la cancha."):
+            self.assertFalse(self.avisa(hechos), hechos)
 
 
 class TestQueFalta(Base):

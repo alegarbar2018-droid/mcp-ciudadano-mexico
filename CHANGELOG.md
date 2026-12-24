@@ -22,6 +22,11 @@ con `cobertura_catalogo`.
   o hay miedo a represalias. Con esa marca, ningún escrito del caso lleva
   copias. Es obligatorio en `crear_borrador` y `crear_caso`: no se redacta sin
   decidirlo, porque ninguna lista de palabras reconoce todos los rodeos.
+- En un asunto delicado no hay escrito hasta preguntar a la persona si quiere
+  contarlo a la autoridad o solo pedir el trámite (`quiere_denunciar`). Si es
+  solo el trámite, lo delicado no va en la carta ni se guarda en el caso.
+- En un asunto delicado, avisa si el texto deja saber quién dio la información
+  («según mi cuñado, que trabaja ahí») y pide quitarlo antes de enviar.
 - Mapa piloto de Prados de Aragón en `/prados`; su ejemplo usa los campos
   actuales.
 - `preparar_seguimiento` recuerda el peligro del caso, acepta `peligro` y

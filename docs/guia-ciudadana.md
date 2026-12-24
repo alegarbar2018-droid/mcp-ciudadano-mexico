@@ -128,6 +128,9 @@ Por eso el primer escrito invita a resolver y el tono sube solo si hace falta.
   tres barreras: lo que el texto dice; la duda, cuando alguien le hace algo a
   otra persona (se pregunta antes de copiar a nadie), y la marca `delicado`
   del asistente, que es la más importante: sin decidirla no se redacta nada.
+- En un asunto delicado se pregunta primero: ¿quieres contarlo a la autoridad o
+  solo pedir lo que necesitas? Quien lo hizo podría deducir quién habló. Si solo
+  quieres el trámite, lo delicado no va en la carta ni se guarda.
 - El caso guarda ese peligro y esa marca: todos sus seguimientos los respetan.
 - Un golpe o una venta de droga no se cuentan al área de alumbrado: van a la
   fiscalía, y el servicio se pide en otro escrito.
