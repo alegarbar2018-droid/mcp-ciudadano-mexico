@@ -595,6 +595,30 @@ class TestRemoto(unittest.TestCase):
             self.assertIn("text/html", respuesta.headers["Content-Type"])
             self.assertEqual(cuerpo, sitio)
 
+    def test_sirve_el_mapa_piloto(self):
+        with open(os.path.join(RAIZ, "site", "prados.html"), "rb") as archivo:
+            mapa = archivo.read()
+        for ruta in ("/prados", "/api/mcp?vista=prados"):
+            respuesta, cuerpo = self.pedir("GET", ruta=ruta)
+            self.assertEqual((respuesta.status, cuerpo), (200, mapa))
+        for ruta in ("/prados/data/", "/api/mcp?capa="):
+            respuesta, cuerpo = self.pedir(
+                "GET", ruta=ruta + "colonia_cp.min.geojson")
+            self.assertEqual(respuesta.status, 200)
+            self.assertTrue(json.loads(cuerpo)["features"])
+            for ajeno in ("no_existe.geojson", "resumen.json",
+                          "../../vercel.json", "..%2F..%2Fvercel.json"):
+                respuesta, _ = self.pedir("GET", ruta=ruta + ajeno)
+                self.assertEqual(respuesta.status, 404, ruta + ajeno)
+
+    def test_el_ejemplo_del_mapa_usa_campos_que_existen(self):
+        with open(os.path.join(RAIZ, "site", "prados.html"),
+                  encoding="utf-8") as archivo:
+            campos = re.search(r"arguments:\{([^}]*)\}", archivo.read())[1]
+        argumentos = dict(re.findall(r"(\w+):'([^']*)'", campos))
+        r = self.rpc(llamar("identificar_competencia", argumentos))
+        self.assertFalse(r["result"]["isError"])
+
     def test_lista_de_origenes_opcional(self):
         mensaje = pedir("ping")
         with mock.patch.dict(

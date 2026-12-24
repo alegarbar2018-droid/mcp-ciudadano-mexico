@@ -5,8 +5,10 @@ se guarda nada. Los casos solo existen en el servidor local por stdio.
 """
 
 import os
+import re
 import sys
 from http.server import BaseHTTPRequestHandler
+from urllib.parse import parse_qs
 
 RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 sys.path.insert(0, os.path.join(RAIZ, "src"))
@@ -20,6 +22,9 @@ MAX_CUERPO = 64 * 1024
 MAX_DESCARTE = 5 * 1024 * 1024
 SITIO = os.path.join(RAIZ, "site", "index.html")
 RUTAS_SITIO = ("/", "/site", "/site/", "/site/index.html", "/index.html")
+PRADOS = os.path.join(RAIZ, "site", "prados.html")
+RUTAS_PRADOS = ("/prados", "/prados/", "/site/prados.html")
+CAPAS = os.path.join(RAIZ, "prados", "output")
 CORS = {
     "Access-Control-Allow-Origin": "*",
     "Access-Control-Allow-Methods": "POST, GET, HEAD, OPTIONS",
@@ -92,21 +97,39 @@ class handler(BaseHTTPRequestHandler):
         self._responder(204)
 
     def do_GET(self):
-        ruta = self.path.split("?")[0]
-        if "vista=sitio" in self.path or ruta in RUTAS_SITIO:
-            try:
-                with open(SITIO, "rb") as archivo:
-                    pagina = archivo.read()
-            except OSError:
-                pass  # sin el sitio, se da la ficha del servidor
-            else:
-                return self._responder(200, pagina,
-                                       "text/html; charset=utf-8")
+        ruta, _, consulta = self.path.partition("?")
+        consulta = parse_qs(consulta)
+        vista = consulta.get("vista", [""])[0]
+        capa = consulta.get("capa", [""])[0]
+        if ruta.startswith("/prados/data/"):
+            capa = ruta.removeprefix("/prados/data/")
+        if capa:
+            return self._capa(capa)
+        if vista == "prados" or ruta in RUTAS_PRADOS:
+            pagina = PRADOS
+        elif vista == "sitio" or ruta in RUTAS_SITIO:
+            pagina = SITIO
+        else:
+            pagina = None
+        if pagina and os.path.exists(pagina):  # si no está, da la ficha
+            return self._archivo(pagina, "text/html; charset=utf-8")
         if "text/event-stream" in self.headers.get("Accept", ""):
             return self._no_permitido()  # no hay canal de eventos
         return self._json(200, INFO)
 
     do_HEAD = do_GET
+
+    def _archivo(self, ruta, tipo):
+        with open(ruta, "rb") as archivo:
+            self._responder(200, archivo.read(), tipo)
+
+    def _capa(self, nombre):
+        """Capa del mapa piloto; solo archivos GeoJSON de su carpeta."""
+        ruta = os.path.join(CAPAS, nombre)
+        if (not re.fullmatch(r"[a-z0-9_]+(\.min)?\.geojson", nombre)
+                or not os.path.exists(ruta)):
+            return self._json(404, {"error": "No existe esa capa."})
+        return self._archivo(ruta, "application/geo+json; charset=utf-8")
 
     def _no_permitido(self):
         self._json(405, error_rpc(SOLICITUD_INVALIDA,

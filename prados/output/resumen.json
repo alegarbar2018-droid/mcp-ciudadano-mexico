@@ -1,0 +1,305 @@
+{
+  "ejecutado_utc": "2026-12-24T08:27:00.574686+00:00",
+  "crs_medicion": "EPSG:32614",
+  "fuentes": {
+    "open-mexico/mexico-geojson": {
+      "commit": "ff9a744df9e9c1db66d5de40ae14a71920cb72e7",
+      "licencia": "MIT (repo); datos SEPOMEX/Correos de México según README"
+    },
+    "qgismexico/mexico_geo_data": {
+      "commit": "1ef77951b00e0f9cb04740a9e7fa7007ae6a6522",
+      "uso": "directorio de fuentes; enlaza INEGI Marco Geoestadístico"
+    },
+    "inegi_municipio_058": {
+      "servicio": "https://lcidsig.inegi.org.mx/server/rest/services/Hosted/Áreas_geoestadísticas_municipales_2024/FeatureServer/0/query",
+      "n": 1
+    },
+    "inegi_ageb_2024": {
+      "servicio": "https://lcidsig.inegi.org.mx/server/rest/services/Hosted/Áreas_geoestadísticas_básicas_2024/FeatureServer/0/query",
+      "n": 17
+    },
+    "inegi_ejes_viales": {
+      "servicio": "https://lcidsig.inegi.org.mx/server/rest/services/Hosted/Vialidades_INEGI/FeatureServer/0/query",
+      "n": 1131
+    },
+    "OpenStreetMap Overpass": {
+      "endpoint": "https://overpass-api.de/api/interpreter",
+      "timestamp_osm_base": "2026-12-24T08:26:14Z",
+      "licencia": "ODbL 1.0; © OpenStreetMap contributors",
+      "elementos": 1250
+    },
+    "NextGIS Data MX-CITY-010": {
+      "url": "https://data.nextgis.com/es/region/MX-CITY-010/base/",
+      "http": 200,
+      "url_final": "https://data.nextgis.com/es/region/MX-CITY-010/base/",
+      "bytes": 6950
+    },
+    "Nezahualcóyotl oficial": {
+      "url": "https://www.neza.gob.mx/",
+      "http": 200,
+      "url_final": "https://www.neza.gob.mx/",
+      "bytes": 88277
+    },
+    "INEGI Marco Geoestadístico": {
+      "url": "https://www.inegi.org.mx/temas/mg/",
+      "http": 200,
+      "url_final": "https://www.inegi.org.mx/temas/mg/",
+      "bytes": 4265
+    }
+  },
+  "capas": {
+    "colonia_cp": {
+      "n": 2,
+      "area_cp57179_m2": 301754.54,
+      "area_cp57170_m2": 2028316.45
+    },
+    "inegi_municipio_058": {
+      "n": 1,
+      "longitud_total_m": 45387.4,
+      "area_total_m2": 63216456.91
+    },
+    "inegi_ageb_2024": {
+      "n": 17,
+      "longitud_total_m": 59243.59,
+      "area_total_m2": 11629160.37
+    },
+    "inegi_ejes_viales": {
+      "n": 1131,
+      "longitud_total_m": 61521.14,
+      "area_total_m2": 0.0
+    },
+    "osm_calles": {
+      "n": 1022,
+      "longitud_total_m": 165300.36,
+      "area_total_m2": 0.0,
+      "nombres": [
+        "15 de Febrero",
+        "Andador 1",
+        "Andador 2",
+        "Andador 3",
+        "Andador 4",
+        "Andador 5",
+        "Andador 6",
+        "Andador 7",
+        "Andador 8",
+        "Av. Universidad Nacional",
+        "Avenida Aeropuerto",
+        "Avenida Bosque de Egipto",
+        "Avenida Plaza de Aragón",
+        "Avenida Plaza de la Constitución",
+        "Avenida Plaza de las Tres Culturas",
+        "B. Dinamarca",
+        "B. Grecia",
+        "B. de Atenas",
+        "B. de Copenague",
+        "B. de Holanda",
+        "B. de Italia",
+        "B. de Mónaco",
+        "B. de Roma",
+        "B. de Silvana",
+        "B. de Suiza",
+        "B. de Varsovia",
+        "Bosques de Andorra",
+        "Bosques de Colombia",
+        "Bosques de Gabón",
+        "Bosques de Ghana",
+        "Bosques de Guayanas",
+        "Bosques de Guinea",
+        "Bosques de Líbano",
+        "Bosques de Mauritania",
+        "Bosques de Niamey",
+        "Bosques de Roma 252",
+        "Bosques de Senegal",
+        "Bosques de Venezuela",
+        "Boulevard Bosque de África",
+        "Boulevard Bosques de las Naciones",
+        "Boulevard Bosques de los Continentes",
+        "Boulevard Prados de Aragón",
+        "Calle Anenecuilco",
+        "Calle Benito Juárez",
+        "Calle Bosque de Argelia",
+        "Calle Bosque de Austria",
+        "Calle Bosque de Bélgica",
+        "Calle Bosque de Camerún",
+        "Calle Bosque de Checoslovaquia",
+        "Calle Bosque de Colombia",
+        "Calle Bosque de Dinamarca",
+        "Calle Bosque de España",
+        "Calle Bosque de Francia",
+        "Calle Bosque de Grecia",
+        "Calle Bosque de Holanda",
+        "Calle Bosque de Hungría",
+        "Calle Bosque de Inglaterra",
+        "Calle Bosque de Irlanda",
+        "Calle Bosque de Japón",
+        "Calle Bosque de Libia",
+        "Calle Bosque de Mozambique",
+        "Calle Bosque de Nigeria",
+        "Calle Bosque de Panamá",
+        "Calle Bosque de Polonia",
+        "Calle Bosque de Rhodesia",
+        "Calle Bosque de Roma",
+        "Calle Bosque de Suecia",
+        "Calle Bosque de Suiza",
+        "Calle Bosque de Tanzania",
+        "Calle Bosque de Uganda",
+        "Calle Bosque de Zambia",
+        "Calle Bosques de Angola",
+        "Calle Bosques de Birmania",
+        "Calle Bosques de Camboya",
+        "Calle Bosques de Europa",
+        "Calle Bosques de Gabón",
+        "Calle Bosques de Ghana",
+        "Calle Bosques de Guinea",
+        "Calle Bosques de Irán",
+        "Calle Bosques de Liberia"
+      ]
+    },
+    "osm_parques_areas_verdes": {
+      "n": 142,
+      "longitud_total_m": 24019.53,
+      "area_total_m2": 152533.02,
+      "nombres": [
+        "1er Parque Bosque de Inglaterra",
+        "1er Parque Bosque de Mozambique",
+        "1er Parque Bosque de Zambia",
+        "1er parque B. de Holanda",
+        "1er parque Bosque de Austria",
+        "1er parque Bosque de Bélgica",
+        "2do Parque Bosque de Inglaterra",
+        "2do Parque Bosque de Mozambique",
+        "2do Parque Bosque de Zambia",
+        "2do parque Bosque de Austria",
+        "2do parque Bosque de Bélgica",
+        "2do parque Bosque de Holanda",
+        "3er Parque Bosque de Inglaterra",
+        "3er parque Bosque de Bélgica",
+        "B. de Suiza",
+        "Camellón B. de España",
+        "Camellón B. de Suecia",
+        "Camellón Bosques de África",
+        "Camellón España & Europa",
+        "Camellón Europa",
+        "Camellón Prados de Aragón",
+        "Camellón Recreativo Bosques de los Continentes",
+        "Campo de Béisbol",
+        "Canchas de baloncesto",
+        "Explanada",
+        "Parque B. de Nigeria",
+        "Parque Bosque de Francia",
+        "Parque Bosque de Irlanda",
+        "Parque Bosque de Tanzania",
+        "Parque Bosques de Angola",
+        "Parque Cincuentenario",
+        "Parque Cond 2",
+        "Parque Cond 3",
+        "Parque P. de Ahuehuete",
+        "Parque P. de Fresno y Tule",
+        "Parque P. de Primavera",
+        "Parque Prados de Eucalipto",
+        "Parque Prados de Pino",
+        "Parque de Bosques de Uganda",
+        "Área verde y juegos infantiles"
+      ]
+    },
+    "osm_equipamiento": {
+      "n": 50,
+      "longitud_total_m": 8977.11,
+      "area_total_m2": 410139.72,
+      "nombres": [
+        "A2",
+        "Biblioteca Jesús Reyes Heroles",
+        "CCUMA Gandhi",
+        "Casa de Cultura",
+        "Colegio Hellen Keller A.C.",
+        "Enfermeria",
+        "Escuela Preparatoria \"General Lázaro Cárdenas\"",
+        "Escuela Primaria \"2 de Marzo\"",
+        "Escuela Primaria \"Poeta Josué Mirlo\"",
+        "Escuela Secundaria \"Profesor Manuel Hinojosa Giles\"",
+        "Escuela Secundaria Oficial #425 \"Jesús Reyes Heroles\"",
+        "Facultad de Estudios Superiores Aragón",
+        "Grupo Escolar Simón Bolívar",
+        "Iglesia de Jesucristo de los Santos de los Últimos Días",
+        "Jardín de Niños \"Nezahualcóyotl\"",
+        "Jardín de niños oficial \"Jesús Reyes Heroles\"",
+        "Mercado 20 de Noviembre",
+        "Mercado José Lucio Ramírez Onelas",
+        "Mercado José Luis Salcedo Solís",
+        "Salvador Dalí",
+        "San Miguel Arcangel"
+      ]
+    },
+    "osm_manzanas_aproximadas": {
+      "n": 30,
+      "longitud_total_m": 22179.61,
+      "area_total_m2": 2206444.56,
+      "nombres": [
+        "Colonia Bosques de Aragón"
+      ]
+    },
+    "osm_lugares": {
+      "n": 6,
+      "longitud_total_m": 0.0,
+      "area_total_m2": 0.0,
+      "nombres": [
+        "Colonia Bosques de Aragón",
+        "Colonia Las Armas",
+        "Colonia Lázaro Cárdenas",
+        "Colonia Prados de Aragón",
+        "Colonia U.H. Emiliano Zapata",
+        "Colonia U.H. RDCIAL Prados de Aragón"
+      ]
+    }
+  },
+  "limites": [
+    "Manzanas INEGI: el servicio ArcGIS consultado no expone capa nacional de manzanas; se entregan AGEB 2024 oficiales y manzanas aproximadas OSM (landuse) sin equipararlas a manzana geoestadística.",
+    "NextGIS Data: página accesible, descarga de extracto puede requerir cuenta/producto; se usa OSM Overpass como equivalente abierto ODbL.",
+    "Neza PMDU/Atlas: portal oficial accesible; no se localizó capa GIS descargable directa en esta corrida, no se digitalizó zonificación desde PDF."
+  ],
+  "bbox_cp_57179": [
+    -99.0485118,
+    19.467071,
+    -99.040041,
+    19.4735198
+  ],
+  "bbox_estudio": [
+    -99.0520118,
+    19.463871,
+    -99.036541,
+    19.476719799999998
+  ],
+  "dentro_cp_57179_centroide": {
+    "inegi_ejes_viales": {
+      "n": 108,
+      "longitud_m": 8082.96,
+      "area_m2": 0.0
+    },
+    "osm_calles": {
+      "n": 119,
+      "longitud_m": 21081.8,
+      "area_m2": 0.0
+    },
+    "osm_parques_areas_verdes": {
+      "n": 8,
+      "longitud_m": 1831.53,
+      "area_m2": 20119.63
+    },
+    "osm_equipamiento": {
+      "n": 6,
+      "longitud_m": 840.91,
+      "area_m2": 8973.99
+    },
+    "osm_manzanas_aproximadas": {
+      "n": 6,
+      "longitud_m": 3668.9,
+      "area_m2": 64540.32
+    },
+    "osm_lugares": {
+      "n": 2,
+      "longitud_m": 0.0,
+      "area_m2": 0.0
+    }
+  },
+  "segundos": 51.01
+}

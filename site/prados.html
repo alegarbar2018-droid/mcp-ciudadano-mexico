@@ -1,0 +1,43 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prados de Aragón — piloto GIS</title>
+<style>body{margin:0;font-family:system-ui;background:#0f172a;color:#e2e8f0}header{padding:14px 18px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}h1{font-size:22px;margin:0}.sub{color:#94a3b8}main{display:grid;grid-template-columns:1fr 340px;gap:12px;padding:0 12px 12px}@media(max-width:800px){main{grid-template-columns:1fr}}canvas{width:100%;height:72vh;background:#111827;border-radius:16px;touch-action:none;cursor:grab}.card{background:#1e293b;border-radius:16px;padding:14px}button{background:#0ea5e9;color:white;border:0;border-radius:999px;padding:8px 12px;cursor:pointer}a{color:#7dd3fc}label{display:block;margin:6px 0}small{color:#94a3b8}</style></head>
+<body><header><div><h1>Prados de Aragón — piloto GIS nacional</h1><div class="sub">Calles reales INEGI/OSM · EPSG:32614 para mediciones · arrastra, zoom y gira 360°</div></div><a href="/">Mapa completo</a><a href="/mcp">MCP</a></header>
+<main><canvas id="c"></canvas><aside class="card">
+<button id="rot">Girar 360°</button> <button id="reset">Centrar</button>
+<label><input type="checkbox" id="inegi" checked> Ejes INEGI</label>
+<label><input type="checkbox" id="osm" checked> Calles OSM</label>
+<label><input type="checkbox" id="parks" checked> Parques/equipamiento</label>
+<h3>Ficha del punto</h3><div id="ficha">Toca un punto del mapa.</div>
+<h3>Responsable (MCP)</h3><button id="mcp">Ejemplo: luminaria en Prados</button><pre id="out" style="white-space:pre-wrap"></pre>
+<p><small>Fuentes: INEGI Marco Geoestadístico 2024, OpenStreetMap (ODbL), open-mexico/mexico-geojson, qgismexico/mexico_geo_data. Polígono postal CP 57179 ≠ límite legal. Clave catastral/propietario no están en datos abiertos; se consultan en catastro municipal/estatal.</small></p>
+</aside></main>
+<script>
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');let layers={},view={x:0,y:0,z:1,a:-0.6},drag=null,pinch=0;
+const bbox=[-99.0520118,19.463871,-99.036541,19.4767198];
+function proj([lon,lat]){let x=(lon-bbox[0])/(bbox[2]-bbox[0])-.5,y=(lat-bbox[1])/(bbox[3]-bbox[1])-.5;let ca=Math.cos(view.a),sa=Math.sin(view.a);let rx=x*ca-y*sa,ry=x*sa+y*ca;let s=Math.min(cv.width,cv.height)*1.15*view.z;return[cv.width/2+view.x+rx*s,cv.height/2+view.y+ry*s*.62]}
+function inv(px,py){let s=Math.min(cv.width,cv.height)*1.15*view.z;let rx=(px-cv.width/2-view.x)/s,ry=(py-cv.height/2-view.y)/(s*.62);let ca=Math.cos(-view.a),sa=Math.sin(-view.a);let x=rx*ca-ry*sa,y=rx*sa+ry*ca;return[bbox[0]+(x+.5)*(bbox[2]-bbox[0]),bbox[1]+(y+.5)*(bbox[3]-bbox[1])]}
+function lines(g){if(!g)return[];if(g.type=='LineString')return[g.coordinates];if(g.type=='MultiLineString')return g.coordinates;if(g.type=='Polygon')return g.coordinates;if(g.type=='MultiPolygon')return g.coordinates.flat();return[]}
+function drawLayer(name,color,width,fill){let d=layers[name];if(!d)return;ctx.strokeStyle=color;ctx.lineWidth=width;if(fill)ctx.fillStyle=fill;for(let f of d.features){for(let line of lines(f.geometry)){ctx.beginPath();line.forEach((p,i)=>{let q=proj(p);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])});if(fill)ctx.fill();ctx.stroke()}}}
+function draw(){cv.width=cv.clientWidth*devicePixelRatio;cv.height=cv.clientHeight*devicePixelRatio;ctx.clearRect(0,0,cv.width,cv.height);
+ if(document.getElementById('parks').checked){drawLayer('parques','#22c55e',1,'rgba(34,197,94,.35)');drawLayer('equip','#f59e0b',1,'rgba(245,158,11,.3)')}
+ if(document.getElementById('osm').checked)drawLayer('calles','#e2e8f0',1.2);
+ if(document.getElementById('inegi').checked)drawLayer('ejes','#38bdf8',.7);
+ drawLayer('colonia','#f472b6',2.5);
+ ctx.fillStyle='#e2e8f0';ctx.font='14px system-ui';ctx.fillText('N ↑  CP 57179 · Tule/Cedro sobre trazo real',14,22)}
+async function loadLayer(file){const urls=[`https://raw.githubusercontent.com/alegarbar2018-droid/mcp-ciudadano-mexico/main/prados/output/${file}`,`/prados/data/${file}`];let last;for(const u of urls){try{const r=await fetch(u);if(!r.ok)throw new Error(r.status);return await r.json()}catch(e){last=e}}throw last}
+async function load(){try{const files={colonia:'colonia_cp.min.geojson',ejes:'inegi_ejes_viales.min.geojson',calles:'osm_calles.min.geojson',parques:'osm_parques_areas_verdes.min.geojson',equip:'osm_equipamiento.min.geojson'};await Promise.all(Object.entries(files).map(async([k,f])=>{layers[k]=await loadLayer(f)}));draw()}catch(e){document.getElementById('ficha').textContent='No se pudieron cargar las capas GIS. Intenta recargar.'}}
+function distSeg(p,a,b){let vx=b[0]-a[0],vy=b[1]-a[1],t=Math.max(0,Math.min(1,((p[0]-a[0])*vx+(p[1]-a[1])*vy)/(vx*vx+vy*vy||1)));let dx=p[0]-(a[0]+t*vx),dy=p[1]-(a[1]+t*vy);return Math.hypot(dx*111320*Math.cos(p[1]*Math.PI/180),dy*110540)}
+const esc=t=>String(t).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+function ficha(lonlat){let best=null;for(let f of (layers.calles?.features||[])){for(let line of lines(f.geometry)){for(let i=0;i<line.length-1;i++){let d=distSeg(lonlat,line[i],line[i+1]);if(!best||d<best.d)best={d,name:f.properties?.name||f.properties?.nombre||'calle sin nombre OSM'}}}}
+ document.getElementById('ficha').innerHTML=`<b>${lonlat[1].toFixed(6)}, ${lonlat[0].toFixed(6)}</b><br>Colonia piloto: Prados de Aragón, Nezahualcóyotl, CP 57179<br>Calle más cercana: ${best?esc(best.name)+' · '+best.d.toFixed(1)+' m':'—'}<br>Info pública: capas INEGI/OSM en el repo.<br>Clave catastral/propietario: no disponible en datos abiertos.<br><a target="_blank" href="https://www.google.com/maps?q=${lonlat[1]},${lonlat[0]}">Abrir en Maps</a>`}
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,moved:false};cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;let dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>3)drag.moved=true;if(e.shiftKey)view.a+=dx*.01;else{view.x+=dx*devicePixelRatio;view.y+=dy*devicePixelRatio}drag.x=e.clientX;drag.y=e.clientY;draw()});
+cv.addEventListener('pointerup',e=>{if(drag&&!drag.moved){let r=cv.getBoundingClientRect();ficha(inv((e.clientX-r.left)*devicePixelRatio,(e.clientY-r.top)*devicePixelRatio))}drag=null});
+cv.addEventListener('wheel',e=>{e.preventDefault();view.z*=e.deltaY<0?1.12:.89;draw()},{passive:false});
+cv.addEventListener('touchmove',e=>{if(e.touches.length==2){let d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(pinch)view.z*=d/pinch;pinch=d;draw()}},{passive:true});
+document.querySelectorAll('input').forEach(i=>i.onchange=draw);
+document.getElementById('reset').onclick=()=>{view={x:0,y:0,z:1,a:-0.6};draw()};
+document.getElementById('rot').onclick=()=>{let t=0;let id=setInterval(()=>{view.a+=.08;draw();if(++t>78)clearInterval(id)},30)};
+document.getElementById('mcp').onclick=async()=>{let r=await fetch('/mcp',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/call',params:{name:'identificar_competencia',arguments:{descripcion:'luminaria apagada',estado:'Estado de México',colonia:'Prados de Aragón',municipio:'Nezahualcóyotl',codigo_postal:'57179'}}})});document.getElementById('out').textContent=JSON.stringify(await r.json(),null,2).slice(0,2500)};
+addEventListener('resize',draw);load();
+</script></body></html>
