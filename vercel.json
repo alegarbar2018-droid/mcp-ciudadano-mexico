@@ -1,6 +1,9 @@
 {
   "functions": {
-    "api/mcp.py": { "includeFiles": "{src,site,prados}/**" }
+    "api/mcp.py": {
+      "includeFiles": "{src,site,prados}/**",
+      "excludeFiles": "{prados/output/inegi_ejes_viales.geojson,prados/output/osm_calles.geojson}"
+    }
   },
   "rewrites": [
     { "source": "/mcp", "destination": "/api/mcp" },

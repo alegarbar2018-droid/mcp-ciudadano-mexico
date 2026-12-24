@@ -119,9 +119,9 @@ class handler(BaseHTTPRequestHandler):
 
     do_HEAD = do_GET
 
-    def _archivo(self, ruta, tipo):
+    def _archivo(self, ruta, tipo, extra=None):
         with open(ruta, "rb") as archivo:
-            self._responder(200, archivo.read(), tipo)
+            self._responder(200, archivo.read(), tipo, extra)
 
     def _capa(self, nombre):
         """Capa del mapa piloto; solo archivos GeoJSON de su carpeta."""
@@ -129,7 +129,8 @@ class handler(BaseHTTPRequestHandler):
         if (not re.fullmatch(r"[a-z0-9_]+(\.min)?\.geojson", nombre)
                 or not os.path.exists(ruta)):
             return self._json(404, {"error": "No existe esa capa."})
-        return self._archivo(ruta, "application/geo+json; charset=utf-8")
+        return self._archivo(ruta, "application/geo+json; charset=utf-8",
+                             {"Cache-Control": "public, max-age=3600"})
 
     def _no_permitido(self):
         self._json(405, error_rpc(SOLICITUD_INVALIDA,
