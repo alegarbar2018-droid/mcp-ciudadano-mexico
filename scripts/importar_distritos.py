@@ -3,7 +3,9 @@
 
 El INE numera los municipios distinto que el INEGI, así que se enlazan por
 entidad y nombre. Si algún municipio no coincide el script se detiene y lo
-lista: corrige con --equivalencias, un JSON {"15|NOMBRE INE": "15058"}.
+lista: corrige con --equivalencias, un JSON {"15|NOMBRE INE": "15058"}. Si dos
+municipios del estado se llaman igual, indica también el distrito federal:
+{"20|SAN JUAN MIXTEPEC|6": "20208", "20|SAN JUAN MIXTEPEC|10": "20209"}.
 
 Uso: python3 scripts/importar_distritos.py ARCHIVO.txt [MÁS.txt] --corte 2026-10-15
          --fuente URL [--equivalencias eq.json]
@@ -61,13 +63,16 @@ def main(argv=None):
     p.add_argument("--salida", default=DISTRITOS)
     a = p.parse_args(argv)
     with open(CATALOGO, encoding="utf-8") as f:
-        cvegeo = {(m["clave_entidad"], norm(m["nombre"])): m["cvegeo"]
-                  for m in json.load(f)["municipios"]}
+        homonimos = defaultdict(list)
+        for m in json.load(f)["municipios"]:
+            homonimos[m["clave_entidad"], norm(m["nombre"])].append(m["cvegeo"])
+    # Con dos municipios del mismo nombre, el nombre solo no basta.
+    cvegeo = {k: v[0] for k, v in homonimos.items() if len(v) == 1}
     if a.equivalencias:
         with open(a.equivalencias, encoding="utf-8") as f:
             for llave, valor in json.load(f).items():
-                ent, nombre = llave.split("|", 1)
-                cvegeo[ent, norm(nombre)] = valor
+                ent, nombre, *distrito = llave.split("|")
+                cvegeo[(ent, norm(nombre), *map(int, distrito))] = valor
     forzadas = dict(x.split("=", 1) for x in a.columnas.split(",") if x)
     municipios = defaultdict(lambda: {"federal": set(), "local": set()})
     secciones, sin_enlace = defaultdict(dict), set()
@@ -76,11 +81,14 @@ def main(argv=None):
         col = elegir_columnas(filas.fieldnames, forzadas)
         for fila in filas:
             ent = f"{int(fila[col['entidad']]):02d}"
-            clave = cvegeo.get((ent, norm(fila[col["municipio"]])))
-            if not clave:
-                sin_enlace.add(f"{ent}|{fila[col['municipio']].strip()}")
-                continue
             fed = int(fila[col["federal"]])
+            lugar = (ent, norm(fila[col["municipio"]]))
+            clave = cvegeo.get((*lugar, fed)) or cvegeo.get(lugar)
+            if not clave:
+                nombre = f"{ent}|{fila[col['municipio']].strip()}"
+                sin_enlace.add(f"{nombre}|{fed} (nombre repetido)"
+                               if len(homonimos[lugar]) > 1 else nombre)
+                continue
             loc = int(fila[col["local"]]) if col.get("local") else None
             municipios[clave]["federal"].add(fed)
             if loc:

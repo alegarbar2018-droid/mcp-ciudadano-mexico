@@ -17,7 +17,10 @@ python3 scripts/importar_distritos.py ARCHIVO.txt --corte AAAA-MM-DD --fuente UR
 
 El INE numera los municipios distinto que el INEGI: el script enlaza por nombre
 y se detiene si alguno no coincide. Resuélvelo con `--equivalencias`, nunca
-quitando filas. Resultado esperado: 300 distritos federales. Para los locales y
+quitando filas. En Oaxaca hay dos San Juan Mixtepec y dos San Pedro Mixtepec:
+para esos indica también el distrito, como `"20|SAN JUAN MIXTEPEC|6": "20208"`.
+Se distinguen por su población, su número de secciones y el distrito de sus
+municipios vecinos. Resultado esperado: 300 distritos federales. Para los locales y
 las secciones, compara con el total que publique el INE en ese corte.
 
 ## 2. `representantes.json`: quién ocupa cada lugar

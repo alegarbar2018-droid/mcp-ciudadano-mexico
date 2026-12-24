@@ -37,7 +37,8 @@ AYUDA = {
     "diputacion_federal": {
         "pueden": ["Gestionar tu petición ante dependencias federales",
                    "Proponer un exhorto a la autoridad que no responde",
-                   "Impulsar proyectos cuando la Cámara discute el presupuesto federal"]},
+                   "Impulsar proyectos cuando la Cámara discute el presupuesto federal"],
+        "orden_nombre": "La Cámara los publica con los apellidos primero."},
     "senadurias": {
         "pueden": ["Proponer un exhorto a autoridades federales o locales",
                    "Impulsar cambios a leyes federales",
@@ -125,8 +126,21 @@ def _opciones(padron, lista, clave, numeros):
 
 def breve(persona):
     return {k: persona[k] for k in (
-        "id", "nombre", "distrito", "principio", "email", "telefono",
+        "id", "nombre", "distrito", "email", "telefono",
         "fuente_url", "verificado_en", "nota") if persona.get(k)}
+
+
+def _con_fuente_comun(bloque):
+    """Dice una sola vez la fuente y la fecha que comparten las opciones."""
+    opciones = bloque["opciones"]
+    comunes = {}
+    for campo in ("fuente_url", "verificado_en"):
+        valores = {o.get(campo) for o in opciones}
+        if len(opciones) > 1 and len(valores) == 1 and None not in valores:
+            comunes[campo] = valores.pop()
+    bloque["opciones"] = [{k: v for k, v in o.items() if k not in comunes}
+                          for o in opciones]
+    return {**bloque, **comunes}
 
 
 def _por_distrito(padron, lista, clave, numeros, origen, ayuda):
@@ -144,7 +158,7 @@ def _por_distrito(padron, lista, clave, numeros, origen, ayuda):
         salida["como_precisar"] = (
             f"El municipio tiene {len(numeros)} distritos. Di la sección electoral del lugar "
             "del problema; si es donde vives, viene en tu credencial. No la publiques.")
-    return salida
+    return _con_fuente_comun(salida)
 
 
 def representantes(clave_entidad=None, cvegeo=None, seccion=None,
@@ -179,8 +193,10 @@ def representantes(clave_entidad=None, cvegeo=None, seccion=None,
         "diputacion_federal": _por_distrito(
             padron, "diputaciones_federales", clave_entidad,
             federales, segun_federal, AYUDA["diputacion_federal"]),
-        "senadurias": {"estado": "identificada" if senadurias else "pendiente",
-                       "opciones": [breve(p) for p in senadurias], **AYUDA["senadurias"]},
+        "senadurias": _con_fuente_comun({
+            "estado": "identificada" if senadurias else "pendiente",
+            "opciones": [breve(p) for p in senadurias],
+            **AYUDA["senadurias"]}),
         "avisos": avisos,
         "nota": NOTA,
     }

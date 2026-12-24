@@ -1,13 +1,13 @@
 {
  "generado": "2026-12-24",
  "origen": "Generado por scripts/sync_personas.py desde data/",
- "conteo_personas_cargadas": 240,
- "personas_con_correo_institucional": 92,
+ "conteo_personas_cargadas": 243,
+ "personas_con_correo_institucional": 94,
  "personas_con_foto_verificada": 27,
  "faltantes_por_fase": {
   "fase_1_federal": "43 nodos federales sin titular confirmado, y correos o cuentas que no constan en directorio oficial.",
   "fase_2_estatal": "Secretarías estatales por tema del resto de entidades, correos, cuentas y fotos pendientes, y representantes legislativos locales por distrito cuando un dataset oficial lo permita.",
-  "fase_3_municipal": "Titular de 2406 municipios y alcaldías, y su correo, foto y cuenta; primero capitales y municipios de 500 mil habitantes o más, luego el resto por población.",
+  "fase_3_municipal": "Titular de 2404 municipios y alcaldías, y su correo, foto y cuenta; primero capitales y municipios de 500 mil habitantes o más, luego el resto por población.",
   "fase_4_colonias": "Solo hay 97 colonias piloto de Nezahualcóyotl (SEPOMEX); falta el resto del país.",
   "cuentas_publicas": "5 instituciones tienen cuenta pública verificada en sitio oficial; las demás quedan vacías hasta verificarlas.",
   "legislativo_territorio": "Diputado federal por sección INE→distrito; senadores por entidad; diputados locales por distrito local. Padrón completo 500+128 y distritos locales: datasets oficiales identificados, extracción completa pendiente; nunca inferir por municipio/colonia."
@@ -8265,6 +8265,49 @@
    "origen": "catalogo_nacional"
   },
   {
+   "id": "ent-18-movilidad",
+   "nombre": "Sistiel Karime Buhaya Lora",
+   "titular_estado": "verificado",
+   "rol": "Titular de la Secretaría de Movilidad del Estado de Nayarit",
+   "institucion": "Secretaría de Movilidad / Transporte estatal (Nayarit)",
+   "nivel": "estatal",
+   "poder": "ejecutivo",
+   "territorio": "Nayarit",
+   "estado": "Nayarit",
+   "clave_entidad": "18",
+   "cvegeo": null,
+   "tema": "transporte",
+   "temas": [
+    "transporte"
+   ],
+   "desde": null,
+   "vigente_hasta": null,
+   "en_funciones": null,
+   "foto": {
+    "verificada": false,
+    "estado": "pendiente_verificacion"
+   },
+   "contacto": {
+    "email": "sec.movilidad@nayarit.gob.mx",
+    "email_uso": null,
+    "email_verificado_en": "2026-12-24",
+    "email_fuente_url": "https://www.semovi.nayarit.gob.mx/directorio/",
+    "telefono": null,
+    "sitio": null,
+    "formulario": null,
+    "cuenta_publica_institucional": null,
+    "nota": null,
+    "email_estado": "verificado",
+    "estado": "verificado"
+   },
+   "secretario_particular": null,
+   "oficialia": null,
+   "fuente": "Sitio oficial (semovi.nayarit.gob.mx)",
+   "fuente_url": "https://www.semovi.nayarit.gob.mx/directorio/",
+   "verificado_en": "2026-12-24",
+   "origen": "catalogo_nacional"
+  },
+  {
    "id": "mun-01001",
    "nombre": "Leonardo Montañez Castro",
    "titular_estado": "verificado",
@@ -9753,6 +9796,47 @@
    "origen": "catalogo_nacional"
   },
   {
+   "id": "mun-18014",
+   "nombre": "Rodrigo Polanco Sojo",
+   "titular_estado": "verificado",
+   "rol": "Presidente Municipal",
+   "institucion": "Santa María del Oro",
+   "nivel": "municipal",
+   "poder": "ejecutivo",
+   "territorio": "Santa María del Oro, Nayarit",
+   "estado": "Nayarit",
+   "clave_entidad": "18",
+   "cvegeo": "18014",
+   "tema": null,
+   "temas": [],
+   "desde": null,
+   "vigente_hasta": null,
+   "en_funciones": null,
+   "foto": {
+    "verificada": false,
+    "estado": "pendiente_verificacion"
+   },
+   "contacto": {
+    "email": "presidencia.samao@nayarit.gob.mx",
+    "email_uso": null,
+    "email_verificado_en": "2026-12-24",
+    "email_fuente_url": "https://santamariadeloro.nayarit.gob.mx/index.php/ayuntamiento/cabildo",
+    "telefono": null,
+    "sitio": null,
+    "formulario": null,
+    "cuenta_publica_institucional": null,
+    "nota": null,
+    "email_estado": "verificado",
+    "estado": "verificado"
+   },
+   "secretario_particular": null,
+   "oficialia": null,
+   "fuente": "Sitio oficial (santamariadeloro.nayarit.gob.mx)",
+   "fuente_url": "https://santamariadeloro.nayarit.gob.mx/index.php/ayuntamiento/cabildo",
+   "verificado_en": "2026-12-24",
+   "origen": "catalogo_nacional"
+  },
+  {
    "id": "mun-18017",
    "nombre": "Blanca Patricia Simancas Bueno",
    "titular_estado": "pendiente_confirmacion_oficial",
@@ -9790,6 +9874,47 @@
    "oficialia": null,
    "fuente": "Diario Oficial de la Federación (titular electa) + prensa; sin confirmación oficial localizada del relevo",
    "fuente_url": "https://www.diariooficial.gob.mx/nota_detalle.php?codigo=5759635&fecha=10/06/2025",
+   "verificado_en": "2026-12-24",
+   "origen": "catalogo_nacional"
+  },
+  {
+   "id": "mun-18018",
+   "nombre": "Gabriel Correa Alvarado",
+   "titular_estado": "verificado",
+   "rol": "Presidente Municipal",
+   "institucion": "Tuxpan",
+   "nivel": "municipal",
+   "poder": "ejecutivo",
+   "territorio": "Tuxpan, Nayarit",
+   "estado": "Nayarit",
+   "clave_entidad": "18",
+   "cvegeo": "18018",
+   "tema": null,
+   "temas": [],
+   "desde": null,
+   "vigente_hasta": null,
+   "en_funciones": null,
+   "foto": {
+    "verificada": false,
+    "estado": "pendiente_verificacion"
+   },
+   "contacto": {
+    "email": null,
+    "email_uso": null,
+    "email_verificado_en": null,
+    "email_fuente_url": null,
+    "telefono": null,
+    "sitio": null,
+    "formulario": null,
+    "cuenta_publica_institucional": null,
+    "nota": null,
+    "email_estado": "pendiente_verificacion",
+    "estado": "pendiente_verificacion"
+   },
+   "secretario_particular": null,
+   "oficialia": null,
+   "fuente": "Sitio oficial (tuxpan.gob.mx)",
+   "fuente_url": "https://tuxpan.gob.mx/cabildo/",
    "verificado_en": "2026-12-24",
    "origen": "catalogo_nacional"
   },

@@ -28,8 +28,8 @@ los **3 poderes** de ese territorio, no solo el ejecutivo:
   - Nunca inferir al representante solo por colonia o municipio: un
     municipio puede partirse en distritos y secciones. Datasets oficiales:
     listado/perfiles de la Cámara de Diputados, directorio y datos abiertos
-    del Senado, cartografía INE (SIGE8). Padrón completo 500 diputados +
-    128 senadores y distritos locales: extracción por fases, pendiente.
+    del Senado, cartografía INE (SIGE8). Ya están 500 diputaciones y
+    128 senadurías; faltan los distritos y congresos locales.
   - Primero la autoridad responsable, luego quien representa al lugar. Según
     su cargo puede gestionar, supervisar, exhortar, presupuestar o legislar;
     no ejecuta obras ni da órdenes. El MCP explica eso y redacta la petición de apoyo, con el folio
@@ -173,7 +173,8 @@ Estructura nacional completa no es lo mismo que catálogo completo:
 ## 10. Qué falta
 
 - Cuenta pública y calificaciones compartidas entre personas (§6 y §7).
-- Padrón de diputaciones por distrito y sección electoral (§1).
+- Distritos y diputaciones locales, cabildos, y correos de las diputaciones
+  federales (§1).
 - Titulares y correos de la mayoría de los municipios (§9): se completan con
   [verificacion-por-estado.md](verificacion-por-estado.md).
 - Autoridad garante y plazos de transparencia de cada entidad (§2): mientras no

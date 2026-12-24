@@ -6,7 +6,9 @@ import importar_distritos
 from unittest import mock
 from mcp_ciudadano_mexico import responsables
 from mcp_ciudadano_mexico.catalogo import contacto_visible
-from mcp_ciudadano_mexico.representacion import (organo_de_representante,
+from mcp_ciudadano_mexico.representacion import (DISTRITOS, _leer,
+                                                 PADRON as PUBLICADO,
+                                                 organo_de_representante,
                                                  registro_representante,
                                                  representantes)
 from mcp_ciudadano_mexico.store import Almacen
@@ -154,6 +156,57 @@ class TestRepresentantes(unittest.TestCase):
             importar_distritos.main([ruta, "--corte", "x", "--fuente", "y", "--salida", ruta + ".json"])
         self.assertIn("15|NO EXISTE", str(e.exception))
 
+    def test_dos_municipios_con_el_mismo_nombre_no_se_mezclan(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ruta = os.path.join(tmp, "x.txt")
+            with open(ruta, "w") as f:
+                f.write("ENTIDAD|DISTRITO FEDERAL|NOMBRE MUNICIPIO|SECCION\n"
+                        "20|6|SAN JUAN MIXTEPEC|1193\n"
+                        "20|10|SAN JUAN MIXTEPEC|1204\n")
+            base = [ruta, "--corte", "x", "--fuente", "y",
+                    "--salida", ruta + ".json"]
+            with self.assertRaises(SystemExit) as e:
+                importar_distritos.main(base)
+            self.assertIn("20|SAN JUAN MIXTEPEC|6", str(e.exception))
+            with open(ruta + ".eq", "w") as f:
+                json.dump({"20|SAN JUAN MIXTEPEC|6": "20208",
+                           "20|SAN JUAN MIXTEPEC|10": "20209"}, f)
+            importar_distritos.main([*base, "--equivalencias", ruta + ".eq"])
+            with open(ruta + ".json") as f:
+                municipios = json.load(f)["municipios"]
+        self.assertEqual({k: v["federal"] for k, v in municipios.items()},
+                         {"20208": [6], "20209": [10]})
+
+
+class TestPadronPublicado(unittest.TestCase):
+    """El padrón y la tabla del INE que se publican deben cuadrar entre sí."""
+
+    def test_completo_y_coherente(self):
+        padron, tabla = _leer(PUBLICADO), _leer(DISTRITOS)
+        catalogo = Almacen(":memory:").catalogo_nacional.municipios
+        self.assertEqual({m["cvegeo"] for m in catalogo},
+                         set(tabla["municipios"]))
+        distritos = {(k[:2], n) for k, m in tabla["municipios"].items()
+                     for n in m["federal"]}
+        self.assertEqual(distritos, {
+            (p["clave_entidad"], p["distrito"])
+            for p in padron["diputaciones_federales"]
+            if p["principio"] == "mayoria"})
+        por_municipio = {}
+        for entidad, secciones in tabla["secciones"].items():
+            for federal, _, cvegeo in secciones.values():
+                self.assertEqual(cvegeo[:2], entidad)
+                por_municipio.setdefault(cvegeo, set()).add(federal)
+        self.assertEqual(por_municipio, {
+            k: set(m["federal"]) for k, m in tabla["municipios"].items()})
+
+    def test_la_fuente_comun_se_dice_una_vez(self):
+        senado = representantes("15")["senadurias"]
+        self.assertEqual(len(senado["opciones"]), 3)
+        self.assertIn("senado.gob.mx", senado["fuente_url"])
+        for opcion in senado["opciones"]:
+            self.assertNotIn("fuente_url", opcion)
+
 
 class TestEnHerramientas(unittest.TestCase):
     def setUp(self):
@@ -253,7 +306,7 @@ class TestEnHerramientas(unittest.TestCase):
         self.assertNotIn("reparación o atención de lo descrito", b["texto"])
 
     def test_ids_imposibles_no_se_resuelven(self):
-        for id_ in ("dip-99-1", "dip-15-0", "dip-15-99", "loc-15-x", "sen-15-1", "dip-"):
+        for id_ in ("dip-99-1", "dip-15-0", "dip-15-99", "loc-15-x", "sen-15-4", "dip-"):
             self.assertIsNone(self.a.resolver_responsable(id_), id_)
 
     def test_emergencia_va_primero_en_borrador_y_caso(self):

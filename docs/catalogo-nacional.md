@@ -10,18 +10,18 @@ Corte: 2026-12-24. Una prueba compara estas cifras con los datos.
 
 | Dato | Cantidad |
 |---|---|
-| Nodos en total | 2,766 |
+| Nodos en total | 2,767 |
 | Nodos de nivel federal | 90 |
-| Nodos de nivel estatal | 101 |
+| Nodos de nivel estatal | 102 |
 | Nodos de nivel municipal | 2,478 |
 | Nodos de nivel colonia | 97 |
-| Personas en personas.json | 240 |
-| Titular `verificado` | 159 |
+| Personas en personas.json | 243 |
+| Titular `verificado` | 162 |
 | Titular `fuente_secundaria` | 71 |
 | Titular `pendiente_confirmacion_oficial` | 10 |
-| Municipios y alcaldías sin titular confirmado | 2,406 |
-| Correos institucionales | 92 |
-| Correo `verificado` | 66 |
+| Municipios y alcaldías sin titular confirmado | 2,404 |
+| Correos institucionales | 94 |
+| Correo `verificado` | 68 |
 | Correo `por_reverificar` | 10 |
 | Correo `publicado_sin_url` | 16 |
 | Fotos con imagen, crédito y página | 27 |

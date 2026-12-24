@@ -19,8 +19,8 @@ con `cobertura_catalogo`.
 - El servidor público dice claramente que no guarda casos, en lugar de
   mostrar ceros como si fueran una cuenta nacional.
 - Además de la autoridad responsable, dice quién representa al lugar y qué
-  puede hacer cada cargo, y redacta la petición de apoyo. Los nombres siguen
-  pendientes: falta el padrón.
+  puede hacer cada cargo, y redacta la petición de apoyo. Incluye las 500
+  diputaciones federales, las 128 senadurías y los 300 distritos del INE.
 - Las señales de peligro (gas, incendio, violencia, crisis emocional y otras)
   se avisan antes que el trámite, también en borradores y casos. Los teléfonos
   de ayuda citan una página oficial.

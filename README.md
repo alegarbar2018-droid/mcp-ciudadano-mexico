@@ -150,11 +150,12 @@ La misma consulta, como la envía un programa:
   legal a un plazo que trae su fundamento; confírmalo antes de impugnar. Si
   hay dudas, se muestra la fecha más temprana. No está verificado cuánto puede
   durar una prórroga: pregúntalo a la Unidad de Transparencia.
-- **Aún no trae los nombres de tus representantes.** El padrón de diputaciones
-  y senadurías está pendiente
-  ([cómo se arma](docs/padron-representantes.md)). Mientras tanto explica
-  qué puede hacer cada cargo y, si sabes tu distrito, prepara el escrito para
-  esa oficina. La colonia no basta para saber el distrito.
+- **Tus representantes, hasta donde consta.** Trae las 500 diputaciones
+  federales y las 128 senadurías; 115 senadurías tienen correo oficial y las
+  diputaciones federales aún no. Faltan los congresos locales y los cabildos
+  ([cómo se arma](docs/padron-representantes.md)). Si tu municipio tiene varios
+  distritos, hace falta la sección electoral: la colonia no basta. Puede haber
+  suplencias recientes: confirma en la fuente.
 
 ## Estado de los datos
 

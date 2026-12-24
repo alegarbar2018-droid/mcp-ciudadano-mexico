@@ -2264,7 +2264,8 @@ class TestTamanoYDatos(ConAlmacen):
                 with self.subTest(tema=tema, lugar=lugar):
                     r = self.a.identificar_competencia(
                         datos["ejemplos"][0], **lugar)
-                    self.assertLess(peso(r), 7500)
+                    # Incluye los nombres de quienes representan al lugar.
+                    self.assertLess(peso(r), 8500)
         for consulta in ("", "agua", "secretaría", "Juárez", "congreso"):
             r = self.a.buscar_responsable(consulta, limite=10)
             self.assertLess(peso(r), 10000, consulta)
