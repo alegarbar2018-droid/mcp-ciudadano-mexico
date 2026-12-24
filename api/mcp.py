@@ -23,6 +23,18 @@ class handler(BaseHTTPRequestHandler):
         # Raíz: sitio Mapa completo de México (site/index.html en el repo).
         # /mcp GET: info del servidor MCP.
         path = (self.path or "/").split("?")[0]
+        if path.startswith("/prados/data/"):
+            name=os.path.basename(path)
+            if name.endswith((".geojson",".json")):
+                try:
+                    with open(os.path.join(os.path.dirname(__file__),"..","prados","output",name),"rb") as f: body=f.read()
+                    self.send_response(200); self.send_header("Content-Type","application/geo+json; charset=utf-8"); self.send_header("Access-Control-Allow-Origin","*"); self.end_headers(); self.wfile.write(body); return
+                except OSError: pass
+        if path in ("/prados","/prados/","/site/prados.html"):
+            try:
+                with open(os.path.join(os.path.dirname(__file__),"..","site","prados.html"),"rb") as f: body=f.read()
+                self.send_response(200); self.send_header("Content-Type","text/html; charset=utf-8"); self.end_headers(); self.wfile.write(body); return
+            except OSError: pass
         if "vista=sitio" in (self.path or "") or path in ("/", "/site", "/site/", "/site/index.html", "/index.html"):
             try:
                 with open(os.path.join(os.path.dirname(__file__), "..", "site", "index.html"), "rb") as f:
