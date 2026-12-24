@@ -257,6 +257,24 @@ def pide_directorio(texto):
                 and not _MAS_QUE_DIRECTORIO.search(limpio))
 
 
+_OBRA = re.compile(r"\bobras?\b|\b(?:re)?pavimenta(?:cion|ron|ndo)\b")
+_NO_ES_ESA_OBRA = re.compile(
+    r"\bobras? publicas?\b|\bobra de teatro\b|\bmano de obra\b|"
+    r"\bobra (?:\w+ ){0,2}(?:vecin\w+|particular|privada)\b")
+
+
+def habla_de_obra(texto):
+    """Si cuenta de una obra del gobierno, no del nombre de una oficina."""
+    return bool(_OBRA.search(_NO_ES_ESA_OBRA.sub(" ", norm(texto or ""))))
+
+
+def pregunta_por_programas(texto):
+    """Si quiere saber de metas, evaluaciones o programas del gobierno."""
+    return bool(re.search(
+        r"\bprogramas?\b(?! (?:de )?(?:television|tele|radio))|\bmetas?\b|"
+        r"\bevaluacion(?:es)?\b|\breglas de operacion\b", norm(texto or "")))
+
+
 # ---------- otras ----------
 _LENGUAS = ("nahuatl|maya|tsotsil|tzotzil|tseltal|tzeltal|mixteco|"
             "zapoteco|otomi|hnahnu|totonaca?|totonaco|purepecha|mazahua|"

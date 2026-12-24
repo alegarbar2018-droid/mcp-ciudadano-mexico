@@ -18,7 +18,7 @@ from collections import Counter
 from contextlib import contextmanager
 from datetime import date, datetime, timedelta, timezone
 
-from . import escritos, senales
+from . import escritos, publicos, senales
 from .competencia import (PUNTOS_ORIENTA, TEMAS, canon_tema, confianza_tema,
                           detectar_emergencia, puntuar)
 from .destinatarios import aviso_correo
@@ -1266,6 +1266,7 @@ class CasosMixin:
             ofrece_fotos=ofrece_fotos, por_corregir=por_corregir,
             menor=menor, falta_institucion=falta_institucion, tema=tema,
             nivel=responsable["nivel"] if concreto else None,
+            municipio_id=nodo["id"] if nodo else None,
             clave=(responsable or {}).get("clave_entidad"),
             oficina=oficina, gestion=gestion,
             intensidad=intensidad, sobrio=sobrio,
@@ -1371,6 +1372,7 @@ class CasosMixin:
                 malo, e.por_corregir)
         if leyes:
             salida["aviso_leyes"] = escritos.AVISO_LEYES
+        salida.update(publicos.lo_que_ya_publico(e))
         aviso = escritos.aviso_redaccion(e, malo)
         if aviso:
             salida["para_el_asistente"] = aviso

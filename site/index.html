@@ -27,7 +27,7 @@ p{margin:0 0 12px;max-width:68ch}
 ul,ol{margin:0 0 12px;padding-left:22px}
 li{margin:4px 0}
 a{color:var(--tinta);text-underline-offset:3px;overflow-wrap:anywhere}
-code{overflow-wrap:anywhere}
+code,.envio,#escrito li{overflow-wrap:anywhere}
 .mut{color:var(--suave);font-size:15px}
 .err{color:var(--alerta);font-weight:700}
 .pend{color:#7a4a00;font-weight:600;font-size:15px}
@@ -585,6 +585,7 @@ function mostrarBusqueda(c, id){
     <p class="mut">Los enlaces se abren en otra pestaña.</p>
     ${lista('', [...b.donde_buscar.map(p => `${esc(p.que)}${enlace(p.url, 'Abrir', true)}`),
       ...b.busquedas.map(q => `En el buscador: ${enlace(`https://www.google.com/search?q=${encodeURIComponent(q)}`, q, true)}`)])}
+    <p>Abre también los PDF de su página. El organigrama, el reglamento y la gaceta suelen traer nombres y áreas que no salen en el buscador.</p>
     <h3>Cuándo darlo por bueno</h3>
     ${lista('', b.es_concluyente_si.map(esc))}
     <p>Si lo encuentras, usa ese correo o nombre en tu carta. ${esc(c.tu_carta)}</p>
@@ -593,6 +594,16 @@ function mostrarBusqueda(c, id){
 }
 const lista = (titulo, cosas) => cosas?.length ? `${titulo ? `<p><b>${titulo}</b></p>` : ''}<ul>${cosas.map(x=>`<li>${x}</li>`).join('')}</ul>` : '';
 const quien = p => `${esc(p.nombre ? `${p.nombre}, ${p.cargo}` : p.cargo)}`;
+const documento = p => `${esc(p.nombre)}${p.cita ? `: «${esc(p.cita)}».` : '.'} ${esc(p.cuidado || '')}${enlace(p.fuente_url, 'Abrir el documento')}`;
+function publicados(c){
+  const m = c.compromiso_publico, s = c.contraloria_social, p = c.debe_estar_publicado;
+  return `${s ? `<details><summary>Vigílalo con tus vecinos</summary><p>${esc(s.que_es)}</p>
+      ${lista('', [...s.que_hacer.map(esc), ...(s.formato ? [documento({...s.formato, cita: ''})] : [])])}
+      <p>Puedes agregar a tu carta: «${esc(s.para_agregar_a_la_carta)}».</p></details>` : ''}
+    ${p ? `<details><summary>Esto ya deberían tenerlo publicado</summary>${lista('', p.que_incluye.map(esc))}<p>${documento(p)}</p></details>` : ''}
+    ${m ? `<details><summary>Un compromiso suyo que puedes recordarles</summary><p>${documento(m)}</p>
+      <p>Puedes agregar a tu carta: «${esc(m.para_agregar_a_la_carta)}»</p></details>` : ''}`;
+}
 function mostrarCarta(c, d0){
   if(!c.texto){
     $('escrito').innerHTML = `${emergencia(c.emergencia)}<p class="pend">${d0 === 'callar'
@@ -640,6 +651,7 @@ function mostrarCarta(c, d0){
         ...(d.sin_correo || []).map(p => `${quien(p)}. ${esc(p.canal)}`)])}</details>` : ''}
     ${(c.por_que_estas_leyes || []).length ? `<details><summary>Qué leyes te respaldan</summary>${
       lista('', c.por_que_estas_leyes.map(l => `<b>${esc(l.norma)}.</b> ${esc(l.que_dice)} ${esc(l.cuidado || '')}${enlace(l.fuente_url, 'Leer la ley')}`))}<p class="mut">${esc(c.aviso_leyes || '')}</p></details>` : ''}
+    ${publicados(c)}
     <details><summary>Versión corta, para un formulario o por teléfono</summary><p>${esc(c.texto_corto || '')}</p></details>`;
   const destino = () => d.linea_para || (dudoso && $('comprobado').checked ? para.correo : '');
   // Sin destinatario no se abre el correo: las copias van después del folio.

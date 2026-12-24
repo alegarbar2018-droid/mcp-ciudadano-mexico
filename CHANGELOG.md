@@ -13,6 +13,13 @@ con `cobertura_catalogo`.
   pedirlo, con la ley que hace público ese directorio. Los
   resultados y las cartas avisan cuándo conviene, salvo en una emergencia o un
   asunto delicado. En la página es un botón.
+- Si se trata de una obra o un programa social, explica cómo vigilarlo entre
+  vecinos (contraloría social), con su ley y sus límites.
+- Usa documentos que casi nadie consulta: si el ayuntamiento publicó un
+  compromiso o la obligación de tener algo en su página, lo ofrece junto a la
+  carta con cita y enlace. Empieza con tres de Nezahualcóyotl.
+- Al investigar un cargo, pide abrir los PDF oficiales: organigrama, gaceta,
+  reglamento y programa de obra.
 - Periódico oficial de las 32 entidades, según la Cámara de Diputados y
   comparado con legismex.
 - Escritos: ya no hace falta saber redactar ni conocer leyes. El escrito se
@@ -35,7 +42,7 @@ con `cobertura_catalogo`.
   solo el trámite, lo delicado no va en la carta ni se guarda en el caso.
 - En un asunto delicado, avisa si el texto deja saber quién dio la información
   («según mi cuñado, que trabaja ahí») y pide quitarlo antes de enviar.
-- Las 27 citas de leyes se cotejaron con el PDF oficial de la Cámara de
+- Las 29 citas de leyes se cotejaron con el PDF oficial de la Cámara de
   Diputados; `scripts/cotejar_leyes.py` lo repite y avisa si una ley cambió.
 - Transparencia federal: una prórroga dura hasta 10 días hábiles más (artículo
   134). Si la autoridad avisa más, se dice que se pasa del máximo.

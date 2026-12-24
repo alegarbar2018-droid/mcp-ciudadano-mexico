@@ -182,6 +182,16 @@ Modelo aprobado:
 > escrito, con base en el artículo 8o. constitucional.
 
 - Solo se citan normas de `fundamentos.json` que aplican a ese tema y nivel.
+- `documentos_publicos.json` guarda documentos que la autoridad ya publicó: un
+  compromiso que se le puede recordar, lo que está obligada a tener en su
+  página y formatos de vigilancia vecinal. Solo entra lo que alguien abrió y
+  leyó, con cita, enlace y fecha. Hoy solo hay de Nezahualcóyotl. Se ofrecen
+  aparte: la carta no cambia si la persona no los agrega, y no salen en delitos
+  ni asuntos delicados.
+- Si se cuenta de una obra o de un programa social, se explica la contraloría
+  social: vecinas y vecinos que se organizan para vigilarlo. La ley federal la
+  respalda en programas sociales y en obras del fondo de infraestructura
+  social; en las demás depende de cada estado, y así se dice.
   Si no consta ninguna, basta el derecho de petición (artículo 8o.).
 - Se lee a la persona con palabras sencillas y se pide su visto bueno.
 - Un insulto o una amenaza no se copia al escrito: queda «[cuenta aquí qué

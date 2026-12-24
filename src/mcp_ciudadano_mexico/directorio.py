@@ -39,8 +39,14 @@ _REGLAS = {
         "Una página de una administración anterior."],
     "cuidado": "Busca solo el cargo y sus datos oficiales, nada de la vida "
                "privada. No escribas en el buscador lo que contó la persona.",
+    "en_los_pdf": "Abre los PDF de la institución; casi nadie los consulta. "
+                  "Busca directorio, organigrama, reglamento, gaceta con "
+                  "nombramientos, programa de obra, código o decálogo de "
+                  "ética y formatos. Anota la página que lo dice. Si es una "
+                  "imagen, míralo. No cites uno que no abriste.",
     "hasta_donde": "Revisa las páginas de la lista y haz unas seis "
-                   "búsquedas. Si sigue sin quedar claro, no insistas.",
+                   "búsquedas. Si sigue sin quedar claro, no insistas. Si un "
+                   "sitio no te deja entrar, dale el enlace a la persona.",
     "si_lo_encuentras": "Dale a la persona nombre, puesto, correo, enlace y "
                         "fecha, y dile que lo encontraste tú, no el "
                         "catálogo. Con su visto bueno, dirige ahí su carta. "
@@ -120,8 +126,8 @@ def _busquedas(puesto, institucion, estado, electo):
     return [f"{donde} {puesto} directorio correo site:gob.mx",
             f"{donde} {puesto} legislatura actual" if electo
             else f"{donde} {puesto} titular actual",
-            f"{donde} directorio de integrantes" if electo
-            else f"{donde} organigrama reglamento interior"]
+            f"{donde} directorio de integrantes filetype:pdf" if electo
+            else f"{donde} organigrama reglamento directorio filetype:pdf"]
 
 
 class DirectorioMixin:

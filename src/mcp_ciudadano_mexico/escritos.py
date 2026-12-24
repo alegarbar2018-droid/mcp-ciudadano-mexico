@@ -127,6 +127,7 @@ class Escrito:
     sin_revisar: bool = False    # el asistente no dijo si es delicado
     por_confirmar: bool = False  # no queda claro si alguien le hizo algo
     mordedura: bool = False      # un animal ya mordió a alguien
+    municipio_id: str = None     # donde ocurre, aunque no conste el área
     escuela_propia: bool = False  # señala a quien atiende a su hija o hijo
     datos_de_menor: bool = False  # el relato lo identificaba y no se copió
     va_aparte: str = None        # quién investiga lo que no es del servicio
@@ -379,7 +380,8 @@ def _dice(palabras, texto):
 
 
 def _aplica(norma, e, texto):
-    if norma.get("solo_directorio") and not e.directorio:
+    if norma.get("solo_vigilancia") or (
+            norma.get("solo_directorio") and not e.directorio):
         return False
     if (e.tipo in norma.get("excepto_tipos", ())
             or e.responsable_id in norma.get("excepto_responsables", ())):
