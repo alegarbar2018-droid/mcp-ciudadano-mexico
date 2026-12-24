@@ -1,0 +1,57 @@
+# Padrón de representantes por lugar
+
+Además de la autoridad que debe resolver, el MCP debe decir quién representa al
+lugar del problema: cabildo, diputación local, diputación federal y senadurías.
+La lógica está en `src/mcp_ciudadano_mexico/representacion.py`; los datos van en
+dos archivos junto a ella. Mientras falten, responde "pendiente" y no inventa.
+
+## 1. `distritos_ine.json`: qué distrito le toca a cada lugar
+
+Sale del Catálogo de Secciones del INE (TXT), con distrito federal, distrito
+local, municipio y sección:
+https://cartografia.ine.mx/sige8/productosCartograficos/catalogos
+
+```
+python3 scripts/importar_distritos.py ARCHIVO.txt --corte AAAA-MM-DD --fuente URL
+```
+
+El INE numera los municipios distinto que el INEGI: el script enlaza por nombre
+y se detiene si alguno no coincide. Resuélvelo con `--equivalencias`, nunca
+quitando filas. Resultado esperado: 300 distritos federales. Para los locales y
+las secciones, compara con el total que publique el INE en ese corte.
+
+## 2. `representantes.json`: quién ocupa cada lugar
+
+```json
+{
+  "corte": "AAAA-MM-DD",
+  "senadurias": [],
+  "diputaciones_federales": [],
+  "diputaciones_locales": []
+}
+```
+
+Cada persona:
+
+| Campo | Regla |
+|---|---|
+| `id` | Único y estable: `sen-15-1`, `dip-15-29`, `loc-15-41`; proporcional: `sen-rp-1`, `dip-rp-5-12`, `loc-15-rp-3` |
+| `nombre` | Quien ejerce hoy el cargo. Si hay licencia, la suplencia en funciones, con `nota` |
+| `principio` | `mayoria`, `primera_minoria` (solo Senado) o `proporcional` |
+| `clave_entidad` | `"01"` a `"32"` |
+| `distrito` | Número; obligatorio en mayoría, salvo Senado |
+| `circunscripcion` | Solo diputación federal proporcional |
+| `email`, `email_fuente_url` | Solo si la página oficial muestra ese correo; nunca deducido por patrón |
+| `telefono` | Solo el de la oficina, publicado en fuente oficial |
+| `fuente_url`, `verificado_en` | Obligatorios; sitio `.gob.mx` y fecha |
+
+No se guarda partido, domicilio, redes personales ni fotografía. Un lugar
+vacante o sin fuente se omite: el MCP muestra el distrito sin nombre.
+
+## 3. Validar
+
+```
+python3 scripts/validar_padron.py
+```
+
+No debe haber ningún `ERROR`. Los avisos indican lugares que faltan.
