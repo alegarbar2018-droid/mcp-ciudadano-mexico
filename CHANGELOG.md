@@ -28,6 +28,8 @@ con `cobertura_catalogo`.
 - Cabildo de Nezahualcóyotl: sus dos sindicaturas y doce regidurías con correo
   oficial. Se ofrecen aparte de las copias, todas o ninguna y sin decir su
   partido. No aparecen en delitos ni asuntos delicados.
+- Skill `ciudadano-mexico` (`.claude/skills/`): el camino completo, de entender
+  el problema a investigar el sitio oficial, redactar y saber a quién copiar.
 - `scripts/recorrer_sitio.py` recorre un sitio oficial, despacio y sin evadir
   bloqueos, y guarda la lista de sus páginas y documentos.
 - Al investigar un cargo, pide abrir los PDF oficiales: organigrama, gaceta,

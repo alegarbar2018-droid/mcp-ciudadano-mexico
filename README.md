@@ -154,6 +154,13 @@ La misma consulta, como la envía un programa:
 | `calificar_caso` | Calificar la atención, si tú quieres | no | sí |
 | `eliminar_caso` | Borrar un caso para siempre | no | sí |
 
+## Skill
+
+[`ciudadano-mexico`](.claude/skills/ciudadano-mexico/SKILL.md) enseña a un
+asistente a usar todo junto: entender el problema, investigar a fondo el sitio
+oficial, redactar y decir a quién copiar. Claude Code la reconoce al abrir este
+repositorio; en otro proyecto, copia esa carpeta en `~/.claude/skills/`.
+
 ## Lo que todavía no hace
 
 - **No hay una cuenta pública nacional.** El servidor público no guarda casos

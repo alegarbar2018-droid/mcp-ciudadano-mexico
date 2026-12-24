@@ -175,5 +175,25 @@ class TestSitiosRevisados(unittest.TestCase):
             os.path.join(raiz, "docs", "investigar-un-sitio.md")))
 
 
+class TestSkill(unittest.TestCase):
+    def test_solo_nombra_lo_que_existe(self):
+        raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        ruta = os.path.join(raiz, ".claude", "skills", "ciudadano-mexico",
+                            "SKILL.md")
+        with open(ruta, encoding="utf-8") as f:
+            _, cabecera, cuerpo = f.read().split("---\n", 2)
+        self.assertIn("name: ciudadano-mexico\n", cabecera)
+        descripcion = re.search(r"description: (.+)", cabecera)[1]
+        self.assertLessEqual(len(descripcion), 1024)
+        self.assertNotIn(": ", descripcion)  # rompería la cabecera
+        citados = re.findall(r"`([\w./-]+)`", cuerpo)
+        for archivo in (c for c in citados if "/" in c):
+            self.assertTrue(os.path.isfile(os.path.join(raiz, archivo)))
+        for nombre in ("identificar_competencia", "crear_borrador", NOMBRE,
+                       "solicitar_directorio"):
+            self.assertIn(nombre, citados)
+            self.assertIn(nombre, HERRAMIENTAS_REMOTAS)
+
+
 if __name__ == "__main__":
     unittest.main()
