@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa completo de México — MCP Ciudadano</title>
+<meta name="description" content="Encuentra al responsable por rol, competencia y territorio en México: 3 poderes, instancias, correos institucionales verificados y cuenta pública. Justo, transparente, imparcial y open source.">
+<style>
+:root{--bg:#f4f6f3;--card:#fff;--ink:#14201a;--mut:#5c6b62;--acc:#0b6e4f;--acc2:#b03a2e;--line:#dbe3dc;--chip:#e8f2ec}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(120deg,#0b6e4f,#123f31 60%,#7a1f16);color:#fff;padding:28px 18px 22px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+h1{margin:0 0 6px;font-size:clamp(26px,5vw,42px);letter-spacing:-.02em}
+header p{margin:4px 0;max-width:760px;opacity:.94}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+nav a{color:#fff;text-decoration:none;border:1px solid #ffffff66;padding:6px 12px;border-radius:999px;font-size:14px}
+main{padding:20px 0 48px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.stat b{display:block;font-size:26px}.stat span{color:var(--mut);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+h2{margin:0 0 10px;font-size:21px}h3{margin:16px 0 8px}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+input,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+button{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:650;cursor:pointer;margin-top:14px}
+button.ghost{background:#fff;color:var(--acc);border:1px solid var(--acc)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{background:var(--chip);border:0;color:var(--ink);padding:6px 11px;border-radius:999px;font-size:13px;margin:0;font-weight:500}
+.mut{color:var(--mut);font-size:14px}.err{color:var(--acc2);font-weight:600}
+.org{display:flex;gap:10px;overflow-x:auto;padding:10px 2px;align-items:stretch}
+.node{min-width:210px;max-width:250px;background:#fbfdfb;border:1px solid var(--line);border-top:4px solid var(--acc);border-radius:12px;padding:12px}
+.node.leg{border-top-color:#8a6d1a}.node.jud{border-top-color:#34558b}.node.inst{border-top-color:var(--acc2)}
+.node b{display:block}.node .rol{color:var(--mut);font-size:13px}
+.node a{color:var(--acc);word-break:break-all}
+.pend{color:#8a6d1a;font-weight:600;font-size:13px}
+details{margin-top:10px}summary{cursor:pointer;font-weight:650}
+pre{white-space:pre-wrap;background:#0f1a15;color:#dcefe4;padding:14px;border-radius:12px;overflow:auto;font-size:13px}
+footer{color:var(--mut);font-size:14px;padding:22px 0 40px}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Mapa completo de México</h1>
+<p>Di qué está mal y dónde. El catálogo verificado te dice quién es responsable, quién te representa en los <b>3 poderes</b>, a qué instancia acudir y a qué correo institucional verificado escribir.</p>
+<p><b>Justo, transparente, imparcial y open source.</b> Nada inventado: lo no verificado se marca pendiente.</p>
+<nav>
+<a href="#buscar">Buscar responsable</a><a href="#cobertura">Cobertura nacional</a>
+<a href="#cuenta">Cuenta pública</a><a href="#organigrama">Organigrama</a>
+<a href="https://github.com/alegarbar2018-droid/mcp-ciudadano-mexico">GitHub</a>
+<a href="/mcp">MCP</a>
+</nav>
+</div></header>
+
+<main class="wrap">
+<section class="grid" id="stats" aria-label="Cobertura">
+<div class="stat"><b>…</b><span>nodos nacionales</span></div>
+<div class="stat"><b>…</b><span>con titular verificado</span></div>
+<div class="stat"><b>…</b><span>correos institucionales</span></div>
+<div class="stat"><b>2,478</b><span>municipios / alcaldías INEGI</span></div>
+</section>
+
+<section class="card" id="buscar">
+<h2>¿Qué está mal y dónde?</h2>
+<p class="mut">Este sitio consulta en vivo el MCP ciudadano público (<code>identificar_competencia</code>). Jev/OpenRouter clasifica el problema cuando está activado; el catálogo verificado pone persona, rol y contacto. Sin llave o con baja confianza se usa el respaldo por palabras clave.</p>
+<label for="desc">Problema, propuesta o reporte</label>
+<textarea id="desc" rows="2" placeholder="Ej. luminaria apagada en mi calle / cargo no reconocido en mi tarjeta / fuga de agua"></textarea>
+<div class="chips" id="ejemplos"></div>
+<div class="row">
+<div><label for="estado">Estado</label><input id="estado" placeholder="Estado de México"></div>
+<div><label for="municipio">Municipio / alcaldía</label><input id="municipio" placeholder="Nezahualcóyotl"></div>
+<div><label for="colonia">Colonia</label><input id="colonia" placeholder="Prados de Aragón"></div>
+<div><label for="cp">Código postal</label><input id="cp" inputmode="numeric" placeholder="57179"></div>
+</div>
+<button id="go">Encontrar responsable</button>
+<button id="geo" class="ghost" type="button">Usar mi ubicación</button>
+<p class="mut" id="geostatus">La ubicación exacta solo se usa con tu permiso para enrutar el caso. En público solo se agrega por colonia/municipio, nunca tu domicilio exacto sin consentimiento.</p>
+<div id="result" aria-live="polite"></div>
+</section>
+
+<section class="card" id="organigrama">
+<h2>Organigrama horizontal</h2>
+<p class="mut">Jefe arriba, reportes en fila horizontal hacia abajo. Al buscar, aquí aparecen Ejecutivo, Legislativo y Judicial de tu lugar, más instancias según el problema (PROFECO, CONDUSEF, CNDH, INE, transparencia…).</p>
+<div id="org"><p class="mut">Haz una búsqueda para ver la cadena de tu territorio. Piloto GIS: Prados de Aragón, Nezahualcóyotl.</p></div>
+</section>
+
+<section class="card" id="cobertura">
+<h2>Cobertura nacional honesta</h2>
+<div id="cob"><p class="mut">Cargando <code>cobertura_catalogo</code> desde el MCP…</p></div>
+</section>
+
+<section class="card" id="cuenta">
+<h2>Cuenta pública y transparente</h2>
+<p class="mut">Casos enviados, respondidos y resueltos. Un acuse automático <b>no</b> cuenta como respuesta. Agregados sin datos personales, mismas reglas para todas las instituciones.</p>
+<div id="statsPub"><p class="mut">Cargando <code>estadisticas_publicas</code>…</p></div>
+</section>
+
+<section class="card">
+<h2>Cómo escribir: firme y profesional</h2>
+<p>Hechos verificables, ubicación general, inconformidad sin insultos, petición concreta, folio y plazo, respuesta o solución esperada. Si no responden: coadyuvante, contraloría, órgano de transparencia y recurso de revisión. Nada de amenazas, acoso ni spam; presión solo por canales y cuentas institucionales verificadas.</p>
+<p class="mut">El MCP prepara borradores; no envía mensajes a autoridades. Tú revisas el texto exacto y lo envías por el canal oficial.</p>
+</section>
+</main>
+
+<footer class="wrap">
+<p>Open source Apache-2.0 · <a href="https://github.com/alegarbar2018-droid/mcp-ciudadano-mexico">github.com/alegarbar2018-droid/mcp-ciudadano-mexico</a> · MCP: <code>https://mcp-ciudadano-mexico.vercel.app/mcp</code></p>
+<p>Fuentes oficiales INEGI/gob.mx y directorios institucionales con fecha de verificación. Orientación general, no asesoría legal.</p>
+</footer>
+
+<script>
+const MCP = location.origin.includes('vercel.app') || location.protocol.startsWith('http') && !location.hostname.includes('github')
+  ? '/mcp' : 'https://mcp-ciudadano-mexico.vercel.app/mcp';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let coords = null;
+
+async function mcpCall(name, args){
+  const r = await fetch(MCP, {method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({jsonrpc:'2.0', id:Date.now(), method:'tools/call', params:{name, arguments:args}})});
+  if(!r.ok) throw new Error('MCP HTTP ' + r.status);
+  const d = await r.json();
+  const text = d?.result?.content?.[0]?.text;
+  if(!text) throw new Error('Respuesta MCP vacía');
+  return JSON.parse(text);
+}
+function contact(c){
+  if(!c) return '<span class="pend">contacto pendiente de verificar</span>';
+  const bits=[];
+  if(c.email) bits.push(`✉ <a href="mailto:${esc(c.email)}">${esc(c.email)}</a>${c.email_verificado_en?' ✓ '+esc(c.email_verificado_en):''}`);
+  if(c.telefono) bits.push('☎ '+esc(c.telefono));
+  if(c.sitio) bits.push(`<a href="${esc(c.sitio)}" rel="noopener">sitio oficial</a>`);
+  if(c.formulario) bits.push(`<a href="${esc(c.formulario)}" rel="noopener">formulario</a>`);
+  return bits.length ? bits.join('<br>') : '<span class="pend">correo pendiente de verificar — usa oficialía de partes / sitio oficial</span>';
+}
+function node(n, cls=''){
+  if(!n || typeof n !== 'object') return '';
+  const titular = n.titular ? `<b>${esc(n.titular)}</b>` : '<b class="pend">Titular pendiente de verificar</b>';
+  return `<div class="node ${cls}"><div class="rol">${esc(n.rol||n.nivel||'')}</div>${titular}
+    <div>${esc(n.nombre||'')}</div><div class="mut">${esc(n.territorio||n.estado||'')}</div>
+    <div style="margin-top:6px">${contact(n.contacto||n.canal_contacto)}</div>
+    ${n.fuente?`<div class="mut" style="margin-top:6px">Fuente: ${esc(n.fuente)}${n.verificado_en?' · '+esc(n.verificado_en):''}</div>`:''}</div>`;
+}
+function row(title, nodes, cls){
+  const html = nodes.filter(Boolean).join('');
+  return html ? `<h3>${esc(title)}</h3><div class="org">${html}</div>` : '';
+}
+function renderResult(t){
+  const r = t.responsable_directo_optimo || t.responsable || {};
+  const tp = t.tres_poderes || {};
+  let org = '';
+  if(tp.ejecutivo) org += row('Ejecutivo — municipal → estatal → federal',
+    [node(tp.ejecutivo.municipal), node(tp.ejecutivo.estatal), node(tp.ejecutivo.federal)]);
+  if(tp.legislativo) org += row('Legislativo — quién te representa',
+    [node(tp.legislativo.cabildo_concejo,'leg'), node(tp.legislativo.congreso_estatal,'leg'),
+     node(tp.legislativo.camara_diputados,'leg'), node(tp.legislativo.senado,'leg')])
+    + (tp.legislativo.representacion ? `<p class="mut">${esc(typeof tp.legislativo.representacion==='string'?tp.legislativo.representacion:JSON.stringify(tp.legislativo.representacion))}</p>` : '');
+  if(tp.judicial) org += row('Judicial', [node(tp.judicial.estatal,'jud'), node(tp.judicial.federal_scjn,'jud')]);
+  if(Array.isArray(tp.instancias_segun_problema) && tp.instancias_segun_problema.length)
+    org += row('Instancias según tu problema', tp.instancias_segun_problema.map(n=>node(n,'inst')));
+  if(tp.transparencia) org += `<h3>Transparencia</h3><p class="mut">${esc(tp.transparencia.ruta||'Solicitud de información pública al sujeto obligado; si no responden, recurso de revisión.')}</p>`
+    + row('', [node(tp.transparencia.federal,'inst'), node(tp.transparencia.estatal,'inst')]);
+  $('org').innerHTML = org || '<p class="mut">Sin cadena territorial: agrega estado y municipio.</p>';
+
+  $('result').innerHTML = `
+    <h3>Responsable directo óptimo</h3>
+    <div class="org">${node(r)}</div>
+    <p><b>Tema:</b> ${esc(t.tema||'')} · <b>Nivel:</b> ${esc(t.nivel||'')} · <b>Confianza:</b> ${esc(t.confianza||'')}</p>
+    <p><b>Por qué:</b> ${esc(t.por_que||t.fundamento||'')}</p>
+    <p><b>Coadyuvante:</b> ${esc(t.coadyuvante||'—')}<br>
+       <b>Control / escalamiento:</b> ${esc(t.organo_control_escalamiento||'—')}</p>
+    <p><b>Siguiente paso:</b> ${esc(t.siguiente_paso||'')}</p>
+    ${Array.isArray(t.datos_faltan)&&t.datos_faltan.length?`<p><b>Datos que ayudan:</b> ${t.datos_faltan.map(esc).join(' · ')}</p>`:''}
+    <p class="mut">${esc(t.nota||'')}</p>
+    <details><summary>Respuesta completa del MCP (JSON)</summary><pre>${esc(JSON.stringify(t,null,2))}</pre></details>`;
+}
+const ejemplos = [
+  ['Luminaria apagada','Estado de México','Nezahualcóyotl','Prados de Aragón','57179'],
+  ['Cargo no reconocido en mi tarjeta','Estado de México','Nezahualcóyotl','Prados de Aragón','57179'],
+  ['Fuga de agua en la calle','Estado de México','Nezahualcóyotl','',''],
+  ['No pasó la basura','Ciudad de México','Iztapalapa','',''],
+  ['Quiero información pública de un contrato','','','','']];
+$('ejemplos').innerHTML = ejemplos.map((e,i)=>`<button class="chip" data-i="${i}">${esc(e[0])}</button>`).join('');
+$('ejemplos').onclick = e => { const i=e.target.dataset?.i; if(i==null) return; const x=ejemplos[i];
+  $('desc').value=x[0]; $('estado').value=x[1]; $('municipio').value=x[2]; $('colonia').value=x[3]; $('cp').value=x[4]; buscar(); };
+
+async function buscar(){
+  const desc = $('desc').value.trim();
+  if(!desc){ $('result').innerHTML='<p class="err">Describe el problema.</p>'; return; }
+  $('result').innerHTML='<p class="mut">Consultando el MCP…</p>';
+  const args = {descripcion:desc, estado:$('estado').value.trim()||undefined,
+    municipio:$('municipio').value.trim()||undefined, colonia:$('colonia').value.trim()||undefined,
+    codigo_postal:$('cp').value.trim()||undefined};
+  if(coords){ args.coordenadas = coords; args.permiso_ubicacion = true; args.precision_ubicacion='pin'; }
+  try{ renderResult(await mcpCall('identificar_competencia', args)); }
+  catch(err){ $('result').innerHTML = `<p class="err">No se pudo consultar el MCP: ${esc(err.message)}</p>`; }
+}
+$('go').onclick = buscar;
+$('geo').onclick = () => {
+  if(!navigator.geolocation){ $('geostatus').textContent='Este navegador no da ubicación; escribe colonia/municipio/CP.'; return; }
+  navigator.geolocation.getCurrentPosition(p=>{
+    coords = {lat:+p.coords.latitude.toFixed(6), lon:+p.coords.longitude.toFixed(6)};
+    $('geostatus').textContent = `Ubicación tomada con tu permiso (${coords.lat}, ${coords.lon}). Confirma colonia/municipio para enrutar exacto.`;
+  }, ()=>{ $('geostatus').textContent='Permiso denegado. Escribe colonia/municipio/CP.'; });
+};
+
+(async () => {
+  try{
+    const c = await mcpCall('cobertura_catalogo', {});
+    const tot = Object.values(c.por_nivel||{}).reduce((a,n)=>({
+      titular:a.titular+(n.con_titular||0), correo:a.correo+(n.con_correo_institucional||0)}),{titular:0,correo:0});
+    const vals=[c.total_nodos, tot.titular, tot.correo, 2478];
+    [...$('stats').querySelectorAll('b')].forEach((b,i)=>b.textContent=(vals[i]??'—').toLocaleString('es-MX'));
+    $('cob').innerHTML = `<p class="mut">Catálogo v${esc(c.version_catalogo||'')} · generado ${esc(c.generado_en||'')}</p>
+      <table><tr><th>Nivel</th><th>Nodos</th><th>Titular</th><th>Correo</th><th>Pendiente titular</th></tr>
+      ${Object.entries(c.por_nivel||{}).map(([k,n])=>`<tr><td>${esc(k)}</td><td>${n.nodos}</td><td>${n.con_titular}</td><td>${n.con_correo_institucional}</td><td>${n.titular_pendiente}</td></tr>`).join('')}
+      </table><p class="mut">${esc(c.nota||'')}</p>`;
+  }catch(e){ $('cob').innerHTML=`<p class="err">Cobertura no disponible: ${esc(e.message)}</p>`; }
+  try{
+    const s = await mcpCall('estadisticas_publicas', {});
+    const t=s.totales||{};
+    $('statsPub').innerHTML = `<div class="grid">
+      ${[['Enviados',t.enviados],['Respondidos válidos',t.respondidos_validos],['Resueltos',t.resueltos],['Vencidos sin respuesta',t.vencidos_sin_respuesta]]
+        .map(([k,v])=>`<div class="stat"><b>${v??0}</b><span>${k}</span></div>`).join('')}</div>
+      <p class="mut">${esc(s.definiciones?.respuesta_valida||'')}</p>`;
+  }catch(e){ $('statsPub').innerHTML=`<p class="err">Cuenta pública no disponible: ${esc(e.message)}</p>`; }
+})();
+</script>
+</body>
+</html>

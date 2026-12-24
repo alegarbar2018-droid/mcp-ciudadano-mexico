@@ -1,17 +1,1 @@
-{
-  "rewrites": [
-    {
-      "source": "/mcp",
-      "destination": "/api/mcp"
-    },
-    {
-      "source": "/",
-      "destination": "/api/mcp"
-    }
-  ],
-  "functions": {
-    "api/mcp.py": {
-      "includeFiles": "src/**"
-    }
-  }
-}
+{"functions":{"api/mcp.py":{"includeFiles":"src/**"}},"rewrites":[{"destination":"/api/mcp","source":"/mcp"},{"destination":"/site/index.html","source":"/"}]}

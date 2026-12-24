@@ -261,3 +261,16 @@ institucional sin insultos, amenazas ni spam.
 Pipeline: fragmentos verificados en `data/fragmento_*.json` →
 `scripts/build_catalogo_nacional.py --sin-red` → `scripts/sync_personas.py` →
 `scripts/build_catalogo_jev.py` → `scripts/validate_catalogo_jev.py`.
+
+## Sitio: Mapa completo de México
+
+El mapa/sitio vive en este repo en `site/index.html` (estático, sin build,
+Apache-2.0) y se sirve en https://mcp-ciudadano-mexico.vercel.app/ conectado
+en vivo al MCP público (`identificar_competencia`, `cobertura_catalogo`,
+`estadisticas_publicas`): búsqueda por problema y territorio, ubicación con
+permiso, organigrama horizontal, 3 poderes y representación legislativa por
+lugar, instancias según problema (PROFECO, CONDUSEF, CNDH, INE,
+transparencia), correos institucionales verificados o pendiente honesto,
+cobertura nacional y cuenta pública. Es la versión en repo del Space de
+Muse `mapa-completo-de-mexico`, que al ser fullstack no se exporta a un
+solo HTML. Detalle y límites: `docs/sitio.md`.
