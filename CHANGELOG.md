@@ -5,6 +5,14 @@ con `cobertura_catalogo`.
 
 ## 0.6.0 — sin publicar
 
+- Encabezado de correo explícito para que nadie tenga que corregirlo:
+  `identificar_competencia` devuelve `para`, `copias_cc` y `escalamiento`
+  en la ruta institucional, y `crear_borrador` repite `copias_cc` y
+  `encabezado_correo` (Para/CC/asunto) junto a `linea_para`/`linea_cc`.
+  Solo correos institucionales verificados; sin verificar,
+  `pendiente_verificacion`. El escalamiento se usa citando el mismo
+  folio si no hay respuesta sustantiva.
+
 ### Para la persona que lo usa
 
 - Herramienta nueva `solicitar_directorio`: si no consta quién atiende o su

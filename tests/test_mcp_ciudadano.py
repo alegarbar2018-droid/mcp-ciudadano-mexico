@@ -200,6 +200,29 @@ class TestCatalogoNacional(unittest.TestCase):
                 self.assertIn("pendiente_verificacion", ruta["etiquetas_estado"])
         merida = self.a.identificar_competencia("Basura acumulada", estado="Yucatán", municipio="Mérida", detalle="completo")
         self.assertEqual(merida["canal_contacto"]["email"], "cecilia.patron@merida.gob.mx")
+        parque = self.a.identificar_competencia(
+            "Parque descuidado, cancha destruida y vidrios rotos",
+            estado="Estado de México", municipio="Nezahualcóyotl",
+            colonia="Prados de Aragón", detalle="completo")
+        ruta = parque["ruta_presion_institucional"]
+        self.assertEqual(ruta["para"]["correo"],
+                         "serviciospublicos@neza.gob.mx")
+        self.assertEqual(ruta["encabezado_correo"]["para"],
+                         "serviciospublicos@neza.gob.mx")
+        self.assertEqual(ruta["escalamiento"]["correo"],
+                         "contraloriainterna@nezahualcoyotl.gob.mx")
+        self.assertIn("copias_cc", ruta)
+        b = self.a.crear_borrador(
+            "proponer", "Parque descuidado", tema="parques_mercados",
+            estado="Estado de México", municipio="Nezahualcóyotl",
+            ubicacion="Parque P. de Fresno y Tule, Prados de Aragón",
+            delicado=False)
+        self.assertEqual(b["destinatarios"]["copias_cc"],
+                         b["destinatarios"]["con_copia"])
+        self.assertEqual(b["destinatarios"]["encabezado_correo"]["cc"],
+                         b["destinatarios"]["linea_cc"])
+        self.assertIn("adolfopresidente@neza.gob.mx",
+                      b["destinatarios"]["linea_cc"])
 
     def test_instancias_tres_poderes_ubicacion_y_tono(self):
         casos=[("Cargo no reconocido en mi tarjeta","servicios_financieros","asesoria@condusef.gob.mx"),

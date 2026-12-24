@@ -532,17 +532,57 @@ REGLAS_SEGUIMIENTO = [
 ]
 
 
+def _encabezado_correo(nodo, rol):
+    """Entrada Para/CC/escalamiento: solo correo institucional verificado."""
+    if not isinstance(nodo, dict):
+        return {"rol": rol, "nombre": nodo,
+                "correo": None, "estado_correo": "pendiente_verificacion"}
+    contacto = nodo.get("contacto") or {}
+    correo = contacto.get("email")
+    estado = contacto.get("email_estado") or "pendiente_verificacion"
+    if not correo or estado != "verificado":
+        correo, estado = None, "pendiente_verificacion"
+    return {"id": nodo.get("id"), "rol": rol, "nombre": nodo.get("nombre"),
+            "titular": nodo.get("titular"), "cargo": nodo.get("rol"),
+            "correo": correo, "estado_correo": estado,
+            "fuente_url": contacto.get("email_fuente_url")}
+
+
 def ruta_presion(directo, coadyuvante, control, tema=None):
-    """A quién acudir y en qué orden, con cuentas públicas verificadas."""
+    """A quién acudir y en qué orden, con encabezado de correo explícito.
+
+    Para = responsable directo; copias_cc = coadyuvante con correo
+    institucional verificado (crear_borrador suma las copias del tema y
+    territorio: jefe, área técnica y representantes); escalamiento =
+    control/contraloría para usar citando el mismo folio si no hay
+    respuesta sustantiva. Sin correo verificado: pendiente_verificacion,
+    nunca un correo adivinado ni personal.
+    """
     cuentas = [
         {"institucion": n["nombre"], "cuenta_publica_institucional": cuenta,
          "verificada_en": n.get("verificado_en")}
         for n in (directo, coadyuvante, control) if isinstance(n, dict)
         for cuenta in [(n.get("contacto") or {}).get(
             "cuenta_publica_institucional")] if cuenta]
+    para = _encabezado_correo(directo, "responsable_directo")
+    copia = _encabezado_correo(coadyuvante, "coadyuvante")
+    escalamiento = _encabezado_correo(control, "control_escalamiento")
+    copias_cc = [copia] if copia["correo"] else []
     return {
         "directo": directo, "coadyuvante": coadyuvante,
         "control_escalamiento": control,
+        "para": para, "copias_cc": copias_cc,
+        "copias_cc_pendientes": [] if copias_cc else [copia],
+        "escalamiento": escalamiento,
+        "encabezado_correo": {
+            "para": para["correo"] or "pendiente_verificacion",
+            "cc": ", ".join(c["correo"] for c in copias_cc),
+            "escalamiento_si_no_responden":
+                escalamiento["correo"] or "pendiente_verificacion",
+            "nota": ("Pocas copias relevantes, a la vista de todos; "
+                     "crear_borrador completa las copias del tema y el "
+                     "territorio. El escalamiento se usa citando el "
+                     "mismo folio si no hay respuesta sustantiva.")},
         "etiquetas_institucionales_verificadas": cuentas,
         "etiquetas_estado": "verificadas" if cuentas else (
             "pendiente_verificacion: no etiquetes cuentas personales ni "

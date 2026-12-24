@@ -293,6 +293,15 @@ class DestinatariosMixin:
             "antes_de_copiar": (AVISO_ANTES_DE_COPIAR if copiados
                                 and e.sin_revisar else None),
             "linea_cc": ", ".join(c["correo"] for c in copiados),
+            "copias_cc": copiados,
+            "encabezado_correo": {
+                "para": linea_para or "pendiente_verificacion",
+                "cc": ", ".join(c["correo"] for c in copiados),
+                "asunto": asunto,
+                "nota": ("Pega «para» en Para y «cc» en CC, a la vista "
+                         "de todos. Si no hay respuesta sustantiva, "
+                         "escala citando el mismo folio a la ruta de "
+                         "control de identificar_competencia.")},
             "asunto": asunto,
             "sin_copias_porque": motivo, "falta_para_copiar": falta,
             "tambien_puedes_escribir_a": otras,
@@ -301,8 +310,8 @@ class DestinatariosMixin:
             "como_enviarlo": self._como_enviarlo(
                 e, para, linea_para, copiados, listas["sin_correo"],
                 listas["por_confirmar"])}
-        fijos = ("para", "con_copia", "sin_correo", "linea_para", "linea_cc",
-                 "asunto")
+        fijos = ("para", "con_copia", "copias_cc", "encabezado_correo",
+                 "sin_correo", "linea_para", "linea_cc", "asunto")
         return {k: v for k, v in salida.items() if v or k in fijos}
 
     @staticmethod
