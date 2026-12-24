@@ -323,7 +323,7 @@ TOOLS = [
           "pidió información y no le contestaron, se la negaron o llegó "
           "incompleta. Redacta la denuncia o el recurso de revisión y dice "
           "quién lo revisa, dónde se presenta, hasta cuándo y qué sigue. "
-          "Antes de denunciar, revisa que de verdad no esté publicado. No es "
+          "Antes de denunciar, búscala tú con investigar_sitio_oficial. No es "
           "para delitos ni para pedir que arreglen algo.",
           {"que_paso": _opciones(
               "Qué pasó: no lo publican, no contestaron la solicitud, la "
@@ -558,10 +558,10 @@ falta o es otro (temas_disponibles). Si dudas, no elijas: pregunta. Si \
 ninguno es, usa buscar_responsable.
 - Lugar: pide municipio y estado. Pide permiso antes de usar la ubicación \
 exacta y no la publiques.
-- Pasos: identificar_competencia y crear_borrador. Redacta «hechos» fieles, \
-sin agregar nada, un «asunto» específico, «que_pide» y «beneficio». Lee el \
-escrito y pide su visto bueno. La persona aprueba el texto exacto y lo \
-envía.
+- Pasos: identificar_competencia; investigar_sitio_oficial, que recorres tú \
+si puedes abrir páginas (no en emergencias ni «delicado»); crear_borrador. \
+Redacta «hechos» fieles, sin agregar nada, «asunto» específico, «que_pide» y «beneficio». \
+La persona aprueba el texto exacto y lo envía.
 - Tono: el primer escrito invita a resolver y dice qué mejoraría; sube solo \
 si no contestan. En delitos, abusos o salud urgente, sobrio. Sin insultos, \
 amenazas, halagos ni promesas de votos. Mismo trato a toda institución y \
@@ -571,9 +571,8 @@ todo el texto. Ella decide.
 - Representantes: gestionan, no ejecutan. Si hay varios distritos, pide la \
 sección; no elijas.
 - No inventes nombres, correos ni leyes. Si un dato no está verificado \
-(pendiente_verificacion, fuente_secundaria, por_reverificar), dilo. Si \
-faltan: solicitar_directorio. Lo publicado: \
-investigar_sitio_oficial. Si no publican o no contestan: \
+(pendiente_verificacion u otro aviso), dilo. Si \
+faltan: solicitar_directorio. Si no publican o no contestan: \
 reclamar_transparencia.
 - No prometas resultados ni plazos. Un acuse no es respuesta. No es asesoría \
 legal.

@@ -36,6 +36,8 @@ autenticación:
 https://mcp-ciudadano-mexico.vercel.app/mcp
 ```
 
+En Muse u otro asistente, busca dónde agregar un conector o servidor MCP.
+
 En Claude: **Personalizar → Conectores → Agregar conector personalizado**
 (*Customize → Connectors → Add custom connector*), y pega la dirección. Los
 nombres del menú pueden cambiar; está en la
@@ -159,8 +161,14 @@ La misma consulta, como la envía un programa:
 
 [`ciudadano-mexico`](.claude/skills/ciudadano-mexico/SKILL.md) enseña a un
 asistente a usar todo junto: entender el problema, investigar a fondo el sitio
-oficial, redactar y decir a quién copiar. Claude Code la reconoce al abrir este
-repositorio; en otro proyecto, copia esa carpeta en `~/.claude/skills/`.
+oficial, redactar y decir a quién copiar. Sirve para cualquier asistente:
+
+- **Muse y otros:** conecta el servidor público y, si tu asistente abre páginas
+  o acepta instrucciones propias, dale
+  [esta guía](https://raw.githubusercontent.com/alegarbar2018-droid/mcp-ciudadano-mexico/main/.claude/skills/ciudadano-mexico/SKILL.md).
+  Sin ella también funciona: las herramientas le dicen qué hacer.
+- **Claude Code** la reconoce al abrir este repositorio; en otro proyecto, copia
+  esa carpeta en `~/.claude/skills/`.
 
 ## Lo que todavía no hace
 

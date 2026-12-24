@@ -51,6 +51,19 @@ class TestReclamar(Base):
         self.assertEqual([p["que"] for p in r["ruta"]],
                          ["Búscalo", "Pídelo", "Reclama", "Acude a un juez"])
 
+    def test_le_dice_su_parte_al_asistente(self):
+        busca = " ".join(self.denuncia(donde=None)["para_el_asistente"])
+        for idea in ("Búscala tú", "Ya no hace falta denunciar",
+                     "«donde_busco»", "Si no puedes abrir páginas"):
+            self.assertIn(idea, busca)
+        for r in (self.denuncia(), self.recurso()):
+            entrega = " ".join(r["para_el_asistente"])
+            self.assertIn("visto bueno", entrega)
+            self.assertIn("No lo presentes", entrega)
+        # Sirve para Muse o cualquier otro: no depende de uno.
+        self.assertNotRegex(json.dumps(r, ensure_ascii=False),
+                            r"Claude|Muse|skill")
+
     def test_el_nombre_solo_aparece_si_lo_da(self):
         self.assertNotRegex(self.denuncia()["texto"], r"\[.*nombre")
         r = self.denuncia(nombre_solicitante="Ana Ruiz", **NEZA)
