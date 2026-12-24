@@ -223,6 +223,14 @@ class TestCatalogoNacional(unittest.TestCase):
                          b["destinatarios"]["linea_cc"])
         self.assertIn("adolfopresidente@neza.gob.mx",
                       b["destinatarios"]["linea_cc"])
+        # Un asunto delicado no habla de copias ni de escalar.
+        b = self.a.crear_borrador(
+            "reportar", "Un policía municipal me golpeó", delicado=True,
+            quiere_denunciar=True, tema="derechos_humanos",
+            estado="Estado de México", municipio="Nezahualcóyotl")
+        self.assertEqual(b["destinatarios"]["copias_cc"], [])
+        self.assertIn("sin copias",
+                      b["destinatarios"]["encabezado_correo"]["nota"])
 
     def test_instancias_tres_poderes_ubicacion_y_tono(self):
         casos=[("Cargo no reconocido en mi tarjeta","servicios_financieros","asesoria@condusef.gob.mx"),

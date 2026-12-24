@@ -82,6 +82,22 @@ class TestReclamar(Base):
         self.assertIn("Contraloría interna del Congreso",
                       congreso["quien_revisa"]["autoridad"])
 
+    def test_las_autonomas_no_van_con_la_contraloria_del_gobierno(self):
+        for clave in ("15", "14"):
+            r = self.denuncia(responsable_id=f"ent-{clave}-cedh")
+            self.assertTrue(r["quien_revisa"]["autoridad"].startswith(
+                "Órgano interno de control (Comisión de Derechos Humanos"))
+            self.assertEqual(r["quien_revisa"]["consta"], clave == "15")
+            # La fiscalía es autónoma solo en algunos estados.
+            for organo in ("fiscalia", "defensoria"):
+                r = self.denuncia(responsable_id=f"ent-{clave}-{organo}")
+                self.assertIsNone(r["quien_revisa"]["autoridad"])
+                self.assertTrue(r["texto"].startswith("[autoridad que"))
+        # Las demás oficinas del gobierno sí.
+        r = self.denuncia(responsable_id="ent-15-agua")
+        self.assertIn("Secretaría de la Contraloría",
+                      r["quien_revisa"]["autoridad"])
+
     def test_donde_no_consta_no_nombra_a_nadie(self):
         for clave in set(ESTADOS) - set(reclamar.ENTIDADES):
             r = self.denuncia(responsable_id=f"ent-{clave}")
