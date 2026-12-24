@@ -100,7 +100,7 @@ class CasosMixin:
         if tipo not in TIPOS_CASO:
             raise ErrorDominio(
                 f"tipo inválido: {tipo}. Válidos: {sorted(TIPOS_CASO)}")
-        responsable = self.nodos.get(responsable_id) if responsable_id else None
+        responsable = self.resolver_responsable(responsable_id)
         if responsable_id and not responsable:
             raise ErrorDominio(f"responsable_id no encontrado: {responsable_id}")
         institucion = responsable["nombre"] if responsable else \
@@ -170,7 +170,7 @@ Atentamente,
                 raise ErrorDominio("titulo y descripcion son obligatorios.")
             responsable = None
             if responsable_id:
-                responsable = self.nodos.get(responsable_id)
+                responsable = self.resolver_responsable(responsable_id)
                 if not responsable:
                     raise ErrorDominio(
                         f"responsable_id no encontrado: {responsable_id}")

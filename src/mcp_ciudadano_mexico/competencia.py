@@ -73,3 +73,14 @@ def confianza(score, segundo):
     if score>=8: return "media"
     if score>0: return "baja"
     return "sin_coincidencia"
+
+# Temas guardados con nombres anteriores o de uso común.
+ALIAS_TEMA={"agua":"agua_municipal","fuga":"agua_municipal","bache":"baches","bacheo":"baches","luz":"electricidad","seguridad":"seguridad_local","licencias":"licencias_locales","parques":"parques_mercados","mercados":"parques_mercados","educacion":"escuela","medio ambiente":"medio_ambiente","movilidad":"transporte"}
+
+def canon_tema(texto):
+    """Id de tema de la ontología o None. No interpreta texto libre largo."""
+    t=" ".join(norm(texto).split())
+    if not t: return None
+    if t.replace(" ","_") in TEMAS: return t.replace(" ","_")
+    alias=ALIAS_TEMA.get(t)
+    return alias if alias in TEMAS else None

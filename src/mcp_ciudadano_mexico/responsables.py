@@ -13,6 +13,39 @@ def _normalizar(texto):
 
 
 class ResponsablesMixin:
+    def resolver_responsable(self, responsable_id):
+        """Ficha mínima de cualquier id que el MCP haya devuelto, o None.
+
+        {id, nombre, nivel, clave_entidad, territorio, titular, rol, contacto}
+        """
+        if not responsable_id:
+            return None
+        nodo = next((n for n in self.catalogo_nacional.municipios
+                     if n["id"] == responsable_id), None) \
+            or self.catalogo_nacional.nodo(responsable_id)
+        if nodo:
+            nombre = nodo["nombre"]
+            if nodo["nivel"] == "municipal":
+                nombre = ("Alcaldía " if nodo["clave_entidad"] == "09"
+                          else "Ayuntamiento de ") + nombre
+            return {"id": nodo["id"], "nombre": nombre, "nivel": nodo["nivel"],
+                    "clave_entidad": nodo["clave_entidad"],
+                    "territorio": nodo["territorio"], "titular": nodo["titular"],
+                    "rol": nodo["rol"], "contacto": nodo["contacto"]}
+        per = next((p for p in self.personas if p["id"] == responsable_id), None)
+        if per:
+            return {"id": per["id"], "nombre": per["institucion"],
+                    "nivel": per.get("nivel"), "clave_entidad": per.get("clave_entidad"),
+                    "territorio": per.get("territorio"), "titular": per["nombre"],
+                    "rol": per.get("rol"), "contacto": per.get("contacto") or {}}
+        semilla = self.nodos.get(responsable_id)
+        if semilla:
+            return {"id": semilla["id"], "nombre": semilla["nombre"],
+                    "nivel": semilla["nivel"], "clave_entidad": None,
+                    "territorio": semilla.get("estado"), "titular": None, "rol": None,
+                    "contacto": {"email": None, "sitio": semilla.get("canal_oficial")}}
+        return None
+
     def _persona_a_responsable(self, per, score=0, hits=None):
         c=per.get("contacto") or {}
         return {"id":per["id"],"nombre":per["institucion"],"titular":per["nombre"],"rol":per.get("rol"),"nivel":per.get("nivel"),"poder":per.get("poder"),"territorio":per.get("territorio"),"temas":[per.get("tema")] if per.get("tema") else [],"competencia":per.get("descripcion"),"canal_oficial":c.get("sitio") or c.get("formulario"),"contacto":{"email":c.get("email"),"email_verificado_en":c.get("email_verificado_en"),"telefono":c.get("telefono"),"sitio":c.get("sitio"),"formulario":c.get("formulario"),"nota":c.get("nota"),"estado":c.get("estado") or ("verificado" if c.get("email") else "pendiente_verificacion")},"contacto_directo":c.get("email") or "pendiente_verificacion","foto":per.get("foto"),"desde":per.get("desde"),"fuente":per.get("fuente"),"fuente_url":per.get("fuente_url"),"verificado_en":per.get("verificado_en"),"score":score,"palabras_clave_detectadas":hits or []}
