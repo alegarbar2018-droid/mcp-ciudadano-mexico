@@ -12,9 +12,19 @@ from .catalogo import leer_json
 from .escritos import FUNDAMENTOS, explicar_leyes
 
 DOCUMENTOS = leer_json("documentos_publicos.json")["documentos"]
+# Quién revisa la transparencia en los estados donde ya consta.
+ENTIDADES = leer_json("reclamos.json")["entidades"]
 TIPOS_DE_DOCUMENTO = ("compromiso", "debe_publicar", "formato_vigilancia")
 # Hablan de obras de particulares, no del gobierno.
 _DE_VECINOS = {"ruido", "licencias_locales"}
+
+
+def aviso_del_estado(ficha):
+    """Lo que cambió en ese estado para quien pide información, o None."""
+    entidad = ENTIDADES.get((ficha or {}).get("clave_entidad"))
+    if not entidad or ficha["nivel"] == "federal":
+        return None
+    return " ".join(entidad[c] for c in ("ya_no", "solicitudes", "plazos"))
 
 
 def _documento(tipo, e):

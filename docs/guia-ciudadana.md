@@ -56,9 +56,34 @@ Además del responsable directo, el MCP sugiere la instancia competente:
   tiene; si no responden, niegan o entregan incompleto, **recurso de
   revisión** ante la autoridad garante competente. A nivel federal hoy es
   **Transparencia para el Pueblo**; el INAI se extinguió en 2025 y no hay
-  un sucesor único de todo: datos personales y garantes por poder/sector
-  se cargan solo con fuente oficial. El garante estatal se carga por
-  entidad cuando conste; mientras tanto, pendiente honesto.
+  un sucesor único de todo.
+  - **Si no publican o no contestan**, `reclamar_transparencia` redacta el
+    escrito y dice dónde se presenta, hasta cuándo y qué sigue. Son dos
+    caminos: la **denuncia por falta de publicación** (artículos 88 a 101 de la
+    Ley General de Transparencia; en cualquier momento y con nombre opcional) y
+    el **recurso de revisión** (artículos 144 a 160; 15 días). El recurso se
+    puede dejar en la misma Unidad de Transparencia, que debe turnarlo a más
+    tardar al día siguiente. Si no dan la razón, sigue el amparo; si es dinero
+    federal, también la inconformidad (artículos 161 a 164).
+  - **Quién revisa** (artículo 3, fracciones III a V):
+
+    | Si la información es de | La revisa |
+    |---|---|
+    | Gobierno federal | Transparencia para el Pueblo |
+    | Gobierno del estado y sus municipios | La contraloría del estado |
+    | Congreso federal o estatal | Su contraloría interna |
+    | Poder Judicial de la Federación | Su órgano de control y disciplina |
+    | Poder judicial del estado | Su contraloría interna |
+    | Organismos autónomos | Su órgano interno de control |
+
+    Un estado que aún no armoniza su ley conserva su instituto (transitorio
+    décimo noveno). Por eso solo se nombra a la autoridad estatal si consta en
+    una fuente oficial (`entidades` en `reclamos.json`). Hoy solo está el
+    **Estado de México**: el INFOEM se extinguió y sus sistemas pasaron a la
+    Secretaría de la Contraloría
+    ([Gaceta del 2 de octubre de 2026](https://infoem.org.mx/doc/oct021d.pdf)).
+    No consta si ya recibe estos reclamos ni a quién alcanza la suspensión de
+    plazos, y la herramienta lo dice.
   - **Si no se sabe quién atiende o cuál es su correo**, primero se investiga:
     `solicitar_directorio` dice qué área confirmar, dónde buscar y qué cuenta
     como prueba (una página oficial abierta, con el puesto y vigente; no basta
@@ -309,6 +334,7 @@ Estructura nacional completa no es lo mismo que catálogo completo:
   Los distritos locales ya están.
 - Titulares y correos de la mayoría de los municipios (§9): se completan con
   [verificacion-por-estado.md](verificacion-por-estado.md).
-- Autoridad garante y plazos de transparencia de cada entidad (§2): mientras no
+- Autoridad garante y plazos de transparencia de cada entidad (§2; solo está la
+  autoridad del Estado de México, sin confirmar plazos): mientras no
   consten en fuente oficial, se dicen pendientes.
 - Réplica del piloto de Prados de Aragón en otras colonias (§4).

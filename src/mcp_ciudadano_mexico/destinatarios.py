@@ -435,9 +435,9 @@ class DestinatariosMixin:
                     + (", también al correo de «linea_para»." if linea_para
                        else "."))
         if e.recurso:
-            return ("Pregunta hoy en la Unidad de Transparencia a la que le "
-                    "pediste la información ante qué autoridad garante se "
-                    "presenta y hasta qué día.")
+            return ("Preséntalo en la misma Unidad de Transparencia a la que "
+                    "le pediste la información: ella lo manda a la autoridad "
+                    "garante. Pregunta hoy hasta qué día puedes.")
         if e.por_corregir:
             return ("Todavía no lo envíes: trae una parte que puede "
                     "perjudicarte. Corrige el texto y vuelve a redactarlo.")

@@ -140,6 +140,7 @@ La misma consulta, como la envía un programa:
 | `crear_borrador` | Redactar una petición, reporte, propuesta o solicitud, y saber a quién mandarla y copiarla | sí | sí |
 | `solicitar_directorio` | Averiguar quién atiende y su correo: primero, cómo investigarlo; si no aparece, la solicitud de transparencia | sí | sí |
 | `investigar_sitio_oficial` | Revisar a fondo el sitio oficial: qué secciones abrir, qué anotar y lo que ya se encontró | sí | sí |
+| `reclamar_transparencia` | Escrito para reclamar que no publican, no contestan o niegan información: quién lo revisa, dónde, hasta cuándo y qué sigue | sí | sí |
 | `catalogo_jev` | Clasificar un problema; para integradores | sí | sí |
 | `estadisticas_publicas` | Contar casos enviados, respondidos, resueltos y vencidos | solo avisa que no hay casos | sí |
 | `crear_caso` | Guardar un caso y recibir su escrito | no | sí |

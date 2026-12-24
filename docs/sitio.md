@@ -26,6 +26,10 @@ personales.
   escribe la solicitud de transparencia. Solo
   viaja el id de esa oficina, nada de lo que contó la persona. Si hay una carta
   abierta, pregunta antes de reemplazarla.
+- **Reclamar** (`reclamar_transparencia`). Formulario aparte, con la tabla de
+  quién revisa y el orden que conviene. La institución de la última búsqueda se
+  agrega a la lista. Solo viaja lo que se llena ahí, no el problema contado
+  arriba.
 - Herramientas MCP que consume: `identificar_competencia` (responsable
   óptimo, 3 poderes, instancias según problema, transparencia, ruta de
   presión institucional), `cobertura_catalogo` (conteos honestos por nivel)

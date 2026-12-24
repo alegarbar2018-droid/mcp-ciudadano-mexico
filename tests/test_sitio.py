@@ -326,6 +326,48 @@ class ConductaTest(unittest.TestCase):
         # Con una carta abierta pregunta antes de cerrarla.
         self.assertEqual((salida["preguntas"], salida["total"]), (1, 2))
 
+    def test_reclamar_dice_que_falta_y_manda_solo_lo_necesario(self):
+        salida = self.correr("""
+          const vistas = [];
+          contestar = (args, url, busca) => { vistas.push(args); return busca ? {
+            responsable: {id: 'cfe', nombre: 'CFE'}} : {tipo: 'recurso', texto: 'Folio: [folio]',
+              tu_nombre: 'Pide un nombre.', no_es: 'No es penal.', plazo: 'Tienes 15 días.',
+              quien_revisa: {autoridad: null, consta: false, por_que: 'Pregúntalo.'},
+              donde_presentarlo: [{que: 'En la misma unidad'}], que_adjuntar: ['Tu solicitud'],
+              avisos: ['Ojo con el plazo'], despues: ['Guarda el folio'], aviso_leyes: 'Cambian',
+              por_que_estas_leyes: [{norma: 'LGTAIP', articulo: 'Artículo 144', que_dice: 'La mandan', fuente_url: 'https://ley.gob.mx/'}]}; };
+          const reclamar = async () => { await elemento('r').onsubmit({preventDefault(){}}); };
+          await reclamar();
+          salida.vacio = vistas.length; salida.foco = enfocado;
+          salida.faltas = ['r-que', 'r-estado', 'r-municipio', 'r-donde'].map(i => elemento(`${i}-error`).textContent);
+          await enviar('mi problema secreto');
+          salida.opciones = elemento('r-quien').innerHTML;
+          vistas.length = 0;
+          elemento('r-paso').value = 'no_contestaron'; elemento('r-paso').onchange();
+          salida.ocultos = ['r-busque', 'r-pedida', 'r-contestada'].map(i => elemento(i).hidden);
+          elemento('r-que').value = 'el contrato'; elemento('r-quien').value = 'cfe';
+          elemento('r-donde').value = 'no viaja'; elemento('r-fecha').value = '2026-11-03';
+          await reclamar();
+          salida.vistas = vistas; salida.carta = elemento('escrito').innerHTML;
+          let copiado; globalThis.navigator.clipboard = {writeText: async t => { copiado = t; }};
+          elemento('carta').value = 'Folio: [folio]';
+          await elemento('copiar').onclick();
+          salida.copiado = copiado; salida.listo = elemento('listo').textContent;
+        """)
+        self.assertEqual((salida["vacio"], salida["foco"]), (0, "r-que"))
+        self.assertTrue(all(salida["faltas"]), salida["faltas"])
+        self.assertIn('value="cfe"', salida["opciones"])
+        self.assertEqual(salida["ocultos"], [True, False, True])
+        self.assertEqual(salida["vistas"], [{
+            "que_paso": "no_contestaron", "que_informacion": "el contrato",
+            "responsable_id": "cfe", "fecha_solicitud": "2026-11-03"}])
+        for texto in ("Tu recurso de revisión", "por confirmar",
+                      "En la misma unidad", "Tienes 15 días", "Artículo 144",
+                      "Ojo con el plazo", "Guarda el folio"):
+            self.assertIn(texto, salida["carta"])
+        self.assertEqual(salida["copiado"], "Folio: [folio]")
+        self.assertIn("Te falta llenar", salida["listo"])
+
     def test_usa_el_mcp_publico_solo_si_no_hay_uno_propio(self):
         salida = self.correr("""
           const casos = {

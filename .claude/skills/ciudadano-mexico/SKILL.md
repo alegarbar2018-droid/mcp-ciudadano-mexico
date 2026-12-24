@@ -43,6 +43,10 @@ Si falta el nombre o el correo de quien atiende, usa `solicitar_directorio`.
 Solo si no aparece publicado, repítela con `busqueda_previa` para redactar la
 solicitud de transparencia.
 
+Si buscaste algo que debía estar publicado y no está, o ya se pidió y no
+contestaron, lo negaron o llegó incompleto, usa `reclamar_transparencia`. Di
+dónde se buscó de verdad: no lo supongas.
+
 Si puedes ejecutar comandos y tienes el repositorio, `scripts/recorrer_sitio.py`
 hace el recorrido y guarda la lista. Se explica en
 `docs/investigar-un-sitio.md`.

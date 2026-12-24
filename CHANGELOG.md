@@ -13,6 +13,14 @@ con `cobertura_catalogo`.
   pedirlo, con la ley que hace público ese directorio. Los
   resultados y las cartas avisan cuándo conviene, salvo en una emergencia o un
   asunto delicado. En la página es un botón.
+- Herramienta nueva `reclamar_transparencia`, también en la página: escribe la
+  denuncia si una institución no publica lo que debe, o el recurso de revisión
+  si no contestó, negó la información o la dio incompleta. Dice quién lo
+  revisa, dónde se presenta, hasta cuándo y qué sigue.
+- Estado de México: avisa que el INFOEM ya no existe, que las solicitudes siguen
+  por SAIMEX y que puede haber plazos suspendidos.
+- El recurso de revisión se puede entregar en la misma oficina que no contestó;
+  antes solo se decía que faltaba saber ante quién.
 - Si se trata de una obra o un programa social, explica cómo vigilarlo entre
   vecinos (contraloría social), con su ley y sus límites.
 - Usa documentos que casi nadie consulta: si el ayuntamiento publicó un

@@ -1,0 +1,88 @@
+{
+  "nota": "Qué hacer cuando una institución no publica lo que debe o no entrega lo que se le pidió. Las citas se cotejan con scripts/cotejar_leyes.py. En «entidades» solo entra un estado cuando una fuente oficial, abierta y leída, dice quién revisa hoy.",
+  "fundamentos": [
+    {
+      "id": "lgtaip-88",
+      "norma": "Ley General de Transparencia y Acceso a la Información Pública",
+      "articulo": "Artículo 88",
+      "que_dice": "Cualquier persona puede denunciar que una institución no publica lo que la ley le obliga a publicar.",
+      "cita": "Cualquier persona podrá denunciar ante las Autoridades garantes la falta de publicación de las obligaciones de transparencia",
+      "fuente_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LGTAIP.pdf",
+      "ultima_reforma": "2025-03-20",
+      "consultado_en": "2026-12-24"
+    },
+    {
+      "id": "lgtaip-90",
+      "norma": "Ley General de Transparencia y Acceso a la Información Pública",
+      "articulo": "Artículo 90",
+      "que_dice": "Pide decir qué institución es y qué falta. Las pruebas y tu nombre son opcionales.",
+      "cita": "Descripción clara y precisa del incumplimiento denunciado",
+      "fuente_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LGTAIP.pdf",
+      "ultima_reforma": "2025-03-20",
+      "consultado_en": "2026-12-24"
+    },
+    {
+      "id": "lgtaip-144",
+      "norma": "Ley General de Transparencia y Acceso a la Información Pública",
+      "articulo": "Artículo 144",
+      "que_dice": "El recurso de revisión se puede entregar en la misma Unidad de Transparencia que atendió tu solicitud. Ella debe mandarlo a quien lo revisa, a más tardar al día siguiente.",
+      "cita": "ante la Unidad de Transparencia que haya conocido de la solicitud dentro de los quince días siguientes a la fecha de la notificación de la respuesta, o del vencimiento del plazo para su notificación",
+      "fuente_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LGTAIP.pdf",
+      "ultima_reforma": "2025-03-20",
+      "consultado_en": "2026-12-24"
+    },
+    {
+      "id": "lgtaip-145",
+      "norma": "Ley General de Transparencia y Acceso a la Información Pública",
+      "articulo": "Artículo 145",
+      "que_dice": "Procede, entre otros casos, si no contestan, si la niegan o si la entregan incompleta.",
+      "cita": "La falta de respuesta a una solicitud de acceso a la información dentro de los plazos establecidos en la ley",
+      "fuente_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LGTAIP.pdf",
+      "ultima_reforma": "2025-03-20",
+      "consultado_en": "2026-12-24"
+    },
+    {
+      "id": "lgtaip-3-iv",
+      "norma": "Ley General de Transparencia y Acceso a la Información Pública",
+      "articulo": "Artículo 3, fracción IV",
+      "que_dice": "Al gobierno de un estado y a sus municipios los revisa la contraloría de ese estado.",
+      "cita": "Órganos encargados de la contraloría u homólogos en el poder ejecutivo de las entidades federativas, quienes conocerán también de los asuntos en materia de transparencia de sus municipios",
+      "fuente_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LGTAIP.pdf",
+      "ultima_reforma": "2025-03-20",
+      "consultado_en": "2026-12-24"
+    },
+    {
+      "id": "lgtaip-161",
+      "norma": "Ley General de Transparencia y Acceso a la Información Pública",
+      "articulo": "Artículo 161",
+      "que_dice": "Si quien revisa no te da la razón, puedes acudir a un juez especializado con un amparo.",
+      "cita": "ante los jueces y tribunales especializados en materia de transparencia establecidos por el Poder Judicial de la Federación mediante el juicio de amparo",
+      "fuente_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LGTAIP.pdf",
+      "ultima_reforma": "2025-03-20",
+      "consultado_en": "2026-12-24"
+    },
+    {
+      "id": "lgtaip-162",
+      "norma": "Ley General de Transparencia y Acceso a la Información Pública",
+      "articulo": "Artículo 162",
+      "que_dice": "Si la información es sobre dinero federal y tu estado no te dio la razón, también puedes acudir a la autoridad federal.",
+      "cita": "cuando las mismas se encuentren vinculadas con solicitudes de información concernientes a recursos públicos federales, las personas particulares podrán acudir ante la Autoridad garante federal",
+      "fuente_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LGTAIP.pdf",
+      "ultima_reforma": "2025-03-20",
+      "consultado_en": "2026-12-24"
+    }
+  ],
+  "entidades": {
+    "15": {
+      "autoridad": "Secretaría de la Contraloría del Gobierno del Estado de México",
+      "responsable_id": "ent-15-contraloria",
+      "ya_no": "El INFOEM se extinguió con el Decreto 365, publicado el 1 de octubre de 2026. Muchas páginas oficiales todavía lo mencionan.",
+      "solicitudes": "Las solicitudes de información se siguen atendiendo en SAIMEX (https://www.saimex.org.mx), según un acuerdo oficial.",
+      "plazos": "El acuerdo del 2 de octubre de 2026 habla de una suspensión de plazos de 90 días, con excepciones. No confirmamos a quién alcanza ni cuándo termina: pregunta en la Unidad de Transparencia si tu plazo está corriendo y pide que te lo digan por escrito.",
+      "por_confirmar": "No confirmamos si la Contraloría ya recibe estos reclamos ni en qué ventanilla.",
+      "fuente": "Gaceta del Gobierno del Estado de México, 2 de octubre de 2026: acuerdo de la Secretaría de la Contraloría",
+      "fuente_url": "https://infoem.org.mx/doc/oct021d.pdf",
+      "consultado_en": "2026-12-24"
+    }
+  }
+}
