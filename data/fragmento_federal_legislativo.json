@@ -1,0 +1,1351 @@
+{
+  "nodos_nuevos": [
+    {
+      "id": "fed-profeco",
+      "nombre": "Procuraduría Federal del Consumidor (PROFECO)",
+      "nivel": "federal",
+      "poder": "Ejecutivo",
+      "rol": "Procurador Federal del Consumidor",
+      "titular": "César Iván Escalante Ruiz",
+      "territorio": "México",
+      "temas": [
+        "consumo",
+        "precios",
+        "quejas contra proveedores",
+        "publicidad engañosa",
+        "telecomunicaciones consumo"
+      ],
+      "secretario_particular": {
+        "nombre": null,
+        "estado": "pendiente_verificacion"
+      },
+      "oficialia": {
+        "nombre": null,
+        "estado": "pendiente_verificacion",
+        "ruta": "Oficialía de partes / atención ciudadana institucional"
+      },
+      "contacto": {
+        "email": "asesoria@profeco.gob.mx",
+        "email_estado": "verificado",
+        "email_fuente_url": "https://www.gob.mx/profeco/prensa/profeco-implementa-el-programa-de-verificacion-y-vigilancia-vacacional-y-turistico-de-invierno-2026?idiom=es",
+        "email_verificado_en": "2026-12-24",
+        "sitio": "https://www.gob.mx/profeco",
+        "formulario": null,
+        "telefono": "55 5568 8722 / 800 468 8722",
+        "cuenta_publica_institucional": "X: @Profeco / @AtencionProfeco; Facebook: ProfecoOficial",
+        "cuenta_estado": "verificado_en_fuente_oficial"
+      },
+      "foto": {
+        "url": null,
+        "estado": "pendiente_verificacion",
+        "nota": "Sin URL de foto oficial de la misma persona extraída y verificada en esta pasada; no usar foto de terceros."
+      },
+      "fuente": "Gobierno de México / PROFECO, comunicado dic 2026",
+      "fuente_url": "https://www.gob.mx/profeco/prensa/profeco-implementa-el-programa-de-verificacion-y-vigilancia-vacacional-y-turistico-de-invierno-2026?idiom=es",
+      "verificado_en": "2026-12-24",
+      "nota": "Correos oficiales también: denunciasprofeco@profeco.gob.mx, denunciapublicitaria@profeco.gob.mx, dudasportal@profeco.gob.mx. X @Profeco y @AtencionProfeco según comunicado."
+    },
+    {
+      "id": "fed-condusef",
+      "nombre": "Comisión Nacional para la Protección y Defensa de los Usuarios de Servicios Financieros (CONDUSEF)",
+      "nivel": "federal",
+      "poder": "Ejecutivo",
+      "rol": "Presidente de la CONDUSEF",
+      "titular": "Oscar Rosado Jiménez",
+      "territorio": "México",
+      "temas": [
+        "bancos",
+        "seguros",
+        "afores",
+        "fraude financiero",
+        "quejas financieras"
+      ],
+      "secretario_particular": {
+        "nombre": null,
+        "estado": "pendiente_verificacion"
+      },
+      "oficialia": {
+        "nombre": null,
+        "estado": "pendiente_verificacion",
+        "ruta": "Oficialía de partes / atención ciudadana institucional"
+      },
+      "contacto": {
+        "email": "asesoria@condusef.gob.mx",
+        "email_estado": "verificado",
+        "email_fuente_url": "https://www.gob.mx/condusef/prensa/325625",
+        "email_verificado_en": "2026-12-24",
+        "sitio": "https://www.condusef.gob.mx/",
+        "formulario": null,
+        "telefono": "55 53 400 999",
+        "cuenta_publica_institucional": "X: @CondusefMX; Facebook: /Condusefoficial; Instagram: @condusefoficial",
+        "cuenta_estado": "verificado_en_fuente_oficial"
+      },
+      "foto": {
+        "url": null,
+        "estado": "pendiente_verificacion",
+        "nota": "Sin URL de foto oficial de la misma persona extraída y verificada en esta pasada; no usar foto de terceros."
+      },
+      "fuente": "Gobierno de México / CONDUSEF, comunicado 2 dic 2026 y directorio oficial",
+      "fuente_url": "https://www.gob.mx/condusef/prensa/325625",
+      "verificado_en": "2026-12-24",
+      "nota": "Directorio oficial confirma presidente. Cuentas en comunicado oficial."
+    },
+    {
+      "id": "fed-cndh",
+      "nombre": "Comisión Nacional de los Derechos Humanos (CNDH)",
+      "nivel": "federal",
+      "poder": "Autónomo",
+      "rol": "Presidenta de la CNDH",
+      "titular": "María del Rosario Piedra Ibarra",
+      "territorio": "México",
+      "temas": [
+        "derechos humanos",
+        "quejas contra autoridad federal",
+        "víctimas",
+        "desaparición"
+      ],
+      "secretario_particular": {
+        "nombre": "Daniel Nájera Piedra",
+        "estado": "verificado",
+        "fuente_url": "https://directorio.cndh.org.mx/"
+      },
+      "oficialia": {
+        "nombre": null,
+        "estado": "pendiente_verificacion",
+        "ruta": "Oficialía de partes / atención ciudadana institucional"
+      },
+      "contacto": {
+        "email": "correo@cndh.org.mx",
+        "email_estado": "verificado",
+        "email_fuente_url": "https://www.cndh.org.mx/sites/default/files/documentos/2026-06/Carta_397.pdf",
+        "email_verificado_en": "2026-12-24",
+        "sitio": "https://www.cndh.org.mx",
+        "formulario": "https://www.atencionciudadana.cndh.org.mx",
+        "telefono": "800 715 2000 / 55 5681 8125",
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": {
+        "url": null,
+        "estado": "pendiente_verificacion",
+        "nota": "Sin URL de foto oficial de la misma persona extraída y verificada en esta pasada; no usar foto de terceros."
+      },
+      "fuente": "CNDH Directorio oficial y Carta de Novedades 2026",
+      "fuente_url": "https://directorio.cndh.org.mx/",
+      "verificado_en": "2026-12-24",
+      "nota": "Queja en línea atencionciudadana.cndh.org.mx según publicación oficial. Secretario particular en directorio oficial."
+    },
+    {
+      "id": "fed-ine",
+      "nombre": "Instituto Nacional Electoral (INE)",
+      "nivel": "federal",
+      "poder": "Autónomo",
+      "rol": "Consejera Presidenta provisional del INE",
+      "titular": "Blanca Yassahara Cruz García",
+      "territorio": "México",
+      "temas": [
+        "elecciones",
+        "credencial para votar",
+        "padrón electoral",
+        "partidos políticos",
+        "distritación"
+      ],
+      "secretario_particular": {
+        "nombre": null,
+        "estado": "pendiente_verificacion"
+      },
+      "oficialia": {
+        "nombre": null,
+        "estado": "pendiente_verificacion",
+        "ruta": "Oficialía de partes / atención ciudadana institucional"
+      },
+      "contacto": {
+        "email": "inetelmx@ine.mx",
+        "email_estado": "verificado",
+        "email_fuente_url": "https://ine.mx/ecwd_calendar/lic-guadalupe-taddei-zavala/?date=2024-1-9&t=day",
+        "email_verificado_en": "2026-12-24",
+        "sitio": "https://ine.mx",
+        "formulario": null,
+        "telefono": "800 433 2000",
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": {
+        "url": null,
+        "estado": "pendiente_verificacion",
+        "nota": "Sin URL de foto oficial de la misma persona extraída y verificada en esta pasada; no usar foto de terceros."
+      },
+      "fuente": "INE sitio oficial",
+      "fuente_url": "https://ine.mx/ecwd_calendar/lic-guadalupe-taddei-zavala/?date=2024-1-9&t=day",
+      "verificado_en": "2026-12-24",
+      "nota": "INETEL correo institucional publicado. Cartografía/distritación en cartografia.ine.mx/sige8 (corte oct 2026). Corrección verificada 2026-12-24: Guadalupe Taddei Zavala renunció; Blanca Yassahara Cruz García es Consejera Presidenta provisional desde 2026-10-27 según INE Central Electoral.",
+      "fuente_url_titular": "https://centralelectoral.ine.mx/2026/10/28/blanca-y-cruz-nueva-consejera-presidenta-provisional-del-ine"
+    },
+    {
+      "id": "fed-transparencia-pueblo",
+      "nombre": "Transparencia para el Pueblo (sucesor federal del INAI)",
+      "nivel": "federal",
+      "poder": "Ejecutivo",
+      "rol": "Titular del Órgano Administrativo Desconcentrado Transparencia para el Pueblo",
+      "titular": "María Tanivet Ramos Reyes",
+      "territorio": "México",
+      "temas": [
+        "acceso a información federal",
+        "recurso de revisión",
+        "transparencia",
+        "autoridad garante federal"
+      ],
+      "secretario_particular": {
+        "nombre": null,
+        "estado": "pendiente_verificacion"
+      },
+      "oficialia": {
+        "nombre": "Oficialía de partes de Transparencia para el Pueblo",
+        "estado": "verificado",
+        "ruta": "Av. Insurgentes Sur 3211, Planta Baja, Insurgentes Cuicuilco, Coyoacán, CDMX, 9:00-15:00",
+        "fuente_url": "https://transparencia.gob.mx/home.html"
+      },
+      "contacto": {
+        "email": "atencion.conecta@transparencia.gob.mx",
+        "email_estado": "verificado",
+        "email_fuente_url": "https://transparencia.gob.mx/boletines/boletin003-2025.html",
+        "email_verificado_en": "2026-12-24",
+        "sitio": "https://transparencia.gob.mx/home.html",
+        "formulario": null,
+        "telefono": "800 835 4324",
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": {
+        "url": null,
+        "estado": "pendiente_verificacion",
+        "nota": "Sin URL de foto oficial de la misma persona extraída y verificada en esta pasada; no usar foto de terceros."
+      },
+      "fuente": "Transparencia para el Pueblo, sitio oficial; instalación Consejo 2025 y sesión sep 2026",
+      "fuente_url": "https://transparencia.gob.mx/boletines/boletin001-2025.html",
+      "verificado_en": "2026-12-24",
+      "nota": "INAI extinto por reforma de simplificación; Transparencia para el Pueblo es autoridad garante federal sectorizada a SABG, creada mar 2025. No es sucesor único de todo el INAI: datos personales quedaron en Unidad de Protección de Datos Personales de SABG y hay autoridades garantes por poder/sector. Recurso de revisión: recursos.revision@transparencia.gob.mx y oficialía Insurgentes Sur 3211 PB, Coyoacán, 9-15h según sitio oficial."
+    },
+    {
+      "id": "fed-sabg",
+      "nombre": "Secretaría Anticorrupción y Buen Gobierno (SABG, antes SFP)",
+      "nivel": "federal",
+      "poder": "Ejecutivo",
+      "rol": "Secretaria Anticorrupción y Buen Gobierno",
+      "titular": "Raquel Buenrostro Sánchez",
+      "territorio": "México",
+      "temas": [
+        "corrupción",
+        "denuncia ciudadana",
+        "control interno federal",
+        "contraloría social",
+        "datos personales"
+      ],
+      "secretario_particular": {
+        "nombre": null,
+        "estado": "pendiente_verificacion"
+      },
+      "oficialia": {
+        "nombre": null,
+        "estado": "pendiente_verificacion",
+        "ruta": "Oficialía de partes / atención ciudadana institucional"
+      },
+      "contacto": {
+        "email": "contraloriasocial@buengobierno.gob.mx",
+        "email_estado": "verificado",
+        "email_fuente_url": "https://sistemas.sedatu.gob.mx/rppc/dgimrc/contraloria",
+        "email_verificado_en": "2026-12-24",
+        "sitio": "https://www.gob.mx/buengobierno",
+        "formulario": "https://sidec.buengobierno.gob.mx/",
+        "telefono": "800 112 8700 / 55 2000 2000",
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": {
+        "url": null,
+        "estado": "pendiente_verificacion",
+        "nota": "Sin URL de foto oficial de la misma persona extraída y verificada en esta pasada; no usar foto de terceros."
+      },
+      "fuente": "Fuentes oficiales federales 2026 (SIDEC)",
+      "fuente_url": "https://sidec.buengobierno.gob.mx/",
+      "verificado_en": "2026-12-24",
+      "nota": "Sustituyó a SFP. Denuncia principal por SIDEC, no solo correo; correo verificado es de contraloría social, no oficialía general."
+    },
+    {
+      "id": "fed-asf",
+      "nombre": "Auditoría Superior de la Federación (ASF)",
+      "nivel": "federal",
+      "poder": "Legislativo",
+      "rol": "Auditor Superior de la Federación",
+      "titular": "David Colmenares Páramo",
+      "territorio": "México",
+      "temas": [
+        "fiscalización",
+        "cuenta pública",
+        "gasto público",
+        "denuncia ciudadana fiscalización"
+      ],
+      "secretario_particular": {
+        "nombre": null,
+        "estado": "pendiente_verificacion"
+      },
+      "oficialia": {
+        "nombre": null,
+        "estado": "pendiente_verificacion",
+        "ruta": "Oficialía de partes / atención ciudadana institucional"
+      },
+      "contacto": {
+        "email": "asf@asf.gob.mx",
+        "email_estado": "verificado",
+        "email_fuente_url": "https://www.asf.gob.mx/uploads/72_Boletines_de_prensa/NI_ASF_32-24_1.pdf",
+        "email_verificado_en": "2026-12-24",
+        "sitio": "https://www.asf.gob.mx",
+        "formulario": null,
+        "telefono": null,
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": {
+        "url": null,
+        "estado": "pendiente_verificacion",
+        "nota": "Sin URL de foto oficial de la misma persona extraída y verificada en esta pasada; no usar foto de terceros."
+      },
+      "fuente": "ASF boletines oficiales",
+      "fuente_url": "https://www.asf.gob.mx/uploads/72_Boletines_de_prensa/NI_ASF_3425.pdf",
+      "verificado_en": "2026-12-24",
+      "nota": "Correo institucional en membrete oficial ASF. Sistema de Participación Ciudadana para irregularidades."
+    },
+    {
+      "id": "fed-fgr",
+      "nombre": "Fiscalía General de la República (FGR)",
+      "nivel": "federal",
+      "poder": "Autónomo",
+      "rol": "Fiscal General de la República",
+      "titular": "Ernestina Godoy Ramos",
+      "territorio": "México",
+      "temas": [
+        "delitos federales",
+        "denuncia penal federal",
+        "víctimas",
+        "corrupción penal"
+      ],
+      "secretario_particular": {
+        "nombre": null,
+        "estado": "pendiente_verificacion"
+      },
+      "oficialia": {
+        "nombre": null,
+        "estado": "pendiente_verificacion",
+        "ruta": "Oficialía de partes / atención ciudadana institucional"
+      },
+      "contacto": {
+        "email": "visitel@fgr.org.mx",
+        "email_estado": "verificado",
+        "email_fuente_url": "https://fgr.org.mx/es/FGR/FEAI",
+        "email_verificado_en": "2026-12-24",
+        "sitio": "https://fgr.org.mx",
+        "formulario": null,
+        "telefono": "800 890 9780",
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": {
+        "url": null,
+        "estado": "pendiente_verificacion",
+        "nota": "Sin URL de foto oficial de la misma persona extraída y verificada en esta pasada; no usar foto de terceros."
+      },
+      "fuente": "Gabinete de Seguridad / FGR, dic 2026; FGR VISITEL",
+      "fuente_url": "https://gabinetedeseguridad.gob.mx/contenido/10720/reconoce-titular-de-la-fgr-a-129-agentes-del-mpf-peritos-y-analistas",
+      "verificado_en": "2026-12-24",
+      "nota": "Titular verificada 10 y 17 dic 2026. VISITEL es quejas contra servidores FGR; denuncia delito federal vía Fiscanet/portal y fiscalías estatales FGR con correos por entidad. OIC: denuncias@fgr.org.mx."
+    },
+    {
+      "id": "fed-conagua",
+      "nombre": "Comisión Nacional del Agua (CONAGUA)",
+      "nivel": "federal",
+      "poder": "Ejecutivo",
+      "rol": "Director General de CONAGUA",
+      "titular": "Efraín Morales López",
+      "territorio": "México",
+      "temas": [
+        "agua nacional",
+        "concesiones agua",
+        "presas",
+        "inundaciones",
+        "clima SMN"
+      ],
+      "secretario_particular": {
+        "nombre": null,
+        "estado": "pendiente_verificacion"
+      },
+      "oficialia": {
+        "nombre": null,
+        "estado": "pendiente_verificacion",
+        "ruta": "Oficialía de partes / atención ciudadana institucional"
+      },
+      "contacto": {
+        "email": "uetransparencia@conagua.gob.mx",
+        "email_estado": "verificado",
+        "email_fuente_url": "https://files.conagua.gob.mx/transparencia/documentos/Directorio_UnidadTransparencia_2025.pdf",
+        "email_verificado_en": "2026-12-24",
+        "sitio": "https://www.gob.mx/conagua",
+        "formulario": null,
+        "telefono": "55 5174 4000",
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": {
+        "url": null,
+        "estado": "pendiente_verificacion",
+        "nota": "Sin URL de foto oficial de la misma persona extraída y verificada en esta pasada; no usar foto de terceros."
+      },
+      "fuente": "DOF convenios 2026 y directorio Unidad de Transparencia CONAGUA",
+      "fuente_url": "https://dof.gob.mx/nota_detalle.php?codigo=5788987&fecha=29/05/2026",
+      "verificado_en": "2026-12-24",
+      "nota": "Correo verificado es Unidad de Transparencia, no atención general. SMN: ventanillaunica.smn@conagua.gob.mx. Ventanillas CIS por entidad en app.conagua.gob.mx con correos de personal: no cargar como correo general."
+    },
+    {
+      "id": "fed-cfe",
+      "nombre": "Comisión Federal de Electricidad (CFE)",
+      "nivel": "federal",
+      "poder": "Ejecutivo",
+      "rol": "Directora General de la CFE",
+      "titular": "Emilia Esther Calleja Alor",
+      "territorio": "México",
+      "temas": [
+        "electricidad",
+        "apagones",
+        "recibo luz",
+        "conexión eléctrica"
+      ],
+      "secretario_particular": {
+        "nombre": null,
+        "estado": "pendiente_verificacion"
+      },
+      "oficialia": {
+        "nombre": null,
+        "estado": "pendiente_verificacion",
+        "ruta": "Oficialía de partes / atención ciudadana institucional"
+      },
+      "contacto": {
+        "email": null,
+        "email_estado": "pendiente_verificacion",
+        "email_fuente_url": null,
+        "email_verificado_en": null,
+        "sitio": "https://www.cfe.gob.mx",
+        "formulario": null,
+        "telefono": "071 / 55 5229 4400",
+        "cuenta_publica_institucional": "X: x.com/cfemx; Facebook: facebook.com/CFENacional",
+        "cuenta_estado": "verificado_en_fuente_oficial"
+      },
+      "foto": {
+        "url": null,
+        "estado": "pendiente_verificacion",
+        "nota": "Sin URL de foto oficial de la misma persona extraída y verificada en esta pasada; no usar foto de terceros."
+      },
+      "fuente": "CFE boletines oficiales y gobierno estatal 2026",
+      "fuente_url": "https://www.cfe.gob.mx/cdn/2019/Archivos/Boletines/1 - BOLE - ComparenciaDG vff.pdf",
+      "verificado_en": "2026-12-24",
+      "nota": "Correo pendiente: solo se halló en sitios no oficiales, no se carga. Cuentas en membrete oficial."
+    },
+    {
+      "id": "fed-atdt",
+      "nombre": "Agencia de Transformación Digital y Telecomunicaciones (ATDT)",
+      "nivel": "federal",
+      "poder": "Ejecutivo",
+      "rol": "Titular de la ATDT",
+      "titular": "José Antonio Peña Merino",
+      "territorio": "México",
+      "temas": [
+        "transformación digital",
+        "Llave MX",
+        "079 atención ciudadana",
+        "telecomunicaciones política pública"
+      ],
+      "secretario_particular": {
+        "nombre": null,
+        "estado": "pendiente_verificacion"
+      },
+      "oficialia": {
+        "nombre": null,
+        "estado": "pendiente_verificacion",
+        "ruta": "Oficialía de partes / atención ciudadana institucional"
+      },
+      "contacto": {
+        "email": "transparencia.atdt@transformaciondigital.gob.mx",
+        "email_estado": "verificado",
+        "email_fuente_url": "https://banavim.mujeres.gob.mx/docs/ATDT_Aviso de Privacidad Integral Llave MX.pdf",
+        "email_verificado_en": "2026-12-24",
+        "sitio": "https://www.gob.mx/atdt/",
+        "formulario": null,
+        "telefono": "079",
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": {
+        "url": null,
+        "estado": "pendiente_verificacion",
+        "nota": "Sin URL de foto oficial de la misma persona extraída y verificada en esta pasada; no usar foto de terceros."
+      },
+      "fuente": "DOF y Gobierno de México 2026",
+      "fuente_url": "https://www.gob.mx/lotenal/prensa/loteria-nacional-celebra-el-sorteo-mayor-dedicado-a-linea-079?idiom=es",
+      "verificado_en": "2026-12-24",
+      "nota": "Correo verificado es Unidad de Transparencia; Llave MX: llavemx@transformaciondigital.gob.mx. 079 es atención ciudadana federal."
+    },
+    {
+      "id": "fed-crt",
+      "nombre": "Comisión Reguladora de Telecomunicaciones (CRT, sucesora regulatoria del IFT)",
+      "nivel": "federal",
+      "poder": "Ejecutivo",
+      "rol": "Comisionada Presidenta de la CRT",
+      "titular": "Norma Solano Rodríguez",
+      "territorio": "México",
+      "temas": [
+        "telecomunicaciones",
+        "radiodifusión",
+        "espectro",
+        "concesiones telecom"
+      ],
+      "secretario_particular": {
+        "nombre": null,
+        "estado": "pendiente_verificacion"
+      },
+      "oficialia": {
+        "nombre": null,
+        "estado": "pendiente_verificacion",
+        "ruta": "Oficialía de partes / atención ciudadana institucional"
+      },
+      "contacto": {
+        "email": null,
+        "email_estado": "pendiente_verificacion",
+        "email_fuente_url": null,
+        "email_verificado_en": null,
+        "sitio": "https://www.gob.mx/crt",
+        "formulario": null,
+        "telefono": null,
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": {
+        "url": null,
+        "estado": "pendiente_verificacion",
+        "nota": "Sin URL de foto oficial de la misma persona extraída y verificada en esta pasada; no usar foto de terceros."
+      },
+      "fuente": "CRT portal oficial, acta Pleno 10 sep 2026",
+      "fuente_url": "https://portal.crt.gob.mx/SesionDelPlenoPublica/DescargarArchivo?nombreArchivo=bd7f011e46a4447e9fc79a1e602f1d94_Acta_18aOrd_100926.pdf&tipo=sesion",
+      "verificado_en": "2026-12-24",
+      "nota": "IFT extinto; CRT órgano desconcentrado de ATDT desde oct 2025, competencia económica pasó a Comisión Nacional Antimonopolio. Quejas de consumo telecom: PROFECO. Correo general pendiente en fuente oficial consultada."
+    },
+    {
+      "id": "fed-profepa",
+      "nombre": "Procuraduría Federal de Protección al Ambiente (PROFEPA)",
+      "nivel": "federal",
+      "poder": "Ejecutivo",
+      "rol": "Procuradora Federal de Protección al Ambiente",
+      "titular": "Mariana Boy Tamborrell",
+      "territorio": "México",
+      "temas": [
+        "ambiente",
+        "denuncia ambiental",
+        "vida silvestre",
+        "inspección industrial"
+      ],
+      "secretario_particular": {
+        "nombre": null,
+        "estado": "pendiente_verificacion"
+      },
+      "oficialia": {
+        "nombre": null,
+        "estado": "pendiente_verificacion",
+        "ruta": "Oficialía de partes / atención ciudadana institucional"
+      },
+      "contacto": {
+        "email": "denuncias@profepa.gob.mx",
+        "email_estado": "verificado",
+        "email_fuente_url": "https://www.gob.mx/profepa/prensa/avanza-remediacion-del-rio-sonora-con-justicia-ambiental-para-sus-comunidades",
+        "email_verificado_en": "2026-12-24",
+        "sitio": "https://www.gob.mx/profepa",
+        "formulario": null,
+        "telefono": "079",
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": {
+        "url": null,
+        "estado": "pendiente_verificacion",
+        "nota": "Sin URL de foto oficial de la misma persona extraída y verificada en esta pasada; no usar foto de terceros."
+      },
+      "fuente": "Gobierno de México / PROFEPA 2026",
+      "fuente_url": "https://www.gob.mx/profepa/prensa/avanza-remediacion-del-rio-sonora-con-justicia-ambiental-para-sus-comunidades",
+      "verificado_en": "2026-12-24",
+      "nota": "Correo de denuncias publicado como contacto oficial."
+    },
+    {
+      "id": "fed-cofepris",
+      "nombre": "Comisión Federal para la Protección contra Riesgos Sanitarios (COFEPRIS)",
+      "nivel": "federal",
+      "poder": "Ejecutivo",
+      "rol": "Comisionada Federal para la Protección contra Riesgos Sanitarios",
+      "titular": "Armida Zúñiga Estrada",
+      "territorio": "México",
+      "temas": [
+        "riesgos sanitarios",
+        "medicamentos",
+        "alimentos",
+        "denuncia sanitaria",
+        "farmacovigilancia"
+      ],
+      "secretario_particular": {
+        "nombre": null,
+        "estado": "pendiente_verificacion"
+      },
+      "oficialia": {
+        "nombre": null,
+        "estado": "pendiente_verificacion",
+        "ruta": "Oficialía de partes / atención ciudadana institucional"
+      },
+      "contacto": {
+        "email": "farmacovigilancia@cofepris.gob.mx",
+        "email_estado": "verificado",
+        "email_fuente_url": "https://www.gob.mx/cofepris/articulos/cofepris-alerta-sobre-prostalif-por-registro-sanitario-manipulado-y-permisos-de-publicidad-ajenos?tab=",
+        "email_verificado_en": "2026-12-24",
+        "sitio": "https://www.gob.mx/cofepris",
+        "formulario": null,
+        "telefono": "800 033 5050 / 55 5080 5200",
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": {
+        "url": null,
+        "estado": "pendiente_verificacion",
+        "nota": "Sin URL de foto oficial de la misma persona extraída y verificada en esta pasada; no usar foto de terceros."
+      },
+      "fuente": "DOF 2026 y COFEPRIS gob.mx",
+      "fuente_url": "https://www.diariooficial.gob.mx/nota_detalle.php?codigo=5777849&fecha=05/01/2026",
+      "verificado_en": "2026-12-24",
+      "nota": "Denuncia sanitaria por portal gob.mx/cofepris; correo verificado es farmacovigilancia, no general. contacto@cofepris.gob.mx solo en formatos antiguos replicados por terceros oficiales estatales: no cargar como vigente sin confirmación COFEPRIS actual."
+    },
+    {
+      "id": "fed-imss",
+      "nombre": "Instituto Mexicano del Seguro Social (IMSS)",
+      "nivel": "federal",
+      "poder": "Ejecutivo",
+      "rol": "Director General del IMSS",
+      "titular": "Zoé Robledo Aburto",
+      "territorio": "México",
+      "temas": [
+        "seguridad social",
+        "salud derechohabientes",
+        "pensiones IMSS",
+        "empleo formal"
+      ],
+      "secretario_particular": {
+        "nombre": null,
+        "estado": "pendiente_verificacion"
+      },
+      "oficialia": {
+        "nombre": null,
+        "estado": "pendiente_verificacion",
+        "ruta": "Oficialía de partes / atención ciudadana institucional"
+      },
+      "contacto": {
+        "email": "atnder@imss.gob.mx",
+        "email_estado": "verificado",
+        "email_fuente_url": "https://uat-www.imss.gob.mx/sites/all/statics/i2f_news/IMSS.%20Boletin.%20093.pdf",
+        "email_verificado_en": "2026-12-24",
+        "sitio": "https://www.imss.gob.mx",
+        "formulario": null,
+        "telefono": "800 623 2323",
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": {
+        "url": null,
+        "estado": "pendiente_verificacion",
+        "nota": "Sin URL de foto oficial de la misma persona extraída y verificada en esta pasada; no usar foto de terceros."
+      },
+      "fuente": "IMSS / Gobierno de México, dic 2026",
+      "fuente_url": "https://www.gob.mx/imss/en",
+      "verificado_en": "2026-12-24",
+      "nota": "Correo tal como publicado en boletín oficial IMSS (chat atnder@imss.gob.mx); verificar ortografía antes de envío masivo. Unidad de Atención a la Derechohabiencia: Gabriela Paredes Orozco según boletín 2025."
+    },
+    {
+      "id": "fed-issste",
+      "nombre": "Instituto de Seguridad y Servicios Sociales de los Trabajadores del Estado (ISSSTE)",
+      "nivel": "federal",
+      "poder": "Ejecutivo",
+      "rol": "Director General del ISSSTE",
+      "titular": "Martí Batres Guadarrama",
+      "territorio": "México",
+      "temas": [
+        "seguridad social trabajadores Estado",
+        "salud ISSSTE",
+        "préstamos ISSSTE",
+        "pensiones ISSSTE"
+      ],
+      "secretario_particular": {
+        "nombre": null,
+        "estado": "pendiente_verificacion"
+      },
+      "oficialia": {
+        "nombre": null,
+        "estado": "pendiente_verificacion",
+        "ruta": "Oficialía de partes / atención ciudadana institucional"
+      },
+      "contacto": {
+        "email": "atencionciudadana@issste.gob.mx",
+        "email_estado": "verificado",
+        "email_fuente_url": "https://www.gob.mx/issste/prensa/326646",
+        "email_verificado_en": "2026-12-24",
+        "sitio": "https://www.gob.mx/issste",
+        "formulario": null,
+        "telefono": "079",
+        "cuenta_publica_institucional": "X: @ISSSTE_MX",
+        "cuenta_estado": "verificado_en_fuente_oficial"
+      },
+      "foto": {
+        "url": null,
+        "estado": "pendiente_verificacion",
+        "nota": "Sin URL de foto oficial de la misma persona extraída y verificada en esta pasada; no usar foto de terceros."
+      },
+      "fuente": "Gobierno de México / ISSSTE dic 2026",
+      "fuente_url": "https://www.gob.mx/issste/prensa/326646",
+      "verificado_en": "2026-12-24",
+      "nota": "Cuentas en comunicado oficial: @ISSSTE_MX etc."
+    },
+    {
+      "id": "fed-sep",
+      "nombre": "Secretaría de Educación Pública (SEP)",
+      "nivel": "federal",
+      "poder": "Ejecutivo",
+      "rol": "Secretario de Educación Pública",
+      "titular": "Mario Delgado Carrillo",
+      "territorio": "México",
+      "temas": [
+        "educación pública",
+        "escuelas",
+        "becas",
+        "cédula profesional"
+      ],
+      "secretario_particular": {
+        "nombre": null,
+        "estado": "pendiente_verificacion"
+      },
+      "oficialia": {
+        "nombre": null,
+        "estado": "pendiente_verificacion",
+        "ruta": "Oficialía de partes / atención ciudadana institucional"
+      },
+      "contacto": {
+        "email": "quejas@nube.sep.gob.mx",
+        "email_estado": "verificado",
+        "email_fuente_url": "https://see.michoacan.gob.mx/wp-content/uploads/2026/10/CARTEL-QDS_IN.pdf",
+        "email_verificado_en": "2026-12-24",
+        "sitio": "https://www.gob.mx/sep",
+        "formulario": "https://contacto.sep.gob.mx/index.html",
+        "telefono": "800 288 6688 / 079 opción 8",
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": {
+        "url": null,
+        "estado": "pendiente_verificacion",
+        "nota": "Sin URL de foto oficial de la misma persona extraída y verificada en esta pasada; no usar foto de terceros."
+      },
+      "fuente": "SEP gob.mx y materiales oficiales 2026",
+      "fuente_url": "https://www.gob.mx/sep/prensa/310912",
+      "verificado_en": "2026-12-24",
+      "nota": "Correo de quejas OIC publicado en materiales oficiales 2025-2026; también quejas@sep.gob.mx en páginas SEP antiguas. Contacto ciudadano formulario contacto.sep.gob.mx."
+    },
+    {
+      "id": "fed-salud",
+      "nombre": "Secretaría de Salud",
+      "nivel": "federal",
+      "poder": "Ejecutivo",
+      "rol": "Secretario de Salud",
+      "titular": "David Kershenobich Stalnikowitz",
+      "territorio": "México",
+      "temas": [
+        "salud pública",
+        "vacunación",
+        "hospitales",
+        "política sanitaria"
+      ],
+      "secretario_particular": {
+        "nombre": null,
+        "estado": "pendiente_verificacion"
+      },
+      "oficialia": {
+        "nombre": null,
+        "estado": "pendiente_verificacion",
+        "ruta": "Oficialía de partes / atención ciudadana institucional"
+      },
+      "contacto": {
+        "email": "peticionesciudadanas@salud.gob.mx",
+        "email_estado": "verificado",
+        "email_fuente_url": "http://www.transparencia.salud.gob.mx/transparencia/proteccion_datos/AvisosPrivacidad/AVISO_DE_PRIVACIDAD_ACTUALIZACIxN_2023_VF.pdf",
+        "email_verificado_en": "2026-12-24",
+        "sitio": "https://www.gob.mx/salud",
+        "formulario": null,
+        "telefono": "079",
+        "cuenta_publica_institucional": "X: @SSalud_mx; Facebook: facebook.com/SecretariadeSaludMX; Instagram: ssalud_mx",
+        "cuenta_estado": "verificado_en_fuente_oficial"
+      },
+      "foto": {
+        "url": null,
+        "estado": "pendiente_verificacion",
+        "nota": "Sin URL de foto oficial de la misma persona extraída y verificada en esta pasada; no usar foto de terceros."
+      },
+      "fuente": "Gobierno de México / Salud dic 2026",
+      "fuente_url": "https://www.gob.mx/salud/prensa/370-secretaria-de-salud-instala-el-comite-nacional-por-la-calidad-en-salud-para-mejorar-la-atencion-medica",
+      "verificado_en": "2026-12-24",
+      "nota": "Correo de peticiones ciudadanas en aviso oficial (2023, verificar vigencia). Cuentas oficiales en comunicado."
+    },
+    {
+      "id": "fed-sict",
+      "nombre": "Secretaría de Infraestructura, Comunicaciones y Transportes (SICT)",
+      "nivel": "federal",
+      "poder": "Ejecutivo",
+      "rol": "Secretario de Infraestructura, Comunicaciones y Transportes",
+      "titular": "Jesús Antonio Esteva Medina",
+      "territorio": "México",
+      "temas": [
+        "carreteras federales",
+        "baches",
+        "autotransporte federal",
+        "infraestructura"
+      ],
+      "secretario_particular": {
+        "nombre": null,
+        "estado": "pendiente_verificacion"
+      },
+      "oficialia": {
+        "nombre": null,
+        "estado": "pendiente_verificacion",
+        "ruta": "Oficialía de partes / atención ciudadana institucional"
+      },
+      "contacto": {
+        "email": "ciudadano@sict.gob.mx",
+        "email_estado": "verificado",
+        "email_fuente_url": "https://www.gob.mx/sict/prensa/326524",
+        "email_verificado_en": "2026-12-24",
+        "sitio": "https://www.gob.mx/sict",
+        "formulario": null,
+        "telefono": "074 CAPUFE / 088 Guardia Nacional / 911",
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": {
+        "url": null,
+        "estado": "pendiente_verificacion",
+        "nota": "Sin URL de foto oficial de la misma persona extraída y verificada en esta pasada; no usar foto de terceros."
+      },
+      "fuente": "Gobierno de México / SICT dic 2026",
+      "fuente_url": "https://www.gob.mx/sict/prensa/326524",
+      "verificado_en": "2026-12-24",
+      "nota": "Correo ciudadano publicado como contacto oficial."
+    },
+    {
+      "id": "fed-segob",
+      "nombre": "Secretaría de Gobernación (SEGOB)",
+      "nivel": "federal",
+      "poder": "Ejecutivo",
+      "rol": "Secretaria de Gobernación",
+      "titular": "Rosa Icela Rodríguez Velázquez",
+      "territorio": "México",
+      "temas": [
+        "gobernación",
+        "derechos humanos federal",
+        "migración política",
+        "identidad",
+        "búsqueda personas"
+      ],
+      "secretario_particular": {
+        "nombre": null,
+        "estado": "pendiente_verificacion"
+      },
+      "oficialia": {
+        "nombre": null,
+        "estado": "pendiente_verificacion",
+        "ruta": "Oficialía de partes / atención ciudadana institucional"
+      },
+      "contacto": {
+        "email": null,
+        "email_estado": "pendiente_verificacion",
+        "email_fuente_url": null,
+        "email_verificado_en": null,
+        "sitio": "https://www.gob.mx/segob",
+        "formulario": null,
+        "telefono": "55 5128 0000",
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": {
+        "url": null,
+        "estado": "pendiente_verificacion",
+        "nota": "Sin URL de foto oficial de la misma persona extraída y verificada en esta pasada; no usar foto de terceros."
+      },
+      "fuente": "DOF / SEGOB 2026",
+      "fuente_url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5804597",
+      "verificado_en": "2026-12-24",
+      "nota": "Correo general pendiente: solo correos de áreas (DOF dof@segob.gob.mx, Asuntos Religiosos dgar@segob.gob.mx, transparencia unidad_transparencia@segob.gob.mx en aviso CURP). No cargar como atención general."
+    },
+    {
+      "id": "fed-renapo",
+      "nombre": "Registro Nacional de Población e Identidad (RENAPO)",
+      "nivel": "federal",
+      "poder": "Ejecutivo",
+      "rol": "Director General del RENAPO",
+      "titular": "Arturo Arce Vargas",
+      "territorio": "México",
+      "temas": [
+        "CURP",
+        "identidad",
+        "registro población",
+        "actas"
+      ],
+      "secretario_particular": {
+        "nombre": null,
+        "estado": "pendiente_verificacion"
+      },
+      "oficialia": {
+        "nombre": null,
+        "estado": "pendiente_verificacion",
+        "ruta": "Oficialía de partes / atención ciudadana institucional"
+      },
+      "contacto": {
+        "email": null,
+        "email_estado": "pendiente_verificacion",
+        "email_fuente_url": null,
+        "email_verificado_en": null,
+        "sitio": "https://www.gob.mx/segob/renapo",
+        "formulario": null,
+        "telefono": "800 911 1111 (TELCURP)",
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": {
+        "url": null,
+        "estado": "pendiente_verificacion",
+        "nota": "Sin URL de foto oficial de la misma persona extraída y verificada en esta pasada; no usar foto de terceros."
+      },
+      "fuente": "SEGOB orden del día nov 2025 y DOF 2026",
+      "fuente_url": "https://comisionacionaldebusqueda.segob.gob.mx/wp-content/uploads/2025/11/Orden-del-dia.pdf?x89243",
+      "verificado_en": "2026-12-24",
+      "nota": "Titular según documento oficial SEGOB 2025; reconfirmar en directorio 2026. Correo general pendiente."
+    },
+    {
+      "id": "fed-prodecon",
+      "nombre": "Procuraduría de la Defensa del Contribuyente (PRODECON)",
+      "nivel": "federal",
+      "poder": "Autónomo",
+      "rol": "Titular en funciones de PRODECON",
+      "titular": "Gilberto Camacho Botello",
+      "territorio": "México",
+      "temas": [
+        "defensa contribuyente",
+        "SAT quejas",
+        "justicia fiscal"
+      ],
+      "secretario_particular": {
+        "nombre": null,
+        "estado": "pendiente_verificacion"
+      },
+      "oficialia": {
+        "nombre": null,
+        "estado": "pendiente_verificacion",
+        "ruta": "Oficialía de partes / atención ciudadana institucional"
+      },
+      "contacto": {
+        "email": "atencionalcontribuyente@prodecon.gob.mx",
+        "email_estado": "verificado",
+        "email_fuente_url": "https://www.gob.mx/prodecon/prensa/321706",
+        "email_verificado_en": "2026-12-24",
+        "sitio": "https://www.gob.mx/prodecon",
+        "formulario": null,
+        "telefono": "079",
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": {
+        "url": null,
+        "estado": "pendiente_verificacion",
+        "nota": "Sin URL de foto oficial de la misma persona extraída y verificada en esta pasada; no usar foto de terceros."
+      },
+      "fuente": "Gobierno de México / PRODECON 2026",
+      "fuente_url": "https://www.gob.mx/prodecon/prensa/321706",
+      "verificado_en": "2026-12-24",
+      "nota": "Titular en funciones, no titular definitivo según fuente. Quejas: quejas@prodecon.gob.mx en acuerdo DOF."
+    },
+    {
+      "id": "fed-ifdp",
+      "nombre": "Instituto Federal de Defensoría Pública (IFDP)",
+      "nivel": "federal",
+      "poder": "Judicial",
+      "rol": "Titular del IFDP",
+      "titular": "Benjamín Rubio Chávez",
+      "territorio": "México",
+      "temas": [
+        "defensa pública federal",
+        "asesoría jurídica gratuita",
+        "litigio derechos humanos"
+      ],
+      "secretario_particular": {
+        "nombre": null,
+        "estado": "pendiente_verificacion"
+      },
+      "oficialia": {
+        "nombre": null,
+        "estado": "pendiente_verificacion",
+        "ruta": "Oficialía de partes / atención ciudadana institucional"
+      },
+      "contacto": {
+        "email": "Ifdp_stvs@oaj.gob.mx",
+        "email_estado": "verificado",
+        "email_fuente_url": "https://ifdp.oaj.gob.mx/conocenos",
+        "email_verificado_en": "2026-12-24",
+        "sitio": "https://ifdp.oaj.gob.mx",
+        "formulario": null,
+        "telefono": "55 5130 0100",
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": {
+        "url": null,
+        "estado": "pendiente_verificacion",
+        "nota": "Sin URL de foto oficial de la misma persona extraída y verificada en esta pasada; no usar foto de terceros."
+      },
+      "fuente": "IFDP sitio oficial (Órgano de Administración Judicial)",
+      "fuente_url": "https://ifdp.oaj.gob.mx/conocenos",
+      "verificado_en": "2026-12-24",
+      "nota": "Sitio actual indica titular Benjamín Rubio Chávez; publicaciones 2025 aún citan Taissia Cruz Parcero: usar sitio actual y marcar transición. Correo tal como publicado."
+    },
+    {
+      "id": "fed-profedet",
+      "nombre": "Procuraduría Federal de la Defensa del Trabajo (PROFEDET)",
+      "nivel": "federal",
+      "poder": "Ejecutivo",
+      "rol": "Procurador General de PROFEDET",
+      "titular": "Plácido Morales Vázquez",
+      "territorio": "México",
+      "temas": [
+        "defensa laboral",
+        "asesoría trabajadores",
+        "mediación laboral"
+      ],
+      "secretario_particular": {
+        "nombre": null,
+        "estado": "pendiente_verificacion"
+      },
+      "oficialia": {
+        "nombre": null,
+        "estado": "pendiente_verificacion",
+        "ruta": "Oficialía de partes / atención ciudadana institucional"
+      },
+      "contacto": {
+        "email": "orientacionprofedet@stps.gob.mx",
+        "email_estado": "verificado",
+        "email_fuente_url": "https://www.gob.mx/profedet/articulos/profedet-inicio-operaciones-del-centro-integral-de-soluciones-y-servicios-laborales-cissel",
+        "email_verificado_en": "2026-12-24",
+        "sitio": "https://www.gob.mx/profedet",
+        "formulario": null,
+        "telefono": "800 717 2942 / 800 911 7877 / 079",
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": {
+        "url": null,
+        "estado": "pendiente_verificacion",
+        "nota": "Sin URL de foto oficial de la misma persona extraída y verificada en esta pasada; no usar foto de terceros."
+      },
+      "fuente": "Gobierno de México / PROFEDET",
+      "fuente_url": "https://www.gob.mx/profedet/es/articulos/sabes-cuanto-te-deben-pagar-si-trabajas-en-navidad-443527",
+      "verificado_en": "2026-12-24",
+      "nota": "Quejas del servicio: quejasdelservicio@stps.gob.mx."
+    },
+    {
+      "id": "fed-conamed",
+      "nombre": "Comisión Nacional de Arbitraje Médico (CONAMED)",
+      "nivel": "federal",
+      "poder": "Ejecutivo",
+      "rol": "Comisionada Nacional de Arbitraje Médico",
+      "titular": "Odet Sarabia González",
+      "territorio": "México",
+      "temas": [
+        "queja médica",
+        "arbitraje médico",
+        "atención médica"
+      ],
+      "secretario_particular": {
+        "nombre": null,
+        "estado": "pendiente_verificacion"
+      },
+      "oficialia": {
+        "nombre": null,
+        "estado": "pendiente_verificacion",
+        "ruta": "Oficialía de partes / atención ciudadana institucional"
+      },
+      "contacto": {
+        "email": "primera_atencion@conamed.gob.mx",
+        "email_estado": "verificado",
+        "email_fuente_url": "https://www.gob.mx/conamed/acciones-y-programas/queja-medica-para-conciliacion-ante-la-conamed",
+        "email_verificado_en": "2026-12-24",
+        "sitio": "https://www.gob.mx/conamed",
+        "formulario": null,
+        "telefono": "55 5420 7000 / 800 711 0658",
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": {
+        "url": null,
+        "estado": "pendiente_verificacion",
+        "nota": "Sin URL de foto oficial de la misma persona extraída y verificada en esta pasada; no usar foto de terceros."
+      },
+      "fuente": "Gobierno de México / CONAMED dic 2026",
+      "fuente_url": "https://www.gob.mx/conamed/prensa/reconocimiento-por-25-anos-de-labor-en-la-conamed",
+      "verificado_en": "2026-12-24",
+      "nota": "Defensoría/arbitraje, no sanciona: orienta a instancia competente si se busca sanción."
+    },
+    {
+      "id": "fed-camara-diputados",
+      "nombre": "Cámara de Diputados",
+      "nivel": "federal",
+      "poder": "Legislativo",
+      "rol": "Presidente de la Mesa Directiva (tercer año LXVI)",
+      "titular": "Raúl Bolaños-Cacho Cué",
+      "territorio": "México",
+      "temas": [
+        "legislación federal",
+        "presupuesto",
+        "representación distrito",
+        "fiscalización"
+      ],
+      "secretario_particular": {
+        "nombre": null,
+        "estado": "pendiente_verificacion"
+      },
+      "oficialia": {
+        "nombre": "Oficialía de Partes Cámara de Diputados",
+        "estado": "verificado",
+        "ruta": "Av. Congreso de la Unión 66, El Parque, Venustiano Carranza, CDMX",
+        "fuente_url": "https://portalhcd.diputados.gob.mx/PortalWeb/Transparencia/2026/a9538363-6180-47d5-a171-bc24d31f4c72.docx"
+      },
+      "contacto": {
+        "email": "transparencia.solicitudes@diputados.gob.mx",
+        "email_estado": "verificado",
+        "email_fuente_url": "https://portalhcd.diputados.gob.mx/PortalWeb/Transparencia/2026/e21bd8c3-d1f9-4c73-9ec0-b48e983854ac.docx",
+        "email_verificado_en": "2026-12-24",
+        "sitio": "https://web.diputados.gob.mx",
+        "formulario": null,
+        "telefono": "55 5036 0000",
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": {
+        "url": null,
+        "estado": "pendiente_verificacion",
+        "nota": "Sin URL de foto oficial de la misma persona extraída y verificada en esta pasada; no usar foto de terceros."
+      },
+      "fuente": "Gaceta Parlamentaria 1 sep 2026",
+      "fuente_url": "https://gaceta.diputados.gob.mx/Gaceta/66/2026/sep/20260901.html",
+      "verificado_en": "2026-12-24",
+      "nota": "Correo verificado es Unidad de Transparencia, no atención ciudadana general. Oficialía de partes presencial Av. Congreso de la Unión 66."
+    },
+    {
+      "id": "fed-senado",
+      "nombre": "Senado de la República",
+      "nivel": "federal",
+      "poder": "Legislativo",
+      "rol": "Presidente de la Mesa Directiva (tercer año LXVI)",
+      "titular": "Higinio Martínez Miranda",
+      "territorio": "México",
+      "temas": [
+        "legislación federal",
+        "tratados",
+        "nombramientos",
+        "representación entidad"
+      ],
+      "secretario_particular": {
+        "nombre": null,
+        "estado": "pendiente_verificacion"
+      },
+      "oficialia": {
+        "nombre": "Oficialía de partes del Senado",
+        "estado": "verificado",
+        "ruta": "Recibe información dirigida a Contraloría Interna; Jefatura Anticorrupción y Transparencia Madrid 62, Tabacalera, CDMX",
+        "fuente_url": "https://contraloria.senado.gob.mx/transparencia/denuncias"
+      },
+      "contacto": {
+        "email": null,
+        "email_estado": "pendiente_verificacion",
+        "email_fuente_url": null,
+        "email_verificado_en": null,
+        "sitio": "https://www.senado.gob.mx",
+        "formulario": null,
+        "telefono": "55 5345 3000",
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": {
+        "url": null,
+        "estado": "pendiente_verificacion",
+        "nota": "Sin URL de foto oficial de la misma persona extraída y verificada en esta pasada; no usar foto de terceros."
+      },
+      "fuente": "SIL / SEGOB comunicación instalación 31 ago 2026",
+      "fuente_url": "http://sil.gobernacion.gob.mx/Archivos/Documentos/2026/09/asun_5123000_20260908_1788889763.pdf",
+      "verificado_en": "2026-12-24",
+      "nota": "Correo general pendiente en fuente oficial consultada; directorio de senadores oct 2026 publica correo institucional por senador. Oficialía de partes recibe escritos a Contraloría Interna según sitio oficial."
+    }
+  ],
+  "legislativo": {
+    "legislatura": "LXVI (2024-2027), tercer año desde 2026-09-01",
+    "camara_diputados": {
+      "integracion": "500 diputaciones: 300 mayoría relativa por distrito federal uninominal + 200 representación proporcional en 5 circunscripciones",
+      "mesa_directiva_tercer_ano": {
+        "presidente": "Raúl Bolaños-Cacho Cué",
+        "vicepresidencias": [
+          "Sergio Carlos Gutiérrez Luna",
+          "Annia Sarahí Gómez Cárdenas",
+          "Nayeli Arlen Fernández Cruz"
+        ],
+        "secretarias_secretarios": [
+          "Julieta Villalpando Riquelme",
+          "Diana Estefanía Gutiérrez Valtierra",
+          "Felipe Miguel Delgado Carrillo",
+          "Francisco Amadeo Espinosa Ramos",
+          "Fuensanta Guadalupe Guerrero Esquivel",
+          "Laura Irais Ballesteros Mancilla"
+        ],
+        "fuente_url": "https://gaceta.diputados.gob.mx/Gaceta/66/2026/sep/20260901.html"
+      },
+      "junta_coordinacion_politica_segundo_ano_verificada": {
+        "presidente": "Ricardo Monreal Ávila (Morena)",
+        "coordinadores": {
+          "PAN": "José Elías Lixa Abimerhi",
+          "PVEM": "Carlos Alberto Puente Salas",
+          "PT": "Reginaldo Sandoval Flores",
+          "PRI": "Rubén Ignacio Moreira Valdez",
+          "MC": "Ivonne Aracelly Ortega Pacheco"
+        },
+        "nota": "Verificado en Diario de los Debates mar 2026; reconfirmar JCP tercer año antes de cargar como vigente dic 2026.",
+        "fuente_url": "https://cronica.diputados.gob.mx/PDF/66/2026/mar/260304-6.pdf"
+      },
+      "dataset_oficial": {
+        "nombre": "Listado de Diputados LXVI / Tus Diputados",
+        "campos": [
+          "diputado",
+          "entidad",
+          "distrito o circunscripción",
+          "tipo elección",
+          "correo institucional en perfil",
+          "suplente"
+        ],
+        "ejemplo_url": "https://sitl.diputados.gob.mx/LXVI_leg/listado_diputados_gpnp.php?tipot=14",
+        "perfil_ejemplo_correo": "https://web.diputados.gob.mx/inicio/tusDiputados/diputadoPerfil;Oid_dip=f80061cd-0fbc-4d18-b9e3-a82576c3f39e",
+        "nota": "Dataset accesible por listados HTML filtrados; no se descargó padrón completo de 500 en esta pasada. Correo solo del perfil oficial individual, nunca por patrón."
+      }
+    },
+    "senado": {
+      "integracion": "128 senadurías: 96 por entidad (64 mayoría + 32 primera minoría) + 32 representación proporcional",
+      "mesa_directiva_tercer_ano": {
+        "presidente": "Higinio Martínez Miranda",
+        "vicepresidencias": [
+          "Verónica Noemí Camino Farjat",
+          "Mauricio Vila Dosal",
+          "Jorge Carlos Ramírez Marín"
+        ],
+        "secretarias_secretarios": [
+          "Alejandra Berenice Arias Trevilla",
+          "María Martina Kantún Can",
+          "Claudia Edith Anaya Mota",
+          "Lizeth Sánchez García",
+          "Sandra Simey Olvera Bautista",
+          "Gina Gerardina Campuzano González",
+          "Juanita Guerra Mena",
+          "Néstor Camarillo Medina"
+        ],
+        "fuente_url": "http://sil.gobernacion.gob.mx/Archivos/Documentos/2026/09/asun_5123000_20260908_1788889763.pdf"
+      },
+      "coordinadores_verificados_segundo_ano": {
+        "Morena": "Ignacio Mier Velazco (según Cámara ago 2026); JCP 2025 Adán Augusto López Hernández en publicación Senado dic 2025: reconfirmar",
+        "PAN": "Ricardo Anaya Cortés",
+        "PVEM": "Manuel Velasco Coello",
+        "PT": "Alberto Anaya Gutiérrez",
+        "PRI": "Manuel Añorve Baños",
+        "MC": "Clemente Castañeda Hoeflich"
+      },
+      "dataset_oficial": {
+        "nombre": "Directorio de Senadores LXVI octubre 2026 (PDF) y Datos Abiertos Senado",
+        "campos": [
+          "entidad",
+          "oficina",
+          "extensión",
+          "correo institucional",
+          "suplente",
+          "representación proporcional"
+        ],
+        "directorio_url": "https://micrositios.senado.gob.mx/LGLXVI/documentos_apoyo_parlamentario/files/DIRECTORIO_DE_SENADORES_OCTUBRE_22_2026.pdf",
+        "datos_abiertos_url": "https://micrositios.senado.gob.mx/LGLXVI/datos_abiertos/",
+        "ultima_actualizacion_datos_abiertos": "2026-12-14",
+        "nota": "96 por entidad + 32 RP según presentación del directorio. No se extrajeron los 128 correos en esta pasada; cargar solo desde PDF/datos abiertos."
+      }
+    },
+    "mapeo_territorial_sin_inventar": {
+      "diputado_mayoria": "Ciudadano -> sección electoral (INE) -> distrito federal uninominal 1-300 -> diputado LXVI de esa entidad/distrito en listado oficial Cámara. No mapear solo por municipio/colonia: un municipio puede partirse en distritos/secciones.",
+      "diputado_rp": "Entidad -> circunscripción plurinominal INE (5) -> diputaciones RP de esa circunscripción; no son representantes de un distrito.",
+      "senadores": "Entidad federativa -> 3 senadurías por entidad (2 mayoría + 1 primera minoría) en directorio Senado; RP nacional aparte.",
+      "fuente_cartografia_ine": "https://cartografia.ine.mx/sige8",
+      "corte_ine": "Bases 2026-10-15, catálogos 2026-10-19; 300 distritos federales, 5 circunscripciones, 32 entidades, 2478 municipios, 73784 secciones según SIGE8.",
+      "congresos_estatales": "No cargados en este fragmento: cada congreso local publica su directorio; mapear por distrito local INE/entidad y verificar titular Mesa/JCP en sitio del congreso. No inferir desde Cámara federal."
+    }
+  },
+  "resumen": {
+    "fecha": "2026-12-24",
+    "alcance": "C federal/legislativo, solo fuentes oficiales",
+    "nodos": 27,
+    "titulares_verificados": 27,
+    "correos_institucionales_verificados": 22,
+    "correos_pendientes": [
+      "fed-cfe",
+      "fed-crt",
+      "fed-segob",
+      "fed-renapo",
+      "fed-senado"
+    ],
+    "correos_verificados_por_instancia": {
+      "fed-profeco": "asesoria@profeco.gob.mx",
+      "fed-condusef": "asesoria@condusef.gob.mx",
+      "fed-cndh": "correo@cndh.org.mx",
+      "fed-ine": "inetelmx@ine.mx",
+      "fed-transparencia-pueblo": "atencion.conecta@transparencia.gob.mx",
+      "fed-sabg": "contraloriasocial@buengobierno.gob.mx",
+      "fed-asf": "asf@asf.gob.mx",
+      "fed-fgr": "visitel@fgr.org.mx",
+      "fed-conagua": "uetransparencia@conagua.gob.mx",
+      "fed-atdt": "transparencia.atdt@transformaciondigital.gob.mx",
+      "fed-profepa": "denuncias@profepa.gob.mx",
+      "fed-cofepris": "farmacovigilancia@cofepris.gob.mx",
+      "fed-imss": "atnder@imss.gob.mx",
+      "fed-issste": "atencionciudadana@issste.gob.mx",
+      "fed-sep": "quejas@nube.sep.gob.mx",
+      "fed-salud": "peticionesciudadanas@salud.gob.mx",
+      "fed-sict": "ciudadano@sict.gob.mx",
+      "fed-prodecon": "atencionalcontribuyente@prodecon.gob.mx",
+      "fed-ifdp": "Ifdp_stvs@oaj.gob.mx",
+      "fed-profedet": "orientacionprofedet@stps.gob.mx",
+      "fed-conamed": "primera_atencion@conamed.gob.mx",
+      "fed-camara-diputados": "transparencia.solicitudes@diputados.gob.mx"
+    },
+    "secretarios_particulares_verificados": 1,
+    "fotos_verificadas": 0,
+    "limites": [
+      "Foto URL oficial misma persona: 0 extraídas con verificación suficiente; quedan pendientes.",
+      "Secretario particular: solo CNDH verificado en directorio; resto pendiente, no inventar.",
+      "CFE, CRT, SEGOB general, RENAPO y Senado general: correo pendiente en fuente oficial consultada.",
+      "Varios correos verificados son de área específica (transparencia, quejas, farmacovigilancia, contraloría social), marcados en nota; no presentarlos como oficialía general.",
+      "Legisladores por entidad/distrito: datasets oficiales accesibles identificados, padrón completo 500+128 no extraído en esta pasada.",
+      "Coordinadores/JCP tercer año: reconfirmar; se cargó lo verificado segundo año con nota."
+    ],
+    "inai_sucesor": "Transparencia para el Pueblo (María Tanivet Ramos Reyes), autoridad garante federal sectorizada a SABG; datos personales en Unidad SABG y garantes por poder/sector. INAI extinto mar 2025."
+  }
+}

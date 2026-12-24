@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mcp-ciudadano-mexico"
-version = "0.4.0"
+version = "0.5.0"
 description = "Servidor MCP open source para acción ciudadana en México: responsables, peticiones, seguimiento y cuenta pública de respuestas."
 readme = "README.md"
 requires-python = ">=3.10"

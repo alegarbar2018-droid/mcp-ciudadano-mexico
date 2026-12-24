@@ -1,0 +1,1642 @@
+{
+  "congresos_judiciarios": {
+    "01": {
+      "estado": "Aguascalientes",
+      "congreso": {
+        "nombre": "Congreso del Estado de Aguascalientes",
+        "titular": "Ana Gómez",
+        "rol": "Presidenta de la Mesa Directiva de la Diputación Permanente (receso)",
+        "secretario_particular": null,
+        "oficialia": null,
+        "secretaria_general": null,
+        "contacto": {
+          "correo": "contacto@congresoags.gob.mx",
+          "correo_fuente_url": "https://congresoags.gob.mx/boletines_de_prensa/boletin/7337",
+          "sitio": "https://congresoags.gob.mx",
+          "telefono": "4499103210",
+          "formulario": null,
+          "cuentas_publicas": []
+        },
+        "foto": null,
+        "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
+        "fuente_url": "https://congresoags.gob.mx/boletines_de_prensa/boletin/7337",
+        "verificado_en": "2026-12-24",
+        "nota": "Periodo ordinario previo: Emanuelle Sánchez Nájera."
+      },
+      "judicial": {
+        "nombre": "Poder Judicial / Tribunal Superior de Justicia de Aguascalientes",
+        "titular": "María José Ocampo Vázquez",
+        "rol": "Presidenta del Supremo Tribunal de Justicia",
+        "secretario_particular": null,
+        "oficialia": null,
+        "secretaria_general": null,
+        "contacto": {
+          "correo": null,
+          "correo_fuente_url": null,
+          "sitio": "https://www.poderjudicialags.gob.mx",
+          "telefono": "4499 1035 50 ext. 4401",
+          "formulario": null,
+          "cuentas_publicas": []
+        },
+        "foto": null,
+        "fuente": "CONATRIB Directorio de presidentes de Tribunales (rastreo 2026-12-24) + directorio/transparencia oficial cuando se indica correo",
+        "fuente_url": "https://conatrib.org.mx/directorio/",
+        "verificado_en": "2026-12-24",
+        "nota": "Foto/correo pendientes."
+      }
+    },
+    "02": {
+      "estado": "Baja California",
+      "congreso": {
+        "nombre": "Congreso del Estado de Baja California",
+        "titular": "María Teresa Méndez Vélez",
+        "rol": "Presidenta de la Mesa Directiva",
+        "secretario_particular": null,
+        "oficialia": null,
+        "secretaria_general": null,
+        "contacto": {
+          "correo": "maria.mendez@congresobc.gob.mx",
+          "correo_fuente_url": "https://www.congresobc.gob.mx/Informacion/Directorio",
+          "sitio": "https://www.congresobc.gob.mx",
+          "telefono": null,
+          "formulario": null,
+          "cuentas_publicas": []
+        },
+        "foto": null,
+        "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
+        "fuente_url": "https://www.congresobc.gob.mx/TrabajoLegislativo/MesaDirectiva",
+        "verificado_en": "2026-12-24",
+        "nota": "Correo institucional de la presidenta publicado en directorio oficial."
+      },
+      "judicial": {
+        "nombre": "Poder Judicial / Tribunal Superior de Justicia de Baja California",
+        "titular": "Alejandro Isaac Fragozo López",
+        "rol": "Presidente del Tribunal Superior de Justicia y del Consejo de Administración",
+        "secretario_particular": null,
+        "oficialia": null,
+        "secretaria_general": null,
+        "contacto": {
+          "correo": null,
+          "correo_fuente_url": null,
+          "sitio": "https://www.poder-judicial-bc.gob.mx",
+          "telefono": "686 900-50-00 / 686 900-90-99 ext. 1001, 1004, 1005",
+          "formulario": null,
+          "cuentas_publicas": []
+        },
+        "foto": "https://conatrib.org.mx/wp-content/uploads/2025/10/baja-california-2025.jpeg",
+        "fuente": "CONATRIB Directorio de presidentes de Tribunales (rastreo 2026-12-24) + directorio/transparencia oficial cuando se indica correo",
+        "fuente_url": "https://conatrib.org.mx/directorio/",
+        "verificado_en": "2026-12-24",
+        "nota": "Correo pendiente."
+      }
+    },
+    "03": {
+      "estado": "Baja California Sur",
+      "congreso": {
+        "nombre": "Congreso del Estado de Baja California Sur",
+        "titular": "Christian Fabrizio del Castillo Miranda",
+        "rol": "Presidente de la Mesa Directiva de la Diputación Permanente 2026-12-15 a 2027-03-15",
+        "secretario_particular": null,
+        "oficialia": null,
+        "secretaria_general": null,
+        "contacto": {
+          "correo": null,
+          "correo_fuente_url": null,
+          "sitio": "https://www.cbcs.gob.mx",
+          "telefono": null,
+          "formulario": null,
+          "cuentas_publicas": []
+        },
+        "foto": null,
+        "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
+        "fuente_url": "https://www.cbcs.gob.mx/index.php/boletines-2026/9562-guadalupe-vazquez-dirigira-el-ultimo-periodo-ordinario-de-sesiones-de-la-xvii-legislatura",
+        "verificado_en": "2026-12-24",
+        "nota": "Periodo ordinario anterior: Eduardo Valentín Van Wormer Castro. Correo pendiente."
+      },
+      "judicial": {
+        "nombre": "Poder Judicial / Tribunal Superior de Justicia de Baja California Sur",
+        "titular": "Claudia Jeanette Cota Peña",
+        "rol": "Presidenta del H. Tribunal Superior de Justicia y del Consejo de la Judicatura",
+        "secretario_particular": null,
+        "oficialia": null,
+        "secretaria_general": null,
+        "contacto": {
+          "correo": "presidencia@tribunalbcs.gob.mx",
+          "correo_fuente_url": "https://www.tribunalbcs.gob.mx/seccion.php?CONTENIDO=Consejo&id=273",
+          "sitio": "https://www.tribunalbcs.gob.mx",
+          "telefono": "6121238900 y 6121238905 ext. 3002",
+          "formulario": null,
+          "cuentas_publicas": []
+        },
+        "foto": "https://conatrib.org.mx/wp-content/uploads/2024/11/tsjbcs.png",
+        "fuente": "CONATRIB Directorio de presidentes de Tribunales (rastreo 2026-12-24) + directorio/transparencia oficial cuando se indica correo",
+        "fuente_url": "https://conatrib.org.mx/directorio/",
+        "verificado_en": "2026-12-24",
+        "nota": "Directorio oficial, actualización 2026-10-22."
+      }
+    },
+    "04": {
+      "estado": "Campeche",
+      "congreso": {
+        "nombre": "Congreso del Estado de Campeche",
+        "titular": "Verónica Margarita Roca Méndez",
+        "rol": "Presidenta de la Mesa Directiva, primer periodo ordinario 2026-10-01 a 2026-12-20",
+        "secretario_particular": null,
+        "oficialia": null,
+        "secretaria_general": null,
+        "contacto": {
+          "correo": null,
+          "correo_fuente_url": null,
+          "sitio": "https://www.congresocam.gob.mx",
+          "telefono": null,
+          "formulario": null,
+          "cuentas_publicas": []
+        },
+        "foto": null,
+        "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
+        "fuente_url": "https://www.congresocam.gob.mx/primer-periodo-ordinario-1-de-octubre-al-20-de-diciembre-de-2026/",
+        "verificado_en": "2026-12-24",
+        "nota": "Pendiente: integración/presidencia de Diputación Permanente posterior al 2026-12-20 no localizada en fuente oficial al corte."
+      },
+      "judicial": {
+        "nombre": "Poder Judicial / Tribunal Superior de Justicia de Campeche",
+        "titular": "Juan Pedro Alcudia Vázquez",
+        "rol": "Presidente del H. Tribunal Superior de Justicia y del Consejo de la Judicatura Local",
+        "secretario_particular": null,
+        "oficialia": null,
+        "secretaria_general": null,
+        "contacto": {
+          "correo": "transparencia@poderjudicialcampeche.gob.mx",
+          "correo_fuente_url": "https://poderjudicialcampeche.gob.mx/transparencia/T-formatos.htm",
+          "sitio": "https://www.poderjudicialcampeche.gob.mx",
+          "telefono": "981 8130664",
+          "formulario": null,
+          "cuentas_publicas": []
+        },
+        "foto": "https://conatrib.org.mx/wp-content/uploads/2025/10/MAG.-JUAN-PEDRO-ALCUDIA-VAZQUEZ-CAMPECHE.jpeg",
+        "fuente": "CONATRIB Directorio de presidentes de Tribunales (rastreo 2026-12-24) + directorio/transparencia oficial cuando se indica correo",
+        "fuente_url": "https://conatrib.org.mx/directorio/",
+        "verificado_en": "2026-12-24",
+        "nota": "Correo de Unidad de Transparencia."
+      }
+    },
+    "05": {
+      "estado": "Coahuila",
+      "congreso": {
+        "nombre": "Congreso del Estado de Coahuila",
+        "titular": "María del Mar Treviño Garza",
+        "rol": "Presidenta de la Mesa Directiva",
+        "secretario_particular": null,
+        "oficialia": null,
+        "secretaria_general": null,
+        "contacto": {
+          "correo": "maria.trevino@congresocoahuila.gob.mx",
+          "correo_fuente_url": "https://www.congresocoahuila.gob.mx/coahuila/mesa_directiva.html",
+          "sitio": "https://www.congresocoahuila.gob.mx",
+          "telefono": null,
+          "formulario": null,
+          "cuentas_publicas": []
+        },
+        "foto": null,
+        "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
+        "fuente_url": "https://www.congresocoahuila.gob.mx/coahuila/mesa_directiva.html",
+        "verificado_en": "2026-12-24",
+        "nota": "Correo institucional publicado en página oficial de Mesa Directiva."
+      },
+      "judicial": {
+        "nombre": "Poder Judicial / Tribunal Superior de Justicia de Coahuila",
+        "titular": "Miguel Felipe Mery Ayup",
+        "rol": "Presidente del Tribunal Superior de Justicia",
+        "secretario_particular": null,
+        "oficialia": null,
+        "secretaria_general": null,
+        "contacto": {
+          "correo": "miguel.mery@coahuila.gob.mx",
+          "correo_fuente_url": "https://www.pjecz.gob.mx/transparencia/articulo-65-ltaip/f06-directorio/",
+          "sitio": "https://www.pjecz.gob.mx",
+          "telefono": "8447774498 ext. 5600 y 5601",
+          "formulario": null,
+          "cuentas_publicas": []
+        },
+        "foto": "https://conatrib.org.mx/wp-content/uploads/2020/01/coahuil-1.jpg",
+        "fuente": "CONATRIB Directorio de presidentes de Tribunales (rastreo 2026-12-24) + directorio/transparencia oficial cuando se indica correo",
+        "fuente_url": "https://conatrib.org.mx/directorio/",
+        "verificado_en": "2026-12-24",
+        "nota": "Correo institucional del presidente en directorio oficial validado 2026-01-07."
+      }
+    },
+    "06": {
+      "estado": "Colima",
+      "congreso": {
+        "nombre": "Congreso del Estado de Colima",
+        "titular": null,
+        "rol": "Presidencia de Mesa Directiva de diciembre pendiente de verificación oficial",
+        "secretario_particular": null,
+        "oficialia": null,
+        "secretaria_general": null,
+        "contacto": {
+          "correo": "transparencia@congresocol.gob.mx",
+          "correo_fuente_url": "https://congresocol.gob.mx/web/www/index.php",
+          "sitio": "https://congresocol.gob.mx",
+          "telefono": "(312) 31 2 1159",
+          "formulario": null,
+          "cuentas_publicas": []
+        },
+        "foto": null,
+        "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
+        "fuente_url": "https://congresocol.gob.mx/web/www/index.php",
+        "verificado_en": "2026-12-24",
+        "nota": "Portada oficial muestra Mesa Directiva de diciembre sin nombres en texto extraíble; no se carga titular por prensa."
+      },
+      "judicial": {
+        "nombre": "Poder Judicial / Tribunal Superior de Justicia de Colima",
+        "titular": "Juan Carlos Montes y Montes",
+        "rol": "Presidente del Supremo Tribunal de Justicia",
+        "secretario_particular": null,
+        "oficialia": null,
+        "secretaria_general": null,
+        "contacto": {
+          "correo": null,
+          "correo_fuente_url": null,
+          "sitio": "https://www.stjcolima.gob.mx",
+          "telefono": "31 2690 6513",
+          "formulario": null,
+          "cuentas_publicas": []
+        },
+        "foto": "https://conatrib.org.mx/wp-content/uploads/2023/02/Colima_.png",
+        "fuente": "CONATRIB Directorio de presidentes de Tribunales (rastreo 2026-12-24) + directorio/transparencia oficial cuando se indica correo",
+        "fuente_url": "https://conatrib.org.mx/directorio/",
+        "verificado_en": "2026-12-24",
+        "nota": "Teléfono tal como publica CONATRIB; correo pendiente."
+      }
+    },
+    "07": {
+      "estado": "Chiapas",
+      "congreso": {
+        "nombre": "Congreso del Estado de Chiapas",
+        "titular": "Marcela Castillo Atristain",
+        "rol": "Presidenta de la Mesa Directiva 2026-10-01 a 2027-09-30",
+        "secretario_particular": null,
+        "oficialia": null,
+        "secretaria_general": null,
+        "contacto": {
+          "correo": "marcela.castillo@congresochiapas.gob.mx",
+          "correo_fuente_url": "https://web.congresochiapas.gob.mx/organizacion/directorio-de-funcionarios",
+          "sitio": "https://web.congresochiapas.gob.mx",
+          "telefono": "(961) 842 7924",
+          "formulario": null,
+          "cuentas_publicas": []
+        },
+        "foto": null,
+        "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
+        "fuente_url": "https://web.congresochiapas.gob.mx/organizacion/directorio-de-funcionarios",
+        "verificado_en": "2026-12-24",
+        "nota": "Correo institucional en directorio oficial de funcionarios."
+      },
+      "judicial": {
+        "nombre": "Poder Judicial / Tribunal Superior de Justicia de Chiapas",
+        "titular": "Juan Carlos Moreno Guillen",
+        "rol": "Presidente del Tribunal Superior de Justicia y del Consejo de la Judicatura",
+        "secretario_particular": null,
+        "oficialia": null,
+        "secretaria_general": null,
+        "contacto": {
+          "correo": null,
+          "correo_fuente_url": null,
+          "sitio": "https://www.poderjudicialchiapas.gob.mx",
+          "telefono": "9616178764, directo 961 61 78700 Ext. 8003",
+          "formulario": null,
+          "cuentas_publicas": []
+        },
+        "foto": "https://conatrib.org.mx/wp-content/uploads/2025/01/estado-de-chiapas.jpeg",
+        "fuente": "CONATRIB Directorio de presidentes de Tribunales (rastreo 2026-12-24) + directorio/transparencia oficial cuando se indica correo",
+        "fuente_url": "https://conatrib.org.mx/directorio/",
+        "verificado_en": "2026-12-24",
+        "nota": "Grafía Guillen según CONATRIB. Correo pendiente."
+      }
+    },
+    "08": {
+      "estado": "Chihuahua",
+      "congreso": {
+        "nombre": "Congreso del Estado de Chihuahua",
+        "titular": "Joceline Vega Vargas",
+        "rol": "Presidenta de la Mesa Directiva, tercer año",
+        "secretario_particular": null,
+        "oficialia": null,
+        "secretaria_general": null,
+        "contacto": {
+          "correo": "unidaddetransparencia@congresochihuahua.gob.mx",
+          "correo_fuente_url": "https://www.congresochihuahua2.gob.mx/transparencia/archivos/avisosPrivacidad/69.pdf",
+          "sitio": "https://www.congresochihuahua.gob.mx",
+          "telefono": "614 412 3200",
+          "formulario": null,
+          "cuentas_publicas": []
+        },
+        "foto": null,
+        "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
+        "fuente_url": "https://www.congresochihuahua.gob.mx/mesaDirectiva.php",
+        "verificado_en": "2026-12-24",
+        "nota": "Correo de Unidad de Transparencia en aviso oficial 2026."
+      },
+      "judicial": {
+        "nombre": "Poder Judicial / Tribunal Superior de Justicia de Chihuahua",
+        "titular": "Marcela Herrera Sandoval",
+        "rol": "Presidenta del Tribunal Superior de Justicia",
+        "secretario_particular": null,
+        "oficialia": null,
+        "secretaria_general": null,
+        "contacto": {
+          "correo": null,
+          "correo_fuente_url": null,
+          "sitio": "https://www.stj.gob.mx",
+          "telefono": "614 180 0700 ext. 29800, 614 416 7400, 614 429 3300 ext. 29297, 29801",
+          "formulario": null,
+          "cuentas_publicas": []
+        },
+        "foto": "https://conatrib.org.mx/wp-content/uploads/2025/09/chihuahua.jpeg",
+        "fuente": "CONATRIB Directorio de presidentes de Tribunales (rastreo 2026-12-24) + directorio/transparencia oficial cuando se indica correo",
+        "fuente_url": "https://conatrib.org.mx/directorio/",
+        "verificado_en": "2026-12-24",
+        "nota": "Correo pendiente; no se carga presidencia@stj.gob.mx sin página exacta verificada."
+      }
+    },
+    "09": {
+      "estado": "Ciudad de México",
+      "congreso": {
+        "nombre": "Congreso de la Ciudad de México",
+        "titular": "Olivia Garza de los Santos",
+        "rol": "Presidenta de la Mesa Directiva y de la Comisión Permanente",
+        "secretario_particular": null,
+        "oficialia": null,
+        "secretaria_general": null,
+        "contacto": {
+          "correo": null,
+          "correo_fuente_url": null,
+          "sitio": "https://www.congresocdmx.gob.mx",
+          "telefono": null,
+          "formulario": null,
+          "cuentas_publicas": []
+        },
+        "foto": null,
+        "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
+        "fuente_url": "https://www.congresocdmx.gob.mx/comsoc-instalan-comision-permanente-congreso-cdmx-8204-1.html",
+        "verificado_en": "2026-12-24",
+        "nota": "Correo institucional pendiente de verificación."
+      },
+      "judicial": {
+        "nombre": "Poder Judicial / Tribunal Superior de Justicia de Ciudad de México",
+        "titular": "Rafael Guerra Álvarez",
+        "rol": "Presidente del Tribunal Superior de Justicia de la Ciudad de México",
+        "secretario_particular": null,
+        "oficialia": null,
+        "secretaria_general": null,
+        "contacto": {
+          "correo": "presidencia.tsjcdmx@tsjcdmx.gob.mx",
+          "correo_fuente_url": "https://directorio.poderjudicialcdmx.gob.mx/DirectorioDemo?idOrgano=1",
+          "sitio": "https://www.poderjudicialcdmx.gob.mx",
+          "telefono": "91564997 ext. 110003 y 110011",
+          "formulario": null,
+          "cuentas_publicas": []
+        },
+        "foto": null,
+        "fuente": "CONATRIB Directorio de presidentes de Tribunales (rastreo 2026-12-24) + directorio/transparencia oficial cuando se indica correo",
+        "fuente_url": "https://conatrib.org.mx/directorio/",
+        "verificado_en": "2026-12-24",
+        "nota": "Directorio oficial PJCDMX. También presidencia@tsjcdmx.gob.mx en directorio de tribunales del PJ Tamaulipas."
+      }
+    },
+    "10": {
+      "estado": "Durango",
+      "congreso": {
+        "nombre": "Congreso del Estado de Durango",
+        "titular": "Otniel García Navarro",
+        "rol": "Presidente de la Mesa Directiva y Comisión Permanente 2026-12-16 a 2027-02-14",
+        "secretario_particular": null,
+        "oficialia": null,
+        "secretaria_general": null,
+        "contacto": {
+          "correo": null,
+          "correo_fuente_url": null,
+          "sitio": "https://congresodurango.gob.mx",
+          "telefono": null,
+          "formulario": null,
+          "cuentas_publicas": []
+        },
+        "foto": null,
+        "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
+        "fuente_url": "https://congresodurango.gob.mx/2026/12/16/clausura-congreso-productivo-periodo-ordinario-de-sesiones/",
+        "verificado_en": "2026-12-24",
+        "nota": "Correo pendiente."
+      },
+      "judicial": {
+        "nombre": "Poder Judicial / Tribunal Superior de Justicia de Durango",
+        "titular": "Iliana Angélica Alvarado Salinas",
+        "rol": "Presidenta del Tribunal Superior de Justicia",
+        "secretario_particular": null,
+        "oficialia": null,
+        "secretaria_general": null,
+        "contacto": {
+          "correo": null,
+          "correo_fuente_url": null,
+          "sitio": "https://www.pjdgo.gob.mx",
+          "telefono": "618 811-20-73 ext. 108 / 618 81279 ext. 141",
+          "formulario": null,
+          "cuentas_publicas": []
+        },
+        "foto": "https://conatrib.org.mx/wp-content/uploads/2026/10/DURANGO_presidenta_2026.png",
+        "fuente": "CONATRIB Directorio de presidentes de Tribunales (rastreo 2026-12-24) + directorio/transparencia oficial cuando se indica correo",
+        "fuente_url": "https://conatrib.org.mx/directorio/",
+        "verificado_en": "2026-12-24",
+        "nota": "Segundo teléfono tal como publica CONATRIB. Correo pendiente."
+      }
+    },
+    "11": {
+      "estado": "Guanajuato",
+      "congreso": {
+        "nombre": "Congreso del Estado de Guanajuato",
+        "titular": "Karol Jared González Márquez",
+        "rol": "Presidencia de la Mesa Directiva (gaceta oficial, diciembre 2026)",
+        "secretario_particular": null,
+        "oficialia": null,
+        "secretaria_general": null,
+        "contacto": {
+          "correo": null,
+          "correo_fuente_url": null,
+          "sitio": "https://www.congresogto.gob.mx",
+          "telefono": "018002372266",
+          "formulario": null,
+          "cuentas_publicas": []
+        },
+        "foto": null,
+        "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
+        "fuente_url": "https://www.congresogto.gob.mx/gacetas/4669/detalle_orden_del_dia",
+        "verificado_en": "2026-12-24",
+        "nota": "Pendiente confirmar si Diputación Permanente de receso tiene otra presidencia; oficialía en oficialiapartes.congresogto.gob.mx sin correo verificado."
+      },
+      "judicial": {
+        "nombre": "Poder Judicial / Tribunal Superior de Justicia de Guanajuato",
+        "titular": "Alma Delia Camacho Patlán",
+        "rol": "Presidenta del Supremo Tribunal de Justicia y del Consejo del Poder Judicial",
+        "secretario_particular": null,
+        "oficialia": null,
+        "secretaria_general": null,
+        "contacto": {
+          "correo": null,
+          "correo_fuente_url": null,
+          "sitio": "https://www.poderjudicial-gto.gob.mx",
+          "telefono": "473 73 5 22 00 ext. 1001, 1007, 1009, 1014",
+          "formulario": null,
+          "cuentas_publicas": []
+        },
+        "foto": "https://conatrib.org.mx/wp-content/uploads/2026/01/guanajuato-poder-judicial.png",
+        "fuente": "CONATRIB Directorio de presidentes de Tribunales (rastreo 2026-12-24) + directorio/transparencia oficial cuando se indica correo",
+        "fuente_url": "https://conatrib.org.mx/directorio/",
+        "verificado_en": "2026-12-24",
+        "nota": "Correo pendiente."
+      }
+    },
+    "12": {
+      "estado": "Guerrero",
+      "congreso": {
+        "nombre": "Congreso del Estado de Guerrero",
+        "titular": "Erika Isabel Guillén Román",
+        "rol": "Presidenta de la Mesa Directiva, tercer año",
+        "secretario_particular": null,
+        "oficialia": null,
+        "secretaria_general": null,
+        "contacto": {
+          "correo": "erikaguillen@congresogro.gob.mx",
+          "correo_fuente_url": "https://congresogro.gob.mx/inicio",
+          "sitio": "https://congresogro.gob.mx",
+          "telefono": "7474718400",
+          "formulario": null,
+          "cuentas_publicas": []
+        },
+        "foto": null,
+        "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
+        "fuente_url": "https://congresogro.gob.mx/inicio",
+        "verificado_en": "2026-12-24",
+        "nota": "Correo institucional publicado en portada oficial."
+      },
+      "judicial": {
+        "nombre": "Poder Judicial / Tribunal Superior de Justicia de Guerrero",
+        "titular": "Ricardo Salinas Sandoval",
+        "rol": "Presidente del Tribunal Superior de Justicia y del Consejo de la Judicatura",
+        "secretario_particular": null,
+        "oficialia": null,
+        "secretaria_general": null,
+        "contacto": {
+          "correo": null,
+          "correo_fuente_url": null,
+          "sitio": "https://tsj-guerrero.gob.mx",
+          "telefono": "747 49 3 32 02 (directo) / 747 49 4 32 00 exts 102, 104, 209",
+          "formulario": null,
+          "cuentas_publicas": []
+        },
+        "foto": null,
+        "fuente": "CONATRIB Directorio de presidentes de Tribunales (rastreo 2026-12-24) + directorio/transparencia oficial cuando se indica correo",
+        "fuente_url": "https://conatrib.org.mx/directorio/",
+        "verificado_en": "2026-12-24",
+        "nota": "Foto CONATRIB con nombre genérico no cargada. Correo pendiente."
+      }
+    },
+    "13": {
+      "estado": "Hidalgo",
+      "congreso": {
+        "nombre": "Congreso del Estado de Hidalgo",
+        "titular": "Leonel Perusquía Muedano",
+        "rol": "Presidente de la Mesa Directiva durante diciembre 2026",
+        "secretario_particular": null,
+        "oficialia": null,
+        "secretaria_general": null,
+        "contacto": {
+          "correo": "unidad.transparencia@congreso-hidalgo.gob.mx",
+          "correo_fuente_url": "https://www.congreso-hidalgo.gob.mx/transparencia/art.69/XIII.%20DATOS%20PARA%20CONTACTO%20DE%20SOLICITUDES.pdf",
+          "sitio": "https://www.congreso-hidalgo.gob.mx",
+          "telefono": null,
+          "formulario": null,
+          "cuentas_publicas": []
+        },
+        "foto": null,
+        "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
+        "fuente_url": "http://sil.gobernacion.gob.mx/Librerias/pp_ReporteSeguimiento.php?Seguimiento=5227416&Asunto=5222453",
+        "verificado_en": "2026-12-24",
+        "nota": "Titular vía SIL Gobernación; correo de transparencia publicado en sitio oficial (documento antiguo, reverificar vigencia)."
+      },
+      "judicial": {
+        "nombre": "Poder Judicial / Tribunal Superior de Justicia de Hidalgo",
+        "titular": "Rebeca Stella Aladro Echeverría",
+        "rol": "Presidenta del Tribunal Superior de Justicia y del Consejo de la Judicatura",
+        "secretario_particular": null,
+        "oficialia": null,
+        "secretaria_general": null,
+        "contacto": {
+          "correo": null,
+          "correo_fuente_url": null,
+          "sitio": "https://pjhidalgo.gob.mx",
+          "telefono": "771 79 100 extensión 9100 y 9114",
+          "formulario": null,
+          "cuentas_publicas": []
+        },
+        "foto": "https://conatrib.org.mx/wp-content/uploads/2022/09/Hidalgo_Conatrib_.png",
+        "fuente": "CONATRIB Directorio de presidentes de Tribunales (rastreo 2026-12-24) + directorio/transparencia oficial cuando se indica correo",
+        "fuente_url": "https://conatrib.org.mx/directorio/",
+        "verificado_en": "2026-12-24",
+        "nota": "Teléfono tal como publica CONATRIB. Correo pendiente."
+      }
+    },
+    "14": {
+      "estado": "Jalisco",
+      "congreso": {
+        "nombre": "Congreso del Estado de Jalisco",
+        "titular": "Edgar Enrique Velázquez González",
+        "rol": "Presidente de la Mesa Directiva 2026-11-01 a 2027-04-30",
+        "secretario_particular": null,
+        "oficialia": null,
+        "secretaria_general": null,
+        "contacto": {
+          "correo": "transparencia@congresojal.gob.mx",
+          "correo_fuente_url": "https://transparencia.congresojal.gob.mx/focalizada/avisos/Documentos/OFICIALIA DE PARTES/OFICILIA DE PARTES INTEGRALTODAS.pdf",
+          "sitio": "https://www.congresojal.gob.mx",
+          "telefono": "33 3679 1500",
+          "formulario": null,
+          "cuentas_publicas": []
+        },
+        "foto": null,
+        "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
+        "fuente_url": "https://www.congresojal.gob.mx/node/18090",
+        "verificado_en": "2026-12-24",
+        "nota": "Correo de Unidad de Transparencia en aviso oficial de Oficialía de Partes."
+      },
+      "judicial": {
+        "nombre": "Poder Judicial / Tribunal Superior de Justicia de Jalisco",
+        "titular": "José Luis Álvarez Pulido",
+        "rol": "Presidente del Supremo Tribunal de Justicia y del Consejo de la Judicatura",
+        "secretario_particular": null,
+        "oficialia": {
+          "nombre": "Raúl Fajardo Trujillo",
+          "rol": "Oficialía Mayor",
+          "correo": "ofi_mayor@stjjalisco.gob.mx",
+          "fuente_url": "https://stjjalisco.gob.mx/correos-electronicos"
+        },
+        "secretaria_general": {
+          "nombre": "Raúl Valdez Arredondo",
+          "rol": "Secretaría General de Acuerdos",
+          "correo": "secretario@stjjalisco.gob.mx",
+          "fuente_url": "https://stjjalisco.gob.mx/correos-electronicos"
+        },
+        "contacto": {
+          "correo": "presidencia@stjjalisco.gob.mx",
+          "correo_fuente_url": "https://stjjalisco.gob.mx/correos-electronicos",
+          "sitio": "https://stjjalisco.gob.mx",
+          "telefono": "33 36146316, 1200 1400 extensiones 303 y 529",
+          "formulario": null,
+          "cuentas_publicas": []
+        },
+        "foto": null,
+        "fuente": "CONATRIB Directorio de presidentes de Tribunales (rastreo 2026-12-24) + directorio/transparencia oficial cuando se indica correo",
+        "fuente_url": "https://conatrib.org.mx/directorio/",
+        "verificado_en": "2026-12-24",
+        "nota": "Directorio oficial también: secretario@stjjalisco.gob.mx (Secretaría General de Acuerdos, Raúl Valdez Arredondo), ofi_mayor@stjjalisco.gob.mx."
+      }
+    },
+    "15": {
+      "estado": "Estado de México",
+      "congreso": {
+        "nombre": "Congreso del Estado de Estado de México",
+        "titular": "Vladimir Hernández Villegas",
+        "rol": "Presidente de la Directiva/Mesa Directiva",
+        "secretario_particular": null,
+        "oficialia": null,
+        "secretaria_general": null,
+        "contacto": {
+          "correo": null,
+          "correo_fuente_url": null,
+          "sitio": "https://www.congresoedomex.gob.mx",
+          "telefono": null,
+          "formulario": null,
+          "cuentas_publicas": []
+        },
+        "foto": null,
+        "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
+        "fuente_url": "https://www.congresoedomex.gob.mx/boletines/2e9db745-da7c-477f-a358-6abbdebb3fc3",
+        "verificado_en": "2026-12-24",
+        "nota": "Correo y presidencia de Diputación Permanente pendientes de fuente oficial."
+      },
+      "judicial": {
+        "nombre": "Poder Judicial / Tribunal Superior de Justicia de Estado de México",
+        "titular": "Héctor Macedo García",
+        "rol": "Presidente del Tribunal Superior de Justicia",
+        "secretario_particular": null,
+        "oficialia": null,
+        "secretaria_general": null,
+        "contacto": {
+          "correo": null,
+          "correo_fuente_url": null,
+          "sitio": "https://www.pjedomex.gob.mx",
+          "telefono": "722 167 92 00 ext. 15002, 15005",
+          "formulario": null,
+          "cuentas_publicas": []
+        },
+        "foto": "https://conatrib.org.mx/wp-content/uploads/2025/10/MAG.-HECTOR-MACEDO-GARCIA-EDO.-MEX.jpeg",
+        "fuente": "CONATRIB Directorio de presidentes de Tribunales (rastreo 2026-12-24) + directorio/transparencia oficial cuando se indica correo",
+        "fuente_url": "https://conatrib.org.mx/directorio/",
+        "verificado_en": "2026-12-24",
+        "nota": "Correo pendiente; no inferido."
+      }
+    },
+    "16": {
+      "estado": "Michoacán",
+      "congreso": {
+        "nombre": "Congreso del Estado de Michoacán",
+        "titular": "Emma Rivera Camacho",
+        "rol": "Presidenta de la Mesa Directiva desde 2026-11-16",
+        "secretario_particular": null,
+        "oficialia": null,
+        "secretaria_general": null,
+        "contacto": {
+          "correo": "transparenciayaccesoalainformacion@congresomich.gob.mx",
+          "correo_fuente_url": "http://congresomich.gob.mx/contacto/",
+          "sitio": "https://congresomich.gob.mx",
+          "telefono": "(443) 312 04 85",
+          "formulario": null,
+          "cuentas_publicas": []
+        },
+        "foto": null,
+        "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
+        "fuente_url": "https://congresomich.site/76-legislatura-del-congreso-del-estado-define-a-su-nueva-mesa-directiva/",
+        "verificado_en": "2026-12-24",
+        "nota": "Correo de Coordinación de Transparencia en página oficial de contacto."
+      },
+      "judicial": {
+        "nombre": "Poder Judicial / Tribunal Superior de Justicia de Michoacán",
+        "titular": "Hugo Alberto Gama Coria",
+        "rol": "Presidente del Supremo Tribunal de Justicia y del Órgano de Administración Judicial",
+        "secretario_particular": null,
+        "oficialia": null,
+        "secretaria_general": null,
+        "contacto": {
+          "correo": null,
+          "correo_fuente_url": null,
+          "sitio": "https://www.poderjudicialmichoacan.gob.mx",
+          "telefono": "443 3 22 33 02 y 44 3322 3300",
+          "formulario": null,
+          "cuentas_publicas": []
+        },
+        "foto": "https://conatrib.org.mx/wp-content/uploads/2025/10/michoacan-conatrib-2025.jpeg",
+        "fuente": "CONATRIB Directorio de presidentes de Tribunales (rastreo 2026-12-24) + directorio/transparencia oficial cuando se indica correo",
+        "fuente_url": "https://conatrib.org.mx/directorio/",
+        "verificado_en": "2026-12-24",
+        "nota": "Correo presidencia@ de directorio 2018 no cargado por antigüedad."
+      }
+    },
+    "17": {
+      "estado": "Morelos",
+      "congreso": {
+        "nombre": "Congreso del Estado de Morelos",
+        "titular": "Isaac Pimentel Mejía",
+        "rol": "Presidente de la Mesa Directiva, tercer año y Diputación Permanente",
+        "secretario_particular": null,
+        "oficialia": null,
+        "secretaria_general": null,
+        "contacto": {
+          "correo": null,
+          "correo_fuente_url": null,
+          "sitio": "https://congresomorelos.gob.mx",
+          "telefono": null,
+          "formulario": null,
+          "cuentas_publicas": []
+        },
+        "foto": null,
+        "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
+        "fuente_url": "https://congresomorelos.gob.mx/2026/11/12/eligen-a-alfonso-de-jesus-sotelo-martinez-como-quinto-diputado-para-la-diputacion-permanente-del-primer-receso-del-tercer-ano-legislativo/",
+        "verificado_en": "2026-12-24",
+        "nota": "Correo pendiente."
+      },
+      "judicial": {
+        "nombre": "Poder Judicial / Tribunal Superior de Justicia de Morelos",
+        "titular": "Juan Emilio Elizalde Figueroa",
+        "rol": "Presidente del H. Tribunal Superior de Justicia",
+        "secretario_particular": null,
+        "oficialia": null,
+        "secretaria_general": null,
+        "contacto": {
+          "correo": null,
+          "correo_fuente_url": null,
+          "sitio": "https://tsjmorelos.gob.mx",
+          "telefono": "777 3621000 ext. 1052",
+          "formulario": null,
+          "cuentas_publicas": []
+        },
+        "foto": "https://conatrib.org.mx/wp-content/uploads/2025/06/MAG.-JUAN-EMILIO-ELIZALDE-FIGUEROA.jpeg",
+        "fuente": "CONATRIB Directorio de presidentes de Tribunales (rastreo 2026-12-24) + directorio/transparencia oficial cuando se indica correo",
+        "fuente_url": "https://conatrib.org.mx/directorio/",
+        "verificado_en": "2026-12-24",
+        "nota": "Correo pendiente."
+      }
+    },
+    "18": {
+      "estado": "Nayarit",
+      "congreso": {
+        "nombre": "Congreso del Estado de Nayarit",
+        "titular": "Marisol Contreras Pérez",
+        "rol": "Presidenta de la Mesa Directiva (2026-12-17)",
+        "secretario_particular": null,
+        "oficialia": null,
+        "secretaria_general": null,
+        "contacto": {
+          "correo": "transparencia@congresonayarit.gob.mx",
+          "correo_fuente_url": "https://congresonayarit.gob.mx/wp-content/uploads/TRANSPARENCIA/informacion_relevante/avisos_privacidad/2024/18_aviso_integral_SER_sitema_de_entrega_recepcion.pdf",
+          "sitio": "https://congresonayarit.gob.mx",
+          "telefono": "3112152500 ext. 165",
+          "formulario": null,
+          "cuentas_publicas": []
+        },
+        "foto": null,
+        "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
+        "fuente_url": "https://congresonayarit.gob.mx/amplia-poder-legislativo-periodo-de-sesiones-2/",
+        "verificado_en": "2026-12-24",
+        "nota": "Correo oficial de transparencia en aviso oficial."
+      },
+      "judicial": {
+        "nombre": "Poder Judicial / Tribunal Superior de Justicia de Nayarit",
+        "titular": "Edgar Román Salazar Carrillo",
+        "rol": "Presidente del Tribunal Superior de Justicia",
+        "secretario_particular": null,
+        "oficialia": null,
+        "secretaria_general": null,
+        "contacto": {
+          "correo": null,
+          "correo_fuente_url": null,
+          "sitio": "https://www.tsjnay.gob.mx",
+          "telefono": "311 216 09 73 / 311 216 09 77 / 311 216 09 00 Ext. 2125, 2123, 2127, 2100",
+          "formulario": null,
+          "cuentas_publicas": []
+        },
+        "foto": "https://conatrib.org.mx/wp-content/uploads/2025/11/Mag.-Edgar-Roman-Salazar-Carrillo-Presidente-del-Poder-Judicial-de-Nayarit.jpg",
+        "fuente": "CONATRIB Directorio de presidentes de Tribunales (rastreo 2026-12-24) + directorio/transparencia oficial cuando se indica correo",
+        "fuente_url": "https://conatrib.org.mx/directorio/",
+        "verificado_en": "2026-12-24",
+        "nota": "Correo pendiente."
+      }
+    },
+    "19": {
+      "estado": "Nuevo León",
+      "congreso": {
+        "nombre": "Congreso del Estado de Nuevo León",
+        "titular": "Perla de los Ángeles Villarreal Valdez",
+        "rol": "Presidenta de la Mesa Directiva",
+        "secretario_particular": null,
+        "oficialia": null,
+        "secretaria_general": null,
+        "contacto": {
+          "correo": "enlace.transparencia@hcnl.gob.mx",
+          "correo_fuente_url": "https://www.hcnl.gob.mx/aviso_de_privacidad_integral_oficialia_de_partes/",
+          "sitio": "https://www.hcnl.gob.mx",
+          "telefono": "81509500 ext. 1065",
+          "formulario": null,
+          "cuentas_publicas": []
+        },
+        "foto": null,
+        "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
+        "fuente_url": "https://www.hcnl.gob.mx/sala_de_prensa/2026/12/congreso_de_nuevo_leon_concluye_glosa_del_eje_buen_gobierno_del_quinto_informe.php",
+        "verificado_en": "2026-12-24",
+        "nota": "Correo de Unidad de Transparencia en aviso de Oficialía de Partes, actualización julio 2026."
+      },
+      "judicial": {
+        "nombre": "Poder Judicial / Tribunal Superior de Justicia de Nuevo León",
+        "titular": "Laura Perla Córdova Rodríguez",
+        "rol": "Presidenta del Tribunal Superior de Justicia y del Consejo de la Judicatura",
+        "secretario_particular": null,
+        "oficialia": null,
+        "secretaria_general": null,
+        "contacto": {
+          "correo": "enlace_informacion@pjenl.gob.mx",
+          "correo_fuente_url": "https://www.pjenl.gob.mx/Transparencia/",
+          "sitio": "https://www.pjenl.gob.mx",
+          "telefono": "81 20 20 60 02 y 81 20 20 60 03",
+          "formulario": null,
+          "cuentas_publicas": []
+        },
+        "foto": "https://conatrib.org.mx/wp-content/uploads/2025/10/MAG.-LAURA-PERLA-CORDOVA-RODRIUEZ-NUEVO-LEON.jpeg",
+        "fuente": "CONATRIB Directorio de presidentes de Tribunales (rastreo 2026-12-24) + directorio/transparencia oficial cuando se indica correo",
+        "fuente_url": "https://conatrib.org.mx/directorio/",
+        "verificado_en": "2026-12-24",
+        "nota": "Correo de solicitudes de información, actualización 2026-12-11."
+      }
+    },
+    "20": {
+      "estado": "Oaxaca",
+      "congreso": {
+        "nombre": "Congreso del Estado de Oaxaca",
+        "titular": "Concepción Rueda Gómez",
+        "rol": "Presidenta de la Mesa Directiva",
+        "secretario_particular": null,
+        "oficialia": null,
+        "secretaria_general": null,
+        "contacto": {
+          "correo": "unidadtransparencia@congresooaxaca.gob.mx",
+          "correo_fuente_url": "https://www.congresooaxaca.gob.mx/transparencia/unidad/unidad.html",
+          "sitio": "https://www.congresooaxaca.gob.mx",
+          "telefono": "951 5020400 / 951 5020200",
+          "formulario": null,
+          "cuentas_publicas": []
+        },
+        "foto": null,
+        "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
+        "fuente_url": "https://www.oaxaca.gob.mx/comunicacion/entrega-secretario-de-gobierno-cuarto-informe-de-resultados-a-la-lxvi-congreso-del-estado/",
+        "verificado_en": "2026-12-24",
+        "nota": "Correo institucional de Unidad de Transparencia; también se publica un Gmail de transparencia, no cargado por preferir dominio oficial."
+      },
+      "judicial": {
+        "nombre": "Poder Judicial / Tribunal Superior de Justicia de Oaxaca",
+        "titular": "Erika María Rodríguez Rodríguez",
+        "rol": "Presidenta del Tribunal Superior de Justicia y del Consejo de la Judicatura",
+        "secretario_particular": null,
+        "oficialia": null,
+        "secretaria_general": null,
+        "contacto": {
+          "correo": null,
+          "correo_fuente_url": null,
+          "sitio": "https://www.tribunaloaxaca.gob.mx",
+          "telefono": "951 501 66 80 Ext. 30001 y 30002",
+          "formulario": null,
+          "cuentas_publicas": []
+        },
+        "foto": "https://conatrib.org.mx/wp-content/uploads/2025/09/foto-de-oaxaca.jpg",
+        "fuente": "CONATRIB Directorio de presidentes de Tribunales (rastreo 2026-12-24) + directorio/transparencia oficial cuando se indica correo",
+        "fuente_url": "https://conatrib.org.mx/directorio/",
+        "verificado_en": "2026-12-24",
+        "nota": "Correo pendiente."
+      }
+    },
+    "21": {
+      "estado": "Puebla",
+      "congreso": {
+        "nombre": "Congreso del Estado de Puebla",
+        "titular": "Modesta Delgado Juárez",
+        "rol": "Presidenta de la Primera Mesa Directiva, tercer año",
+        "secretario_particular": null,
+        "oficialia": null,
+        "secretaria_general": null,
+        "contacto": {
+          "correo": "atencion.ciudadana@congresopuebla.mx",
+          "correo_fuente_url": "https://www.congresopuebla.gob.mx/index.php?option=com_content&view=article&id=10499",
+          "sitio": "https://www.congresopuebla.gob.mx",
+          "telefono": "22-23-72-11-00 Ext. 151",
+          "formulario": null,
+          "cuentas_publicas": []
+        },
+        "foto": null,
+        "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
+        "fuente_url": "https://www.congresopuebla.gob.mx/docs/LXII/sesiones/147/Version_Estenografica_20260929_124247.pdf",
+        "verificado_en": "2026-12-24",
+        "nota": "Atención ciudadana oficial. Directorio con sriageneral@congresopuebla.gob.mx de vigencia no confirmada, no cargado como principal."
+      },
+      "judicial": {
+        "nombre": "Poder Judicial / Tribunal Superior de Justicia de Puebla",
+        "titular": "María Belinda Aguilar Díaz",
+        "rol": "Presidenta del Tribunal Superior de Justicia",
+        "secretario_particular": null,
+        "oficialia": null,
+        "secretaria_general": null,
+        "contacto": {
+          "correo": null,
+          "correo_fuente_url": null,
+          "sitio": "https://pjpuebla.gob.mx",
+          "telefono": "22 22 13 73 70 exts. 6202 y 6204",
+          "formulario": null,
+          "cuentas_publicas": []
+        },
+        "foto": "https://conatrib.org.mx/wp-content/uploads/2025/11/puebla.png",
+        "fuente": "CONATRIB Directorio de presidentes de Tribunales (rastreo 2026-12-24) + directorio/transparencia oficial cuando se indica correo",
+        "fuente_url": "https://conatrib.org.mx/directorio/",
+        "verificado_en": "2026-12-24",
+        "nota": "Correo pendiente."
+      }
+    },
+    "22": {
+      "estado": "Querétaro",
+      "congreso": {
+        "nombre": "Congreso del Estado de Querétaro",
+        "titular": "Adriana Elisa Meza Argaluza",
+        "rol": "Presidenta de la Mesa Directiva",
+        "secretario_particular": null,
+        "oficialia": null,
+        "secretaria_general": null,
+        "contacto": {
+          "correo": null,
+          "correo_fuente_url": null,
+          "sitio": "http://legislaturaqueretaro.gob.mx",
+          "telefono": null,
+          "formulario": null,
+          "cuentas_publicas": []
+        },
+        "foto": null,
+        "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
+        "fuente_url": "http://legislaturaqueretaro.gob.mx/87664-2/",
+        "verificado_en": "2026-12-24",
+        "nota": "Correo pendiente."
+      },
+      "judicial": {
+        "nombre": "Poder Judicial / Tribunal Superior de Justicia de Querétaro",
+        "titular": "Braulio Guerra Urbiola",
+        "rol": "Presidente del Tribunal Superior de Justicia",
+        "secretario_particular": null,
+        "oficialia": null,
+        "secretaria_general": null,
+        "contacto": {
+          "correo": null,
+          "correo_fuente_url": null,
+          "sitio": "https://www.tribunalqro.gob.mx",
+          "telefono": "4422356700 ext. 2103",
+          "formulario": null,
+          "cuentas_publicas": []
+        },
+        "foto": "https://conatrib.org.mx/wp-content/uploads/2024/11/Magistrado-Braulio-Guerra-Urbiola.png",
+        "fuente": "CONATRIB Directorio de presidentes de Tribunales (rastreo 2026-12-24) + directorio/transparencia oficial cuando se indica correo",
+        "fuente_url": "https://conatrib.org.mx/directorio/",
+        "verificado_en": "2026-12-24",
+        "nota": "Correo pendiente."
+      }
+    },
+    "23": {
+      "estado": "Quintana Roo",
+      "congreso": {
+        "nombre": "Congreso del Estado de Quintana Roo",
+        "titular": "Lilia Inés Mis Martínez",
+        "rol": "Presidenta de la Mesa Directiva, tercer año",
+        "secretario_particular": null,
+        "oficialia": null,
+        "secretaria_general": null,
+        "contacto": {
+          "correo": "accesoinfopl@congresoqroo.gob.mx",
+          "correo_fuente_url": "https://documentos.congresoqroo.gob.mx/versiones_estenograficas/VE-XVIII-2026-3-30-1266-sesion-no-14_20260401T140601.pdf",
+          "sitio": "https://www.congresoqroo.gob.mx",
+          "telefono": null,
+          "formulario": null,
+          "cuentas_publicas": []
+        },
+        "foto": null,
+        "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
+        "fuente_url": "https://www.congresoqroo.gob.mx/ordenesdia/1339",
+        "verificado_en": "2026-12-24",
+        "nota": "Correo de acceso a información/transparencia en versión estenográfica oficial."
+      },
+      "judicial": {
+        "nombre": "Poder Judicial / Tribunal Superior de Justicia de Quintana Roo",
+        "titular": "Heyden José Cebada Rivas",
+        "rol": "Presidente del Tribunal Superior de Justicia",
+        "secretario_particular": null,
+        "oficialia": null,
+        "secretaria_general": null,
+        "contacto": {
+          "correo": null,
+          "correo_fuente_url": null,
+          "sitio": "https://www.tsjqroo.gob.mx",
+          "telefono": "983 832 1000 Ex. 115",
+          "formulario": null,
+          "cuentas_publicas": []
+        },
+        "foto": "https://conatrib.org.mx/wp-content/uploads/2022/09/HaydenQuintRoo.jpg",
+        "fuente": "CONATRIB Directorio de presidentes de Tribunales (rastreo 2026-12-24) + directorio/transparencia oficial cuando se indica correo",
+        "fuente_url": "https://conatrib.org.mx/directorio/",
+        "verificado_en": "2026-12-24",
+        "nota": "Correo pendiente."
+      }
+    },
+    "24": {
+      "estado": "San Luis Potosí",
+      "congreso": {
+        "nombre": "Congreso del Estado de San Luis Potosí",
+        "titular": "Luis Fernando Gámez Macías",
+        "rol": "Presidente de la Directiva y Diputación Permanente desde 2026-12-15",
+        "secretario_particular": null,
+        "oficialia": null,
+        "secretaria_general": null,
+        "contacto": {
+          "correo": null,
+          "correo_fuente_url": null,
+          "sitio": "https://congresosanluis.gob.mx",
+          "telefono": "(444) 144-1500 Ext. 1534",
+          "formulario": null,
+          "cuentas_publicas": []
+        },
+        "foto": null,
+        "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
+        "fuente_url": "https://congresosanluis.gob.mx/node/21490",
+        "verificado_en": "2026-12-24",
+        "nota": "Solo se localizó Gmail de transparencia en sitio oficial; no cargado. Correo institucional pendiente."
+      },
+      "judicial": {
+        "nombre": "Poder Judicial / Tribunal Superior de Justicia de San Luis Potosí",
+        "titular": "Lourdes Anahí Zarazúa Martínez",
+        "rol": "Presidenta del Supremo Tribunal de Justicia",
+        "secretario_particular": null,
+        "oficialia": null,
+        "secretaria_general": null,
+        "contacto": {
+          "correo": null,
+          "correo_fuente_url": null,
+          "sitio": "https://www.stjslp.gob.mx",
+          "telefono": "444 826-85-00 Ext.6308",
+          "formulario": null,
+          "cuentas_publicas": []
+        },
+        "foto": "https://conatrib.org.mx/wp-content/uploads/2025/10/MAG.-LOURDES-ANAHI-ZARAZUA-MARTINEZ-SAN-LUIS-POTOSI.jpeg",
+        "fuente": "CONATRIB Directorio de presidentes de Tribunales (rastreo 2026-12-24) + directorio/transparencia oficial cuando se indica correo",
+        "fuente_url": "https://conatrib.org.mx/directorio/",
+        "verificado_en": "2026-12-24",
+        "nota": "CONATRIB texto: Sarazúa; foto y Defensoría SLP: Zarazúa. Correo pendiente."
+      }
+    },
+    "25": {
+      "estado": "Sinaloa",
+      "congreso": {
+        "nombre": "Congreso del Estado de Sinaloa",
+        "titular": "Moncerrat López López",
+        "rol": "Presidenta de la Mesa Directiva",
+        "secretario_particular": null,
+        "oficialia": null,
+        "secretaria_general": null,
+        "contacto": {
+          "correo": "informacion@congresosinaloa.gob.mx",
+          "correo_fuente_url": "https://www.congresosinaloa.gob.mx/unidad-de-acceso-a-la-informacion/",
+          "sitio": "https://www.congresosinaloa.gob.mx",
+          "telefono": "(667)758-15-00 Ext. 1896",
+          "formulario": null,
+          "cuentas_publicas": []
+        },
+        "foto": null,
+        "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
+        "fuente_url": "https://www.congresosinaloa.gob.mx/comunicados/diputadas-y-diputados-respaldan-resultados-de-la-gobernadora-graciela-dominguez-nava-durante-reunion-de-trabajo-por-el-quinto-informe-de-gobierno/",
+        "verificado_en": "2026-12-24",
+        "nota": "Correo de Unidad de Acceso a la Información."
+      },
+      "judicial": {
+        "nombre": "Poder Judicial / Tribunal Superior de Justicia de Sinaloa",
+        "titular": "Jesús Iván Chávez Rangel",
+        "rol": "Presidente del Supremo Tribunal de Justicia",
+        "secretario_particular": null,
+        "oficialia": null,
+        "secretaria_general": {
+          "nombre": "Felipe Alberto Valle Nieblas",
+          "rol": "Secretaría de Acuerdos",
+          "correo": "secacu.stj@stj-sin.gob.mx",
+          "fuente_url": "https://etribunal.stj-sin.gob.mx/citasysolicitudes"
+        },
+        "contacto": {
+          "correo": "presidencia@stj-sin.gob.mx",
+          "correo_fuente_url": "https://etribunal.stj-sin.gob.mx/citasysolicitudes",
+          "sitio": "https://www.stj-sin.gob.mx",
+          "telefono": "6677141947 y 6677140947",
+          "formulario": null,
+          "cuentas_publicas": []
+        },
+        "foto": "https://conatrib.org.mx/wp-content/uploads/2022/02/Jesus_Ivan_Chavez_Rangel.jpg",
+        "fuente": "CONATRIB Directorio de presidentes de Tribunales (rastreo 2026-12-24) + directorio/transparencia oficial cuando se indica correo",
+        "fuente_url": "https://conatrib.org.mx/directorio/",
+        "verificado_en": "2026-12-24",
+        "nota": "Directorio oficial; Secretaría de Acuerdos: Felipe Alberto Valle Nieblas, secacu.stj@stj-sin.gob.mx."
+      }
+    },
+    "26": {
+      "estado": "Sonora",
+      "congreso": {
+        "nombre": "Congreso del Estado de Sonora",
+        "titular": "Jazmín Guadalupe Gómez Lizárraga",
+        "rol": "Presidenta de la Mesa Directiva",
+        "secretario_particular": null,
+        "oficialia": null,
+        "secretaria_general": null,
+        "contacto": {
+          "correo": null,
+          "correo_fuente_url": null,
+          "sitio": "https://congresoson.gob.mx",
+          "telefono": "(662) 259 6700",
+          "formulario": null,
+          "cuentas_publicas": []
+        },
+        "foto": null,
+        "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
+        "fuente_url": "https://www.cipes.gob.mx/noticia?slug=por-segundo-ano-consecutivo-personal-del-cipes-coordino-las-mesas-de-trabajo-del-cuarto-parlamento-para-la-inclusion-de-personas-con-discapacidad-realizado-por-el-congreso-del-estado-el-pasado-4-de-diciembre&volver=historico-de-noticias",
+        "verificado_en": "2026-12-24",
+        "nota": "Titular confirmada en CIPES oficial 2026-12-04; correo pendiente."
+      },
+      "judicial": {
+        "nombre": "Poder Judicial / Tribunal Superior de Justicia de Sonora",
+        "titular": "Rafael Acuña Griego",
+        "rol": "Presidente del Supremo Tribunal de Justicia",
+        "secretario_particular": null,
+        "oficialia": null,
+        "secretaria_general": null,
+        "contacto": {
+          "correo": null,
+          "correo_fuente_url": null,
+          "sitio": "https://www.stjsonora.gob.mx",
+          "telefono": "66 2217 3305, 66 2217 5491, 66 2212 0476, ext. 5491",
+          "formulario": null,
+          "cuentas_publicas": []
+        },
+        "foto": "https://conatrib.org.mx/wp-content/uploads/2025/10/sonora-conatrib-2025.jpg",
+        "fuente": "CONATRIB Directorio de presidentes de Tribunales (rastreo 2026-12-24) + directorio/transparencia oficial cuando se indica correo",
+        "fuente_url": "https://conatrib.org.mx/directorio/",
+        "verificado_en": "2026-12-24",
+        "nota": "Correo pendiente."
+      }
+    },
+    "27": {
+      "estado": "Tabasco",
+      "congreso": {
+        "nombre": "Congreso del Estado de Tabasco",
+        "titular": "Claudia Marcela Vélez Lanz",
+        "rol": "Presidenta de la Mesa Directiva, tercer año",
+        "secretario_particular": null,
+        "oficialia": null,
+        "secretaria_general": null,
+        "contacto": {
+          "correo": "transparencia@congresotabasco.gob.mx",
+          "correo_fuente_url": "https://congresotabasco.gob.mx/directorio/",
+          "sitio": "https://congresotabasco.gob.mx",
+          "telefono": "993 312 9722 ext. 734",
+          "formulario": null,
+          "cuentas_publicas": []
+        },
+        "foto": null,
+        "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
+        "fuente_url": "https://congresotabasco.gob.mx/clausuran-trabajos-del-primer-periodo-ordinario-de-sesiones-del-tercer-ano-de-ejercicio-de-la-lxv-legislatura/",
+        "verificado_en": "2026-12-24",
+        "nota": "Directorio oficial también publica udat_ciudadana@congresotabasco.gob.mx (Atención Ciudadana)."
+      },
+      "judicial": {
+        "nombre": "Poder Judicial / Tribunal Superior de Justicia de Tabasco",
+        "titular": "Carlos Efraín Reséndez Bocanegra",
+        "rol": "Presidente del Tribunal Superior de Justicia",
+        "secretario_particular": null,
+        "oficialia": null,
+        "secretaria_general": null,
+        "contacto": {
+          "correo": null,
+          "correo_fuente_url": null,
+          "sitio": "https://www.tsj-tabasco.gob.mx",
+          "telefono": "993 358 2000 Ext. 4500 y 4600",
+          "formulario": null,
+          "cuentas_publicas": []
+        },
+        "foto": "https://conatrib.org.mx/wp-content/uploads/2024/11/PRESIDENTE-TABASCO-.jpg",
+        "fuente": "CONATRIB Directorio de presidentes de Tribunales (rastreo 2026-12-24) + directorio/transparencia oficial cuando se indica correo",
+        "fuente_url": "https://conatrib.org.mx/directorio/",
+        "verificado_en": "2026-12-24",
+        "nota": "Correo pendiente; directorios antiguos no cargados."
+      }
+    },
+    "28": {
+      "estado": "Tamaulipas",
+      "congreso": {
+        "nombre": "Congreso del Estado de Tamaulipas",
+        "titular": "Eliphaleth Gómez Lozano",
+        "rol": "Presidente de la Mesa Directiva, primer periodo ordinario tercer año",
+        "secretario_particular": null,
+        "oficialia": null,
+        "secretaria_general": null,
+        "contacto": {
+          "correo": null,
+          "correo_fuente_url": null,
+          "sitio": "https://www.congresotamaulipas.gob.mx",
+          "telefono": null,
+          "formulario": null,
+          "cuentas_publicas": []
+        },
+        "foto": null,
+        "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
+        "fuente_url": "https://www.congresotamaulipas.gob.mx/TrabajoLegislativo/Sesiones/Sesion.asp?IdSesion=6734&Pag=1",
+        "verificado_en": "2026-12-24",
+        "nota": "Correo pendiente."
+      },
+      "judicial": {
+        "nombre": "Poder Judicial / Tribunal Superior de Justicia de Tamaulipas",
+        "titular": "Tania Gisela Contreras López",
+        "rol": "Presidenta del Supremo Tribunal de Justicia",
+        "secretario_particular": null,
+        "oficialia": null,
+        "secretaria_general": null,
+        "contacto": {
+          "correo": "tania.contreras@pjetam.gob.mx",
+          "correo_fuente_url": "https://pjetam.gob.mx/supremo-tribunal-de-justicia/",
+          "sitio": "https://pjetam.gob.mx",
+          "telefono": "834 3187105 y 834 3187110 Ext. 52801",
+          "formulario": null,
+          "cuentas_publicas": []
+        },
+        "foto": "https://conatrib.org.mx/wp-content/uploads/2025/10/tamaulipas-conatrib-2025.jpeg",
+        "fuente": "CONATRIB Directorio de presidentes de Tribunales (rastreo 2026-12-24) + directorio/transparencia oficial cuando se indica correo",
+        "fuente_url": "https://conatrib.org.mx/directorio/",
+        "verificado_en": "2026-12-24",
+        "nota": "Correo institucional de la magistrada presidenta en página oficial."
+      }
+    },
+    "29": {
+      "estado": "Tlaxcala",
+      "congreso": {
+        "nombre": "Congreso del Estado de Tlaxcala",
+        "titular": "Sandra Guadalupe Aguilar Vega",
+        "rol": "Presidenta de la Comisión Permanente 2026-12-16 a 2027-01-14",
+        "secretario_particular": null,
+        "oficialia": null,
+        "secretaria_general": null,
+        "contacto": {
+          "correo": null,
+          "correo_fuente_url": null,
+          "sitio": "https://congresodetlaxcala.gob.mx",
+          "telefono": null,
+          "formulario": null,
+          "cuentas_publicas": []
+        },
+        "foto": null,
+        "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
+        "fuente_url": "https://congresodetlaxcala.gob.mx/2026/12/15/",
+        "verificado_en": "2026-12-24",
+        "nota": "Periodo ordinario: Emilio De la Peña Aponte. Correo pendiente."
+      },
+      "judicial": {
+        "nombre": "Poder Judicial / Tribunal Superior de Justicia de Tlaxcala",
+        "titular": "Fanny Margarita Amador Montes",
+        "rol": "Presidenta del Tribunal Superior de Justicia",
+        "secretario_particular": null,
+        "oficialia": null,
+        "secretaria_general": null,
+        "contacto": {
+          "correo": null,
+          "correo_fuente_url": null,
+          "sitio": "https://www.tsjtlaxcala.gob.mx",
+          "telefono": "241 4129000 ext. 3104",
+          "formulario": null,
+          "cuentas_publicas": []
+        },
+        "foto": "https://conatrib.org.mx/wp-content/uploads/2025/10/MAG.-FANNY-MARGARITA-AMADOR-MONTES-TLAXCALA.jpg",
+        "fuente": "CONATRIB Directorio de presidentes de Tribunales (rastreo 2026-12-24) + directorio/transparencia oficial cuando se indica correo",
+        "fuente_url": "https://conatrib.org.mx/directorio/",
+        "verificado_en": "2026-12-24",
+        "nota": "Correo pendiente."
+      }
+    },
+    "30": {
+      "estado": "Veracruz",
+      "congreso": {
+        "nombre": "Congreso del Estado de Veracruz",
+        "titular": "Luis Vicente Aguilar Castillo",
+        "rol": "Presidente de la Mesa Directiva",
+        "secretario_particular": null,
+        "oficialia": null,
+        "secretaria_general": null,
+        "contacto": {
+          "correo": null,
+          "correo_fuente_url": null,
+          "sitio": "https://www.legisver.gob.mx",
+          "telefono": null,
+          "formulario": null,
+          "cuentas_publicas": []
+        },
+        "foto": null,
+        "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
+        "fuente_url": "https://www.veracruz.gob.mx/2026/12/03/version-estenografica-segundo-informe-de-gobierno-2/",
+        "verificado_en": "2026-12-24",
+        "nota": "Confirmado en Gobierno de Veracruz 2026-12-03 y CEIEG diciembre 2026. Correo pendiente."
+      },
+      "judicial": {
+        "nombre": "Poder Judicial / Tribunal Superior de Justicia de Veracruz",
+        "titular": "Rosalba Hernández Hernández",
+        "rol": "Presidenta del Tribunal Superior de Justicia",
+        "secretario_particular": null,
+        "oficialia": null,
+        "secretaria_general": null,
+        "contacto": {
+          "correo": null,
+          "correo_fuente_url": null,
+          "sitio": "https://www.pjeveracruz.gob.mx",
+          "telefono": "228 842 28 00 ext. 17105 y 17107",
+          "formulario": null,
+          "cuentas_publicas": []
+        },
+        "foto": "https://conatrib.org.mx/wp-content/uploads/2025/09/foto-veracruz.jpeg",
+        "fuente": "CONATRIB Directorio de presidentes de Tribunales (rastreo 2026-12-24) + directorio/transparencia oficial cuando se indica correo",
+        "fuente_url": "https://conatrib.org.mx/directorio/",
+        "verificado_en": "2026-12-24",
+        "nota": "Correo pendiente."
+      }
+    },
+    "31": {
+      "estado": "Yucatán",
+      "congreso": {
+        "nombre": "Congreso del Estado de Yucatán",
+        "titular": "Naomi Raquel Peniche López",
+        "rol": "Presidenta de la Mesa Directiva",
+        "secretario_particular": null,
+        "oficialia": null,
+        "secretaria_general": null,
+        "contacto": {
+          "correo": "transparencia@congresoyucatan.gob.mx",
+          "correo_fuente_url": "https://congresoyucatan.gob.mx/avisos/Aviso%20de%20privacidad%20Simplificado%20del%20Buz%C3%B3n%20de%20Contacto%20P%C3%A1gina%20Web.pdf",
+          "sitio": "https://www.congresoyucatan.gob.mx",
+          "telefono": "999 930 3600",
+          "formulario": null,
+          "cuentas_publicas": []
+        },
+        "foto": null,
+        "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
+        "fuente_url": "https://www.congresoyucatan.gob.mx/difusion/2774",
+        "verificado_en": "2026-12-24",
+        "nota": "Correo de transparencia en aviso oficial; directorio publica Oficialía de Partes ext. 2500 sin correo genérico."
+      },
+      "judicial": {
+        "nombre": "Poder Judicial / Tribunal Superior de Justicia de Yucatán",
+        "titular": "Erika Beatriz Torres López",
+        "rol": "Presidenta del Tribunal Superior de Justicia y del Consejo de la Judicatura",
+        "secretario_particular": null,
+        "oficialia": null,
+        "secretaria_general": null,
+        "contacto": {
+          "correo": "unidad.acceso@pjyucatan.gob.mx",
+          "correo_fuente_url": "https://www.pjyucatan.gob.mx/transparencia/organo/tsj",
+          "sitio": "https://www.poderjudicialyucatan.gob.mx",
+          "telefono": "999 9300650 Ext. 3002 Y 3005",
+          "formulario": null,
+          "cuentas_publicas": []
+        },
+        "foto": "https://conatrib.org.mx/wp-content/uploads/2025/10/MAG.-ERIKA-BEATRIZ-TORRES-LOPEZ-YUCATAN.jpg",
+        "fuente": "CONATRIB Directorio de presidentes de Tribunales (rastreo 2026-12-24) + directorio/transparencia oficial cuando se indica correo",
+        "fuente_url": "https://conatrib.org.mx/directorio/",
+        "verificado_en": "2026-12-24",
+        "nota": "Correo de transparencia TSJ Yucatán; también transparencia@pjyucatan.gob.mx."
+      }
+    },
+    "32": {
+      "estado": "Zacatecas",
+      "congreso": {
+        "nombre": "Congreso del Estado de Zacatecas",
+        "titular": "Jaime Manuel Esquivel Hurtado",
+        "rol": "Presidente de la Mesa Directiva (sesión 2026-12-01)",
+        "secretario_particular": null,
+        "oficialia": null,
+        "secretaria_general": null,
+        "contacto": {
+          "correo": null,
+          "correo_fuente_url": null,
+          "sitio": "https://www.congresozac.gob.mx",
+          "telefono": null,
+          "formulario": null,
+          "cuentas_publicas": []
+        },
+        "foto": null,
+        "fuente": "Sitio oficial del Congreso / gobierno estatal / SIL Gobernación",
+        "fuente_url": "https://www.congresozac.gob.mx/p/28053",
+        "verificado_en": "2026-12-24",
+        "nota": "Correo de 2023 no cargado por no constar vigencia 2026."
+      },
+      "judicial": {
+        "nombre": "Poder Judicial / Tribunal Superior de Justicia de Zacatecas",
+        "titular": "Carlos Villegas Márquez",
+        "rol": "Presidente del Tribunal Superior de Justicia",
+        "secretario_particular": null,
+        "oficialia": null,
+        "secretaria_general": null,
+        "contacto": {
+          "correo": null,
+          "correo_fuente_url": null,
+          "sitio": "https://www.tsjzac.gob.mx",
+          "telefono": "492 922-1025, 922-0075, 922-5921 y 922-1584",
+          "formulario": null,
+          "cuentas_publicas": []
+        },
+        "foto": null,
+        "fuente": "CONATRIB Directorio de presidentes de Tribunales (rastreo 2026-12-24) + directorio/transparencia oficial cuando se indica correo",
+        "fuente_url": "https://conatrib.org.mx/directorio/",
+        "verificado_en": "2026-12-24",
+        "nota": "Foto CONATRIB genérica y correo de transparencia con nombre personal no cargados como principal."
+      }
+    }
+  },
+  "nodos_nuevos": [
+    {
+      "id": "ent-15-seceducacion",
+      "nombre": "Secretaría de Educación, Ciencia, Tecnología e Innovación del Estado de México",
+      "nivel": "estatal",
+      "poder": "Ejecutivo",
+      "rol": "Secretario de Educación, Ciencia, Tecnología e Innovación",
+      "titular": "Miguel Ángel Hernández Espejel",
+      "territorio": "Estado de México",
+      "estado": "Estado de México",
+      "clave_entidad": "15",
+      "temas": [
+        "educacion"
+      ],
+      "secretario_particular": null,
+      "oficialia": null,
+      "contacto": {
+        "correo": null,
+        "correo_fuente_url": null,
+        "sitio": "https://edomex.gob.mx/secretaria-educacion",
+        "telefono": "722 1678400 / 722 1678401",
+        "formulario": null,
+        "cuentas_publicas": []
+      },
+      "foto": null,
+      "fuente": "Portal Ciudadano / directorio oficial Gobierno del Estado de México",
+      "fuente_url": "https://edomex.gob.mx/secretaria-educacion",
+      "verificado_en": "2026-12-24",
+      "nota": "Correo institucional no publicado en la ficha oficial consultada."
+    },
+    {
+      "id": "ent-15-secsalud",
+      "nombre": "Secretaría de Salud del Estado de México",
+      "nivel": "estatal",
+      "poder": "Ejecutivo",
+      "rol": "Secretaria de Salud",
+      "titular": "Celina Castañeda de la Lanza",
+      "territorio": "Estado de México",
+      "estado": "Estado de México",
+      "clave_entidad": "15",
+      "temas": [
+        "salud"
+      ],
+      "secretario_particular": null,
+      "oficialia": null,
+      "contacto": {
+        "correo": "webmastersalud@edomex.gob.mx",
+        "correo_fuente_url": "https://edomex.gob.mx/secretaria-salud",
+        "sitio": "https://edomex.gob.mx/secretaria-salud",
+        "telefono": "(722) 2262500",
+        "formulario": null,
+        "cuentas_publicas": []
+      },
+      "foto": null,
+      "fuente": "Portal Ciudadano / directorio oficial Gobierno del Estado de México",
+      "fuente_url": "https://edomex.gob.mx/secretaria-salud",
+      "verificado_en": "2026-12-24",
+      "nota": "Correo publicado en ficha oficial; es buzón web, no correo directo de la titular."
+    },
+    {
+      "id": "ent-15-secseguridad",
+      "nombre": "Secretaría de Seguridad del Estado de México",
+      "nivel": "estatal",
+      "poder": "Ejecutivo",
+      "rol": "Secretario de Seguridad",
+      "titular": "Cristóbal Castañeda Camarillo",
+      "territorio": "Estado de México",
+      "estado": "Estado de México",
+      "clave_entidad": "15",
+      "temas": [
+        "seguridad"
+      ],
+      "secretario_particular": null,
+      "oficialia": null,
+      "contacto": {
+        "correo": "denuncialosaqui@ssedomex.gob.mx",
+        "correo_fuente_url": "https://edomex.gob.mx/secretaria-seguridad",
+        "sitio": "https://edomex.gob.mx/secretaria-seguridad",
+        "telefono": "722 275 83 00",
+        "formulario": null,
+        "cuentas_publicas": []
+      },
+      "foto": null,
+      "fuente": "Portal Ciudadano / directorio oficial Gobierno del Estado de México",
+      "fuente_url": "https://edomex.gob.mx/secretaria-seguridad",
+      "verificado_en": "2026-12-24",
+      "nota": "Correo de denuncia publicado en ficha oficial."
+    },
+    {
+      "id": "ent-15-secmovilidad",
+      "nombre": "Secretaría de Movilidad del Estado de México",
+      "nivel": "estatal",
+      "poder": "Ejecutivo",
+      "rol": "Secretario de Movilidad",
+      "titular": "Juan Hugo de la Rosa García",
+      "territorio": "Estado de México",
+      "estado": "Estado de México",
+      "clave_entidad": "15",
+      "temas": [
+        "movilidad",
+        "transporte"
+      ],
+      "secretario_particular": null,
+      "oficialia": null,
+      "contacto": {
+        "correo": "juanhugo.garcia@edomex.gob.mx",
+        "correo_fuente_url": "https://portal.secogem.gob.mx:443/sites/default/files/doctos/DirectorioComitesEtica2026.pdf",
+        "sitio": null,
+        "telefono": null,
+        "formulario": null,
+        "cuentas_publicas": []
+      },
+      "foto": null,
+      "fuente": "Portal Ciudadano / directorio oficial Gobierno del Estado de México",
+      "fuente_url": "https://portal.secogem.gob.mx:443/sites/default/files/doctos/DirectorioComitesEtica2026.pdf",
+      "verificado_en": "2026-12-24",
+      "nota": "Titular y correo institucional en directorio oficial 2026 de Comités de Ética."
+    },
+    {
+      "id": "ent-15-contraloria",
+      "nombre": "Secretaría de la Contraloría del Estado de México",
+      "nivel": "estatal",
+      "poder": "Ejecutivo",
+      "rol": "Secretaria de la Contraloría",
+      "titular": "Hilda Salazar Gil",
+      "territorio": "Estado de México",
+      "estado": "Estado de México",
+      "clave_entidad": "15",
+      "temas": [
+        "contraloria",
+        "transparencia"
+      ],
+      "secretario_particular": null,
+      "oficialia": null,
+      "contacto": {
+        "correo": "hilda.salazar@secogem.gob.mx",
+        "correo_fuente_url": "https://portal.secogem.gob.mx:443/sites/default/files/doctos/DirectorioComitesEtica2026.pdf",
+        "sitio": null,
+        "telefono": null,
+        "formulario": null,
+        "cuentas_publicas": []
+      },
+      "foto": null,
+      "fuente": "Portal Ciudadano / directorio oficial Gobierno del Estado de México",
+      "fuente_url": "https://portal.secogem.gob.mx:443/sites/default/files/doctos/DirectorioComitesEtica2026.pdf",
+      "verificado_en": "2026-12-24",
+      "nota": "Titular y correo institucional en directorio oficial 2026."
+    }
+  ],
+  "resumen": {
+    "verificado_en": "2026-12-24",
+    "antes": {
+      "nodos_totales_mapa": 2786,
+      "estatal": 96,
+      "congresos_con_titular": 0,
+      "judiciales_con_titular": 0,
+      "con_correo_total_mapa": 14,
+      "con_foto_total_mapa": 65
+    },
+    "despues_estimado": {
+      "nodos_totales_mapa": 2791,
+      "estatal": 101,
+      "congresos_con_titular": 31,
+      "judiciales_con_titular": 32,
+      "correos_nuevos_congresos": 18,
+      "correos_nuevos_judiciales": 9,
+      "correos_nuevos_secretarias": 4,
+      "fotos_judiciales_nuevas": 27,
+      "secretarias_nuevas": 5
+    },
+    "pendientes": [
+      "Congreso Colima: titular diciembre sin confirmación oficial en texto.",
+      "Congreso Campeche: presidencia Diputación Permanente tras 2026-12-20.",
+      "Congreso Guanajuato: confirmar presidencia Diputación Permanente receso.",
+      "Correos congresos sin verificar: BCS, Campeche, CDMX, Durango, Guanajuato, Edomex, Morelos, Querétaro, SLP (solo Gmail), Sonora, Tamaulipas, Tlaxcala, Veracruz, Zacatecas.",
+      "Correos judiciales sin verificar en 22 entidades; no se infirieron patrones presidencia@.",
+      "Secretarios particulares/oficialías/secretarías generales: solo Jalisco y Sinaloa judiciales verificados; resto pendiente.",
+      "Fotos congresos: ninguna cargada; fotos judiciales genéricas de CONATRIB no cargadas (Ags, CDMX, Guerrero, Jalisco, Zacatecas).",
+      "Secretarías estatales: solo 5 nodos Edomex en esta pasada; faltan CDMX, Jalisco, NL, Puebla, Veracruz y resto de temas/entidades.",
+      "Cuentas públicas institucionales: ninguna cargada por no verificarse enlace desde sitio oficial en esta pasada."
+    ],
+    "criterio": "Solo fuentes oficiales; correo cargado solo si publicado con URL exacta; sin patrones inferidos ni correos personales; receso legislativo reflejado cuando consta."
+  }
+}

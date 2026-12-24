@@ -12,7 +12,7 @@ RAIZ = os.path.join(os.path.dirname(__file__), "..")
 sys.path.insert(0, os.path.join(RAIZ, "src"))
 from mcp_ciudadano_mexico.competencia import TEMAS  # noqa: E402
 
-VERSION = "0.4.0"
+VERSION = "0.5.0"
 GENERADO = "2026-12-24"
 
 # Extensión detallada es-MX por tema: sinónimos, ejemplos, anti-ejemplos.
@@ -105,6 +105,22 @@ EXT = {
    ejemplos=["Los juegos del parque están rotos y peligrosos","Los puestos invaden toda la banqueta del mercado"],
    anti=["Basura acumulada sin recoger (basura)","Luminaria del parque apagada (alumbrado)","Poda de árbol del parque (poda)"],
    competencias=["mantenimiento de parques y plazas","administración de mercados municipales","vía pública y comercio ambulante local"]),
+ "consumo": dict(sinonimos=["garantía","devolución","reembolso","tienda no cumple","precio no respetado","publicidad engañosa","cobro indebido comercial","producto defectuoso","servicio no prestado","contrato de adhesión","cancelar servicio comercial","queja contra proveedor"],
+   ejemplos=["La tienda no respetó la garantía de la lavadora","Compré en línea y nunca entregaron"],
+   anti=["Cargo bancario no reconocido (servicios_financieros)","Cobro de predial (predial)","Recibo de luz CFE (electricidad, PROFECO coadyuvante)"],
+   competencias=["queja y conciliación PROFECO","garantías y publicidad","verificación a proveedores"]),
+ "servicios_financieros": dict(sinonimos=["cargo no reconocido","tarjeta clonada","banco","seguro no paga","Afore","crédito","hipoteca","UNE del banco","fraude bancario","cuenta bloqueada","comisión bancaria"],
+   ejemplos=["Me clonaron la tarjeta y el banco no devuelve","La aseguradora no pagó el siniestro"],
+   anti=["Tienda no entregó producto pagado en efectivo (consumo)","Extorsión de delincuentes sin banco (seguridad_local)","Impuesto federal (hacienda)"],
+   competencias=["queja CONDUSEF tras UNE","conciliación financiera","defensa usuario banco/seguro/Afore"]),
+ "elecciones": dict(sinonimos=["credencial para votar","padrón electoral","casilla","voto","elección local","elección federal","compra de votos","delito electoral","lista nominal","módulo INE"],
+   ejemplos=["Perdí mi credencial para votar","Ofrecieron dinero por votos en mi colonia"],
+   anti=["Acta de nacimiento (registro_civil)","Licencia de conducir (transporte estatal)","Pasaporte (federal relaciones exteriores)"],
+   competencias=["credencial y padrón INE","elecciones federales INE","elecciones locales OPLE","delitos electorales fiscalía"]),
+ "justicia": dict(sinonimos=["fiscalía","denuncia penal","carpeta de investigación","juzgado","juicio local","defensoría pública","abogado gratuito","ministerio público","tribunal superior","sentencia"],
+   ejemplos=["Quiero denunciar un delito en la fiscalía","Necesito defensoría pública para mi juicio"],
+   anti=["Robo en curso (seguridad_local 911 primero)","Mordida de funcionario (corrupcion)","Abuso policial (derechos_humanos y fiscalía)"],
+   competencias=["denuncia e investigación fiscalía","juicios poder judicial estatal","defensa gratuita defensoría pública"]),
 }
 
 # Persona -> temas Jev (solo enlace de competencia, no inventa funciones nuevas)
@@ -114,7 +130,12 @@ PERSONA_TEMAS = {
  "atdt": ["telecom"], "cndh": ["derechos_humanos"], "fgr": ["seguridad_local", "corrupcion"],
  "sspc": ["seguridad_local"], "semarnat": ["agua_federal", "poda", "ruido"],
  "sedatu": ["licencias_locales", "predial"], "segob": ["derechos_humanos", "registro_civil"],
- "shcp": ["predial"], "inegi": ["transparencia"], "scjn": ["derechos_humanos"],
+ "shcp": ["predial"], "inegi": ["transparencia"], "scjn": ["derechos_humanos","justicia"],
+ "profeco":["consumo","telecom"],"condusef":["servicios_financieros"],"ine":["elecciones"],
+ "transparencia-pueblo":["transparencia"],"cndh":["derechos_humanos"],"fgr":["justicia","seguridad_local","corrupcion"],
+ "conagua":["agua_federal"],"cfe":["electricidad"],"crt":["telecom"],"profepa":["agua_federal","poda","ruido"],
+ "cofepris":["salud"],"imss":["salud"],"issste":["salud"],"prodecon":["predial"],"ifdp":["justicia"],
+ "profedet":["justicia"],"conamed":["salud"],"diputados":["transparencia"],"senado":["transparencia"],
 }
 MUNICIPAL_TEMAS = ["agua_municipal","drenaje","alumbrado","baches","basura","seguridad_local",
  "licencias_locales","ruido","poda","predial","parques_mercados","corrupcion","transparencia","escuela","transporte"]
@@ -153,14 +174,21 @@ def main():
     funcionarios, ids_persona = [], set()
     for p in personas:
         ids_persona.add(p["id"])
-        temas = PERSONA_TEMAS.get(p["id"], [])
+        temas = PERSONA_TEMAS.get(p["id"], [t for t in (p.get("temas") or []) if t in TEMAS])
         if p["nivel"] == "municipal" and "area-" not in p["id"]:
             temas = MUNICIPAL_TEMAS
         for k, v in NEZA_AREA_TEMAS.items():
             if p["id"].endswith(k):
                 temas = v
-        if p["nivel"] == "estatal":
+        if p["nivel"] == "estatal" and not temas:
             temas = ["escuela","salud","transporte","registro_civil","derechos_humanos","seguridad_local"]
+        if p["id"].endswith("-congreso"): temas = ["transparencia","corrupcion"]
+        if p["id"].endswith("-judicial"): temas = ["justicia","derechos_humanos"]
+        if "seceducacion" in p["id"]: temas = ["escuela"]
+        if "secsalud" in p["id"]: temas = ["salud"]
+        if "secseguridad" in p["id"]: temas = ["seguridad_local"]
+        if "secmovilidad" in p["id"]: temas = ["transporte"]
+        if "contraloria" in p["id"]: temas = ["corrupcion","transparencia"]
         funcionarios.append({
             "id": p["id"], "nombre": p["nombre"], "rol": p["rol"], "rol_id": slug(p["rol"]),
             "institucion": p["institucion"], "nivel": p["nivel"], "poder": p.get("poder"),
@@ -340,8 +368,8 @@ def main():
 
     doc = {"version": VERSION, "generado_en": GENERADO,
            "fuentes": {"ontologia": "src/mcp_ciudadano_mexico/competencia.py TEMAS + extensión es-MX en scripts/build_catalogo_jev.py",
-                       "personas": "src/mcp_ciudadano_mexico/personas.json (98)",
-                       "nacional": "src/mcp_ciudadano_mexico/catalogo_nacional.json.gz (2,753 nodos)"},
+                       "personas": "src/mcp_ciudadano_mexico/personas.json",
+                       "nacional": "src/mcp_ciudadano_mexico/catalogo_nacional.json.gz (nodos en cobertura)"},
            "principios": ["Jev decide tema/nivel/urgencia/riesgo; el catálogo pone funcionario/contacto/fuente.",
                           "Sin titulares, correos ni cuentas inventadas; pendiente_verificacion honesto.",
                           "Fallback palabras clave si no hay llave, hay error o baja confianza.",

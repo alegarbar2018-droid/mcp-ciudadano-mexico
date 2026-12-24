@@ -11,15 +11,15 @@ class TestCatalogoJev(unittest.TestCase):
 
     def test_conteos_cruzados(self):
         c = self.doc["cobertura"]
-        self.assertEqual(c["temas"], 22)
-        self.assertEqual(c["nodos_nacionales"], 2753)
-        self.assertEqual(c["funcionarios_en_personas_json"], 98)
-        self.assertEqual(c["funcionarios_enlazados"], 102)
-        self.assertEqual(c["nodos_titular_pendiente"], 2667)
+        self.assertEqual(c["temas"], 26)
+        self.assertEqual(c["nodos_nacionales"], 2766)
+        self.assertEqual(c["funcionarios_en_personas_json"], 240)
+        self.assertEqual(c["funcionarios_enlazados"], 240)
+        self.assertEqual(c["nodos_titular_pendiente"], 2542)
         self.assertGreaterEqual(c["palabras_clave"], 450)
         self.assertGreaterEqual(c["roles"], 100)
-        self.assertEqual(len(self.doc["nodos"]), 2753)
-        self.assertEqual(len(self.doc["funcionarios"]), 102)
+        self.assertEqual(len(self.doc["nodos"]), 2766)
+        self.assertEqual(len(self.doc["funcionarios"]), 240)
 
     def test_preguntas_openrouter_acotadas(self):
         r = construir_request("Luminaria apagada en Prados de Aragón",
@@ -59,7 +59,7 @@ class TestCatalogoJev(unittest.TestCase):
         self.assertEqual(r["clasificacion"]["principal"]["tema"], "alumbrado")
         self.assertIn("mun-15058-area-servicios-publicos",
                       r["etapa2_candidatos"]["criteria"])
-        self.assertEqual(resumen_catalogo_jev()["temas"], 22)
+        self.assertEqual(resumen_catalogo_jev()["temas"], 26)
 
     def test_sin_inventar_contactos(self):
         for f in self.doc["funcionarios"]:
@@ -67,7 +67,7 @@ class TestCatalogoJev(unittest.TestCase):
             if not f["contacto"]["email_institucional"]:
                 self.assertEqual(f["contacto"]["email_estado"], "pendiente_verificacion")
         self.assertEqual(sum(1 for n in self.doc["nodos"]
-                             if n["contacto"]["cuenta_publica_institucional"]), 0)
+                             if n["contacto"]["cuenta_publica_institucional"]), 5)
 
 if __name__ == "__main__":
     unittest.main()

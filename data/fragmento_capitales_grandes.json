@@ -1,0 +1,1092 @@
+{
+  "municipios": {
+    "01001": {
+      "titular": "Leonardo Montañez Castro",
+      "rol": "Presidente Municipal 2024-2027",
+      "secretario_particular": null,
+      "oficialia": null,
+      "contacto": {
+        "email": null,
+        "email_estado": "pendiente_verificacion",
+        "telefono": "4499101010 / 072",
+        "sitio": "https://ags.gob.mx",
+        "formulario": null,
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": null,
+      "fuente": "H. Ayuntamiento de Aguascalientes (ags.gob.mx)",
+      "fuente_url": "https://ags.gob.mx/cont.aspx?p=9923",
+      "verificado_en": "2026-12-24",
+      "nota": "Correo institucional no localizado en fuente oficial directa; un correo de secretaría particular citado por terceros atribuido a PNT no se contó. Atención WhatsApp oficial 4495089898."
+    },
+    "02002": {
+      "titular": "Norma Alicia Bustamante Martínez",
+      "rol": "Presidenta Municipal (25 Ayuntamiento)",
+      "secretario_particular": null,
+      "oficialia": null,
+      "contacto": {
+        "email": "nabustamante@mexicali.gob.mx",
+        "email_estado": "verificado",
+        "telefono": "(686) 558-1600 ext. 1602/1603",
+        "sitio": "https://www.mexicali.gob.mx",
+        "formulario": null,
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": null,
+      "fuente": "Ayuntamiento de Mexicali (mexicali.gob.mx), directorio oficial y comunicado 2026-11-18",
+      "fuente_url": "https://www.mexicali.gob.mx/cdn/api/recurso?sistema=portal&archivo=/micrositio/portal-mxli/directorio.pdf",
+      "verificado_en": "2026-12-24",
+      "nota": "Correo y teléfono constan en directorio oficial fechado 27/06/2023 (24 Ayuntamiento); misma persona reelecta y confirmada en funciones por comunicado oficial 2026-11-18. Reconfirmar correo en directorio vigente."
+    },
+    "03003": {
+      "titular": "Milena Paola Quiroga Romero",
+      "rol": "Presidenta Municipal (XVIII Ayuntamiento)",
+      "secretario_particular": null,
+      "oficialia": "Luz Estela Morales Limon, Oficialía Mayor (oficialiamayor@lapaz.gob.mx)",
+      "contacto": {
+        "email": "milenaquiroga@lapaz.gob.mx",
+        "email_estado": "verificado",
+        "telefono": "(612) 123-7900 ext. 1118",
+        "sitio": "https://lapaz.gob.mx",
+        "formulario": null,
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": null,
+      "fuente": "Ayuntamiento de La Paz (lapaz.gob.mx), cabildo/directorio presidencia",
+      "fuente_url": "https://lapaz.gob.mx/cabildo",
+      "verificado_en": "2026-12-24",
+      "nota": ""
+    },
+    "04002": {
+      "titular": "Biby Karen Rabelo de la Torre",
+      "rol": "Presidenta Municipal / Alcaldesa 2024-2027",
+      "secretario_particular": null,
+      "oficialia": null,
+      "contacto": {
+        "email": null,
+        "email_estado": "pendiente_verificacion",
+        "telefono": null,
+        "sitio": "https://www.municipiocampeche.gob.mx",
+        "formulario": null,
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": null,
+      "fuente": "Ayuntamiento de Campeche (municipiocampeche.gob.mx)",
+      "fuente_url": "https://www.municipiocampeche.gob.mx/boletin-no-001/",
+      "verificado_en": "2026-12-24",
+      "nota": "Correo y teléfono institucionales pendientes de verificación en fuente oficial."
+    },
+    "05030": {
+      "titular": "Javier Díaz González",
+      "rol": "Presidente Municipal / Alcalde 2025-2027",
+      "secretario_particular": null,
+      "oficialia": null,
+      "contacto": {
+        "email": null,
+        "email_estado": "pendiente_verificacion",
+        "telefono": "844 438 2500",
+        "sitio": "https://saltillo.gob.mx",
+        "formulario": null,
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": null,
+      "fuente": "Ayuntamiento de Saltillo (saltillo.gob.mx), nota oficial 2026-12-10",
+      "fuente_url": "https://saltillo.gob.mx/destaca-javier-diaz-transparencia-y-solidez-financiera-de-saltillo/",
+      "verificado_en": "2026-12-24",
+      "nota": "Correo institucional pendiente de verificación en fuente oficial."
+    },
+    "06002": {
+      "titular": "Riult Rivera Gutiérrez",
+      "rol": "Presidente Municipal 2024-2027",
+      "secretario_particular": null,
+      "oficialia": null,
+      "contacto": {
+        "email": null,
+        "email_estado": "pendiente_verificacion",
+        "telefono": "3123163876",
+        "sitio": null,
+        "formulario": null,
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": null,
+      "fuente": "Periódico Oficial del Estado de Colima, 2026-04-18",
+      "fuente_url": "https://periodicooficial.col.gob.mx/p/18042026/sup05/526041801.pdf",
+      "verificado_en": "2026-12-24",
+      "nota": "Teléfono del Directorio Integral estatal. Correo institucional pendiente de verificación."
+    },
+    "07101": {
+      "titular": "Ángel Carlos Torres Culebro",
+      "rol": "Presidente Municipal",
+      "secretario_particular": "Tania Carolina Roblero Guzmán (tania.roblero@tuxtla.gob.mx)",
+      "oficialia": null,
+      "contacto": {
+        "email": "presidencia@tuxtla.gob.mx",
+        "email_estado": "verificado",
+        "telefono": "(961) 612-5511 ext. 2005",
+        "sitio": "https://tuxtla.gob.mx",
+        "formulario": null,
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": null,
+      "fuente": "Ayuntamiento de Tuxtla Gutiérrez (tuxtla.gob.mx), directorio de servidores públicos",
+      "fuente_url": "https://tuxtla.gob.mx/1directorio-de-servidores-publicos",
+      "verificado_en": "2026-12-24",
+      "nota": ""
+    },
+    "08019": {
+      "titular": "René Xavier Chavira Venzor",
+      "rol": "Presidente Municipal en funciones (administración 2024-2027)",
+      "secretario_particular": null,
+      "oficialia": null,
+      "contacto": {
+        "email": "rene.chavira@mpiochih.gob.mx",
+        "email_estado": "verificado",
+        "telefono": "(614) 200-48-00 ext. 5802",
+        "sitio": "https://www.municipiochihuahua.gob.mx",
+        "formulario": null,
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": null,
+      "fuente": "Ayuntamiento de Chihuahua (municipiochihuahua.gob.mx), directorio y toma de protesta oficial",
+      "fuente_url": "https://www.municipiochihuahua.gob.mx/Directorio/Detalle/Ing._RENE_XAVIER_CHAVIRA_VENZOR",
+      "verificado_en": "2026-12-24",
+      "nota": "En funciones tras licencia indefinida de Marco Antonio Bonilla Mendoza (~oct 2026); toma de protesta en https://www.municipiochihuahua.gob.mx/CCS/Prensa/Toma_protesta_Ren%C3%A9_Chavira_como_presidente_municipal_de_Chihuahua_de_la_administraci%C3%B3n_2024-2027"
+    },
+    "10005": {
+      "titular": "José Antonio Ochoa Rodríguez",
+      "rol": "Presidente Municipal 2025-2028",
+      "secretario_particular": null,
+      "oficialia": null,
+      "contacto": {
+        "email": null,
+        "email_estado": "pendiente_verificacion",
+        "telefono": "618-827-2460",
+        "sitio": "https://v3.municipiodurango.gob.mx",
+        "formulario": null,
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": null,
+      "fuente": "Ayuntamiento de Durango (municipiodurango.gob.mx), organigrama",
+      "fuente_url": "https://v3.municipiodurango.gob.mx/index.php/organigrama-municipal/",
+      "verificado_en": "2026-12-24",
+      "nota": "Correo pendiente: el publicado en el sitio es de dominio genérico (probable plantilla) y no se contó."
+    },
+    "11015": {
+      "titular": "Samantha Smith Gutiérrez",
+      "rol": "Presidenta Municipal 2024-2027",
+      "secretario_particular": null,
+      "oficialia": null,
+      "contacto": {
+        "email": "contacto@guanajuatocapital.gob.mx",
+        "email_estado": "verificado",
+        "telefono": "4731022400",
+        "sitio": "https://www.guanajuatocapital.gob.mx",
+        "formulario": null,
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": null,
+      "fuente": "Ayuntamiento de Guanajuato capital (guanajuatocapital.gob.mx)",
+      "fuente_url": "https://www.guanajuatocapital.gob.mx/tu-ayuntamiento/",
+      "verificado_en": "2026-12-24",
+      "nota": "Correo institucional general del ayuntamiento publicado en sitio oficial."
+    },
+    "12029": {
+      "titular": "Gustavo Alarcón Herrera",
+      "rol": "Presidente Municipal Constitucional",
+      "secretario_particular": null,
+      "oficialia": null,
+      "contacto": {
+        "email": "presidencia@chilpancingo.gob.mx",
+        "email_estado": "verificado",
+        "telefono": null,
+        "sitio": "https://chilpancingo.gob.mx",
+        "formulario": null,
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": null,
+      "fuente": "Ayuntamiento de Chilpancingo (chilpancingo.gob.mx), Guía de Archivo Documental 2025, transparencia",
+      "fuente_url": "https://chilpancingo.gob.mx/transparencia/wp-content/uploads/2026/01/Guia-de-Archivo-Documental-2025.pdf",
+      "verificado_en": "2026-12-24",
+      "nota": "Asumió 2024-10-10 tras el asesinato de Alejandro Arcos Catalán."
+    },
+    "13048": {
+      "titular": "Jorge Alberto Reyes Hernández",
+      "rol": "Presidente Municipal",
+      "secretario_particular": "Ricardo Escamilla Callejas (ricardo.escamilla@pachucadesoto.gob.mx)",
+      "oficialia": "Unidad de Correspondencia (unidad.correspondencia@pachucadesoto.gob.mx); atención ciudadana: atencion@pachucadesoto.gob.mx",
+      "contacto": {
+        "email": "jorge.reyes@pachucadesoto.gob.mx",
+        "email_estado": "verificado",
+        "telefono": "771-717-1500 ext. 1255",
+        "sitio": "https://datos.pachuca.gob.mx",
+        "formulario": null,
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": null,
+      "fuente": "Ayuntamiento de Pachuca de Soto (datos.pachuca.gob.mx), directorio SIPOT",
+      "fuente_url": "https://datos.pachuca.gob.mx/sipot/7.php",
+      "verificado_en": "2026-12-24",
+      "nota": ""
+    },
+    "15106": {
+      "titular": "Ricardo Moreno Bastida",
+      "rol": "Presidente Municipal 2025-2027",
+      "secretario_particular": null,
+      "oficialia": null,
+      "contacto": {
+        "email": null,
+        "email_estado": "pendiente_verificacion",
+        "telefono": null,
+        "sitio": "https://www2.toluca.gob.mx",
+        "formulario": null,
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": null,
+      "fuente": "Ayuntamiento de Toluca (toluca.gob.mx), directorio oficial",
+      "fuente_url": "https://www2.toluca.gob.mx/directorio/",
+      "verificado_en": "2026-12-24",
+      "nota": "Correo institucional pendiente: el directorio oficial no lo publica en lo consultado."
+    },
+    "16053": {
+      "titular": "Alfonso Jesús Martínez Alcázar",
+      "rol": "Presidente Municipal",
+      "secretario_particular": "Aureliano Javier Mendoza Montaño (aureliano.mendoza@morelia.gob.mx)",
+      "oficialia": null,
+      "contacto": {
+        "email": "presidencia@morelia.gob.mx",
+        "email_estado": "verificado",
+        "telefono": "443 322 9511",
+        "sitio": "https://atencionciudadana.morelia.gob.mx",
+        "formulario": null,
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": null,
+      "fuente": "Ayuntamiento de Morelia (morelia.gob.mx), directorio de atención ciudadana",
+      "fuente_url": "https://atencionciudadana.morelia.gob.mx/directorio",
+      "verificado_en": "2026-12-24",
+      "nota": ""
+    },
+    "17007": {
+      "titular": "José Luis Urióstegui Salgado",
+      "rol": "Presidente Municipal 2025-2027",
+      "secretario_particular": null,
+      "oficialia": null,
+      "contacto": {
+        "email": "pagina@cuernavaca.gob.mx",
+        "email_estado": "verificado",
+        "telefono": "777 329 5500",
+        "sitio": "https://cuernavaca.gob.mx",
+        "formulario": null,
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": null,
+      "fuente": "Ayuntamiento de Cuernavaca (cuernavaca.gob.mx), contacto oficial",
+      "fuente_url": "https://cuernavaca.gob.mx/?page_id=408",
+      "verificado_en": "2026-12-24",
+      "nota": "Correo institucional general publicado en sitio oficial."
+    },
+    "18017": {
+      "titular": "Blanca Patricia Simancas Bueno",
+      "rol": "Presidenta Municipal en funciones (suplente)",
+      "secretario_particular": null,
+      "oficialia": null,
+      "contacto": {
+        "email": null,
+        "email_estado": "pendiente_verificacion",
+        "telefono": null,
+        "sitio": null,
+        "formulario": null,
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": null,
+      "fuente": "Diario Oficial de la Federación (titular electa) + prensa; sin confirmación oficial localizada del relevo",
+      "fuente_url": "https://www.diariooficial.gob.mx/nota_detalle.php?codigo=5759635&fecha=10/06/2025",
+      "verificado_en": "2026-12-24",
+      "nota": "PENDIENTE confirmación oficial: la electa María Geraldine Ponce Méndez (2024-2027, DOF) pidió licencia el 2026-06-24 y, según prensa (Meganoticias 2026-06-25), asumió su suplente Blanca Patricia Simancas Bueno, quien presentó informe el 2026-11-10. Correo/teléfono pendientes."
+    },
+    "20067": {
+      "titular": "Raymundo Chagoya Villanueva",
+      "rol": "Presidente Municipal 2025-2027",
+      "secretario_particular": null,
+      "oficialia": null,
+      "contacto": {
+        "email": null,
+        "email_estado": "pendiente_verificacion",
+        "telefono": "+52 9515015511",
+        "sitio": "https://mejoraregulatoria.municipiodeoaxaca.gob.mx",
+        "formulario": null,
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": null,
+      "fuente": "Ayuntamiento de Oaxaca de Juárez (municipiodeoaxaca.gob.mx), micrositio Mejora Regulatoria",
+      "fuente_url": "https://mejoraregulatoria.municipiodeoaxaca.gob.mx/",
+      "verificado_en": "2026-12-24",
+      "nota": "Correo institucional pendiente de verificación en fuente oficial."
+    },
+    "21114": {
+      "titular": "José Chedraui Budib",
+      "rol": "Presidente Municipal 2024-2027",
+      "secretario_particular": null,
+      "oficialia": null,
+      "contacto": {
+        "email": null,
+        "email_estado": "pendiente_verificacion",
+        "telefono": null,
+        "sitio": "https://pueblacapital.gob.mx",
+        "formulario": null,
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": null,
+      "fuente": "Ayuntamiento de Puebla (pueblacapital.gob.mx), Gaceta oficial RES.2026/229",
+      "fuente_url": "https://gaceta.pueblacapital.gob.mx/publicaciones/minutas/item/2240-res-2026-229-dictamen-por-virtud-del-cual-se-aprueban-los-lineamientos-para-el-programa-equipo-tecnologico-en-escuelas-del-municipio-de-puebla",
+      "verificado_en": "2026-12-24",
+      "nota": "Correo institucional pendiente de verificación en fuente oficial."
+    },
+    "22014": {
+      "titular": "Felipe Fernando Macías Olvera",
+      "rol": "Presidente Municipal 2024-2027",
+      "secretario_particular": null,
+      "oficialia": null,
+      "contacto": {
+        "email": "atencion.ciudadana@municipiodequeretaro.gob.mx",
+        "email_estado": "verificado",
+        "telefono": "442 238 7770 / 070",
+        "sitio": "https://www.municipiodequeretaro.gob.mx",
+        "formulario": null,
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": null,
+      "fuente": "Municipio de Querétaro (municipiodequeretaro.gob.mx), boletín oficial y pie de contacto",
+      "fuente_url": "https://www.municipiodequeretaro.gob.mx/aprueba-ayuntamiento-de-queretaro-presupuesto-de-egresos-2027/",
+      "verificado_en": "2026-12-24",
+      "nota": "Correo de Atención Ciudadana publicado en el sitio oficial (también en https://www.municipiodequeretaro.gob.mx/informes-de-gobierno/). Directorio de transparencia: https://www.municipiodequeretaro.gob.mx/fraccion-vi-directorio-de-servidores-publicos/"
+    },
+    "23004": {
+      "titular": "Yensunni Martínez Hernández",
+      "rol": "Presidenta Municipal 2024-2027",
+      "secretario_particular": null,
+      "oficialia": null,
+      "contacto": {
+        "email": null,
+        "email_estado": "pendiente_verificacion",
+        "telefono": null,
+        "sitio": "https://www.opb.gob.mx",
+        "formulario": null,
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": null,
+      "fuente": "Ayuntamiento de Othón P. Blanco (opb.gob.mx), nota oficial 2026-09-29",
+      "fuente_url": "https://www.opb.gob.mx/portal/?m=20260929",
+      "verificado_en": "2026-12-24",
+      "nota": "Correo y teléfono institucionales pendientes de verificación en fuente oficial."
+    },
+    "24028": {
+      "titular": "Enrique Francisco Galindo Ceballos",
+      "rol": "Presidente Municipal 2024-2027",
+      "secretario_particular": null,
+      "oficialia": null,
+      "contacto": {
+        "email": null,
+        "email_estado": "pendiente_verificacion",
+        "telefono": "(444) 834-54-34 (Atención Ciudadana)",
+        "sitio": "https://sitio.sanluis.gob.mx",
+        "formulario": null,
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": null,
+      "fuente": "Ayuntamiento de San Luis Potosí (sanluis.gob.mx), página del presidente municipal",
+      "fuente_url": "https://sitio.sanluis.gob.mx/SanLuisPotoSi/PresidenteMunicipal",
+      "verificado_en": "2026-12-24",
+      "nota": "Correo pendiente: el publicado en el sitio es de plantilla (example.com) y no se contó."
+    },
+    "25006": {
+      "titular": "Ana Miriam Ramos Villarreal",
+      "rol": "Presidenta Municipal Provisional",
+      "secretario_particular": null,
+      "oficialia": null,
+      "contacto": {
+        "email": "ana.ramos@culiacan.gob.mx",
+        "email_estado": "verificado",
+        "telefono": "(667) 758-01-01 ext. 1285",
+        "sitio": "https://directorio.culiacan.gob.mx",
+        "formulario": null,
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": null,
+      "fuente": "Ayuntamiento de Culiacán (culiacan.gob.mx), directorio de Presidencia y Gaceta oficial",
+      "fuente_url": "https://directorio.culiacan.gob.mx/PRESIDENCIA-MUNICIPAL",
+      "verificado_en": "2026-12-24",
+      "nota": "Provisional por licencia de Juan de Dios Gámez Mendívil desde 2026-05-01 (Gaceta oficial)."
+    },
+    "26030": {
+      "titular": "Antonio Astiazarán Gutiérrez",
+      "rol": "Presidente Municipal 2024-2027",
+      "secretario_particular": null,
+      "oficialia": null,
+      "contacto": {
+        "email": null,
+        "email_estado": "pendiente_verificacion",
+        "telefono": null,
+        "sitio": "https://www.hermosillo.gob.mx",
+        "formulario": null,
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": null,
+      "fuente": "Ayuntamiento de Hermosillo (hermosillo.gob.mx), nota oficial",
+      "fuente_url": "https://www.hermosillo.gob.mx/noticias2018/imprimir.aspx?a=17885&template=print-article.htm",
+      "verificado_en": "2026-12-24",
+      "nota": "Correo institucional pendiente de verificación en fuente oficial."
+    },
+    "27004": {
+      "titular": "Yolanda del Carmen Osuna Huerta",
+      "rol": "Presidenta Municipal 2024-2027 (Centro/Villahermosa)",
+      "secretario_particular": null,
+      "oficialia": null,
+      "contacto": {
+        "email": "presidencia@villahermosa.gob.mx",
+        "email_estado": "verificado",
+        "telefono": "993 310 32 32 ext. 1102",
+        "sitio": "https://transparencia.villahermosa.gob.mx",
+        "formulario": null,
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": null,
+      "fuente": "Ayuntamiento de Centro (villahermosa.gob.mx), directorio de transparencia 2024",
+      "fuente_url": "https://transparencia.villahermosa.gob.mx/doctos/files/2024/particular/4/Dir_Cabildo.pdf",
+      "verificado_en": "2026-12-24",
+      "nota": "Correo/teléfono del directorio oficial de transparencia 2024; misma titular en el periodo."
+    },
+    "28041": {
+      "titular": "Eduardo Abraham Gattás Báez",
+      "rol": "Presidente Municipal 2024-2027",
+      "secretario_particular": null,
+      "oficialia": null,
+      "contacto": {
+        "email": null,
+        "email_estado": "pendiente_verificacion",
+        "telefono": null,
+        "sitio": null,
+        "formulario": null,
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": null,
+      "fuente": "Congreso de Tamaulipas, iniciativa oficial 2026-09-02",
+      "fuente_url": "https://congresotamaulipas.gob.mx/Parlamentario/Archivos/Iniciativas/LEG66_INICIATIVA_1716_ 09-09-2026.pdf",
+      "verificado_en": "2026-12-24",
+      "nota": "Correo y teléfono actuales pendientes de verificación en fuente oficial (teléfono 2022 no se contó). URL de fuente con doble espacio tal como la devolvió el buscador."
+    },
+    "29033": {
+      "titular": "Alfonso Sánchez García",
+      "rol": "Presidente Municipal",
+      "secretario_particular": null,
+      "oficialia": null,
+      "contacto": {
+        "email": null,
+        "email_estado": "pendiente_verificacion",
+        "telefono": null,
+        "sitio": "https://www.tlaxcaladexicohtencatl.gob.mx",
+        "formulario": null,
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": null,
+      "fuente": "Ayuntamiento de Tlaxcala (tlaxcaladexicohtencatl.gob.mx), sitio oficial",
+      "fuente_url": "https://www.tlaxcaladexicohtencatl.gob.mx/",
+      "verificado_en": "2026-12-24",
+      "nota": "Tuvo licencia en jun 2026 (interino Carlos López Suárez) y se reincorporó en oct 2026; el sitio oficial lo muestra como Presidente Municipal al 2026-12-24. Correo pendiente."
+    },
+    "30087": {
+      "titular": "Daniela Guadalupe Griego Ceballos",
+      "rol": "Presidenta Municipal 2026-2029",
+      "secretario_particular": null,
+      "oficialia": null,
+      "contacto": {
+        "email": null,
+        "email_estado": "pendiente_verificacion",
+        "telefono": "228 290 1010 (CATAX) / 228 842 1200",
+        "sitio": "https://xalapa.gob.mx",
+        "formulario": null,
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": null,
+      "fuente": "Ayuntamiento de Xalapa (xalapa.gob.mx), notas oficiales dic 2026; Gobierno de Veracruz 2026-12-21",
+      "fuente_url": "https://xalapa.gob.mx/blog/2026/12/11/entrega-daniela-griego-obra-integral-en-la-calle-manuel-lavat-de-la-colonia-revolucion/",
+      "verificado_en": "2026-12-24",
+      "nota": "Correo institucional pendiente: no localizado en fuente oficial directa (copias no oficiales citan oficialía de partes; no se contó)."
+    },
+    "32056": {
+      "titular": "Miguel Ángel Varela Pinedo",
+      "rol": "Presidente Municipal",
+      "secretario_particular": null,
+      "oficialia": null,
+      "contacto": {
+        "email": null,
+        "email_estado": "pendiente_verificacion",
+        "telefono": "492 923 9421",
+        "sitio": "https://portal.capitaldezacatecas.gob.mx",
+        "formulario": null,
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": null,
+      "fuente": "Presidencia Municipal de Zacatecas (capitaldezacatecas.gob.mx), gabinete y notas oficiales dic 2026",
+      "fuente_url": "https://portal.capitaldezacatecas.gob.mx/gabinete",
+      "verificado_en": "2026-12-24",
+      "nota": "Correo institucional pendiente: el citado por terceros atribuido a PNT no se contó sin fuente oficial directa. No se incluye celular personal aunque el sitio oficial lo difundió."
+    },
+    "11020": {
+      "titular": "Alejandra Gutiérrez Campos",
+      "rol": "Presidenta Municipal 2024-2027",
+      "secretario_particular": null,
+      "oficialia": null,
+      "contacto": {
+        "email": null,
+        "email_estado": "pendiente_verificacion",
+        "telefono": "072 (atención ciudadana)",
+        "sitio": "https://www.leon.gob.mx",
+        "formulario": null,
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": null,
+      "fuente": "Ayuntamiento de León (leon.gob.mx), gobierno",
+      "fuente_url": "https://www.leon.gob.mx/gobierno.php",
+      "verificado_en": "2026-12-24",
+      "nota": "Correo institucional pendiente de verificación en fuente oficial."
+    },
+    "15033": {
+      "titular": "Azucena Cisneros Coss",
+      "rol": "Presidenta Municipal 2025-2027",
+      "secretario_particular": "Rubén Urdapilleta Ruiz, Secretario Particular (ext. 4002)",
+      "oficialia": null,
+      "contacto": {
+        "email": null,
+        "email_estado": "pendiente_verificacion",
+        "telefono": "5558361500 ext. 1636",
+        "sitio": "https://ecatepec.gob.mx",
+        "formulario": null,
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": null,
+      "fuente": "Ayuntamiento de Ecatepec (ecatepec.gob.mx), directorio",
+      "fuente_url": "https://ecatepec.gob.mx/directores/",
+      "verificado_en": "2026-12-24",
+      "nota": "Correo institucional pendiente de verificación en fuente oficial."
+    },
+    "08037": {
+      "titular": "Héctor Rafael Ortiz Orpinel",
+      "rol": "Presidente Municipal en funciones",
+      "secretario_particular": null,
+      "oficialia": null,
+      "contacto": {
+        "email": "presidente@juarez.gob.mx",
+        "email_estado": "verificado",
+        "telefono": "656 737 0000 ext. 70490",
+        "sitio": "https://www.juarez.gob.mx",
+        "formulario": null,
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": null,
+      "fuente": "Ayuntamiento de Juárez (juarez.gob.mx), notas oficiales dic 2026 y directorio de transparencia",
+      "fuente_url": "https://juarez.gob.mx/noticia/36774/invita-alcalde-a-cuidarse-de-los-cambios-bruscos-de-temperatura/",
+      "verificado_en": "2026-12-24",
+      "nota": "En funciones tras licencia de Cruz Pérez Cuéllar (toma de protesta oficial ~jun 2026); notas oficiales de dic 2026 lo confirman como Presidente Municipal. Correo del cargo en directorio oficial https://www.juarez.gob.mx/proyecto/transparencia/ico-directorio/"
+    },
+    "14120": {
+      "titular": "Juan José Frangie Saade",
+      "rol": "Presidente Municipal 2024-2027",
+      "secretario_particular": null,
+      "oficialia": null,
+      "contacto": {
+        "email": "juan.frangie@zapopan.gob.mx",
+        "email_estado": "verificado",
+        "telefono": "3338182200 ext. 1522/1203",
+        "sitio": "https://www.zapopan.gob.mx",
+        "formulario": null,
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": null,
+      "fuente": "Ayuntamiento de Zapopan (zapopan.gob.mx), gabinete",
+      "fuente_url": "https://www.zapopan.gob.mx/v3/gobierno/estructura-de-gobierno/gabinete",
+      "verificado_en": "2026-12-24",
+      "nota": "La página oficial de contacto lista cuentas /ZapopanGob y @zapopangob sin plataforma confirmada en lo consultado; cuenta pendiente de verificación."
+    },
+    "23005": {
+      "titular": "Ana Patricia Peralta de la Peña",
+      "rol": "Presidenta Municipal 2024-2027 (Benito Juárez/Cancún)",
+      "secretario_particular": null,
+      "oficialia": null,
+      "contacto": {
+        "email": null,
+        "email_estado": "pendiente_verificacion",
+        "telefono": null,
+        "sitio": "https://cancun.gob.mx",
+        "formulario": null,
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": null,
+      "fuente": "Ayuntamiento de Benito Juárez (cancun.gob.mx), Gaceta oficial 2026-11-06 y nota oficial 2026-12-22",
+      "fuente_url": "https://cancun.gob.mx:443/cancun/noticias/leer/4609",
+      "verificado_en": "2026-12-24",
+      "nota": "Correo y teléfono institucionales pendientes de verificación en fuente oficial."
+    },
+    "15057": {
+      "titular": "Isaac Martín Montoya Márquez",
+      "rol": "Presidente Municipal 2025-2027",
+      "secretario_particular": null,
+      "oficialia": null,
+      "contacto": {
+        "email": null,
+        "email_estado": "pendiente_verificacion",
+        "telefono": "55 8789 5501 / 5502",
+        "sitio": "https://naucalpan.gob.mx",
+        "formulario": null,
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": null,
+      "fuente": "Ayuntamiento de Naucalpan (naucalpan.gob.mx), directorio",
+      "fuente_url": "https://naucalpan.gob.mx/directorio/",
+      "verificado_en": "2026-12-24",
+      "nota": "Correo institucional pendiente de verificación en fuente oficial."
+    },
+    "12001": {
+      "titular": "Abelina López Rodríguez",
+      "rol": "Presidenta Municipal Constitucional 2024-2027",
+      "secretario_particular": null,
+      "oficialia": null,
+      "contacto": {
+        "email": "oficinavirtual@acapulco.gob.mx",
+        "email_estado": "verificado",
+        "telefono": "744-440-7000",
+        "sitio": "https://acapulco.gob.mx",
+        "formulario": null,
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": null,
+      "fuente": "Ayuntamiento de Acapulco (acapulco.gob.mx), portal oficial y directorio",
+      "fuente_url": "https://acapulco.gob.mx",
+      "verificado_en": "2026-12-24",
+      "nota": "Correo de oficina virtual publicado en documento oficial municipal (directorio/programa 2024); titular confirmada en notas oficiales dic 2026."
+    },
+    "14097": {
+      "titular": "Luis Javier Gómez Rodríguez",
+      "rol": "Encargado del despacho de la Presidencia Municipal",
+      "secretario_particular": null,
+      "oficialia": null,
+      "contacto": {
+        "email": null,
+        "email_estado": "pendiente_verificacion",
+        "telefono": "3332834400 ext. 1007",
+        "sitio": "https://tlajomulco.gob.mx",
+        "formulario": null,
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": null,
+      "fuente": "Ayuntamiento de Tlajomulco (tlajomulco.gob.mx), boletín oficial 2026-12-11",
+      "fuente_url": "https://tlajomulco.gob.mx/node/13154",
+      "verificado_en": "2026-12-24",
+      "nota": "El electo Gerardo Quirino Velázquez Chávez está de licencia 2026-12-13 a 2027-01-21; su correo institucional publicado es gqvelazquez@tlajomulco.gob.mx (declaración de transparencia 2026). Correo del encargado pendiente."
+    },
+    "05035": {
+      "titular": "Miguel Ángel Riquelme Solís",
+      "rol": "Presidente Municipal sustituto (2025-2027)",
+      "secretario_particular": null,
+      "oficialia": null,
+      "contacto": {
+        "email": null,
+        "email_estado": "pendiente_verificacion",
+        "telefono": null,
+        "sitio": "https://www.torreon.gob.mx",
+        "formulario": null,
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": null,
+      "fuente": "Ayuntamiento de Torreón (torreon.gob.mx), Acta de Cabildo 39, 2026-07-02 (Decreto 507 Congreso Coahuila)",
+      "fuente_url": "https://www.torreon.gob.mx/gaceta_municipal/pdf/Actas_Cabildo/ACTA_39.pdf",
+      "verificado_en": "2026-12-24",
+      "nota": "Designado tras el fallecimiento de Román Alberto Cepeda González (2026-06-05). Correo/teléfono institucionales pendientes de verificación en fuente oficial."
+    },
+    "15031": {
+      "titular": "Xóchitl Flores Jiménez",
+      "rol": "Presidenta Municipal Constitucional 2025-2027",
+      "secretario_particular": null,
+      "oficialia": null,
+      "contacto": {
+        "email": null,
+        "email_estado": "pendiente_verificacion",
+        "telefono": null,
+        "sitio": "https://chimalhuacan.gob.mx",
+        "formulario": null,
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": null,
+      "fuente": "Ayuntamiento de Chimalhuacán (chimalhuacan.gob.mx), conoce a tu presidenta / direcciones",
+      "fuente_url": "https://chimalhuacan.gob.mx/conoce-a-tu-presidenta/",
+      "verificado_en": "2026-12-24",
+      "nota": "Correo institucional de presidencia pendiente de verificación en fuente oficial."
+    },
+    "28032": {
+      "titular": "Carlos Víctor Peña Ortiz",
+      "rol": "Presidente Municipal 2024-2027",
+      "secretario_particular": null,
+      "oficialia": null,
+      "contacto": {
+        "email": "carlos.ortiz@reynosa.gob.mx",
+        "email_estado": "verificado",
+        "telefono": "899-932-3200",
+        "sitio": "https://www.reynosa.gob.mx",
+        "formulario": null,
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": null,
+      "fuente": "Gobierno de Tamaulipas, Directorio de Entes Públicos Municipales; Ayuntamiento de Reynosa (reynosa.gob.mx)",
+      "fuente_url": "https://tamaulipas.gob.mx/cacet/directorio-entes-municipales/",
+      "verificado_en": "2026-12-24",
+      "nota": "Correo/teléfono del directorio estatal oficial; titular confirmado en sitio municipal 2024-2027 (directorio: https://www.reynosa.gob.mx/directorio-lic-carlos-pena-ortiz/)."
+    },
+    "14098": {
+      "titular": "Laura Imelda Pérez Segura",
+      "rol": "Presidenta Municipal (San Pedro Tlaquepaque)",
+      "secretario_particular": null,
+      "oficialia": null,
+      "contacto": {
+        "email": "lauraimelda.perez@tlaquepaque.gob.mx",
+        "email_estado": "verificado",
+        "telefono": "3310576000 / 3335627087",
+        "sitio": "https://tlaquepaque.gob.mx",
+        "formulario": null,
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": null,
+      "fuente": "Ayuntamiento de San Pedro Tlaquepaque (tlaquepaque.gob.mx), directorio telefónico oficial",
+      "fuente_url": "https://tlaquepaque.gob.mx/directorio",
+      "verificado_en": "2026-12-24",
+      "nota": ""
+    },
+    "15104": {
+      "titular": "Raciel Pérez Cruz",
+      "rol": "Presidente Municipal Constitucional 2025-2027",
+      "secretario_particular": null,
+      "oficialia": "Paula Gabriela Pellicer Torres, Titular de la Oficina de la Presidencia Municipal",
+      "contacto": {
+        "email": null,
+        "email_estado": "pendiente_verificacion",
+        "telefono": "55 53 66 38 00 (conmutador)",
+        "sitio": "https://portal.tlalnepantla.gob.mx",
+        "formulario": null,
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": null,
+      "fuente": "Ayuntamiento de Tlalnepantla de Baz (tlalnepantla.gob.mx), directorio oficial",
+      "fuente_url": "https://portal.tlalnepantla.gob.mx/pages/directorio/",
+      "verificado_en": "2026-12-24",
+      "nota": "Correo institucional pendiente de verificación en fuente oficial."
+    },
+    "19006": {
+      "titular": "César Garza Arredondo",
+      "rol": "Presidente Municipal",
+      "secretario_particular": null,
+      "oficialia": null,
+      "contacto": {
+        "email": null,
+        "email_estado": "pendiente_verificacion",
+        "telefono": null,
+        "sitio": "https://apodaca.gob.mx",
+        "formulario": null,
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": null,
+      "fuente": "Ayuntamiento de Apodaca (apodaca.gob.mx), Gaceta Municipal oct 2026",
+      "fuente_url": "https://apodaca.gob.mx/wp-content/uploads/2026/10/GACETA-No.-68_-TOMO-01-_09_OCTUBRE-26_ACUERDO-DELEGATORIO-ARQ-OMAR-PAUL-GARZA-VALDEZ.pdf",
+      "verificado_en": "2026-12-24",
+      "nota": "Correo y teléfono institucionales pendientes de verificación en fuente oficial."
+    },
+    "19026": {
+      "titular": "Héctor García García",
+      "rol": "Presidente Municipal 2024-2027 (Guadalupe, NL)",
+      "secretario_particular": null,
+      "oficialia": null,
+      "contacto": {
+        "email": "hector.garcia@guadalupe.gob.mx",
+        "email_estado": "verificado",
+        "telefono": "(81) 8030-6000",
+        "sitio": "https://www.guadalupe.gob.mx",
+        "formulario": null,
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": null,
+      "fuente": "Ayuntamiento de Guadalupe NL (guadalupe.gob.mx), gobierno/contacto",
+      "fuente_url": "https://www.guadalupe.gob.mx/gobierno",
+      "verificado_en": "2026-12-24",
+      "nota": ""
+    },
+    "30193": {
+      "titular": "Rosa María Hernández Espejo",
+      "rol": "Presidenta Municipal / Alcaldesa 2026-2029 (Veracruz puerto)",
+      "secretario_particular": null,
+      "oficialia": null,
+      "contacto": {
+        "email": null,
+        "email_estado": "pendiente_verificacion",
+        "telefono": null,
+        "sitio": "https://veracruzmunicipio.gob.mx",
+        "formulario": null,
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": null,
+      "fuente": "Ayuntamiento de Veracruz (veracruzmunicipio.gob.mx), notas oficiales dic 2026",
+      "fuente_url": "https://veracruzmunicipio.gob.mx/atiende-ayuntamiento-de-veracruz-emergencia-por-choque-de-autobuses-en-la-carretera-veracruz-xalapa/",
+      "verificado_en": "2026-12-24",
+      "nota": "Correo institucional pendiente de verificación en fuente oficial."
+    },
+    "11017": {
+      "titular": "Lorena del Carmen Alfaro García",
+      "rol": "Presidenta Municipal 2024-2027",
+      "secretario_particular": "Adriana Elizarraraz Sandoval, Secretaría Particular (nombramiento oficial 2025-08-22)",
+      "oficialia": null,
+      "contacto": {
+        "email": null,
+        "email_estado": "pendiente_verificacion",
+        "telefono": "072 (Atención Ciudadana CCD)",
+        "sitio": "https://www.irapuato.gob.mx",
+        "formulario": null,
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": null,
+      "fuente": "Gobierno Municipal de Irapuato (irapuato.gob.mx), ayuntamiento 2024-2027",
+      "fuente_url": "https://www.irapuato.gob.mx/ayuntamiento/",
+      "verificado_en": "2026-12-24",
+      "nota": "Correo institucional pendiente de verificación en fuente oficial."
+    },
+    "14101": {
+      "titular": "Sergio Armando Chávez Dávalos",
+      "rol": "Presidente Municipal 2024-2027 (Tonalá, Jal.)",
+      "secretario_particular": "Ismael Arteaga Pajarito, Secretaría Particular (agenda oficial transparencia 2025)",
+      "oficialia": null,
+      "contacto": {
+        "email": "secretariaparticular@tonala.gob.mx",
+        "email_estado": "verificado",
+        "telefono": "33 35 86 60 00 ext. 1006, 1008 y 1013",
+        "sitio": "https://tonala.gob.mx",
+        "formulario": null,
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": null,
+      "fuente": "Gobierno de Tonalá (tonala.gob.mx), página del presidente municipal",
+      "fuente_url": "https://tonala.gob.mx/portal/presidente/",
+      "verificado_en": "2026-12-24",
+      "nota": "Correo publicado en la ficha oficial del presidente es el de su secretaría particular."
+    },
+    "15121": {
+      "titular": "Luis Daniel Serrano Palacios",
+      "rol": "Presidente Municipal Constitucional 2025-2027",
+      "secretario_particular": null,
+      "oficialia": null,
+      "contacto": {
+        "email": "presidente.danielserrano@cizcalli.gob.mx",
+        "email_estado": "verificado",
+        "telefono": "55 13 00 58 00",
+        "sitio": "https://cuautitlanizcalli.gob.mx",
+        "formulario": null,
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": null,
+      "fuente": "Diario Oficial de la Federación (convenio SICT, datos de contacto municipales); Gaceta Municipal Cuautitlán Izcalli oct 2026",
+      "fuente_url": "https://sidof.segob.gob.mx/notas/docFuente/5767991",
+      "verificado_en": "2026-12-24",
+      "nota": ""
+    },
+    "15081": {
+      "titular": "Rosa Yolanda Wong Romero",
+      "rol": "Presidenta Municipal 2025-2027 (Tecámac)",
+      "secretario_particular": null,
+      "oficialia": null,
+      "contacto": {
+        "email": "presidenciamunicipal@tecamac.gob.mx",
+        "email_estado": "verificado",
+        "telefono": null,
+        "sitio": "https://tecamac.gob.mx",
+        "formulario": null,
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": null,
+      "fuente": "Ayuntamiento de Tecámac (tecamac.gob.mx), conoce tu administración",
+      "fuente_url": "https://tecamac.gob.mx/administracion",
+      "verificado_en": "2026-12-24",
+      "nota": ""
+    },
+    "15039": {
+      "titular": "Felipe Rafael Arvizu de la Luz",
+      "rol": "Presidente Municipal Constitucional 2025-2027",
+      "secretario_particular": null,
+      "oficialia": "Luis Alberto López Hernández, Titular de la Oficina de Presidencia (oficina.presidencia@ixtapaluca.gob.mx)",
+      "contacto": {
+        "email": "presidencia@ixtapaluca.gob.mx",
+        "email_estado": "verificado",
+        "telefono": null,
+        "sitio": "https://www.ixtapaluca.gob.mx",
+        "formulario": null,
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": null,
+      "fuente": "Ayuntamiento de Ixtapaluca (ixtapaluca.gob.mx), directorio y cabildo 2025-2027",
+      "fuente_url": "https://www.ixtapaluca.gob.mx/directorio",
+      "verificado_en": "2026-12-24",
+      "nota": ""
+    },
+    "28022": {
+      "titular": "José Alberto Granados Fávila",
+      "rol": "Presidente Municipal 2024-2027 (Matamoros, Tamps.)",
+      "secretario_particular": null,
+      "oficialia": null,
+      "contacto": {
+        "email": "presidente@matamoros.gob.mx",
+        "email_estado": "verificado",
+        "telefono": "868-812-3481",
+        "sitio": "https://matamoros.gob.mx",
+        "formulario": null,
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": null,
+      "fuente": "Gobierno de Tamaulipas, Directorio de Entes Públicos Municipales; Ayuntamiento de Matamoros (matamoros.gob.mx)",
+      "fuente_url": "https://tamaulipas.gob.mx/cacet/directorio-entes-municipales/",
+      "verificado_en": "2026-12-24",
+      "nota": "Correo/teléfono del directorio estatal oficial; directorio municipal en https://matamoros.gob.mx/directorio-municipal/"
+    },
+    "15013": {
+      "titular": "Pedro David Rodríguez Villegas",
+      "rol": "Presidente Municipal 2025-2027 (Atizapán de Zaragoza)",
+      "secretario_particular": null,
+      "oficialia": null,
+      "contacto": {
+        "email": null,
+        "email_estado": "pendiente_verificacion",
+        "telefono": null,
+        "sitio": "https://atizapan.gob.mx",
+        "formulario": null,
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": null,
+      "fuente": "Sin fuente oficial localizada en la búsqueda; prensa dic 2026 (5º informe) y sitio citado atizapan.gob.mx",
+      "fuente_url": "https://atizapan.gob.mx/",
+      "verificado_en": "2026-12-24",
+      "nota": "PENDIENTE confirmación en fuente oficial municipal/estatal: el sitio atizapan.gob.mx no devolvió resultados indexados. Correo/teléfono pendientes."
+    },
+    "11007": {
+      "titular": "Juan Miguel Ramírez Sánchez",
+      "rol": "Presidente Municipal 2024-2027 (Celaya)",
+      "secretario_particular": null,
+      "oficialia": null,
+      "contacto": {
+        "email": "atencion.ciudadana@celaya.gob.mx",
+        "email_estado": "verificado",
+        "telefono": "(461) 618 7100",
+        "sitio": "https://www.celaya.gob.mx",
+        "formulario": null,
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": null,
+      "fuente": "Ayuntamiento de Celaya (celaya.gob.mx), instalación ayuntamiento 2024-2027 y pie de contacto",
+      "fuente_url": "https://www.celaya.gob.mx/likcitsci/comunicados/2024/comienza-el-gobierno-de-la-esperanza-con-la-instalacion-del-ayuntamiento-2024-2027/",
+      "verificado_en": "2026-12-24",
+      "nota": "Correo de atención ciudadana publicado en sitio oficial."
+    },
+    "15109": {
+      "titular": "Ana María Castro Fernández",
+      "rol": "Presidenta Municipal Constitucional 2025-2027 (Tultitlán)",
+      "secretario_particular": null,
+      "oficialia": null,
+      "contacto": {
+        "email": "presidencia@tultitlan.gob.mx",
+        "email_estado": "verificado",
+        "telefono": "55 2620 8900 ext. 1102",
+        "sitio": "https://tultitlan.gob.mx",
+        "formulario": null,
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": null,
+      "fuente": "Ayuntamiento de Tultitlán (tultitlan.gob.mx), directorio municipal 2025-2027; DOF convenio SICT",
+      "fuente_url": "https://tultitlan.gob.mx/directorio-municipal/",
+      "verificado_en": "2026-12-24",
+      "nota": "Correo de presidencia publicado en convenio en DOF (https://sidof.segob.gob.mx/notas/docFuente/5767991); contacto general oficial: comunicacion.social@tultitlan.gob.mx."
+    },
+    "25012": {
+      "titular": "Estrella Palacios Domínguez",
+      "rol": "Presidenta Municipal (Mazatlán)",
+      "secretario_particular": null,
+      "oficialia": null,
+      "contacto": {
+        "email": null,
+        "email_estado": "pendiente_verificacion",
+        "telefono": null,
+        "sitio": null,
+        "formulario": null,
+        "cuenta_publica_institucional": null,
+        "cuenta_estado": "pendiente_verificacion"
+      },
+      "foto": null,
+      "fuente": "Congreso de Sinaloa, orden del día 2026-03-03; Periódico Oficial del Estado de Sinaloa 2025-09-26",
+      "fuente_url": "https://www.congresosinaloa.gob.mx/images/stories/orden_dia/20260303.pdf",
+      "verificado_en": "2026-12-24",
+      "nota": "Licencia jun-sep 2026 (provisional Minerva Osuna Zavala) y reincorporación el 2026-09-05 según prensa; confirmar en fuente oficial municipal. Correo/teléfono pendientes."
+    }
+  },
+  "resumen": {
+    "consultados": 54,
+    "verificados": 52,
+    "pendientes": 2,
+    "correos": 25,
+    "cuentas": 0,
+    "fotos": 0
+  }
+}

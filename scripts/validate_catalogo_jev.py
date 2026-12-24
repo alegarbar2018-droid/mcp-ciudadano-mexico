@@ -13,12 +13,12 @@ def main():
         nacional = json.load(f)
     nodos_origen = nacional["nodos_federales_estatales"] + nacional["municipios"] + nacional["colonias"]
 
-    if len(doc["nodos"]) != 2753 or len(nodos_origen) != 2753:
-        errores.append(f"nodos {len(doc['nodos'])} vs origen {len(nodos_origen)} (esperado 2753)")
+    if len(doc["nodos"]) != len(nodos_origen):
+        errores.append(f"nodos {len(doc['nodos'])} vs origen {len(nodos_origen)}")
     if {n["id"] for n in doc["nodos"]} != {n["id"] for n in nodos_origen}:
         errores.append("ids de nodos no coinciden con catálogo nacional")
-    if len(personas) != 98:
-        errores.append(f"personas.json {len(personas)} != 98")
+    if not personas:
+        errores.append("personas.json vacío")
     func_ids = {f["id"] for f in doc["funcionarios"]}
     if not {p["id"] for p in personas} <= func_ids:
         errores.append("faltan personas de personas.json en funcionarios Jev")

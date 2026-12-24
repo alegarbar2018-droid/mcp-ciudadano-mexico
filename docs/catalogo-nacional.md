@@ -1,4 +1,4 @@
-# Catálogo nacional por fases (v0.3.0)
+# Catálogo nacional por fases (v0.5.0)
 
 Información transparente, sin inventar. Cada nodo trae: id, nombre, nivel
 (federal/estatal/municipal/colonia), poder, rol, titular o
@@ -57,3 +57,17 @@ ninguna cuenta cargada sin verificación) y reglas: un mensaje con folio,
 sin spam, sin insultos/amenazas, sin datos personales, escalar citando el
 mismo folio si vence el plazo de medición. Acuse automático no cuenta
 como respuesta. El MCP no envía mensajes a autoridades.
+
+
+## Ampliación 2026-12-24 (v0.5.0)
+
+2,766 nodos: 90 federales (49 titular, 22 correo, 5 cuenta pública
+verificada), 101 estatales (100 titular, 31 correo, 59 foto), 2,478
+municipios/alcaldías (75 titular, 26 correo) y 97 colonias piloto.
+78 correos institucionales nuevos verificados con URL oficial y fecha
+(25 municipal capitales/grandes, 31 estatal, 22 federal). Fragmentos
+fuente en `data/fragmento_capitales_grandes.json`,
+`data/fragmento_estatal.json` y `data/fragmento_federal_legislativo.json`;
+personas sincronizadas con `scripts/sync_personas.py` (240, 92 con correo).
+Guía de 3 poderes, instancias, ubicación, tono y transparencia:
+`docs/guia-ciudadana.md`.

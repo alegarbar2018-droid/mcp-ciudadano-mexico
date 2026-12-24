@@ -191,7 +191,7 @@ class Almacen:
     def _responsable_optimo(self, principal, estado, municipio, colonia, descripcion):
         tema=principal["tema"]; terr=_norm_comp(" ".join(x for x in [estado,municipio,colonia,descripcion] if x))
         # Piloto Neza con área y persona verificadas
-        if "nezahualcoyotl" in terr or "prados de aragon" in terr or "57179" in terr:
+        if principal["nivel"]=="municipal" and ("nezahualcoyotl" in terr or "prados de aragon" in terr or "57179" in terr):
             area=PILOTOS["nezahualcoyotl"]["areas"].get(tema)
             if area:
                 inst,tit,rol,email,tel,fuente=area
@@ -199,7 +199,7 @@ class Almacen:
             inst,tit,rol,email,tel,fuente=PILOTOS["nezahualcoyotl"]["presidente"]
             return {"id":"mun-15058","nombre":inst,"titular":tit,"rol":rol,"nivel":"municipal","territorio":"Nezahualcóyotl, Estado de México","contacto":{"email":None,"telefono":tel,"sitio":fuente,"estado":"pendiente_verificacion"},"fuente":"Mapa completo de México","verificado_en":"2026-12-23"}
         # Alcaldías CDMX
-        for key,(tit,web) in ALCALDIAS_CDMX.items():
+        for key,(tit,web) in (ALCALDIAS_CDMX.items() if principal["nivel"]=="municipal" else []):
             if key in terr:
                 return {"id":"mun-cdmx-"+key.replace(" ","-"),"nombre":"Alcaldía "+key.title(),"titular":tit,"rol":"Alcalde/alcaldesa (2024–2027)","nivel":"municipal","territorio":key.title()+", Ciudad de México","contacto":{"email":None,"telefono":"*0311 · 55 5658 1111 (Locatel / SUAC)","sitio":web,"formulario":"https://atencionciudadana.cdmx.gob.mx","estado":"formulario_verificado_correo_pendiente","nota":"Reportar por SUAC/Locatel con folio; correo alcaldía pendiente."},"fuente":"Mapa completo de México, alcaldías CDMX","verificado_en":"2026-12-23"}
         # Municipio/alcaldía nacional INEGI: nodo territorial aunque titular pendiente
@@ -208,7 +208,7 @@ class Almacen:
             if mun:
                 return {"id":mun["id"],"nombre":("Alcaldía " if mun["clave_entidad"]=="09" else "Ayuntamiento de ")+mun["nombre"],"titular":mun["titular"],"titular_estado":mun["titular_estado"],"rol":principal["rol_directo"]+" · "+mun["rol"],"nivel":"municipal","territorio":mun["territorio"]+(f", {col['nombre']} {col.get('codigo_postal') or ''}" if col else ""),"estado":mun["estado"],"cvegeo":mun["cvegeo"],"cabecera":mun["cabecera"],"poblacion":mun["poblacion"],"prioridad":mun["prioridad"],"contacto":mun["contacto"],"foto":mun["foto"],"fuente":mun["fuente"],"fuente_url":mun["fuente_url"],"verificado_en":mun["verificado_en"],"nota":mun["nota"]}
         # Persona del catálogo que mejor encaja por tema/nivel/territorio
-        preferidas={"carreteras_federales":["infraestructura","sict"],"electricidad":["energia"],"telecom":["transformacion digital","infraestructura"],"escuela":["educacion"],"salud":["salud"],"transporte":["movilidad","transporte","infraestructura"],"registro_civil":["gobierno estatal"],"corrupcion":["anticorrupcion"],"transparencia":["anticorrupcion"],"derechos_humanos":["derechos humanos"]}
+        preferidas={"consumo":["profeco","consumidor"],"servicios_financieros":["condusef","financieros"],"elecciones":["ine","electoral"],"justicia":["fiscalia","poder judicial","defensoria"],"derechos_humanos":["cndh","derechos humanos"],"transparencia":["transparencia para el pueblo","anticorrupcion"],"corrupcion":["anticorrupcion","contraloria"],"carreteras_federales":["infraestructura","sict"],"electricidad":["energia"],"telecom":["transformacion digital","infraestructura"],"escuela":["educacion"],"salud":["salud"],"transporte":["movilidad","transporte","infraestructura"],"registro_civil":["gobierno estatal"],"corrupcion":["anticorrupcion"],"transparencia":["anticorrupcion"],"derechos_humanos":["derechos humanos"]}
         candidatos=[]
         for per in self.personas:
             if per.get("nivel")!=principal["nivel"]: continue
@@ -219,6 +219,10 @@ class Almacen:
                 if len(tok)>4 and tok in texto: score+=1
             for pref in preferidas.get(tema,[]):
                 if pref in texto: score+=12
+            if tema=="transparencia" and per.get("id")=="transparencia-pueblo": score+=30
+            if tema=="consumo" and per.get("id")=="profeco": score+=30
+            if tema=="servicios_financieros" and per.get("id")=="condusef": score+=30
+            if tema=="elecciones" and per.get("id")=="ine": score+=30
             _terr=_normalizar(per.get("territorio") or "")
             _alias={"estado de mexico":["mexico","estado de mexico"],"ciudad de mexico":["ciudad de mexico","cdmx"]}
             if estado and (_normalizar(estado) in _terr or _terr in _alias.get(_normalizar(estado),[])): score+=20
@@ -232,9 +236,14 @@ class Almacen:
         # Respaldo por rol, sin persona inventada
         return {"id":None,"nombre":principal["institucion_tipo"],"titular":None,"rol":principal["rol_directo"],"nivel":principal["nivel"],"territorio":", ".join(x for x in [colonia,municipio,estado] if x) or "México","contacto":{"email":None,"telefono":None,"sitio":None,"formulario":None,"estado":"pendiente_verificacion","nota":"Identifica el ayuntamiento/alcaldía/dependencia concreta y verifica canal oficial antes de enviar."},"fuente":"Ontología de competencia; titular pendiente en catálogo","verificado_en":None}
 
-    def identificar_competencia(self, descripcion, estado=None, municipio=None, colonia=None, codigo_postal=None):
+    def identificar_competencia(self, descripcion, estado=None, municipio=None, colonia=None, codigo_postal=None, latitud=None, longitud=None, seccion_electoral=None, distrito_federal=None, distrito_local=None, permiso_ubicacion=False, precision_ubicacion=None):
         ranked,_=puntuar(descripcion, estado, municipio, colonia or codigo_postal)
-        ubicacion={"estado":estado,"municipio":municipio,"colonia":colonia,"codigo_postal":codigo_postal}
+        ubicacion={"estado":estado,"municipio":municipio,"colonia":colonia,"codigo_postal":codigo_postal,
+                   "seccion_electoral":seccion_electoral,"distrito_federal":distrito_federal,"distrito_local":distrito_local,
+                   "permiso_ubicacion":bool(permiso_ubicacion),"precision_ubicacion":precision_ubicacion,
+                   "coordenadas":{"latitud":latitud,"longitud":longitud} if permiso_ubicacion and latitud is not None and longitud is not None else None,
+                   "publico_agregado":{"colonia":colonia,"municipio":municipio,"estado":estado,"codigo_postal":codigo_postal},
+                   "privacidad":"Coordenadas/pin solo con permiso de la persona para enrutar; lo público se agrega por colonia/municipio, nunca domicilio exacto sin consentimiento."}
         if not ranked:
             return {"nivel":None,"tema":None,"responsable":None,"responsable_directo_optimo":None,"coadyuvante":"Oficialía de partes del ayuntamiento/alcaldía o dependencia más cercana","organo_control_escalamiento":"Contraloría de la institución; derechos humanos si hay abuso","fundamento":"No se identificó competencia con palabras clave suficientes.","por_que":"Falta describir el servicio o problema concreto.","confianza":"sin_coincidencia","score":0,"palabras_clave_detectadas":[],"datos_faltan":["qué servicio o problema es","calle/colonia/municipio/estado","desde cuándo y si hay riesgo"],"siguiente_paso":"Describe el problema con el servicio afectado y ubicación; si hay peligro, 911.","alternativas":[],"ubicacion":ubicacion,"catalogo_personas":self.catalogo_personas,"nota":"Orientación general, no asesoría legal. No se envía nada a autoridades."}
         principal=ranked[0]; segundo=ranked[1]["score"] if len(ranked)>1 else 0
@@ -246,7 +255,31 @@ class Almacen:
         _clave=_mun["clave_entidad"] if _mun else None
         _coad=self.catalogo_nacional.gobierno_estatal(_clave) if _clave and principal["nivel"]=="municipal" else principal["coadyuvante"]
         _control=self.catalogo_nacional.congreso_estatal(_clave) if _clave and principal["nivel"]=="municipal" else principal["organo_control_escalamiento"]
-        return {"nivel":principal["nivel"],"tema":principal["tema"],"responsable":responsable,"ruta_presion_institucional":ruta_presion(responsable,_coad,_control,principal["tema"]),"cobertura_catalogo":self.catalogo_nacional.cobertura(estado=estado,nivel=principal["nivel"]),"responsable_directo_optimo":responsable,"rol_directo":principal["rol_directo"],"coadyuvante":principal["coadyuvante"],"organo_control_escalamiento":principal["organo_control_escalamiento"],"fundamento":principal["fundamento"],"por_que":principal["fundamento"],"confianza":confianza(principal["score"],segundo),"score":principal["score"],"scoring":{"metodo":"suma transparente de pesos por palabra clave/sinónimo + contexto territorial","palabras_clave_detectadas":principal["palabras_clave_detectadas"],"segundo_tema_score":segundo},"palabras_clave_detectadas":principal["palabras_clave_detectadas"],"datos_faltan":faltan,"siguiente_paso":principal["siguiente_paso"],"canal_contacto":responsable.get("contacto"),"alternativas":ranked[1:4],"ubicacion":ubicacion,"catalogo_personas":self.catalogo_personas,"nota":"Orientación general, no asesoría legal. Verifica canal oficial antes de enviar; el MCP no envía mensajes a autoridades."}
+        _cat=self.catalogo_nacional
+        _instancias=[]
+        for _id in ("profeco","condusef","cndh","ine","transparencia-pueblo","anticorrupcion","asf","fgr","conagua","cfe","crt","profepa","cofepris","imss","issste","prodecon","ifdp","profedet","conamed"):
+            _n=_cat.nodo(_id)
+            _mapa={"consumo":["profeco"],"servicios_financieros":["condusef"],"elecciones":["ine"],"derechos_humanos":["cndh"],"transparencia":["transparencia-pueblo"],"corrupcion":["anticorrupcion","asf","fgr"],"agua_federal":["conagua"],"electricidad":["cfe","profeco"],"telecom":["crt","profeco"],"salud":["imss","issste","cofepris","conamed"],"justicia":["fgr","ifdp"],"seguridad_local":["fgr"]}
+            if _n and (_id in _mapa.get(principal["tema"],[]) or _id in ("anticorrupcion","asf","transparencia-pueblo")):
+                _instancias.append(_n)
+        tres_poderes={
+            "territorio":ubicacion["publico_agregado"],
+            "ejecutivo":{"municipal":_mun,"estatal":_cat.gobierno_estatal(_clave) if _clave else None,"federal":_cat.nodo("presidencia")},
+            "legislativo":{"cabildo_concejo":"Cabildo/concejo del ayuntamiento o alcaldía del municipio","congreso_estatal":_cat.congreso_estatal(_clave) if _clave else None,
+                           "camara_diputados":_cat.nodo("diputados"),"senado":_cat.nodo("senado"),
+                           "representacion":{"distrito_federal":distrito_federal,"distrito_local":distrito_local,"seccion_electoral":seccion_electoral,
+                                             "estado":"verificado" if (distrito_federal or distrito_local) else "pendiente_verificacion",
+                                             "regla":"Diputado federal: sección INE→distrito federal. Senadores: entidad. Diputado local: distrito local. Nunca inferir representante solo por colonia/municipio.",
+                                             "dataset_oficial":"Cámara de Diputados listado/perfiles LXVI; Senado directorio/datos abiertos; cartografía INE SIGE8."}},
+            "judicial":{"estatal":_cat.judicial_estatal(_clave) if _clave else None,"federal_scjn":_cat.nodo("scjn")},
+            "instancias_segun_problema":_instancias,
+            "transparencia":{"federal":_cat.nodo("transparencia-pueblo"),
+                             "estatal":{"estado":"pendiente_verificacion","nota":"Órgano garante estatal según entidad; cargar solo con fuente oficial. Solicitud primero al sujeto obligado que tiene la información; recurso de revisión ante garante competente si no responden o niegan.",
+                                        "congreso_estatal":_cat.congreso_estatal(_clave) if _clave else None},
+                             "ruta":["1. Solicitud de información pública al sujeto obligado (unidad de transparencia) con folio.",
+                                     "2. Si no responden, niegan o entregan incompleto: recurso de revisión ante autoridad garante competente (federal: Transparencia para el Pueblo; estatal: garante local verificado o pendiente).",
+                                     "3. INAI extinto en 2025; no inventar sucesor único: datos personales y garantes por poder/sector según fuente oficial."]}}
+        return {"nivel":principal["nivel"],"tema":principal["tema"],"responsable":responsable,"tres_poderes":tres_poderes,"ubicacion_confirmada":ubicacion,"ruta_presion_institucional":ruta_presion(responsable,_coad,_control,principal["tema"]),"cobertura_catalogo":self.catalogo_nacional.cobertura(estado=estado,nivel=principal["nivel"]),"responsable_directo_optimo":responsable,"rol_directo":principal["rol_directo"],"coadyuvante":principal["coadyuvante"],"organo_control_escalamiento":principal["organo_control_escalamiento"],"fundamento":principal["fundamento"],"por_que":principal["fundamento"],"confianza":confianza(principal["score"],segundo),"score":principal["score"],"scoring":{"metodo":"suma transparente de pesos por palabra clave/sinónimo + contexto territorial","palabras_clave_detectadas":principal["palabras_clave_detectadas"],"segundo_tema_score":segundo},"palabras_clave_detectadas":principal["palabras_clave_detectadas"],"datos_faltan":faltan,"siguiente_paso":principal["siguiente_paso"],"canal_contacto":responsable.get("contacto"),"alternativas":ranked[1:4],"ubicacion":ubicacion,"catalogo_personas":self.catalogo_personas,"nota":"Orientación general, no asesoría legal. Verifica canal oficial antes de enviar; el MCP no envía mensajes a autoridades."}
 
     def cobertura_catalogo(self, estado=None, nivel=None):
         return self.catalogo_nacional.cobertura(estado=estado, nivel=nivel)
@@ -306,12 +339,15 @@ Mexicanos, de manera pacífica y respetuosa, expongo:
 
 Lugar relacionado: {lugar}
 
-Solicito respetuosamente:
+Manifiesto mi inconformidad por la situación descrita y solicito
+respetuosamente una respuesta o solución:
 1. Acuse de recibo con folio.
-2. Respuesta por escrito sobre el fondo de esta petición, indicando el
-   área responsable, las acciones a realizar y los plazos estimados.
-3. En caso de no ser competencia de esta institución, la canalización al
-   área competente con los datos de contacto institucionales.
+2. Respuesta por escrito sobre el fondo, indicando área responsable,
+   acciones a realizar y plazo estimado de solución.
+3. Si no es competencia de esta institución, canalización al área
+   competente con datos de contacto institucionales.
+4. Si no hay respuesta en el plazo informado, daré seguimiento por el
+   canal institucional correspondiente citando el mismo folio.
 
 Atentamente,
 {nombre}
@@ -320,6 +356,13 @@ Atentamente,
         return {
             "tipo": tipo, "institucion": institucion, "texto": cuerpo,
             "requiere_confirmacion_humana": True,
+            "tono": "firme_y_respetuoso",
+            "instrucciones": [
+                "Hechos verificables, sin insultos, amenazas ni descalificaciones.",
+                "Ubicación general (colonia/municipio); domicilio exacto solo si el trámite lo exige y con consentimiento.",
+                "Petición concreta: qué respuesta o solución se espera.",
+                "Pedir folio, área responsable y plazo; guardar comprobantes.",
+                "Escalar por contraloría/instancia competente citando el folio, sin spam ni presión personal."],
             "nota": "Borrador para revisión de la persona ciudadana. El MVP "
                     "no envía mensajes reales a autoridades.",
         }
@@ -546,5 +589,5 @@ Atentamente,
             "por_nivel": agrupar("nivel"),
             "por_tema": agrupar("tema"),
             "por_estado": agrupar("estado"),
-            "cobertura_catalogo": self.catalogo_nacional.cobertura(estado=estado, nivel=nivel),
+            "cobertura_catalogo": {k: v for k, v in self.catalogo_nacional.cobertura(estado=estado, nivel=nivel).items() if k != "legislativo"},
         }

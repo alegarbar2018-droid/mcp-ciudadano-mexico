@@ -217,3 +217,47 @@ nacionales, 2,667 titulares pendientes honestos. Preguntas Choice/Score/
 Noul ≤255 opciones con estrategia de dos etapas. Reproducible con
 `scripts/build_catalogo_jev.py`, validado con
 `scripts/validate_catalogo_jev.py`. Detalle: `docs/jev-openrouter.md`.
+
+## Llenado nacional, 3 poderes e instancias (v0.5.0, 2026-12-24)
+
+Guía completa y memoria del proyecto: `docs/guia-ciudadana.md` (3 poderes y
+representación legislativa por lugar, instancias PROFECO/CONDUSEF/CNDH/INE/
+transparencia según problema, correos verificados con info pública oficial,
+secretario particular/oficialía, ubicación con permiso y modelo Prados de
+Aragón replicable, tono firme y respetuoso sin insultos, comunidad Muse que
+califica preguntando al usuario, presión institucional segura, Jev/OpenRouter,
+seguridad del ciudadano y cuenta pública).
+
+Conteos honestos antes → después (2026-12-24):
+
+| Nivel | Nodos | Titular | Correo institucional | Foto verificada | Cuenta pública |
+|---|---|---|---|---|---|
+| Federal | 82 → 90 | 33 → 49 | 0 → 22 | 33 | 0 → 5 |
+| Estatal | 96 → 101 | 32 → 100 | 0 → 31 | 32 → 59 | 0 |
+| Municipal | 2,478 | 21 → 75 | 1 → 26 | 0 | 0 |
+| Colonia | 97 piloto | 0 | 0 | 0 | 0 |
+| **Total** | **2,753 → 2,766** | **86 → 224** | **1 → 79** | **65 → 92** | **0 → 5** |
+
+Correos verificados nuevos con URL oficial y fecha: **78** (25 capitales/
+municipios grandes, 31 congresos/judiciarios/secretarías estatales, 22
+instancias federales). Personas sincronizadas: 98 → 240, 92 con correo
+institucional. Pendientes honestos: 2,403 municipios sin titular, 41 nodos
+federales y 1 estatal sin titular, correos/fotos/cuentas por verificar,
+padrón legislativo completo 500+128 y distritos locales por extraer de
+datasets oficiales, secretarías estatales del resto de entidades y colonias
+fuera del piloto Nezahualcóyotl. Nada inventado ni personal.
+
+`identificar_competencia` acepta ubicación confirmada con permiso
+(colonia/municipio/CP/pin/coordenadas, sección y distrito) y devuelve
+`tres_poderes` (ejecutivo, legislativo con regla de representación, judicial,
+instancias según problema y ruta de transparencia con recurso de revisión) y
+`ubicacion_confirmada` (público agregado por colonia/municipio, nunca
+domicilio exacto sin consentimiento). Temas nuevos: consumo (PROFECO),
+servicios financieros (CONDUSEF), elecciones (INE) y justicia
+(fiscalía/poder judicial/defensoría). Borradores con tono firme y respetuoso:
+inconformidad con hechos, petición concreta, folio/plazo y escalamiento
+institucional sin insultos, amenazas ni spam.
+
+Pipeline: fragmentos verificados en `data/fragmento_*.json` →
+`scripts/build_catalogo_nacional.py --sin-red` → `scripts/sync_personas.py` →
+`scripts/build_catalogo_jev.py` → `scripts/validate_catalogo_jev.py`.

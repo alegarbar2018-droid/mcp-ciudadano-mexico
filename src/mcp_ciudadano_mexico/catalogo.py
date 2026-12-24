@@ -94,6 +94,13 @@ class CatalogoNacional:
         return next((n for n in self.nodos
                      if n["id"] == f"ent-{clave_entidad}-congreso"), None)
 
+    def judicial_estatal(self, clave_entidad):
+        return next((n for n in self.nodos
+                     if n["id"] == f"ent-{clave_entidad}-judicial"), None)
+
+    def nodo(self, nodo_id):
+        return next((n for n in self.nodos if n["id"] == nodo_id), None)
+
     def buscar(self, consulta="", estado=None, limite=10):
         q = norm(consulta)
         if not q:
@@ -137,7 +144,8 @@ def ruta_presion(directo, coadyuvante, control, tema=None):
         "etiquetas_estado": "verificadas" if etiquetas_institucionales(
             directo if isinstance(directo, dict) else None) else
             "pendiente_verificacion: no etiquetar cuentas personales ni adivinar handles",
-        "reglas": ["Un solo mensaje claro con folio, hecho, ubicación general y qué se pide",
+        "reglas": ["Tono firme y respetuoso: inconformidad con hechos, sin insultos ni amenazas; esperar respuesta o solución",
+                   "Un solo mensaje claro con folio, hecho, ubicación general, petición concreta y plazo esperado",
                    "Solo cuentas institucionales verificadas en sitio oficial",
                    "Sin spam masivo, insultos, amenazas ni datos personales del ciudadano",
                    "Si no responden en el plazo de medición, escalar a control citando el mismo folio",
