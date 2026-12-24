@@ -16,7 +16,7 @@ en fuente queda null + estado pendiente_verificacion. No envía mensajes.
 Salida: src/mcp_ciudadano_mexico/catalogo_nacional.json.gz (compacto).
 Uso: python3 scripts/build_catalogo_nacional.py [--sin-red usa data/inegi-mgem.json]
 """
-import gzip, json, os, sys, urllib.request
+import gzip, json, os, sys, unicodedata, urllib.request
 from collections import Counter
 from datetime import date
 
@@ -80,6 +80,30 @@ def nodo_base(**kw):
          "email_fuente_url":None,"email_verificado_en":None,"legislativo":None,
          "prioridad":None,"nota":None}
     n.update(kw); return n
+
+def _norm(t):
+    t = unicodedata.normalize("NFKD", (t or "").lower())
+    return "".join(c for c in t if not unicodedata.combining(c))
+
+def aplicar_verificado(n, ov):
+    """Aplica un registro verificado. Si cambió el titular, no hereda la foto,
+    el equipo ni el correo nominal de la persona anterior."""
+    nuevo, anterior = ov.get("titular"), n.get("titular")
+    if nuevo:
+        if anterior and _norm(anterior) != _norm(nuevo):
+            n["foto"] = {"verificada": False, "estado": "pendiente_verificacion"}
+            n["secretario_particular"] = n["oficialia"] = None
+            local = _norm((n["contacto"].get("email") or "").split("@")[0])
+            if any(len(p) > 3 and p in local for p in _norm(anterior).split()):
+                n["contacto"].update(email=None, email_estado="pendiente_verificacion")
+                n["email_fuente_url"] = n["email_verificado_en"] = None
+        n.update(titular=nuevo, titular_estado="verificado",
+                 rol=ov.get("rol") or n["rol"], fuente=ov["fuente"],
+                 fuente_url=ov["fuente_url"], verificado_en=ov["verificado_en"], nota=None)
+    if ov.get("email"):
+        n["contacto"].update(email=ov["email"], email_estado="verificado")
+        n["email_fuente_url"] = ov["email_fuente_url"]
+        n["email_verificado_en"] = ov["verificado_en"]
 
 def main():
     inegi = fetch_inegi()
@@ -249,6 +273,18 @@ def main():
     for cvegeo, ov in (frag_mun.get("municipios") or {}).items():
         m = por_cvegeo.get(cvegeo)
         if m: aplicar(m, ov)
+
+    # Verificación por estado (scripts/aplicar_verificacion.py): lo más reciente.
+    verif = load(os.path.join(DATA, "fragmento_verificacion_estados.json"), {})
+    for id_, ov in sorted((verif.get("registros") or {}).items()):
+        n = por_id.get(id_) or por_nodo.get(id_)
+        if n is None:
+            if not ov.get("titular") or not id_.startswith("ent-"): continue
+            n = nodo_base(id=id_, nombre=ov["nombre"], nivel="estatal",
+                poder="ejecutivo", territorio=ov["estado"], estado=ov["estado"],
+                clave_entidad=id_[4:6], temas=ov.get("temas") or [], fase=2)
+            nodos.append(n); por_nodo[id_] = n
+        aplicar_verificado(n, ov)
 
     # Colonias piloto Neza (SEPOMEX vía mapa)
     colonias = []

@@ -261,3 +261,6 @@ institucional sin insultos, amenazas ni spam.
 Pipeline: fragmentos verificados en `data/fragmento_*.json` →
 `scripts/build_catalogo_nacional.py --sin-red` → `scripts/sync_personas.py` →
 `scripts/build_catalogo_jev.py` → `scripts/validate_catalogo_jev.py`.
+
+Para verificar o completar funcionarios con agentes por estado:
+`docs/verificacion-por-estado.md`.

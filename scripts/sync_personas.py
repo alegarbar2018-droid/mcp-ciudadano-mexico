@@ -34,10 +34,14 @@ def main():
         if n["id"] in por_id:
             p = por_id[n["id"]]
             antes = json.dumps(p, sort_keys=True, ensure_ascii=False)
+            cambio = p["nombre"] != n["titular"]
+            if cambio:  # otra persona en el cargo: no hereda foto, fecha ni correo
+                p["foto"] = n.get("foto") or {"verificada": False, "estado": "pendiente_verificacion"}
+                p["desde"] = None
             p["nombre"] = n["titular"]
             if n.get("rol"): p["rol"] = n["rol"]
             # No borrar un correo verificado previo con un pendiente nuevo.
-            if contacto["email"] or not (p.get("contacto") or {}).get("email"):
+            if cambio or contacto["email"] or not (p.get("contacto") or {}).get("email"):
                 p["contacto"] = contacto
             p["secretario_particular"] = n.get("secretario_particular")
             p["oficialia"] = n.get("oficialia")

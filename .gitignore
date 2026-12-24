@@ -4,3 +4,5 @@ data/*.sqlite3
 .venv/
 dist/
 *.egg-info/
+lotes/
+src/mcp_ciudadano_mexico/*.json.gz
