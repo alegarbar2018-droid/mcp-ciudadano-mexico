@@ -170,6 +170,25 @@ def _plazo(que_paso, federal, solicitud, respuesta):
         "No esperes a ese día y confírmalo en la Unidad de Transparencia.")
 
 
+# Las herramientas las llama el asistente de la persona: aquí va su parte.
+_BUSCA_TU = [
+    "Búscala tú, si puedes abrir páginas: usa investigar_sitio_oficial y "
+    "recorre las secciones que da, sus subpáginas y sus PDF. Revisa también la "
+    "Plataforma Nacional de Transparencia.",
+    "Si la encuentras, dásela a la persona con su enlace y fecha. Ya no hace "
+    "falta denunciar.",
+    "Si no está, repite reclamar_transparencia y di en «donde_busco» qué "
+    "páginas abriste y qué día. No pongas las que no abrieron.",
+    "Si no puedes abrir páginas, dale los enlaces a la persona y pregúntale "
+    "dónde buscó.",
+]
+_ENTREGA = [
+    "Enséñale el texto completo y pide su visto bueno. Pregúntale lo que falta "
+    "entre [corchetes], de una en una. Su correo puede escribirlo al final.",
+    "Dile con palabras sencillas quién lo revisa, dónde se presenta y hasta "
+    "cuándo. Lo que no está confirmado, dilo así.",
+    "No lo presentes ni llenes formularios por la persona: lo hace ella.",
+]
 _MEDIO = "[correo electrónico]"
 _MOTIVOS = {
     "no_contestaron": "No recibí respuesta dentro del plazo.",
@@ -284,13 +303,17 @@ class ReclamarMixin:
         if malo:
             return {**comun, "texto": None, "pregunta":
                     f"El texto trae {' y '.join(malo)}, y puede perjudicarte. "
-                    "Quítalo y vuelve a intentarlo."}
+                    "Quítalo y vuelve a intentarlo.",
+                    "para_el_asistente": [
+                        "Propón tú una versión con los hechos, sin esas "
+                        "palabras, y pide su visto bueno."]}
         if denuncia and not donde:
             return {**comun, "texto": None, "pregunta":
                     "¿Dónde la buscaste y qué día? Primero revisa el sitio "
                     "oficial (investigar_sitio_oficial da las secciones) y la "
                     "Plataforma Nacional de Transparencia: si ya está "
-                    "publicada, la tienes hoy mismo."}
+                    "publicada, la tienes hoy mismo.",
+                    "para_el_asistente": _BUSCA_TU}
         debe = obligacion(que) if denuncia else None
         if denuncia and not debe:
             avisos.append(
@@ -347,6 +370,10 @@ class ReclamarMixin:
         return {
             **comun,
             "tipo": "denuncia" if denuncia else "recurso",
+            "para_el_asistente": _ENTREGA + ([
+                "Ofrécele también pedir la información: crear_borrador con "
+                "tipo «informacion». Son trámites distintos."]
+                if denuncia else []),
             "texto": texto,
             "quien_revisa": revisa,
             "donde_presentarlo": como,

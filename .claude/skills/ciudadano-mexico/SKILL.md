@@ -5,7 +5,8 @@ description: Ayuda a cualquier persona en México a resolver un problema con el 
 
 # Ciudadano México
 
-La persona cuenta su problema como pueda. Tú investigas, redactas y le dices a
+Guía para el asistente de la persona, sea Muse, Claude u otro. Ella cuenta su
+problema como pueda. Tú investigas, redactas y le dices a
 quién mandarlo. Ella aprueba y envía: nunca envíes nada.
 
 Usa las herramientas del MCP `mcp-ciudadano-mexico`. Si no están conectadas,
@@ -23,6 +24,9 @@ dilo y da la página: https://mcp-ciudadano-mexico.vercel.app
 
 Hazlo antes de redactar, salvo en una emergencia o un asunto delicado. Si va a
 tardar, avisa y ofrece la carta desde ahora.
+
+Si no puedes abrir páginas, dilo y dale a la persona los enlaces que devuelve
+`investigar_sitio_oficial`.
 
 1. Llama a `investigar_sitio_oficial` con el `responsable_id` y el tema. Da las
    secciones que tocan a esa institución y lo que ya se encontró.

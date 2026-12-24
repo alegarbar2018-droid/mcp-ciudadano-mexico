@@ -29,6 +29,9 @@ con `cobertura_catalogo`.
   por SAIMEX y que puede haber plazos suspendidos.
 - El recurso de revisión se puede entregar en la misma oficina que no contestó;
   antes solo se decía que faltaba saber ante quién.
+- Las instrucciones sirven para Muse, Claude o cualquier asistente: le dicen que
+  recorra él los sitios oficiales, qué hacer si no puede abrir páginas y que
+  nunca presente nada por la persona. La página explica cómo conectarlo.
 - Si se trata de una obra o un programa social, explica cómo vigilarlo entre
   vecinos (contraloría social), con su ley y sus límites.
 - Usa documentos que casi nadie consulta: si el ayuntamiento publicó un
