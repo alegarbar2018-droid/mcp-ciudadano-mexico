@@ -52,6 +52,10 @@ _PIDE_REPRESENTANTE = {"diputado", "diputada", "diputacion", "senador",
 _CONTROL_PROPIO = {"corrupcion", "transparencia"}
 
 
+# En una emergencia, lo que la acción inmediata ya dice no se repite.
+_SIN_REPETIR = ("911", "72 horas", "Línea de la Vida")
+_ENLACE = re.compile(r"^(?:Después|También|Si no,) ")
+
 _CARGO_MUNICIPAL = re.compile(
     r"(?:el |la )?(?:alcaldes?a?|president[ea] municipal|ayuntamiento|"
     r"alcaldia|municipio)(?: de(?: la)?)?(?: |$)")
@@ -63,6 +67,21 @@ def _pide_representante(consulta):
                for fin in ("", "s", "es")}
     return bool(sueltas & _PIDE_REPRESENTANTE
                 or re.search(r"\b(?:me|nos) representan?\b", texto))
+
+
+def _despues_del_peligro(emergencia, paso):
+    """El consejo del peligro y luego el trámite, sin repetir ni contradecir.
+
+    Del trámite se quita lo que habla del 911: manda la acción inmediata.
+    """
+    accion = emergencia["accion_inmediata"]
+    dicho = [frase for frase in _SIN_REPETIR if frase in accion]
+    resto = " ".join(trozo for trozo in re.split(r"(?<=[.;]) ", paso)
+                     if not any(frase in trozo for frase in dicho))
+    if not resto:
+        return accion
+    resto = re.sub(r"; (?=[A-Z])", ". ", resto)
+    return f"{accion} Después: {_ENLACE.sub('', resto).rstrip('.;')}."
 
 
 def _pregunta_un_problema(resultados):
@@ -284,9 +303,18 @@ class ResponsablesMixin:
             codigo_postal=None, latitud=None, longitud=None,
             seccion_electoral=None, distrito_federal=None,
             distrito_local=None, permiso_ubicacion=False,
-            precision_ubicacion=None, detalle="resumen"):
+            precision_ubicacion=None, detalle="resumen", tema=None,
+            peligro=None):
+        """Quién debe atender el problema.
+
+        `tema` y `peligro` los indica quien entendió la conversación, para lo
+        que las listas de frases no reconocen.
+        """
         lugar = self.catalogo_nacional.ubicar(
             estado, municipio, colonia, codigo_postal, descripcion)
+        indicado = canon_tema(tema)
+        if tema and not indicado:
+            lugar["avisos"].append(f"No reconozco el tema «{tema}».")
         coordenadas = None
         if latitud is not None and longitud is not None:
             if permiso_ubicacion:
@@ -304,11 +332,12 @@ class ResponsablesMixin:
             "precision_ubicacion": precision_ubicacion,
             "coordenadas": coordenadas,
             "municipio_id": lugar["municipio"] and lugar["municipio"]["id"]}
-        resultados = puntuar(descripcion)
-        respuesta = {"emergencia": detectar_emergencia(descripcion)}
+        resultados = puntuar(descripcion, tema_indicado=indicado)
+        respuesta = {"emergencia": detectar_emergencia(descripcion, peligro)}
         if resultados:
             respuesta.update(self._competencia(
-                resultados, descripcion, lugar))
+                resultados, descripcion, lugar, respuesta["emergencia"],
+                "alta" if indicado else confianza_tema(resultados)))
         else:
             respuesta.update(self._sin_tema(respuesta["emergencia"], lugar))
         tema = respuesta["tema"]
@@ -368,12 +397,12 @@ class ResponsablesMixin:
                            "ayuntamiento o alcaldía",
             "organo_control_escalamiento": "Contraloría de la institución",
             "alternativas": [], "palabras_clave_detectadas": [],
-            # Quien use un asistente puede elegir y repetir la consulta.
             "temas_disponibles": sorted(TEMAS),
-            "como_indicar_tema": "Repite la consulta y agrega al final de "
-                                 "la descripción «tema: nombre_del_tema»."}
+            "como_indicar_tema": "Repite la consulta con el parámetro "
+                                 "«tema» y uno de temas_disponibles."}
 
-    def _competencia(self, resultados, descripcion, lugar):
+    def _competencia(self, resultados, descripcion, lugar, emergencia,
+                     seguro):
         principal = resultados[0]
         tema = principal["tema"]
         datos = TEMAS[tema]
@@ -381,20 +410,18 @@ class ResponsablesMixin:
             tema, descripcion, lugar["clave"], lugar["municipio"])
         directo = self._responsable(destino, datos, lugar)
         faltan = self._datos_faltan(destino, datos, lugar)
-        seguro = confianza_tema(resultados)
-        lugar_seguro = self._confianza_responsable(directo)
-        emergencia = detectar_emergencia(descripcion)
+        lugar_seguro = self._confianza_responsable(directo, destino)
         siguiente = datos["siguiente_paso"]
-        if emergencia and "911" not in siguiente[:80]:
-            siguiente = (f"{emergencia['accion_inmediata']} Después: "
-                         f"{siguiente}")
+        if emergencia:
+            siguiente = _despues_del_peligro(emergencia, siguiente)
         elif "911" not in siguiente:
             # Ninguna lista de frases reconoce todos los peligros: el 911 se
             # menciona siempre. Igual en _sin_tema.
             siguiente = f"{siguiente} Si alguien corre peligro, llama al 911."
         respuesta = {
             "tema": tema, "nivel": destino["nivel"],
-            "confianza": peor_confianza(seguro, lugar_seguro),
+            "confianza": "baja" if lugar["dudoso"] else peor_confianza(
+                seguro, lugar_seguro),
             "confianza_tema": seguro, "confianza_responsable": lugar_seguro,
             "responsable": directo,
             "canal_sugerido": self._canal_sugerido(directo, tema, faltan),
@@ -403,15 +430,19 @@ class ResponsablesMixin:
             "datos_faltan": faltan,
             "avisos": self._avisos(directo, lugar),
             "municipios_posibles": lugar["municipios_posibles"],
-            "coadyuvante": self._coadyuvante(tema, lugar),
+            "coadyuvante": (destino.get("coadyuvante")
+                            or self._coadyuvante(tema, lugar)),
             "organo_control_escalamiento": self._control(
                 directo, datos, tema)["nombre"],
-            "rol_directo": datos["rol"],
+            "rol_directo": destino.get("rol") or datos["rol"],
             "alternativas": [
                 {"tema": r["tema"], "rol": TEMAS[r["tema"]]["rol"],
                  "score": r["score"]} for r in resultados[1:4]],
             "palabras_clave_detectadas":
                 principal["palabras_clave_detectadas"]}
+        if seguro != "alta":
+            # Quien entendió la conversación puede elegir otro y repetir.
+            respuesta["temas_disponibles"] = sorted(TEMAS)
         opciones = sin_vacios(destino.get("opciones", {}))
         if opciones:
             respuesta["opciones_segun_institucion"] = {
@@ -436,15 +467,17 @@ class ResponsablesMixin:
         return {"id": None,
                 "nombre": destino.get("institucion") or datos["institucion"],
                 "titular": None, "titular_estado": "pendiente_verificacion",
-                "rol": datos["rol"], "nivel": destino["nivel"],
+                "rol": destino.get("rol") or datos["rol"],
+                "nivel": destino["nivel"],
                 "territorio": municipio and municipio["territorio"],
                 "contacto": contacto_visible(None),
                 "nota": "Falta un dato para saber a qué oficina exacta "
                         "dirigirte; no se nombra a nadie por suposición."}
 
     @staticmethod
-    def _confianza_responsable(directo):
-        if not directo["id"]:
+    def _confianza_responsable(directo, destino):
+        # Si falta un dato para saber a quién le toca, no hay certeza.
+        if not directo["id"] or destino.get("falta"):
             return "baja"
         # Un órgano por rol no tiene fuente: falta confirmar su nombre.
         return "alta" if directo.get("fuente") else "media"

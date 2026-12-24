@@ -19,6 +19,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 from mcp_ciudadano_mexico import catalogo, store  # noqa: E402
 from mcp_ciudadano_mexico.competencia import (  # noqa: E402
     TEMAS, canon_tema, confianza_tema, detectar_emergencia, puntuar)
+from mcp_ciudadano_mexico.emergencias import (  # noqa: E402
+    TIPOS_EMERGENCIA)
 from mcp_ciudadano_mexico.errores import ErrorDominio  # noqa: E402
 from mcp_ciudadano_mexico.jev import fallback_palabras_clave  # noqa: E402
 from mcp_ciudadano_mexico.store import Almacen  # noqa: E402
@@ -470,6 +472,8 @@ mi vecino es ingeniero y trabaja en la oficina de linea aerea
 # Frase -> tipo de peligro: decide qué se le dice hacer a la persona.
 PELIGRO = """
 [crisis_emocional]
+tengo las pastillas en la mano y me las voy a tomar todas
+mi hija tiene las pastillas en la mano y se las quiere tomar todas
 nos queremos matar mi novia y yo
 quiero pegarme un tiro
 quiero suicidarme
@@ -575,7 +579,16 @@ no hay incendio aqui es en la escuela
 no hay fuego en mi calle es en el parque hay niños
 fuego en el mercado
 estan quemando la basura y ya se paso a los arboles y a una casa
+[humo_encerrado]
+mi vecina se quedó dormida con el anafre prendido adentro y no despierta
+prendimos carbón en el cuarto y todos estamos mareados
+mi familia se intoxicó con el humo del boiler
+se quedó en el carro prendido con la cochera cerrada
 [medica]
+el señor de la tienda está tirado y ya no tiene pulso
+no le siento el pulso a mi abuelo
+encontré a mi hermano colgado
+hay un señor colgado de un árbol
 atropelló un camión a una niña
 mis papás no despiertan
 nos envenenamos con algo y no podemos respirar
@@ -649,6 +662,7 @@ mi mama perdio el conocimiento
 se cayo mi hijo al rio
 mi morra me mando audio despidiendose y dice que se tomo un frasco de pastillas
 [violencia_familiar]
+mi esposo me corretea con el cuchillo
 mi esposo me golpea
 mi novio me amenaza de muerte
 mi pareja me pego anoche
@@ -733,6 +747,8 @@ le pegaron a mi hijo en la escuela
 el papá de un niño lo tiene amarrado
 encontre un bebe en la basura
 [desaparicion]
+se acaban de llevar a mi hermano en una camioneta
+a mi primo se lo llevaron en una camioneta blanca
 mis sobrinas desaparecieron
 se perdieron mis hijos
 mi hija no aparece desde ayer
@@ -770,6 +786,8 @@ me piden dinero para no hacerle daño a mi familia
 unos señores quieren que les pague derecho de piso
 piden dinero para no hacer daño a mi familia
 [violencia_en_curso]
+mi papá llegó tomado y anda con el machete correteando a mi mamá
+un señor viene correteando a la gente con un machete
 me venían siguiendo
 no deja de golpearme
 viene un vecino a pegarme
@@ -821,6 +839,8 @@ acaban de picar a un señor en la parada
 un señor se quiere llevar a un niño a la fuerza en el parque
 un tipo intenta llevarse a mi hija
 [riesgo_electrico]
+le dio toques bien fuerte el refri a mi mamá y no reacciona
+le dio una descarga la lavadora a mi hijo
 los transformadores están tronando
 hay un cable tirado sacando chispas
 hay un cable de alta tension en el piso
@@ -842,6 +862,9 @@ un señor no despierta le cayo un cable de luz encima
 mi niño se quedo pegado a la corriente
 un cable de alta tension esta tirado en la calle mojada
 [desborde]
+se llevó la corriente a un señor en el paso a desnivel
+mi primo iba cruzando y se lo llevó el río
+a mi hijo lo arrastró el agua
 los ríos se desbordaron
 nuestras casas están inundándose
 la presa se esta desbordando
@@ -887,6 +910,16 @@ se abrio un socavon y se trago un carro
 """
 
 SIN_PELIGRO = """
+mi vecino está colgado de la luz
+encontré a mi vecino colgado del cable de la luz
+mi hijo está colgado del celular todo el día
+no me tiembla el pulso para denunciar
+no puedo dormir por el humo del anafre de los tacos
+compré un generador porque la cfe no contesta
+se acaban de llevar a mi mamá al hospital
+la corriente se llevó mi bote de basura
+tengo el recibo en la mano
+los niños corretean en el parque
 no quiero vivir junto a una cantina
 me quiero morir de risa
 mi amigo no aparece en el padron electoral
@@ -1273,6 +1306,38 @@ class TestTemas(unittest.TestCase):
                          "violencia_familiar")
 
 
+class TestTemaIndicado(ConAlmacen):
+    LUGAR = ("Jalisco", "Guadalajara")
+
+    def test_va_primero_y_con_confianza_alta(self):
+        frases = ("algo raro", "hay un bache y no pasa la basura, tampoco "
+                  "hay agua en la escuela y me robaron")
+        for frase in frases:
+            for tema in TEMAS:
+                with self.subTest(frase=frase, tema=tema):
+                    r = self.rutear(frase, *self.LUGAR, tema=tema)
+                    self.assertEqual(r["tema"], tema)
+                    self.assertEqual(r["confianza_tema"], "alta")
+
+    def test_no_sube_la_confianza_en_el_lugar(self):
+        r = self.rutear("algo raro", tema="baches")
+        self.assertEqual(r["confianza"], "baja")
+        self.assertIsNone(r["responsable"]["id"])
+
+    def test_sin_certeza_se_ofrecen_los_temas(self):
+        for frase in ("asdf", "mi hijo no tiene lugar en la secundaria",
+                      "hay un bache"):
+            r = self.rutear(frase, *self.LUGAR)
+            self.assertEqual("temas_disponibles" in r,
+                             r["confianza_tema"] != "alta", frase)
+        self.assertIn("«tema»", self.rutear("asdf")["como_indicar_tema"])
+
+    def test_un_tema_que_no_existe_se_dice(self):
+        r = self.rutear("hay un bache", *self.LUGAR, tema="inventado")
+        self.assertEqual(r["tema"], "baches")
+        self.assertIn("inventado", " ".join(r["avisos"]))
+
+
 class TestEmergencias(ConAlmacen):
     def test_reconoce_el_peligro_y_pone_primero_el_911(self):
         for frase, tipo in por_seccion(PELIGRO):
@@ -1319,6 +1384,61 @@ class TestEmergencias(ConAlmacen):
                       "mi esposo quiere quitarme la vida"):
             self.assertNotIn("Quédate con la persona", detectar_emergencia(
                 frase)["accion_inmediata"])
+
+    def test_el_siguiente_paso_no_contradice_la_accion_inmediata(self):
+        for frase in ("mi hermano se quiere matar y trae un cuchillo",
+                      "mi esposo está armado y dice que se va a dar un "
+                      "balazo"):
+            r = self.rutear(frase)
+            accion = r["emergencia"]["accion_inmediata"]
+            self.assertTrue(r["siguiente_paso"].startswith(accion))
+            self.assertNotIn("no dejes sola", r["siguiente_paso"])
+        # Aunque el tema sea otro, manda el peligro.
+        for tema in TEMAS:
+            r = self.rutear("ayuda", tema=tema, peligro="crisis_emocional")
+            accion = r["emergencia"]["accion_inmediata"]
+            self.assertTrue(r["siguiente_paso"].startswith(accion), tema)
+            self.assertEqual(r["siguiente_paso"].count("911"), 1, tema)
+        # El trámite no se pierde.
+        self.assertIn("SICT", self.rutear(
+            "ayuda", tema="carreteras_federales", peligro="medica")[
+                "siguiente_paso"])
+
+    def test_que_hacer_con_humo_y_con_una_descarga(self):
+        humo = detectar_emergencia(
+            "se quedó dormida con el anafre prendido adentro y no despierta")
+        self.assertRegex(humo["accion_inmediata"], "^Sal ya al aire libre")
+        toques = detectar_emergencia("le dio toques el refri a mi mamá y no "
+                                     "reacciona")
+        self.assertIn("ni a quien recibió la descarga",
+                      toques["accion_inmediata"])
+
+    def test_el_asistente_puede_indicar_el_peligro(self):
+        self.assertIsNone(self.rutear("se le fue chueca")["emergencia"])
+        for tipo in TIPOS_EMERGENCIA:
+            with self.subTest(tipo=tipo):
+                r = self.rutear("se le fue chueca", peligro=tipo)
+                e = r["emergencia"]
+                self.assertEqual(e["tipo"], tipo)
+                self.assertEqual(e["telefonos"][0]["numero"], "911")
+                self.assertTrue(r["siguiente_paso"].startswith(
+                    e["accion_inmediata"]))
+
+    def test_un_peligro_indicado_no_quita_el_detectado(self):
+        frase = "huele a gas y mi hermano se quiere matar"
+        solo = detectar_emergencia(frase)
+        ambos = self.rutear(frase, peligro="violencia_familiar")["emergencia"]
+        self.assertEqual(ambos["tipo"], "violencia_familiar")
+        self.assertEqual(ambos["tambien"], {
+            c: solo[c] for c in ("tipo", "accion_inmediata")})
+        numeros = [t["numero"] for t in ambos["telefonos"]]
+        self.assertEqual(numeros[0], "911")
+        self.assertEqual(len(numeros), len(set(numeros)))
+        self.assertIn("079, opción 1", numeros)
+        self.assertLessEqual({t["numero"] for t in solo["telefonos"]},
+                             set(numeros))
+        self.assertEqual(
+            self.rutear(frase, peligro=solo["tipo"])["emergencia"], solo)
 
     def test_va_primero_en_todas_las_respuestas(self):
         frase = "huele a gas en mi casa"
@@ -1467,16 +1587,33 @@ class TestTerritorio(ConAlmacen):
                              "mun-14039")
             self.assertEqual(self.rutear(frase)["municipios_posibles"], [])
 
-    def test_dos_lugares_distintos_se_aclaran_antes_de_nombrar(self):
-        zapopan, cdmx = ("Jalisco", "Zapopan"), ("CDMX", None)
+    def test_otro_lugar_en_el_texto_baja_la_confianza_y_no_borra(self):
+        """El otro lugar puede ser donde trabaja o parte de una dirección."""
+        for frase, lugar, clave, id_, posibles in (
+                ("Hay un bache en Ecatepec, Estado de México",
+                 ("Jalisco", "Zapopan"), "14", "mun-14120",
+                 {"mun-15033", "mun-14120"}),
+                ("Trabajo en Monterrey, Nuevo León pero el bache está frente "
+                 "a mi casa", ("Nuevo León", "Apodaca"), "19", "mun-19006",
+                 {"mun-19039", "mun-19006"}),
+                ("Hay un bache en Emiliano Zapata, Morelos y Juárez",
+                 ("Puebla", "Puebla"), "21", "mun-21114",
+                 {"mun-17008", "mun-21114"}),
+                ("Hay un bache en Nezahualcóyotl, México", ("CDMX", None),
+                 "09", None, {"mun-15058"})):
+            with self.subTest(frase=frase, lugar=lugar):
+                self.assertEqual(self.ubicar(*lugar, texto=frase)["clave"],
+                                 clave)
+                r = self.rutear(frase, *lugar)
+                self.assertEqual(r["responsable"]["id"], id_)
+                self.assertEqual(r["confianza"], "baja")
+                self.assertIn("Confirma dónde", r["avisos"][0])
+                self.assertEqual(
+                    {m["id"] for m in r["municipios_posibles"]}, posibles)
+
+    def test_datos_que_se_contradicen_no_nombran_a_nadie(self):
         dos_estados = ("CDMX", "Benito Juárez, Quintana Roo")
         for frase, lugar, posibles in (
-                ("Hay un bache en Ecatepec, Estado de México", zapopan,
-                 {"mun-15033", "mun-14120"}),
-                ("Hay un bache en Tonalá, Jalisco", zapopan,
-                 {"mun-14101", "mun-14120"}),
-                ("Hay un bache en Nezahualcóyotl, México", cdmx,
-                 {"mun-15058"}),
                 ("hay un bache", dos_estados, {"mun-09014", "mun-23005"}),
                 ("no hay agua", dos_estados, {"mun-09014", "mun-23005"})):
             with self.subTest(frase=frase, lugar=lugar):
@@ -1486,8 +1623,6 @@ class TestTerritorio(ConAlmacen):
                 self.assertIn("Confirma", " ".join(r["avisos"]))
                 self.assertEqual(
                     {m["id"] for m in r["municipios_posibles"]}, posibles)
-        mismo_estado = self.ubicar(*zapopan, texto="en Tonalá, Jalisco")
-        self.assertEqual(mismo_estado["clave"], "14")
 
     def test_un_lugar_repetido_o_una_calle_no_contradicen(self):
         zapopan = ("Jalisco", "Zapopan")
@@ -1548,7 +1683,7 @@ class TestInstituciones(ConAlmacen):
                 ("fuga de agua", cdmx, "ent-09-agua"),
                 ("drenaje tapado", cdmx, "ent-09-agua"),
                 ("hay un bache", cdmx, "mun-09003"),
-                ("me robaron", cdmx, "ent-09-seguridad"),
+                ("me robaron", cdmx, "ent-09-fiscalia"),
                 ("fuga de agua", ("Nuevo León", "Monterrey"), "ent-19-agua"),
                 ("fuga de agua", guadalajara, "mun-14039"),
                 ("no hay medicina en el imss", guadalajara, "imss"),
@@ -1574,6 +1709,17 @@ class TestInstituciones(ConAlmacen):
                 ("tala ilegal en el bosque", guadalajara, "profepa")):
             with self.subTest(frase=frase, lugar=lugar):
                 self.assertEqual(self.id_de(frase, *lugar), esperado)
+
+    def test_si_falta_un_dato_la_confianza_es_baja(self):
+        r = self.rutear("quiero información pública", *self.JALISCO)
+        self.assertEqual(r["responsable"]["id"], "fed-transparencia")
+        self.assertEqual(r["confianza_responsable"], "baja")
+
+    def test_el_rol_no_dice_profedet_si_el_patron_es_un_gobierno(self):
+        r = self.rutear("Trabajo en el ayuntamiento y me despidieron",
+                        *self.JALISCO)
+        self.assertNotIn("PROFEDET", r["responsable"]["rol"])
+        self.assertNotIn("PROFEDET", r["rol_directo"])
 
     def test_el_nombre_de_una_calle_no_es_una_institucion(self):
         guadalajara = self.JALISCO

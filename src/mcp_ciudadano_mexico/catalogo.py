@@ -334,30 +334,24 @@ class CatalogoNacional:
                     break
         return hallados
 
-    def _comparar_lugares(self, nombre, clave, otra, mun, texto):
-        """(aviso, municipios) si la persona dio dos lugares distintos."""
-        if clave and otra and otra != clave:
-            llamados = self.municipios_llamados(nombre)
-            return (f"Diste dos estados: {ESTADOS[clave]} y {ESTADOS[otra]}. "
-                    "Confirma cuál es.",
-                    [m for m in llamados
-                     if m["clave_entidad"] in (clave, otra)] or llamados)
+    def _otro_lugar_en_texto(self, texto, clave, mun):
+        """Municipios que la descripción nombra fuera del lugar indicado."""
+        if not clave:
+            return []
         dichos = self._municipios_con_estado(texto)
         coincide = (mun in dichos if mun else
                     clave in {m["clave_entidad"] for m in dichos})
-        if not dichos or coincide or not (mun or clave):
-            return None, []
-        indicado = mun["territorio"] if mun else ESTADOS[clave]
-        return (f"Indicaste {indicado}, pero mencionas "
-                f"{dichos[0]['territorio']}. Confirma el lugar.",
-                [mun, *dichos] if mun else dichos)
+        return [] if coincide else dichos
 
     def ubicar(self, estado=None, municipio=None, colonia=None,
                codigo_postal=None, texto=None):
         """Lugar del problema por clave INEGI, sin suponer lo que no consta.
 
-        {clave, municipio, colonia, avisos, contradice, municipios_posibles}
-        contradice: los datos señalan dos lugares y la persona debe aclarar.
+        {clave, municipio, colonia, avisos, contradice, dudoso,
+        municipios_posibles}
+        contradice: los datos señalan dos lugares; no se elige ninguno.
+        dudoso: el texto nombra otro lugar. Puede ser donde trabaja, así que
+        se conserva el que la persona indicó y se le pide confirmarlo.
         """
         avisos, posibles, mun = [], [], None
         nombre, _, resto = str(municipio or "").partition(",")
@@ -402,15 +396,28 @@ class CatalogoNacional:
             clave = mun["clave_entidad"]
         contradice = bool(clave and not mun and posibles and clave not in {
             m["clave_entidad"] for m in posibles})
-        aviso, lugares = self._comparar_lugares(
-            nombre, clave, otra, mun, texto)
-        if aviso:
-            avisos.append(aviso)
-            contradice, mun, col, posibles = True, None, None, lugares
-            if {m["clave_entidad"] for m in lugares} != {clave}:
+        otros = []
+        if clave and otra and otra != clave:
+            avisos.append(f"Diste dos estados: {ESTADOS[clave]} y "
+                          f"{ESTADOS[otra]}. Confirma cuál es.")
+            llamados = self.municipios_llamados(nombre)
+            posibles = [m for m in llamados
+                        if m["clave_entidad"] in (clave, otra)] or llamados
+            contradice, mun, col = True, None, None
+            if {m["clave_entidad"] for m in posibles} != {clave}:
                 clave = None  # ni el estado es seguro
+        else:
+            otros = self._otro_lugar_en_texto(texto, clave, mun)
+        if otros:
+            indicado = mun["territorio"] if mun else ESTADOS[clave]
+            avisos.insert(0, f"Indicaste {indicado}, pero mencionas "
+                          f"{otros[0]['territorio']}. Confirma dónde está el "
+                          f"problema: por ahora uso {indicado}.")
+            posibles = [mun] if mun else posibles
+            posibles = posibles + [m for m in otros if m not in posibles]
         return {"clave": clave, "municipio": mun, "colonia": col,
                 "avisos": avisos, "contradice": contradice,
+                "dudoso": bool(otros),
                 "municipios_posibles": [
                     sin_vacios({"id": m["id"], "municipio": m["nombre"],
                                 "estado": m["estado"], "cvegeo": m["cvegeo"],

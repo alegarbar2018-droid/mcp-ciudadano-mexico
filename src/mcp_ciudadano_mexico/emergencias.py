@@ -2,7 +2,8 @@
 
 Ante la duda se prefiere avisar de más: el aviso no bloquea la respuesta
 normal. Solo una negación clara («no huele a gas») quita la señal. El 911
-siempre va primero.
+siempre va primero. Estas listas no lo ven todo: el asistente, que entiende
+la conversación, puede indicar el tipo de peligro.
 """
 
 import re
@@ -193,7 +194,7 @@ _AGREDE = (
     r"(?:da|dan|dio|met\w+) (?:\w+ ){0,2}(?:madriza|golpiza|paliza|golpes|"
     r"cachetad\w+|patadas?|punetazos?)|"
     r"(?:ahorc|asfixi|estrangul|pate[ao]|cachete|empuj|maltrat|lastim|"
-    r"agred|apunal|acuchill|encerr|tortur|manose|violent|insult|humill|"
+    r"agred|apunal|acuchill|corret|encerr|tortur|manose|violent|insult|humill|"
     r"persig|acos)\w*|tiene encerrad\w+|sigue a todos|"
     r"(?:hace|hizo|hacer|haga) dano|quitar la vida)")
 _LE = r"(?:me|nos|les?|l[oa]s?)"
@@ -235,6 +236,12 @@ _MATARME, _MATARSELE = (
     rf"(?:dar|pegar){pron} un (?:tiro|balazo)|"
     rf"(?:aventar|tirar|lanzar|arrojar){pron} (?:\w+ ){{1,3}}{_ALTURA})"
     for pron in ("me", "se"))
+_PARA_MATARSE = (r"(?:pastillas|veneno|raticida|navaja|cuchillo|pistola|"
+                 r"soga|cuerda)")
+_NO_DE_LA_LUZ = (r"(?! (?:del?|al?|en) (?:(?:el|la|los|mi|su) )?(?:luz|"
+                 r"cables?|postes?|red|internet|medidor|diablito|"
+                 r"transformador|celular|telefono|linea|llamada|agua)\b)")
+_CAUCE = r"(?:la (?:corriente|creciente)|el (?:agua|rio|arroyo|canal))"
 _RIO = r"(?:presa|represa|rio|dique|arroyo|canal|laguna)(?:e?s)?"
 _MURO = (r"(?:bardas?|muros?|pared(?:es)?|techos?|casas?|edificios?|losas?|"
          r"puentes?|cerros?|construccion|balcon|andamios?|piso de arriba)")
@@ -271,6 +278,11 @@ _CRISIS = (
     rf"\bse (?:\w+ )?{_ELLA} {_MATARSE}",
     rf"\b{_YO} {_MATARME}",
     r"\bquitarme la vida\b|\bse como matarme\b",
+    # "Tengo las pastillas en la mano y me las voy a tomar todas".
+    rf"\b(?:tengo|tiene|trae) (?:{_UNA} )?(?:\w+ de )?{_PARA_MATARSE} "
+    r"en la mano\b",
+    rf"\b(?:me l[oa]s (?:\w+ )?{_YO}|se l[oa]s (?:\w+ )?{_ELLA}) "
+    r"(?:tomar|tragar) (?:tod|junt)[oa]s\b",
     r"\b(?:tengo|compre|consegui|junte|guarde|busco|buscando) "
     r"(?:(?!miedo\b|que\b|a\b)\w+ ){0,4}(?:para|como) matarme\b",
     rf"\b{_ELLA} {_MATARSELE}",
@@ -343,7 +355,31 @@ _BALACERA = (
     r"(?:(?!herid)\w+ ){0,3}(?:balazos?|balacera|disparos|disparando|"
     r"tiroteo)\b",
 )
+# Quemar carbón o gasolina sin ventilación puede matar, aunque no huela.
+_QUEMA = (r"(?:anafres?|braseros?|carbon|lena|fogata|boiler|calenton|"
+          r"calentador|generador|planta de luz)")
+_ENCERRADO = (r"(?:adentro|dentro|encerrad\w+|cerrad[oa]s?|"
+              r"en (?:el|la|su|mi) (?:cuart(?:o|ito)|recamara|casa|bano))")
+_SE_INTOXICA = (
+    r"(?:no (?:se )?(?:despierta|reacciona|respira)n?|"
+    r"desmay\w+|mare(?:o|a|an|ado|ada|ados|adas|ando|aron)|intoxic\w+)")
+_HUMO_ENCERRADO = (
+    rf"\b{_QUEMA}\b.{{0,60}}\b{_SE_INTOXICA}\b",
+    rf"\b{_SE_INTOXICA}\b.{{0,60}}\b{_QUEMA}\b",
+    r"\bintoxic\w+ (?:\w+ ){0,2}humo\b",
+    r"\b(?:anafre|brasero|carbon|generador|planta de luz)\b.{0,20}"
+    rf"\b(?:prendid|encendid)[oa]s?\b.{{0,20}}\b{_ENCERRADO}\b",
+    r"\b(?:dorm|duerm)\w* (?:\w+ ){0,3}con (?:el |un )?"
+    r"(?:anafre|brasero|carbon)\b",
+    rf"\b(?:motor|{_VEHICULO}) (?:prendid|encendid)[oa] .{{0,30}}"
+    rf"\b(?:cochera|garage|garaje) (?:\w+ )?{_ENCERRADO}\b",
+    r"\bmonoxido\b",
+)
 _CORRIENTE = (
+    # la descarga de un aparato, un contacto o un poste
+    r"\b(?:da|dan|dando|dio|dieron) (?:de |un[oa]s? )?toques\b",
+    rf"\b{_LE} (?:esta )?(?:dio|dando) (?:\w+ ){{0,2}}"
+    r"(?:descarga|corrientazo|corriente)\b",
     r"\belectrocut(?:o|e|aron|ad[oa]s?|ando\w*)\b",
     r"\b(?:pegad|agarrad)[oa] (?:al?|del?) (?:la )?(?:cable|corriente)\b",
     rf"\bcayo (?:un |el )?{_CABLE}",
@@ -353,8 +389,23 @@ _ARRASTRA_EL_AGUA = (
     r"\b(?:corriente|agua|rio|arroyo) (?:se (?:esta )?llev\w+|"
     r"arrastr\w+) (?:a|al|un|una|el|la|los|varios) (?:\w+ )?(?:carros?|"
     rf"coches?|camionetas?|{_PERSONA})\b",
+    # se llevó la corriente a un señor, se lo llevó el río
+    rf"\b(?:se llev|arrastr)\w+ {_CAUCE} (?:a |al )(?:{_UNA} )?(?:\w+ )?"
+    rf"{_PERSONA}\b",
+    rf"\b(?:se l[oa]s? llev|(?:me|nos|l[oa]s?) arrastr)\w+ {_CAUCE}\b",
+    rf"\b{_CAUCE} (?:se l[oa]s? (?:esta )?llev|(?:me|nos|l[oa]s?) "
+    r"(?:esta )?arrastr)\w+\b",
 )
 _MEDICA = (
+    r"\b(?:sin|no (?:(?:l[ea]s?|se) )*(?:tiene|tenia|hay|encuentr\w+|"
+    r"sient[oe]n?)(?: el)?) pulso\b",
+    # una persona colgada, no quien se cuelga de la luz
+    rf"\b(?:encontr\w+|hall\w+|vi|vimos|hay|amanecio)\b"
+    rf"(?=.{{0,30}}\b{_PERSONA}\b).{{0,30}}\bcolgad[oa]s?\b{_NO_DE_LA_LUZ}",
+    rf"\bl[oa]s? (?:encontr|hall)\w+ colgad[oa]s?\b{_NO_DE_LA_LUZ}",
+    rf"\b{_PERSONA} (?:\w+ ){{0,3}}colgad[oa]s? (?:del?|en) (?:\w+ )?"
+    r"(?:techo|arbol|viga|puente|cuarto|bano|soga|cuerda|lazo|reata|"
+    r"ventilador|cinturon)\b",
     r"\bno (?:respiran?|estan? respirando|despiertan?|reaccionan?|"
     r"(?:pued(?:o|en?)|podemos) respirar)\b",
     r"\b(?:me|les?|nos) falta (?:el aire|la respiracion)\b",
@@ -512,6 +563,12 @@ _DESAPARICION = (
     r"\b(?:secuestraron|secuestro|levantaron|se llevaron|"
     r"se robaron) (?:a|al) (?:mi|un[oa]?|su|la|nuestr[oa]|"
     rf"{_PERSONA})\b(?! .{{0,12}}\b(?:hospital|ministerio|separos))",
+    # se acaban de llevar a mi hermano; a mi primo se lo llevaron en un carro
+    rf"\bse (?:lo |la )?(?:acaban de|estan) llev(?:ar|ando) a {_UNA} "
+    rf"{_PERSONA}\b(?! .{{0,12}}\b(?:hospital|clinica|doctor|ministerio|"
+    r"separos|urgencias))",
+    rf"\b{_PERSONA}\b.{{0,30}}\bse l[oa]s? (?:acaban de )?llev(?:aron|ar) "
+    rf"en (?:un|una) (?:\w+ )?{_VEHICULO}\b",
     rf"\b(?:se llev|arrebat)(?:o|aron) a {_UNA} (?:\w+ )?{_PERSONA} "
     r"(?:\w+ ){0,3}a la fuerza\b",
     r"\bme (?:secuestraron|tienen secuestrad)",
@@ -617,6 +674,10 @@ _VIOLENCIA = (
     rf"\b(?:{_EXTRANO}|estan|quieren)\b.{{0,25}}\b(?:abrir|forz\w+|"
     r"tumba\w*|tira\w*|patea\w*) (?:la|mi) (?:puerta|chapa|reja)\b",
     r"\b(?:rina|golpiza)\b",
+    # anda con el machete correteando a mi mamá
+    rf"\b{_ARMA}\b.{{0,30}}\bcorret\w+ (?:a {_UNA} )?(?:\w+ )?{_PERSONA}\b",
+    rf"\b(?:corret|persig|persigu)\w+ .{{0,40}}\bcon (?:un|una|el|la|su) "
+    rf"{_ARMA}\b",
 )
 _ELECTRICO = (
     r"\bcables?\b.{0,25}"
@@ -633,7 +694,6 @@ _ELECTRICO = (
     r"\b(?:ech|sac|sal|avient)\w+ (?:\w+ )?chispas\b",
     r"\bpostes?\b.{0,25}\b(?:cayo|cayeron|caido|cayendo|caerse|caer|"
     r"tirado|ladeado)\b|\bcayo (?:\w+ ){1,2}poste\b",
-    r"\b(?:da|dan|dando|dio) (?:de )?toques\b",
 )
 _DERRUMBE = (
     r"\b(?:socavon|hoyo|hundimiento|tierra)\b.{0,15}\bse trago\b",
@@ -675,6 +735,7 @@ _SENALES = (
     #    que las personas heridas o atrapadas.
     ("gas", _GAS),
     ("incendio", _INCENDIO),
+    ("humo_encerrado", _HUMO_ENCERRADO),
     ("violencia_en_curso", _BALACERA),
     ("riesgo_electrico", _CORRIENTE),
     ("desborde", _ARRASTRA_EL_AGUA),
@@ -711,6 +772,10 @@ _ACCION = {
         "apagadores. Cierra la llave del gas y abre ventanas solo si puedes "
         "hacerlo sin riesgo."),
     "incendio": "Aléjate, avisa a quienes estén cerca y llama al 911.",
+    "humo_encerrado": (
+        "Sal ya al aire libre y llama al 911 desde afuera: ese aire puede "
+        "matar aunque no huela. Abre puertas y saca a los demás solo si "
+        "puedes hacerlo sin quedarte adentro. No vuelvas a entrar."),
     "medica": (
         "Llama al 911 ahora, di dónde estás y sigue sus indicaciones. No "
         "muevas a una persona herida, salvo que corra más peligro ahí."),
@@ -732,8 +797,10 @@ _ACCION = {
         "Resguárdate, aléjate de ventanas y llama al 911 cuando sea seguro. "
         "No intervengas ni grabes si eso te expone."),
     "riesgo_electrico": (
-        "No te acerques ni toques nada, tampoco el agua cercana. Aleja a la "
-        "gente, llama al 911 y repórtalo a CFE en el 071."),
+        "No te acerques ni toques nada: ni a quien recibió la descarga ni el "
+        "agua cercana. Aleja a la gente y llama al 911. Si es en casa, corta "
+        "la luz solo si puedes sin riesgo; si es en la calle, repórtalo a CFE "
+        "en el 071."),
     "desborde": (
         "Ve a un lugar alto y llama al 911. No cruces a pie ni en coche una "
         "corriente de agua."),
@@ -741,6 +808,9 @@ _ACCION = {
         "Aléjate de muros, techos y postes dañados, y llama al 911. No entres "
         "ni muevas escombros: puede caer más. Di si hay personas atrapadas."),
 }
+
+# Los tipos que el asistente puede indicar.
+TIPOS_EMERGENCIA = tuple(_ACCION)
 
 _CONSULTADO = "2026-12-24"
 
@@ -797,14 +867,25 @@ def tipo_emergencia(texto):
                  if any(p.search(limpio) for p in patrones)), None)
 
 
-def detectar_emergencia(texto):
-    """{tipo, accion_inmediata, telefonos}, con el 911 primero, o None."""
-    tipo = tipo_emergencia(texto)
-    if not tipo:
+def detectar_emergencia(texto, indicado=None):
+    """{tipo, accion_inmediata, telefonos}, con el 911 primero, o None.
+
+    `indicado` es el tipo que notó el asistente: va primero. Si el texto
+    señala otro, también se avisa y no se pierde ningún teléfono.
+    """
+    tipos = [t for t in dict.fromkeys((indicado, tipo_emergencia(texto)))
+             if t in _ACCION]
+    if not tipos:
         return None
-    return {
-        "tipo": tipo,
-        "accion_inmediata": _ACCION[tipo],
-        "telefonos": [dict(t) for t in (
-            _T911, *_OTROS_TELEFONOS.get(tipo, []))],
+    telefonos = [_T911]
+    for tipo in tipos:
+        telefonos += _OTROS_TELEFONOS.get(tipo, [])
+    emergencia = {
+        "tipo": tipos[0],
+        "accion_inmediata": _ACCION[tipos[0]],
+        "telefonos": [dict(t) for t in telefonos],
     }
+    if len(tipos) > 1:
+        emergencia["tambien"] = {"tipo": tipos[1],
+                                 "accion_inmediata": _ACCION[tipos[1]]}
+    return emergencia

@@ -9,8 +9,7 @@ import re
 
 from .catalogo import de_estado
 from .competencia import (
-    TEMAS, institucion_nombrada, sin_nombres_de_lugar,
-    trabaja_para_gobierno_local)
+    TEMAS, empleo_publico, institucion_nombrada, sin_nombres_de_lugar)
 from .territorio import ESTADOS, norm
 
 TEMAS_FEDERALES = {
@@ -53,6 +52,17 @@ EXCEPCIONES = {
 # Donde el organismo conocido solo atiende algunos municipios; en los demás de
 # esa entidad no consta quién da el servicio y se pide el dato.
 _SOLO_ATIENDE = {"02": {"mun-02004", "mun-02005"}}
+# Siglas del organismo, que valen solo en su estado.
+_SIGLAS_DE_AGUA = {("02", "cespt"): "ent-02-agua",
+                   ("22", "cea"): "ent-22-agua",
+                   ("22", "japam"): "mun-22016-area-odapas"}
+_FALTA_EL_ORGANISMO = ("el nombre del organismo que aparece en tu recibo de "
+                       "agua")
+_FUNDAMENTO_AGUA = (
+    "Empieza por tu ayuntamiento, pero revisa en tu recibo qué organismo da "
+    "el servicio de agua y drenaje: puede ser municipal, estatal, "
+    "intermunicipal o una empresa concesionaria. Aquí no consta cuál es en "
+    "tu municipio.")
 _FUNDAMENTO_EXCEPCION = {
     "09": "En la Ciudad de México este servicio está a cargo del Gobierno "
           "de la Ciudad, no de la alcaldía.",
@@ -123,6 +133,30 @@ _HUMO = re.compile(r"\b(?:humo|humareda|hollin|el aire en)\b")
 _DANO_NATURAL = re.compile(
     r"\b(?:tir[aeo]|descarg|desech|viert|verti|tala|desmont|quem)\w*|"
     r"\bcontamin\w+ (?:el|la|los|las) (?:rio|arroyo|laguna|bosque)")
+# ---------- delito ya ocurrido o falta de vigilancia ----------
+_YA_PASO = re.compile(
+    r"\b(?:robaron|asaltaron|despojaron|arrebataron|amenazaron|"
+    r"cristalearon|balearon|"
+    r"(?:me|nos|les?) (?:robo|asalto|despojo|arrebato|amenazo|quito|"
+    r"quitaron|han? (?:robado|asaltado|amenazado))|"
+    r"(?:entr|met)\w+ a robar|(?:entraron|metieron) a (?:mi|la|su) \w+|"
+    r"abrieron (?:el|la|mi|su) \w+|(?:fui|fuimos|fue) victimas?|"
+    r"(?:hubo|sufri|sufrimos|reportar) (?:un |el )?(?:robo|asalto))\b")
+_EN_CURSO = re.compile(
+    r"\b(?:ahorita|ahora mismo|en este momento|"
+    r"estan? (?:rob|asalt|amenaz|golpe|dispar|entr|met|persig)\w+ndo|"
+    r"siguen? (?:aqui|ahi|adentro|afuera))\b")
+_DENUNCIA = re.compile(r"\bdenunci")
+_FALTA_VIGILANCIA = re.compile(
+    r"\b(?:mas|faltan?|sin|no hay|queremos|quiero|necesitamos|pedimos) "
+    r"(?:\w+ ){0,2}(?:vigilancia|policias?|patrull\w+|rondin(?:es)?)\b|"
+    r"\b(?:patrulla|policia)s? (?:casi )?(?:nunca|no) (?:pasa|viene|llega)|"
+    r"\b(?:nunca|no) (?:pasa|viene|llega)n? (?:las? |una )?"
+    r"(?:patrulla|policia)")
+_DESALOJO = re.compile(
+    r"\bdesaloj|\b(?:sacar|sacarme|sacarnos|echar|echarme|echarnos|correr|"
+    r"correrme|corrernos) de (?:la|mi|nuestra|esta) (?:casa|vivienda)\b|"
+    r"\bsin orden (?:de|del) (?:un )?juez")
 _NOTA_POR_ROL = ("Oficina identificada por su función. Confirma el nombre "
                  "oficial, la persona titular y el canal en el sitio de la "
                  "institución.")
@@ -194,29 +228,46 @@ class Ruteador:
         """{id, nivel} y, si hace falta: institucion, rol, falta, opciones,
         fundamento. id None: no basta lo dicho para saber a quién dirigirse.
         """
+        if tema == "laboral":
+            return self._laboral(descripcion)
+        texto = sin_nombres_de_lugar(norm(descripcion))
         regla = getattr(self, f"_{tema}", None)
         if regla:
             inst = institucion_nombrada(
                 descripcion, la_propia=tema in _TEMAS_DE_AFILIACION)
-            return regla(inst, sin_nombres_de_lugar(norm(descripcion)),
-                         clave, municipio)
+            return regla(inst, texto, clave, municipio)
         if tema in TEMAS_FEDERALES:
             return {"id": TEMAS_FEDERALES[tema], "nivel": "federal"}
         if tema in TEMAS_ESTATALES:
             return self._en_estado(clave, TEMAS_ESTATALES[tema])
+        if TEMAS[tema]["nivel"] != "municipal":
+            return {"id": None, "nivel": TEMAS[tema]["nivel"]}
+        return self._en_lo_local(tema, clave, municipio, texto)
+
+    def _en_lo_local(self, tema, clave, municipio, texto):
+        """Servicio del ayuntamiento, salvo donde lo da alguien más."""
         if (clave, tema) in EXCEPCIONES:
-            return {**self._excepcion(clave, tema, municipio),
+            return {**self._excepcion(clave, tema, municipio, texto),
                     "fundamento": _FUNDAMENTO_EXCEPCION[clave]}
-        if TEMAS[tema]["nivel"] == "municipal":
-            return {"id": self.municipal(municipio, tema),
-                    "nivel": "municipal"}
-        return {"id": None, "nivel": TEMAS[tema]["nivel"]}
+        destino = {"id": self.municipal(municipio, tema),
+                   "nivel": "municipal"}
+        # Solo hay certeza si el organismo está en el catálogo, con fuente.
+        if AREAS_POR_TEMA.get(tema) == "odapas" and (
+                destino["id"] not in self.ids_de_areas):
+            destino.update(falta=_FALTA_EL_ORGANISMO,
+                           fundamento=_FUNDAMENTO_AGUA)
+        return destino
 
     def _en_estado(self, clave, organo):
         return {"id": self.estatal(clave, organo), "nivel": "estatal"}
 
-    def _excepcion(self, clave, tema, municipio):
+    def _excepcion(self, clave, tema, municipio, texto):
         """Quién da el servicio donde no lo da el ayuntamiento."""
+        if AREAS_POR_TEMA.get(tema) == "odapas":
+            for (entidad, siglas), id_ in _SIGLAS_DE_AGUA.items():
+                if entidad == clave and siglas in texto.split():
+                    return {"id": id_, "nivel": "estatal" if
+                            id_.startswith("ent-") else "municipal"}
         local = self.municipal(municipio, tema)
         if local in _ORGANOS_CONOCIDOS:
             return {"id": local, "nivel": "municipal"}
@@ -225,28 +276,47 @@ class Ruteador:
             return {"id": None, "nivel": "por_confirmar",
                     "institucion": "El organismo que aparece en tu recibo de "
                                    "agua",
-                    "falta": "el nombre del organismo que aparece en tu "
-                             "recibo de agua",
+                    "falta": _FALTA_EL_ORGANISMO,
                     "opciones": {"si el recibo es del ayuntamiento": local}}
         return self._en_estado(clave, EXCEPCIONES[clave, tema])
 
-    def _laboral(self, _inst, texto, _clave, _municipio):
-        """PROFEDET, salvo si el patrón es un gobierno estatal o municipal."""
-        if not trabaja_para_gobierno_local(texto):
+    def _seguridad_local(self, _inst, texto, clave, municipio):
+        """Un delito ya ocurrido se denuncia; la vigilancia es municipal."""
+        policia = self._en_lo_local(
+            "seguridad_local", clave, municipio, texto)
+        ocurrio, denuncia = _YA_PASO.search(texto), _DENUNCIA.search(texto)
+        if _EN_CURSO.search(texto) or not (ocurrio or denuncia):
+            return policia
+        fiscalia = self._en_estado(clave, "fiscalia")
+        if _FALTA_VIGILANCIA.search(texto) and not (ocurrio and denuncia):
+            return {**policia, "opciones": {
+                "para denunciar un delito": fiscalia["id"]}}
+        return {**fiscalia, "institucion": "Fiscalía del estado",
+                "coadyuvante": "Policía municipal, para vigilancia y apoyo",
+                "opciones": {"para pedir vigilancia": policia["id"]},
+                "fundamento": "Un delito que ya ocurrió se denuncia en la "
+                              "fiscalía del estado. La policía municipal "
+                              "apoya con vigilancia y prevención."}
+
+    @staticmethod
+    def _laboral(descripcion):
+        """PROFEDET, salvo si el patrón es un gobierno o algo público."""
+        if not empleo_publico(descripcion):
             return {"id": "profedet", "nivel": "federal"}
         return {"id": None, "nivel": "por_confirmar",
-                "institucion": "La autoridad laboral para servidores "
-                               "públicos de tu estado, por confirmar",
-                "rol": "Atiende los conflictos de trabajo con un gobierno "
-                       "estatal o municipal",
+                "institucion": "La autoridad laboral para quienes trabajan "
+                               "en el gobierno, por confirmar",
+                "rol": "Atiende los conflictos de trabajo con un gobierno o "
+                       "una institución pública",
                 "falta": TEMAS["laboral"]["datos_faltan"][0],
                 "opciones": {
                     "si trabajas para una empresa (orientación)": "profedet"},
-                "fundamento": "Si tu patrón es un gobierno estatal o "
-                              "municipal, no consta en fuente oficial "
-                              "qué autoridad atiende tu caso: pregúntalo en "
-                              "tu estado cuanto antes. PROFEDET puede "
-                              "orientarte si trabajas para una empresa."}
+                "fundamento": "Si trabajas para un gobierno o una "
+                              "institución pública, sea municipal, estatal o "
+                              "federal, no consta en fuente oficial qué "
+                              "autoridad atiende tu caso: confírmalo cuanto "
+                              "antes. PROFEDET puede orientarte si trabajas "
+                              "para una empresa."}
 
     def _salud(self, inst, _texto, clave, _municipio):
         if inst and inst["ref"] in ("imss", "issste"):
@@ -317,6 +387,19 @@ class Ruteador:
                      r"(?:gratis|gratuit\w+|public\w+|de oficio)|"
                      r"\bdefensoria", texto):
             return self._en_estado(clave, "defensoria")
+        # Con un juicio ya abierto toca el juzgado; si no, primero defensa.
+        if _DESALOJO.search(texto) and not re.search(
+                r"(?<!sin )\b(?:juicio|demand|juzgado|expediente)", texto):
+            return {**self._en_estado(clave, "defensoria"),
+                    "opciones": {
+                        "si ya hay un juicio": self.estatal(
+                            clave, "judicial"),
+                        "si te amenazan o te sacan por la fuerza":
+                            self.estatal(clave, "fiscalia")},
+                    "fundamento": "La defensoría pública orienta gratis sobre "
+                                  "cómo defenderte. Si te amenazan o te sacan "
+                                  "por la fuerza, también puedes denunciar en "
+                                  "la fiscalía."}
         if re.search(r"\b(?:juici|juzgad|juez|divorci|custodia|sentencia|"
                      r"pension|demand|testament|herencia|desalojo)", texto):
             return self._en_estado(clave, "judicial")

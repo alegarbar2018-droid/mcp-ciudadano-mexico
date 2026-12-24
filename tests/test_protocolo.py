@@ -21,11 +21,14 @@ RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.insert(0, os.path.join(RAIZ, "src"))
 
 from mcp_ciudadano_mexico import __version__, casos  # noqa: E402
+from mcp_ciudadano_mexico.emergencias import (  # noqa: E402
+    TIPOS_EMERGENCIA)
 from mcp_ciudadano_mexico.errores import ErrorDominio  # noqa: E402
 from mcp_ciudadano_mexico.server import (  # noqa: E402
     HERRAMIENTAS, HERRAMIENTAS_REMOTAS, PROMPTS, TOOLS, VERSIONES_PROTOCOLO,
     ServidorMCP, serializar, validar_argumentos)
 from mcp_ciudadano_mexico.store import Almacen  # noqa: E402
+from mcp_ciudadano_mexico.temas import TEMAS  # noqa: E402
 
 VALORES_RAROS = [None, "", "x", "\ud800", 0, -1, 3.5, 10**30, float("nan"),
                  float("inf"), True, [], ["a"], {}, {"a": 1}]
@@ -129,7 +132,8 @@ class TestMensajes(unittest.TestCase):
                 pedir("initialize", {}))["result"]["instructions"]
             for regla in ("911", "permiso", "texto exacto",
                           "pendiente_verificacion", "No prometas",
-                          "Sin insultos"):
+                          "Sin insultos", "«peligro»", "«tema»",
+                          "temas_disponibles", "no elijas"):
                 self.assertIn(regla, texto)
             self.assertLess(len(texto), 2000)
             self.assertLess(texto.index("911"), texto.index("municipio"))
@@ -233,6 +237,27 @@ class TestLlamadas(unittest.TestCase):
         self.assertNotIn("Traceback (most recent", errores.getvalue())
 
 
+class TestIndicaciones(unittest.TestCase):
+    """Lo que el asistente entendió llega a la respuesta."""
+
+    def setUp(self):
+        self.servidor = ServidorMCP(remoto=True)
+        self.addCleanup(self.servidor.cerrar)
+
+    def test_tema_y_peligro_llegan_por_el_protocolo(self):
+        r = self.servidor.procesar(llamar("identificar_competencia", {
+            "descripcion": "se le fue chueca", "tema": "salud",
+            "peligro": "medica"}))["result"]["structuredContent"]
+        self.assertEqual(r["tema"], "salud")
+        self.assertEqual(r["confianza_tema"], "alta")
+        self.assertEqual(r["emergencia"]["tipo"], "medica")
+
+    def test_solo_identificar_competencia_los_recibe(self):
+        for nombre in ("crear_borrador", "crear_caso"):
+            self.assertNotIn("peligro", HERRAMIENTAS[nombre]["inputSchema"]
+                             ["properties"])
+
+
 class TestValidacion(unittest.TestCase):
     ESQUEMA = HERRAMIENTAS["identificar_competencia"]["inputSchema"]
 
@@ -248,6 +273,8 @@ class TestValidacion(unittest.TestCase):
                 ({"estado": ["Jalisco"]}, "estado debe ser texto"),
                 ({"estado": True}, "estado debe ser texto"),
                 ({"detalle": "todo"}, "resumen, completo"),
+                ({"tema": "inventado"}, "agua_federal, agua_municipal"),
+                ({"peligro": "susto"}, "crisis_emocional, gas"),
                 ({"latitud": 91}, "entre -90 y 90"),
                 ({"latitud": float("nan")}, "debe ser un número"),
                 ({"latitud": "19.4"}, "debe ser un número"),
@@ -315,6 +342,8 @@ class TestContrato(unittest.TestCase):
                        [campo]["enum"])
 
         for tool, campo, dominio in (
+                ("identificar_competencia", "tema", TEMAS),
+                ("identificar_competencia", "peligro", TIPOS_EMERGENCIA),
                 ("crear_caso", "tipo", casos.TIPOS_CASO),
                 ("registrar_respuesta", "tipo_respuesta",
                  casos.TIPOS_RESPUESTA),

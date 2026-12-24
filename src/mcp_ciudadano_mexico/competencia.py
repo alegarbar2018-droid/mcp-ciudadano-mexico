@@ -13,9 +13,8 @@ from .temas import TEMAS
 from .territorio import norm
 
 __all__ = ["TEMAS", "canon_tema", "confianza_tema", "detectar_emergencia",
-           "institucion_nombrada", "norm", "palabras", "peor_confianza",
-           "puntuar", "sin_nombres_de_lugar",
-           "trabaja_para_gobierno_local"]
+           "empleo_publico", "institucion_nombrada", "norm", "palabras",
+           "peor_confianza", "puntuar", "sin_nombres_de_lugar"]
 
 PUNTOS_MINIMOS = 5
 PUNTOS_ORIENTA = 8
@@ -141,15 +140,17 @@ _INSTITUCIONES = (
      r"juez|jueza|juzgado|magistrad[oa]|tribunal|poder judicial"),
     ("fiscalia", "estatal", "Fiscalía del estado",
      r"fiscalia|ministerio publico|policia ministerial"),
+    ("agua", "estatal", "Comisión estatal de agua", r"cea|cespt"),
     ("congreso", "estatal", "Congreso del estado",
      r"congreso (?:del estado|local|estatal)|diputad[oa] local"),
     ("", "estatal", "Gobierno del estado",
      r"gobierno (?:del estado|estatal)|gobernador(?:a)?|"
-     rf"(?:policia|dependencia|secretaria|{_CARGO_PUBLICO}) "
+     rf"(?:policia|transito|dependencia|secretaria|{_CARGO_PUBLICO}) "
      r"(?:estatal|del estado)"),
     ("", "municipal", "Ayuntamiento o alcaldía",
      r"ayuntamiento|municipio|alcaldia|alcaldes?a?|president[ea] municipal|"
-     r"policias? municipal(?:es)?|regidor(?:a)?|sindic[oa] municipal|"
+     r"(?:policias?|transitos?) municipal(?:es)?|regidor(?:a)?|"
+     r"sindic[oa] municipal|japam|"
      rf"cabildo|(?:inspector(?:a)?|{_CARGO_PUBLICO}|tesoreria|gobierno|"
      r"obras?) municipal"),
 )
@@ -212,7 +213,6 @@ _SOY = (r"(?:soy|somos|era|fui|mis? (?:espos[oa]|marido|pareja|pap[ai]|"
         r"mam[ai]|padre|madre|hij[oa]|herman[oa]|abuel[oa]|ti[oa]) "
         r"(?:es|era|fue))")
 _TRABAJA_EN = rf"trabaj\w+ (?:como \w+ )?(?:en|para|con) {_OFICINA}"
-_DONDE_TRABAJA = re.compile(rf"\b{_TRABAJA_EN}(?:{_NOMBRES})\b")
 # La institución de la víctima, o a la que avisó, no es la señalada.
 _SEGUNDO_PLANO = re.compile(
     rf"\b(?:{_TRABAJA_EN}|"
@@ -228,17 +228,6 @@ _DE_PASO = re.compile(
 _AGENTE = re.compile(
     r"(?:polic|inspector|agente|oficial|guardia|soldad|militar|marin|"
     r"funcionari|servidor|juez|magistrad|alcaldes?a?\b|regidor|president)")
-
-_EMPLEO = re.compile(
-    rf"\b(?:{_TRABAJA_EN}|patron es {_OFICINA})$")
-_SOY_EMPLEADO = re.compile(
-    rf"\b{_SOY} (?:una? )?(?:(?!vecin|habitante|residente|originari|"
-    r"ciudadan)\w{3,} (?:de (?:base|confianza) )?(?:del?|en) "
-    rf"{_OFICINA})?$|\b(?:despid|corri)\w+ (?:del?|en) {_OFICINA}$")
-_NO_ME_PAGA = re.compile(
-    r"(?: de(?: (?!y )\w+){1,3}?)? (?:ya |todavia )?(?:no )?(?:me|nos|le) "
-    r"(?:pag|debe|despidi|corri)")
-
 
 def _menciones(texto):
     """Instituciones del texto, en orden, con lo que va antes y después."""
@@ -275,13 +264,76 @@ def institucion_nombrada(texto, la_propia=False):
     return {k: elegida[k] for k in ("ref", "nivel", "nombre", "solo_lugar")}
 
 
-def trabaja_para_gobierno_local(texto):
-    """Si el patrón parece ser un gobierno estatal o municipal."""
-    return any(
-        _EMPLEO.search(m["antes"]) or not m["solo_lugar"] and (
-            _SOY_EMPLEADO.search(m["antes"])
-            or _NO_ME_PAGA.match(m["despues"]))
-        for m in _menciones(texto) if m["nivel"] in ("estatal", "municipal"))
+# ---------- para quién trabaja ----------
+_PUBLICO = (
+    rf"(?:{_NOMBRES}|gobierno|municipal(?:es)?|estatal(?:es)?|"
+    r"(?<!distrito )federal(?:es)?|del estado(?! de\b)|dif|burocrat\w+|"
+    r"policias?|bomber[oa]s?|(?:la|en|de) secretaria del? (?:la )?"
+    r"(?!una?\b|mi\b)\w+|presidencia|palacio de (?:gobierno|justicia)|"
+    r"universidad (?:publica|autonoma|nacional)|centro de salud|"
+    r"(?:hospital|escuela) (?:general|civil|regional|public[oa]))")
+_COSA_DE_EMPRESA = (
+    r"(?:empresas?|fabricas?|maquil\w+|taller(?:es)?|tiendas?|negocios?|"
+    r"albanil(?:es)?|restaurantes?|fondas?|hotel(?:es)?|bar|agencia|"
+    r"constructoras?|despacho|farmacia|gasolinera|oxxo|super\w*|privad[oa]s?|"
+    r"(?<!secretari[oa] )particular(?:es)?|domestic[oa]s?|"
+    r"(?!tesor|consej|enferm|ingeni)\w+eria)")
+_EMPRESA = re.compile(rf"\b{_COSA_DE_EMPRESA}\b")
+# "El taller municipal" y "la tienda del ISSSTE" no son de una empresa.
+_EMPRESA_DEL_GOBIERNO = re.compile(
+    rf"\b{_COSA_DE_EMPRESA} (?:public[oa]|municipal|estatal|federal|"
+    r"del? (?:la )?(?:ayuntamiento|alcaldia|gobierno|dif|imss|issste))\b")
+_JUNTO_A_ALGO_PUBLICO = re.compile(rf"\b{_JUNTO_A}{_PUBLICO}\b")
+# "Soy vecina del municipio" o "soy pensionado del IMSS" no es un empleo.
+_NO_ES_OFICIO = (
+    r"(?:al?|del?|en|con|vecin\w+|habitante|residente|originari\w+|"
+    r"ciudadan\w+|ama|client\w+|usuari\w+|pacient\w+|beneficiari\w+|"
+    r"derechohabiente|asegurad\w+|pensionad\w+|jubilad\w+)\b")
+_SOY_OFICIO = rf"{_SOY} (?!(?:una? )?{_NO_ES_OFICIO})"
+_DICE_SU_EMPLEO = re.compile(
+    rf"\b(?:(?:trabaj|labor|emplead|burocrat)\w*|patron es\b|{_SOY_OFICIO}|"
+    r"(?:despid\w+|corri\w+|renunci\w+|de baja) (?:del?|al?|en)\b)")
+_AQUI_ACABA = re.compile(
+    r"\b(?:pero|porque|que|donde|cuando|me|nos|les?|y (?:no|ya|se|el|la|los|"
+    r"las|mis?|en|a|hace|hay|una?|quiero|desde|ni|nunca|nadie|tampoco|"
+    r"viv[oe]))\b")
+LETRAS_DEL_EMPLEO = 150
+_HAY_PATRON = re.compile(r"\bpatrona?\b(?! es\b)")
+_TRABAJA_EN_UN = re.compile(r"\b(?:en|para|con|de) una? ")
+_EL_GOBIERNO_NO_PAGA = re.compile(
+    rf"\b{_PUBLICO}(?: de(?: (?!y )\w+){{1,3}}?)? (?:ya |todavia )?(?:no )?"
+    r"(?:me|nos|les?) (?:han? |quieren? )?(?:pag|deb|despid|corri)")
+# "Trabajo en la CFE y me despidieron" trata del despido, no de la luz.
+_DONDE_TRABAJA = re.compile(
+    rf"\b(?:trabaj\w+ |{_SOY_OFICIO})(?:(?!y |que |no |me )\w+ ){{0,5}}?"
+    rf"{_PUBLICO}(?: (?:municipal|estatal|federal|del estado))?\b")
+
+
+def empleo_publico(texto):
+    """Si quien emplea a la persona parece ser un gobierno o algo público.
+
+    Solo mira las palabras que dicen dónde trabaja. Una fábrica, tienda o
+    taller gana sobre el municipio, que entonces solo dice dónde está.
+    """
+    frases = [_JUNTO_A_ALGO_PUBLICO.sub("", norm(t))
+              for t in _SIGNOS.split(str(texto or ""))[::2]]
+    empleos = []
+    for frase in frases:
+        for m in _DICE_SU_EMPLEO.finditer(frase):
+            resto = _AQUI_ACABA.split(
+                frase[m.end():m.end() + LETRAS_DEL_EMPLEO], maxsplit=1)[0]
+            empleos.append(_EMPRESA_DEL_GOBIERNO.sub("gobierno",
+                                                     m[0] + resto))
+    if any(_EMPRESA.search(e) for e in empleos):
+        return False
+    hay_patron = any(_HAY_PATRON.search(f) for f in frases)
+    for empleo in empleos:
+        if hay_patron or _TRABAJA_EN_UN.search(empleo):
+            empleo = _MUNICIPIO_COMO_LUGAR.sub("", empleo)
+        if re.search(rf"\b{_PUBLICO}\b", empleo):
+            return True
+    return not hay_patron and any(
+        _EL_GOBIERNO_NO_PAGA.search(f) for f in frases)
 
 
 # ---------- puntaje ----------
@@ -298,12 +350,21 @@ _TEMA_DE_EMERGENCIA = {
     "riesgo_electrico": ("electricidad", 10),
     "derrumbe": ("proteccion_civil", 9),
 }
+# "Mi esposo quiere quitarme la vida" es una agresión, no una crisis propia.
+_AGRESIONES = {"violencia_familiar", "violencia_en_curso"}
+_SUICIDIO = {"suicid*", "quitarme la vida", "quitarse la vida"}
 # Lo que se cayó o se quemó hace tiempo es una reparación, no un peligro.
 _DANO_DE_UNA_VEZ = {"derrumbe", "incendio", "riesgo_electrico"}
 _HACE_TIEMPO = re.compile(
     r"\b(?<!desde )hace (?:\w+ ){0,2}(?:ano|mes|semana)(?:e?s)?\b|"
     r"\b(?:ano|mes|semana) pasad[oa]\b")
-_TEMA_INDICADO = re.compile(r"\btema:\s*([^\W\d]+)", re.IGNORECASE)
+# Si nadie lo ha quitado y no trata de otra cosa, sigue siendo ese problema.
+_SIGUE_AHI = re.compile(
+    r"\b(?:ahi siguen?|siguen? (?:ahi|asi|tirad|caid)|"
+    r"(?:no|nadie) (?:l[oa]s? |han? |vienen a )+"
+    r"(?:quit|recog|levant|retir)\w+)")
+_MARCA_TEMA = re.compile(r"\btema\s*:", re.IGNORECASE)
+PALABRAS_DE_UN_TEMA = 4
 PUNTOS_TEMA_INDICADO = 40
 # "Mordida en el IMSS" trata de la mordida, por más que se nombre al IMSS.
 _PREVALECEN = {"corrupcion", "transparencia"}
@@ -359,9 +420,18 @@ def _con_negaciones(aciertos_por_tema):
 
 
 def _tema_indicado(descripcion):
-    """Tema que quien llama escribió a propósito: «tema: fauna»."""
-    indicado = _TEMA_INDICADO.search(descripcion or "")
-    return canon_tema(indicado[1]) if indicado else None
+    """El último tema escrito a propósito: «tema: fauna», «tema: agua federal».
+
+    Un nombre puede traer espacios o guiones, y seguir más texto: se toma el
+    más largo que exista.
+    """
+    for trozo in reversed(_MARCA_TEMA.split(str(descripcion or ""))[1:]):
+        nombre = norm(re.split(r"[.,;:!?\n]", trozo.strip())[0]).split()
+        for largo in range(PALABRAS_DE_UN_TEMA, 0, -1):
+            tema = canon_tema(" ".join(nombre[:largo]))
+            if tema:
+                return tema
+    return None
 
 
 def _reconocidos(texto, sigue):
@@ -371,14 +441,18 @@ def _reconocidos(texto, sigue):
             for tema, claves in _claves_por_tema().items()}
 
 
-def _orienta(por_tema):
-    """Si algún tema tiene al menos una frase que no sea ambigua."""
+def _orienta(por_tema, menos=None):
+    """Si algún tema, `menos` ese, tiene una frase que no sea ambigua."""
     return any(a["puntos"] >= PUNTOS_ORIENTA and not a["negada"]
-               for aciertos in por_tema.values() for a in aciertos)
+               for tema, aciertos in por_tema.items() if tema != menos
+               for a in aciertos)
 
 
-def puntuar(descripcion):
+def puntuar(descripcion, tema_indicado=None):
     """Temas reconocidos, del más probable al menos.
+
+    `tema_indicado` va primero, igual que «tema: X» en el texto, y pesa más
+    que este. Si no existe, no cuenta.
 
     [{tema, score, peso_mayor, palabras_clave_detectadas}]
     """
@@ -397,12 +471,18 @@ def puntuar(descripcion):
     tipo = tipo_emergencia(descripcion)
     if tipo in _TEMA_DE_EMERGENCIA:
         tema, puntos = _TEMA_DE_EMERGENCIA[tipo]
-        if tipo in _DANO_DE_UNA_VEZ and _HACE_TIEMPO.search(limpio):
+        if (tipo in _DANO_DE_UNA_VEZ and _HACE_TIEMPO.search(limpio)
+                and not (_SIGUE_AHI.search(limpio)
+                         and not _orienta(por_tema, menos=tema))):
             puntos = PUNTOS_MINIMOS
         if sum(a["puntos"] for a in por_tema[tema]) < puntos:
             por_tema[tema] = [{"palabra_clave": f"señal de peligro: {tipo}",
                                "puntos": puntos, "negada": False}]
-    indicado = _tema_indicado(descripcion)
+    if tipo in _AGRESIONES:
+        por_tema["salud_mental"] = [
+            a for a in por_tema["salud_mental"]
+            if a["palabra_clave"] not in _SUICIDIO]
+    indicado = canon_tema(tema_indicado) or _tema_indicado(descripcion)
     if indicado:
         por_tema[indicado].append(
             {"palabra_clave": f"tema: {indicado}",

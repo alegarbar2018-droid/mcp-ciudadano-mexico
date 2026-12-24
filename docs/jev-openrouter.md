@@ -35,7 +35,7 @@ Corte: 2026-12-24. Una prueba compara estas cifras con `catalogo_jev.json`.
 |---|---|
 | Temas | 47 |
 | Roles | 294 |
-| Palabras clave | 1,540 |
+| Palabras clave | 1,589 |
 | Ejemplos ciudadanos | 107 |
 | Anti-ejemplos | 141 |
 | Funcionarios enlazados | 240 |

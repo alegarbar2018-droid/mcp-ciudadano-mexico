@@ -46,7 +46,8 @@ TEMAS = {
             9: [
                 "no hay agua", "tuberia rota", "no hubo agua", "falta de agua",
                 "agua sale sucia", "agua sale café", "días sin agua",
-                "se fue el agua", "llega* el agua", "quedamos sin agua",
+                "se fue el agua", "llega* el agua", "quedamos sin agua", "CEA",
+                "CESPT", "JAPAM", "gota en la llave",
             ],
             8: [
                 "sin agua", "agua sucia", "agua turbia", "tandeo",
@@ -217,7 +218,9 @@ TEMAS = {
             10: ["vache", "bache"],
             9: [
                 "bacheo", "hoyo calle", "hoyo en la calle", "banqueta rota",
-                "banqueta está rota", "socavón", "socabón",
+                "banqueta está rota", "socavón", "socabón", "repaviment*",
+                "banqueta destroz*", "banqueta destruid*", "pavimento mal",
+                "calle levantada",
             ],
             8: [
                 "dejaron hoyo", "agujerad*", "pavimento roto",
@@ -312,17 +315,22 @@ TEMAS = {
     },
     "seguridad_local": {
         "nivel": "municipal",
-        "rol": "Policía municipal/alcaldía y centro de emergencias",
+        "rol": (
+            "Policía municipal para vigilancia; fiscalía del estado para "
+            "denunciar un delito"),
         "institucion": "Ayuntamiento/alcaldía; policía estatal como apoyo",
-        "coadyuvante": "Fiscalía estatal para denuncia de delito",
+        "coadyuvante": (
+            "Policía municipal, para vigilancia y apoyo; fiscalía del "
+            "estado, si hubo un delito"),
         "control": "Derechos humanos estatal si hay abuso; contraloría",
         "fundamento": (
             "Prevención local es municipal/estatal; delito se denuncia en "
             "fiscalía. Emergencia: 911."),
         "datos_faltan": ["si hay peligro ahora", "lugar y hora", "si ya hay denuncia"],
         "siguiente_paso": (
-            "Si hay peligro, 911 primero. Después patrullaje preventivo al "
-            "municipio y denuncia en fiscalía si hubo delito."),
+            "Si hay peligro, 911 primero. Si ya hubo un delito, denuncia en "
+            "la fiscalía y pide tu número de carpeta. Para más vigilancia, "
+            "reporta al municipio y pide folio."),
         "competencias": [
             "prevención y patrullaje local", "atención de emergencias 911",
             "canalización a fiscalía para denuncia de delito",
@@ -343,6 +351,8 @@ TEMAS = {
                 "patrulla no viene", "pandilla", "más policías",
                 "más vigilancia", "ladrones", "ratero",
                 "me quitaron el celular", "cristalearon", "ladrón",
+                "me amenazó", "me amenazaron", "falta* vigilancia",
+                "no hay vigilancia",
             ],
             7: [
                 "patrulla", "delincuente", "asaltante", "maleante",
@@ -539,7 +549,7 @@ TEMAS = {
             8: [
                 "ruta de camion", "microbus*", "metrobús", "tren ligero",
                 "cablebús", "camión tardado", "pesero", "pesera",
-                "ruta dejó de pasar", "parada", "microbusero",
+                "ruta dejó de pasar", "parada", "microbusero", "micro",
             ],
             7: [
                 "parada de camion", "combi", "chofer de camión",
@@ -673,9 +683,10 @@ TEMAS = {
             ],
             9: [
                 "uso de suelo", "permiso de construccion", "vecino construyó",
-                "cerraron mi local", "cerraron mi negocio",
+                "cerraron mi local", "cerraron mi negocio", "constru* pisos",
+                "letrero de permiso", "constru* sin licencia",
             ],
-            8: ["clausur*"],
+            8: ["clausur*", "qué permiso", "necesito permiso"],
             7: ["puesto de comida"],
             6: [
                 "tienda nueva", "permiso para vender", "puesto en la calle",
@@ -723,7 +734,8 @@ TEMAS = {
                 "música a todo volumen", "música alta", "vecino fiesta",
                 "ruido", "música altísima", "ponen música",
                 "no nos dejan dormir", "no me dejan dormir",
-                "no me deja dormir", "no podemos dormir",
+                "no me deja dormir", "no podemos dormir", "pone música",
+                "música hasta", "no dejan dormir", "perro ladra*",
             ],
             8: ["salón de fiestas", "volumen", "escándalo"],
             7: ["bocinas", "no deja dormir"],
@@ -1136,7 +1148,8 @@ TEMAS = {
                 "detencion arbitraria", "abuso de autoridad", "policía empujó",
                 "policía insultó", "sin orden de cateo",
                 "se metieron a mi casa sin orden", "soldado* revisaron",
-                "soldado* detuvieron",
+                "soldado* detuvieron", "guardia nacional revis*",
+                "guardia nacional detuv*", "revis* a la fuerza",
             ],
             9: ["derechos humanos"],
             7: ["detuvieron", "cateo", "allanamiento"],
@@ -1369,7 +1382,8 @@ TEMAS = {
                 "seguro no pago", "despacho de cobranza", "banco dinero",
                 "llaman despacho cobrar*", "banco cobra",
                 "me cobra seguro que no pedí", "crédito que no solicité",
-                "crédito que no pedí",
+                "crédito que no pedí", "seguro no pag*", "seguro del coche",
+                "seguro del carro", "seguro de auto",
             ],
             8: ["afore", "cobro del banco", "cajero automático", "aseguradora"],
             7: [
@@ -1479,9 +1493,14 @@ TEMAS = {
                 "fiscalia", "ministerio publico", "poder judicial",
                 "denuncio un fraude", "denunciar un fraude",
                 "demanda de divorcio", "herencia", "testamento",
+                "quieren sacar* casa", "quiere sacar* casa",
+                "sin orden de un juez",
             ],
-            8: ["juzgado", "divorcio", "denunciar un delito", "divorci*"],
-            7: ["demandar", "demanda", "demandé", "sentencia", "desalojo"],
+            8: [
+                "juzgado", "divorcio", "denunciar un delito", "divorci*",
+                "desaloj*",
+            ],
+            7: ["demandar", "demanda", "demandé", "sentencia"],
             6: [
                 "fiscalía", "carpeta de investigación", "juicio local",
                 "defensoría pública", "ministerio público",
@@ -1729,6 +1748,7 @@ TEMAS = {
             9: [
                 "persona no localizada", "no ha regresado a casa",
                 "no ha vuelto a casa", "no contesta desde",
+                "no regres* contesta*",
             ],
             7: ["no sabemos nada de", "extraviad*"],
         },
@@ -1806,8 +1826,9 @@ TEMAS = {
             "si la persona tiene IMSS o ISSSTE",
         ],
         "siguiente_paso": (
-            "Con peligro ahora, 911, y no dejes sola a la persona. También "
-            "puedes llamar a la Línea de la Vida, de día y de noche."),
+            "Con peligro ahora, 911, y no dejes sola a la persona, salvo que "
+            "esté armada o te amenace. También puedes llamar a la Línea de la "
+            "Vida, de día y de noche."),
         "competencias": ["atención en crisis", "consulta de salud mental y adicciones"],
         "claves": {
             14: ["suicid*", "quitarme la vida", "quitarse la vida"],
@@ -1973,14 +1994,17 @@ TEMAS = {
             ],
             9: [
                 "mi patrón", "horas extras", "vacaciones no pagadas",
-                "sin contrato de trabajo", "profedet",
+                "sin contrato de trabajo", "profedet", "no dan vacaciones",
+                "debe* meses sueldo",
             ],
             8: [
                 "sindicato", "prestaciones de ley", "empleador",
                 "obligan a renunciar", "trabajo sin contrato",
                 "sin prestaciones", "mi jefe", "quincena", "mi empleo",
+                "no le pagan", "no nos pagan", "quitaron la plaza",
+                "no me han pagado",
             ],
-            7: ["liquidación", "empresa no paga"],
+            7: ["liquidación", "empresa no paga", "me dieron de baja"],
             6: ["sueldo", "salario", "patrón", "renuncia"],
         },
         "ejemplos": [
@@ -2079,7 +2103,8 @@ TEMAS = {
             10: [
                 "perro callejero", "perros callejeros", "perro bravo",
                 "perro agresivo", "maltrato animal", "perro suelto", "jauría",
-                "perros sueltos", "perros en la calle",
+                "perros sueltos", "perros en la calle", "perro amarrado",
+                "perro encadenado", "golpe* perro",
             ],
             9: [
                 "gato callejero", "perro muerto", "animal muerto",
@@ -2121,10 +2146,14 @@ TEMAS = {
             "ordenamiento de calles locales",
         ],
         "claves": {
-            10: ["semáforo", "falta un tope", "poner un tope"],
+            10: [
+                "semáforo", "falta un tope", "poner un tope", "necesit* tope",
+                "falta* tope", "pon* tope",
+            ],
             9: [
                 "corralón", "cruce peligroso", "ciclovía invadida",
                 "señalamiento vial", "multa injusta", "tránsito multa",
+                "señal* vial", "van muy rápido",
             ],
             8: [
                 "señal de alto", "agente de tránsito",

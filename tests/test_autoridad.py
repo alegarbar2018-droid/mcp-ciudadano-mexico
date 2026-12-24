@@ -7,8 +7,8 @@ import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
-from mcp_ciudadano_mexico.competencia import (institucion_nombrada,
-                                              puntuar)
+from mcp_ciudadano_mexico.competencia import (TEMAS, confianza_tema,
+                                              institucion_nombrada, puntuar)
 from mcp_ciudadano_mexico.server import Almacen
 
 GUADALAJARA = ("Jalisco", "Guadalajara")
@@ -181,6 +181,79 @@ class TestAgua(ConAlmacen):
                      ("Baja California", "Tijuana"))
         self.revisar((("no hay agua", "mun-14039"),))
 
+    def test_si_no_consta_el_organismo_se_pide_mirar_el_recibo(self):
+        for lugar, id_ in ((GUADALAJARA, "mun-14039"),
+                           (("Chihuahua", "Juárez"), "mun-08037"),
+                           (("Yucatán", "Mérida"), "mun-31050")):
+            for texto in self.TEXTOS:
+                with self.subTest(lugar=lugar, texto=texto):
+                    r = self.rutear(texto, lugar)
+                    self.assertEqual(r["responsable"]["id"], id_)
+                    self.assertNotEqual(r["confianza"], "alta")
+                    self.assertIn("recibo", r["datos_faltan"][0])
+                    self.assertIn("recibo", r["por_que"])
+                    self.assertIn("concesionaria", r["por_que"])
+
+    def test_las_siglas_del_organismo_valen_en_su_estado(self):
+        self.revisar((("La CESPT no arregla la fuga", "ent-02-agua"),),
+                     ("Baja California", None))
+        self.revisar((("La CEA me cobró de más", "ent-22-agua"),),
+                     ("Querétaro", "Querétaro"))
+        self.revisar((("La JAPAM no arregla la fuga",
+                       "mun-22016-area-odapas"),), ("Querétaro", None))
+        self.revisar((("La CEA me cobró de más", "mun-14039"),))
+        self.revisar((("Un empleado de la CESPT me pidió mordida",
+                       "ent-02-contraloria"),),
+                     ("Baja California", "Tijuana"))
+
+
+class TestDelito(ConAlmacen):
+    TALA = ("Jalisco", "Tala")
+
+    def test_lo_que_ya_paso_se_denuncia_en_la_fiscalia(self):
+        for frase in ("Me robaron el celular en el camión y quiero levantar "
+                      "la denuncia", "Quiero denunciar un robo a mi casa",
+                      "Me asaltaron en la esquina",
+                      "Se metieron a robar a mi casa y ya se fueron",
+                      "Mi vecino me amenazó de muerte y quiero denunciarlo",
+                      "Un desconocido me amenazó",
+                      "Me robaron y la fiscalía no está haciendo nada",
+                      "Quiero denunciar que venden droga en la esquina"):
+            with self.subTest(frase=frase):
+                r = self.rutear(frase, self.TALA)
+                self.assertEqual(r["responsable"]["id"], "ent-14-fiscalia")
+                self.assertIn("Policía municipal", r["coadyuvante"])
+                self.assertIn("denuncia en la fiscalía", r["siguiente_paso"])
+                self.assertEqual(
+                    r["opciones_segun_institucion"]["para pedir vigilancia"]
+                    ["id"], "mun-14083")
+
+    def test_en_curso_o_falta_de_vigilancia_es_la_policia_municipal(self):
+        self.revisar([(frase, "mun-14083") for frase in (
+            "Falta vigilancia, hay muchos robos",
+            "Queremos más patrullas porque roban mucho",
+            "La patrulla nunca pasa y ya nos robaron dos veces",
+            "Hay venta de droga en la esquina",
+            "Quiero denunciar que no hay vigilancia en la colonia",
+            "Están asaltando a una señora ahorita")], self.TALA)
+        self.assertIsNotNone(self.rutear(
+            "Están asaltando a una señora ahorita", self.TALA)["emergencia"])
+
+    def test_una_agresion_no_se_trata_como_crisis_propia(self):
+        for frase, tema in (
+                ("mi esposo quiere quitarme la vida", "violencia_familiar"),
+                ("mi vecino quiere quitarme la vida", "seguridad_local"),
+                ("quiero quitarme la vida", "salud_mental")):
+            with self.subTest(frase=frase):
+                self.assertEqual(puntuar(frase)[0]["tema"], tema)
+
+    def test_desalojo_sin_juez_empieza_por_la_defensoria(self):
+        self.revisar((
+            ("Me quieren sacar de la casa que rento sin orden de un juez",
+             "ent-14-defensoria"),
+            ("Me quieren desalojar sin juicio", "ent-14-defensoria"),
+            ("Me llegó una demanda de desalojo", "ent-14-judicial")))
+
 
 class TestTrabajoEnGobierno(ConAlmacen):
     def test_no_se_manda_a_profedet(self):
@@ -189,7 +262,31 @@ class TestTrabajoEnGobierno(ConAlmacen):
                       "Soy policía municipal y no me pagan aguinaldo",
                       "Soy maestra estatal y me deben tres quincenas",
                       "Me despidieron del ayuntamiento",
-                      "El ayuntamiento de Guadalajara me despidió"):
+                      "El ayuntamiento de Guadalajara me despidió",
+                      "La alcaldía no me ha pagado mi salario",
+                      "Trabajo en la presidencia municipal y me despidieron",
+                      "Trabajo como intendente en el palacio municipal y no "
+                      "me pagan el aguinaldo",
+                      "Trabajo en el Poder Judicial del estado y me "
+                      "despidieron", "Trabajo en el DIF y me despidieron",
+                      "Trabajo en la Secretaría de Salud y me despidieron",
+                      "Soy profesor de una universidad estatal y no me pagan "
+                      "el aguinaldo", "Trabajo en el taller municipal y no "
+                      "me pagan",
+                      # Federal: tampoco se afirma PROFEDET.
+                      "Trabajo en el INE y me despidieron",
+                      "Trabajo en el IMSS y no me pagan las guardias",
+                      "Soy burócrata federal y no me pagan el aguinaldo",
+                      "Soy trabajador de base de la SEP y me quitaron la "
+                      "plaza",
+                      # Antes se iban a otro tema.
+                      "Soy policía municipal y me dieron de baja",
+                      "Soy maestra de primaria estatal y me deben tres meses "
+                      "de sueldo",
+                      "Mi esposo trabaja en el DIF municipal y no le pagan",
+                      "Soy secretaria en el juzgado estatal y mi jefe me "
+                      "acosa", "Trabajo para el gobierno del estado y no me "
+                      "dan vacaciones"):
             with self.subTest(frase=frase):
                 r = self.rutear(frase)
                 self.assertEqual(r["tema"], "laboral")
@@ -210,7 +307,17 @@ class TestTrabajoEnGobierno(ConAlmacen):
             "Me despidieron de una tienda en el municipio de Tala",
             "Soy vecina del municipio de Tala y me despidieron",
             "Trabajo en una tienda y el ayuntamiento la clausuró, me "
-            "despidieron")])
+            "despidieron",
+            "Trabajo en el municipio de Zapopan en una fábrica y no me pagan "
+            "mis horas extra",
+            "Trabajo en una cocina en el municipio de Tala y no me pagan",
+            "Soy albañil del municipio de Tala y mi patrón no me paga",
+            "Trabajo en una farmacia frente al ayuntamiento y me despidieron",
+            "Trabajo en una empresa que da limpieza al ayuntamiento y no me "
+            "pagan",
+            "Soy mesero, el gobierno no ayuda y no me pagan",
+            "Me despidieron de una constructora que hace obras del gobierno"
+        )])
 
 
 class TestTemaElegidoYHechosViejos(ConAlmacen):
@@ -228,6 +335,49 @@ class TestTemaElegidoYHechosViejos(ConAlmacen):
                     vistas += 1
         self.assertGreater(vistas, 3)
 
+    def test_el_tema_indicado_aparte_gana_sobre_el_texto(self):
+        frase = "hay un bache tema: poda"
+        for tema in TEMAS:
+            with self.subTest(tema=tema):
+                resultados = puntuar(frase, tema_indicado=tema)
+                self.assertEqual(resultados[0]["tema"], tema)
+                self.assertEqual(confianza_tema(resultados), "alta")
+        self.assertEqual(puntuar(frase, tema_indicado="inventado")[0]["tema"],
+                         "poda")
+        self.assertEqual(puntuar("algo raro", tema_indicado="medio ambiente")
+                         [0]["tema"], "medio_ambiente")
+
+    def test_formas_de_escribir_el_tema(self):
+        for tema in TEMAS:
+            for texto in (f"tema: {tema}", f"tema : {tema}",
+                          f"TEMA:{tema.replace('_', ' ')}",
+                          f"«tema: {tema.replace('_', '-')}».",
+                          f"tema: vialidad tema: {tema} por favor"):
+                with self.subTest(texto=texto):
+                    self.assertEqual(
+                        puntuar(f"hay un bache {texto}")[0]["tema"], tema)
+        for texto, tema in (("tema: medio ambiente", "medio_ambiente"),
+                            ("tema: violencia de género",
+                             "violencia_familiar"),
+                            ("tema: fauna tema: inventado", "fauna"),
+                            ("sistema: fauna", "baches")):
+            with self.subTest(texto=texto):
+                self.assertEqual(
+                    puntuar(f"hay un bache {texto}")[0]["tema"], tema)
+
+    def test_un_dano_viejo_que_sigue_ahi_conserva_la_confianza(self):
+        for frase, tema, confianza in (
+                ("Hace una semana se cayó un poste con cables en la calle y "
+                 "ahí sigue", "electricidad", "alta"),
+                ("El año pasado se cayó un cable de luz y no lo quitan",
+                 "electricidad", "alta"),
+                ("El techo de la escuela se cayó hace un año y ahí sigue",
+                 "escuela", "media")):
+            with self.subTest(frase=frase):
+                resultados = puntuar(frase)
+                self.assertEqual(resultados[0]["tema"], tema)
+                self.assertEqual(confianza_tema(resultados), confianza)
+
     def test_lo_que_se_cayo_hace_tiempo_es_una_reparacion(self):
         for frase, tema in (
                 ("el techo de la escuela se cayo el año pasado", "escuela"),
@@ -243,6 +393,42 @@ class TestTemaElegidoYHechosViejos(ConAlmacen):
                 ("se cayo el techo de la escuela", "proteccion_civil")):
             with self.subTest(frase=frase):
                 self.assertEqual(puntuar(frase)[0]["tema"], tema)
+
+
+class TestProblemasCotidianos(ConAlmacen):
+    def test_el_tema(self):
+        # Escritas distinto de las frases con que se midió el error.
+        for frase, tema in (
+                ("Pavimentaron mal y la calle quedó levantada", "baches"),
+                ("Repavimentaron hace un mes y ya se abrió todo", "baches"),
+                ("La banqueta de la escuela está destruida", "baches"),
+                ("El vecino pone música hasta la madrugada", "ruido"),
+                ("El perro de al lado ladra toda la noche", "ruido"),
+                ("Construyen tres pisos sin licencia", "licencias_locales"),
+                ("Qué permiso necesito para una fonda", "licencias_locales"),
+                ("El seguro del carro no responde", "servicios_financieros"),
+                ("Mi hija salió ayer y no regresa ni contesta",
+                 "personas_desaparecidas"),
+                ("Pongan un tope frente a la primaria", "vialidad"),
+                ("Falta una señal vial en el crucero", "vialidad"),
+                ("Tienen un perro encadenado sin agua", "fauna"),
+                ("La Guardia Nacional revisó mi celular",
+                 "derechos_humanos"),
+                # No deben cambiar.
+                ("Quiero sacar el agua de la casa, se inundó",
+                 "agua_municipal"),
+                ("El seguro social no me paga la incapacidad",
+                 "seguridad_social"),
+                ("Los ambulantes tapan la banqueta", "parques_mercados")):
+            with self.subTest(frase=frase):
+                self.assertEqual(puntuar(frase)[0]["tema"], tema)
+
+    def test_sin_dependencia_conocida_no_se_nombra_al_ayuntamiento(self):
+        self.revisar((("Me discriminaron por ser gay", None),))
+
+    def test_transito_municipal_dice_de_quien_es(self):
+        self.revisar((("Un agente de tránsito municipal me pidió mordida",
+                       CONTRALORIA),))
 
 
 if __name__ == "__main__":

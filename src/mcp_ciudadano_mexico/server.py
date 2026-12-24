@@ -13,8 +13,10 @@ import sys
 import traceback
 
 from . import __version__
+from .emergencias import TIPOS_EMERGENCIA
 from .errores import ErrorDominio
 from .store import Almacen
+from .temas import TEMAS
 
 # De la más nueva a la más antigua. La primera es la que se ofrece cuando el
 # cliente pide una que no está aquí.
@@ -107,6 +109,13 @@ TOOLS = [
           "dilo así.",
           {"descripcion": _texto("El problema, con palabras de la persona.",
                                  5000, minLength=1),
+           "peligro": _opciones(
+               "Tipo de peligro que tú notas para alguien, aunque no lo diga "
+               "con esas palabras. Omítelo si no hay.", *TIPOS_EMERGENCIA),
+           "tema": _opciones(
+               "Tema que tú entendiste, si la primera respuesta no acertó o "
+               "no trae confianza_tema alta. Si dudas, pregunta a la persona "
+               "y omítelo.", *sorted(TEMAS)),
            "estado": ESTADO,
            "municipio": MUNICIPIO,
            "colonia": COLONIA,
@@ -360,7 +369,10 @@ Ayudas a personas en México a encontrar a la autoridad que debe atender un \
 problema, escribirle y darle seguimiento.
 - Emergencia primero: si hay peligro para alguien, lo primero es llamar al \
 911. El trámite va después. El campo emergencia reconoce frases comunes, no \
-todas: si tú notas peligro, dilo aunque venga vacío.
+todas: si tú notas peligro, dilo aunque venga vacío e indícalo en «peligro».
+- Tema: si confianza_tema no es alta o el tema no es lo que cuenta la \
+persona, elige tú de temas_disponibles y repite con «tema». Si dudas, no \
+elijas: pregúntale.
 - Ubicación: pide municipio (o alcaldía) y estado si faltan. Pide permiso \
 antes de usar la ubicación exacta y no la publiques.
 - Pasos: identificar_competencia, luego crear_borrador, y muestra el texto \

@@ -191,20 +191,21 @@ class TestEnHerramientas(unittest.TestCase):
                         r["municipios_posibles"][0]["id"], "mun-15058")
 
     def test_dos_lugares_en_los_datos_no_identifican_a_nadie(self):
-        for frase, lugar in (
-                ("bache en Nezahualcóyotl, Estado de México",
-                 {"estado": "CDMX"}),
-                ("bache", {"estado": "CDMX",
-                           "municipio": "Benito Juárez, Quintana Roo"}),
-                ("bache en Tonalá, Jalisco",
-                 {"estado": "Jalisco", "municipio": "Zapopan"})):
-            with self.subTest(frase=frase):
-                r = self.a.identificar_competencia(
-                    frase, seccion_electoral="100", **lugar)
-                self.assertEqual(r["representantes"].get("estado"),
-                                 "falta_ubicacion")
-                self.assertIn("confirma",
-                              r["representantes"]["como_precisar"])
+        r = self.a.identificar_competencia(
+            "bache", estado="CDMX", municipio="Benito Juárez, Quintana Roo",
+            seccion_electoral="100")
+        self.assertEqual(r["representantes"].get("estado"),
+                         "falta_ubicacion")
+        self.assertIn("confirma", r["representantes"]["como_precisar"])
+
+    def test_otro_lugar_en_el_texto_no_borra_a_quien_representa(self):
+        """Puede ser donde trabaja: manda el lugar que indicó."""
+        lugar = {"estado": "Jalisco", "municipio": "Zapopan"}
+        simple = self.a.identificar_competencia("bache", **lugar)
+        otro = self.a.identificar_competencia(
+            "trabajo en Tonalá, Jalisco y hay un bache en mi calle", **lugar)
+        self.assertEqual(otro["representantes"], simple["representantes"])
+        self.assertIn("Tonalá", otro["avisos"][0])
 
     def test_reconoce_a_quien_pregunta_por_su_representante(self):
         for consulta in ("quién es mi concejal", "concejales", "concejalías",
