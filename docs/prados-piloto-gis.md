@@ -7,7 +7,10 @@ instancias y correo institucional verificado.
 
 - Sitio/360: `/prados` (`site/prados.html`), arrastre, zoom, giro 360°,
   capas INEGI/OSM/parques/equipamiento y ficha al tocar un punto.
-- Datos: `prados/output/*.geojson` + `resumen.json`.
+- Datos canónicos completos: `prados/output/*.geojson` + `resumen.json`.
+- Capas web minificadas: `prados/output/*.min.geojson`, servidas desde
+  GitHub raw con respaldo same-origin `/prados/data/<archivo>`; se regeneran
+  con `prados/scripts/minificar_geojson_web.py` sin recortar los canónicos.
 - Extracción reproducible: `prados/scripts/extraer_prados_aragon.py` y
   `prados/scripts/overpass_prados_aragon.overpassql`.
 - Mediciones en **EPSG:32614** (WGS 84 / UTM 14N); GeoJSON en CRS84.
