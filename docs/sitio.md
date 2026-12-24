@@ -41,7 +41,8 @@ personales.
 - La orientación usa reglas por palabras clave y el catálogo verificado. El
   sitio no envía el texto a ninguna IA: Jev solo actúa en `catalogo_jev`, que
   el sitio no llama (ver [jev-openrouter.md](jev-openrouter.md)).
-- Prados de Aragón (Nezahualcóyotl) es el piloto GIS replicable por fases;
+- Prados de Aragón (Nezahualcóyotl) es la primera colonia con mapa
+  (`/prados`, ver [prados-piloto-gis.md](prados-piloto-gis.md)), replicable por fases;
   el sitio no afirma ese detalle para todo el país.
 - Tono ciudadano firme y profesional, sin insultos: hechos, petición
   concreta, folio/plazo, respuesta o solución esperada y escalamiento

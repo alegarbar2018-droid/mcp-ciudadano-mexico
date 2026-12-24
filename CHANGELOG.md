@@ -31,6 +31,9 @@ con `cobertura_catalogo`.
   Diputados; `scripts/cotejar_leyes.py` lo repite y avisa si una ley cambió.
 - Transparencia federal: una prórroga dura hasta 10 días hábiles más (artículo
   134). Si la autoridad avisa más, se dice que se pasa del máximo.
+- Mapa de Prados de Aragón: se toca una calle y la carta sale con el lugar ya
+  puesto. Tiene lista de calles para quien no usa el mapa y se enlaza desde la
+  página principal; antes ninguna página llevaba a él.
 - La página se rediseñó: el formulario va primero, la carta se ve como hoja
   con sus copias y la autoridad responsable es lo más grande del resultado.
   Los errores salen junto a su campo. Sin fallas en la revisión automática de

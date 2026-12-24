@@ -73,6 +73,7 @@ button{font:inherit;cursor:pointer}
 .boton{min-height:54px;padding:12px 24px;border:2px solid var(--tinta);border-radius:6px;background:var(--tinta);color:#fff;font-weight:700;font-size:18px}
 .boton:hover{background:#1b1249}
 .boton:disabled{background:#fff;border-color:var(--linea);color:var(--suave);cursor:not-allowed}
+.enlace{display:inline-block;margin-top:6px;text-decoration:none}
 .otro{background:#fff;color:var(--tinta)}.otro:hover{background:var(--mesa)}
 .botones{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 10px}
 .chips{display:flex;flex-wrap:wrap;gap:0 18px;margin:4px 0 14px}
@@ -169,6 +170,7 @@ footer a{color:#fff}
 <div class="pliego"><div class="capa c3" style="--n:2"></div><div class="capa c2" style="--n:1"></div>
 <div class="hoja" id="buscar">
 <form id="f">
+<p id="del-mapa" role="status" hidden></p>
 <div class="campo"><label for="desc">¿Qué pasa?</label>
 <textarea id="desc" rows="3" maxlength="5000" aria-describedby="desc-error desc-ayuda" placeholder="Hay un bache muy grande desde hace tres meses y ya se cayó una señora"></textarea>
 <p class="err" id="desc-error" role="alert"></p></div>
@@ -259,6 +261,12 @@ footer a{color:#fff}
 <div><blockquote>«Le escribo de nuevo porque sigue pendiente.»</blockquote><p class="mut">El recordatorio lleva tu folio y la fecha en que lo pediste.</p></div>
 <div><blockquote>«Con base en el artículo 8o. constitucional, solicito su intervención.»</blockquote><p class="mut">La formal cita la ley y puede llevar copia a la contraloría.</p></div>
 </div>
+</div></section>
+
+<section class="parte" id="mapa"><div class="ancho">
+<h2>¿Vives en Prados de Aragón?</h2>
+<p>Escoge la calle en el mapa y la carta sale con el lugar ya puesto. Es la primera colonia con mapa; está en Nezahualcóyotl.</p>
+<p><a class="boton enlace" href="/prados">Abrir el mapa</a></p>
 </div></section>
 
 <section class="parte" id="asistente"><div class="ancho">
@@ -467,7 +475,18 @@ async function buscar(tema){
 $('f').onsubmit = e => { e.preventDefault(); buscar(); };
 
 // ---------- la carta ----------
-let caso = null, turnoCarta = 0;
+let caso = null, turnoCarta = 0, delMapa = null;
+// El mapa (/prados) manda el lugar después de «#»: no pasa por el servidor.
+(() => {
+  const p = new URLSearchParams((globalThis.location?.hash || '').slice(1)), de = k => (p.get(k) || '').slice(0, 200);
+  if(!de('calle')) return;
+  for(const k of ['estado','municipio','colonia','cp']) $(k).value = de(k);
+  delMapa = {calle: de('calle'), municipio: de('municipio')};
+  $('del-mapa').innerHTML = `<b>Lugar escogido en el mapa:</b> ${esc([delMapa.calle, de('colonia')].filter(Boolean).join(', '))}`;
+  $('del-mapa').hidden = false;
+  globalThis.history?.replaceState(null, '', globalThis.location.pathname);
+  $('desc').focus();
+})();
 const campo = id => $(id).value.trim() || undefined;
 function cerrarCarta(){ caso = null; turnoCarta++; $('pedir').hidden = true; $('escrito').innerHTML = ''; }
 function ofrecerCarta(args, t){
@@ -484,6 +503,7 @@ function ofrecerCarta(args, t){
   $('tipo').value = t.tema === 'transparencia' ? 'informacion' : 'arreglar';
   // Cada caso se pregunta de nuevo: nada delicado se hereda del anterior.
   for(const id of ['delicado','otra','calle','desde','afecta','previos']) $(id).value = '';
+  if(delMapa && delMapa.municipio === (args.municipio || '')) $('calle').value = delMapa.calle;
   $('intensidad').value = 'cordial';
   marcar('delicado', ''); marcar('otra', '');
   alElegirDelicado();

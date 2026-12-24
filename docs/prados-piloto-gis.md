@@ -5,11 +5,13 @@ nacional: geometría real de calles, capas GIS, ficha del punto e información
 pública, conectado al MCP ciudadano para encontrar responsable, 3 poderes,
 instancias y correo institucional verificado.
 
-- Sitio/360: `/prados` (`site/prados.html`), arrastre, zoom, giro 360°,
-  capas INEGI/OSM/parques/equipamiento y ficha al tocar un punto.
+- Página: `/prados` (`site/prados.html`), enlazada desde la principal. Se toca
+  una calle o se escoge en la lista, y «Pedir algo en este lugar» abre la
+  página principal con el lugar puesto. El lugar viaja después de `#`: se queda
+  en el navegador, no llega al servidor. El mapa se arrastra, se acerca y gira.
 - Datos canónicos completos: `prados/output/*.geojson` + `resumen.json`.
 - Capas web minificadas: `prados/output/*.min.geojson`, servidas desde
-  GitHub raw con respaldo same-origin `/prados/data/<archivo>`; se regeneran
+  `/prados/data/<archivo>`, con GitHub raw de respaldo; se regeneran
   con `prados/scripts/minificar_geojson_web.py` sin recortar los canónicos.
 - Extracción reproducible: `prados/scripts/extraer_prados_aragon.py` y
   `prados/scripts/overpass_prados_aragon.overpassql`.
@@ -25,8 +27,10 @@ instancias y correo institucional verificado.
 
 ## Ficha del punto / información pública
 
-Coordenadas, colonia/CP, calle más cercana, parque/equipamiento, AGEB y
-enlaces públicos. La clave catastral y el propietario **no** están en datos
+La página muestra la calle o el parque, la colonia y el código postal. Solo
+pone la colonia si el punto cae dentro del CP 57179, y el municipio si cae
+dentro del límite del INEGI; si no, la persona los elige. Los datos incluyen
+además AGEB, equipamiento y manzanas aproximadas. La clave catastral y el propietario **no** están en datos
 abiertos y no se inventan: se consultan en catastro municipal/estatal.
 El polígono postal CP 57179 no es límite legal de colonia.
 

@@ -637,13 +637,22 @@ class TestRemoto(unittest.TestCase):
                 respuesta, _ = self.pedir("GET", ruta=ruta + ajeno)
                 self.assertEqual(respuesta.status, 404, ruta + ajeno)
 
-    def test_el_ejemplo_del_mapa_usa_campos_que_existen(self):
-        with open(os.path.join(RAIZ, "site", "prados.html"),
-                  encoding="utf-8") as archivo:
-            campos = re.search(r"arguments:\{([^}]*)\}", archivo.read())[1]
-        argumentos = dict(re.findall(r"(\w+):'([^']*)'", campos))
-        r = self.rpc(llamar("identificar_competencia", argumentos))
+    def test_el_lugar_del_mapa_sirve_para_buscar(self):
+        def leer(nombre):
+            with open(os.path.join(RAIZ, "site", nombre),
+                      encoding="utf-8") as archivo:
+                return archivo.read()
+        mapa, sitio = leer("prados.html"), leer("index.html")
+        lugar = dict(re.findall(
+            r"(\w+):'([^']*)'", re.search(r"LUGAR = \{([^}]*)\}", mapa)[1]))
+        for campo in lugar:
+            self.assertIn(f'id="{campo}"', sitio)
+        self.assertIn('href="/prados"', sitio)
+        lugar["codigo_postal"] = lugar.pop("cp")
+        r = self.rpc(llamar("identificar_competencia",
+                            {"descripcion": "luminaria apagada", **lugar}))
         self.assertFalse(r["result"]["isError"])
+        self.assertIn("Nezahualcóyotl", r["result"]["content"][0]["text"])
 
     def test_lista_de_origenes_opcional(self):
         mensaje = pedir("ping")
