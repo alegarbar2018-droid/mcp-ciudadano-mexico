@@ -284,19 +284,24 @@ TOOLS = [
            "intensidad": {**INTENSIDAD, "default": "cordial"},
            "copias": COPIAS},
           ["tipo", "descripcion", "delicado"]),
-    _tool("solicitar_directorio", "Pedir por transparencia quién atiende",
-          "Úsala cuando no conste el nombre o el correo de quien debe "
-          "atender. Redacta la solicitud de transparencia para que la "
-          "institución diga por escrito quién ocupa el puesto y su teléfono, "
-          "domicilio y correo oficiales, y dice dónde buscarlos mientras "
-          "contestan. No menciona el problema de la persona ni detiene su "
-          "carta. No envía nada: la presenta ella.",
+    _tool("solicitar_directorio", "Averiguar quién atiende y su correo",
+          "Úsala cuando no conste, o esté por confirmar, el nombre o el "
+          "correo de quien debe atender. La primera vez dice cómo "
+          "investigarlo: pasos, páginas oficiales, búsquedas y qué cuenta "
+          "como prueba. Investiga tú con tus herramientas de búsqueda. Solo "
+          "si no queda claro, repítela con «busqueda_previa» y redacta la "
+          "solicitud de transparencia para pedir esos datos, que presenta la "
+          "persona. No menciona su problema ni detiene su carta.",
           {"responsable_id": RESPONSABLE_ID,
            "cargo": _texto("Puesto o área que se busca: «dirección de obras "
                            "públicas». Sin nombres ni el problema. Si se "
                            "omite, quien encabeza la institución.", 200),
            "estado": ESTADO,
            "municipio": MUNICIPIO,
+           "busqueda_previa": _texto(
+               "Solo después de investigar sin resultado claro: qué páginas "
+               "abriste y qué faltó. No va en la solicitud. Si se omite, "
+               "recibes cómo investigar.", 1000),
            "nombre_solicitante": _texto(
                "Nombre de quien la pide. No es requisito: solo si la persona "
                "quiere incluirlo.")}),
@@ -493,7 +498,7 @@ HERRAMIENTAS_REMOTAS = (
 # --- Instrucciones y prompts ----------------------------------------------
 
 _INSTRUCCIONES = """\
-Ayudas a personas en México a encontrar a la autoridad que atiende un \
+Ayudas a personas en México a saber qué autoridad atiende un \
 problema, escribirle y darle seguimiento.
 - Emergencia primero: si hay peligro, llamar al 911. Si tú lo \
 notas, indícalo en «peligro». Comunica la acción de emergencia y no \
@@ -522,7 +527,7 @@ todo el texto. Ella decide.
 sección; no elijas.
 - No inventes nombres, correos ni leyes. Si un dato no está verificado \
 (pendiente_verificacion, fuente_secundaria, por_reverificar), dilo. Si \
-faltan, usa solicitar_directorio.
+faltan, investígalos con solicitar_directorio.
 - No prometas resultados ni plazos. Un acuse no es respuesta. No es asesoría \
 legal.
 - Privacidad: evita INE, domicilio exacto, teléfono y datos de otras personas.

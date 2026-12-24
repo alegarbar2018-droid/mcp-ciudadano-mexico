@@ -8,8 +8,9 @@ con `cobertura_catalogo`.
 ### Para la persona que lo usa
 
 - Herramienta nueva `solicitar_directorio`: si no consta quién atiende o su
-  correo, redacta la solicitud de transparencia para pedirlo, con la ley que
-  hace público ese directorio, y dice dónde buscarlo mientras contestan. Los
+  correo, primero dice cómo investigarlo (qué área, dónde y qué cuenta como
+  prueba). Si no queda claro, redacta la solicitud de transparencia para
+  pedirlo, con la ley que hace público ese directorio. Los
   resultados y las cartas avisan cuándo conviene, salvo en una emergencia o un
   asunto delicado. En la página es un botón.
 - Periódico oficial de las 32 entidades, según la Cámara de Diputados y

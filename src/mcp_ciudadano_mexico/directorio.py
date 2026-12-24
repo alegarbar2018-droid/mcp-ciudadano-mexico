@@ -1,26 +1,56 @@
-"""Cuando no se sabe quién atiende o cuál es su correo, se pide por escrito.
+"""Cuando no se sabe quién atiende o cuál es su correo.
 
-El directorio de cada institución es público por ley: nombre, cargo, teléfono,
-domicilio y correo oficiales. Aquí se arma esa solicitud para la Unidad de
-Transparencia. No recibe ni menciona el problema de la persona, y no detiene
-su carta: esta se puede entregar dirigida al cargo.
+Primero se investiga: el servidor no navega, así que da al asistente dónde
+buscar y qué cuenta como prueba. Solo si no queda claro se arma la solicitud
+para la Unidad de Transparencia: el directorio de cada institución es público
+por ley. Nada de esto menciona el problema de la persona ni detiene su carta,
+que se puede entregar dirigida al cargo.
 """
 
 import re
 
 from .casos import _CANALES_TRANSPARENCIA, _GENERICOS, _texto
-from .catalogo import leer_json
+from .catalogo import estado_correo, leer_json, sin_vacios
 from .destinatarios import USOS_CORREO
 from .errores import ErrorDominio
-from .escritos import ABUSOS
+from .escritos import ABUSOS, AVISO_BUSCA_ANTES
 from .representacion import es_representante
+from .territorio import ESTADOS, norm
 
 PERIODICOS = leer_json("periodicos_oficiales.json")["periodicos"]
 _SIN_OFICINA = {"estado-mexicano", *_GENERICOS, *_CANALES_TRANSPARENCIA}
-_COMO_PEDIRLO = "Ofrece pedirlo con solicitar_directorio y ese id."
+_COMO_PEDIRLO = "Investígalo con solicitar_directorio y ese id."
 _SI_FALTA = ("Si a una de estas fichas le falta el nombre o el correo, "
-             "solicitar_directorio con su id prepara la solicitud de "
-             "transparencia para pedirlo.")
+             "solicitar_directorio con su id dice cómo investigarlo y, si no "
+             "aparece, prepara la solicitud de transparencia.")
+_CONSULTA_PUBLICA = "https://consultapublicamx.plataformadetransparencia.org.mx"
+_CORREGIR = ("https://github.com/alegarbar2018-droid/mcp-ciudadano-mexico/"
+             "issues/new?template=corregir-dato.yml")
+_REGLAS = {
+    "es_concluyente_si": [
+        "Abriste la página y es de la propia institución o de su gobierno.",
+        "Dice el puesto junto al nombre o al correo.",
+        "Es de la administración actual: trae fecha reciente o nada la "
+        "contradice."],
+    "no_basta": [
+        "El resumen del buscador, sin abrir la página.",
+        "Solo redes sociales, prensa o directorios privados: sirven de pista.",
+        "Un correo deducido del nombre o del dominio, o uno personal.",
+        "Una página de una administración anterior."],
+    "cuidado": "Busca solo el cargo y sus datos oficiales, nada de la vida "
+               "privada. No escribas en el buscador lo que contó la persona.",
+    "hasta_donde": "Revisa las páginas de la lista y haz unas seis "
+                   "búsquedas. Si sigue sin quedar claro, no insistas.",
+    "si_lo_encuentras": "Dale a la persona nombre, puesto, correo, enlace y "
+                        "fecha, y dile que lo encontraste tú, no el "
+                        "catálogo. Con su visto bueno, dirige ahí su carta. "
+                        f"Para sumarlo al catálogo: {_CORREGIR}",
+    "si_no_es_concluyente": "Repite solicitar_directorio y di en "
+                            "«busqueda_previa» dónde buscaste y qué faltó: "
+                            "así se redacta la solicitud de transparencia.",
+    "si_no_puedes_navegar": "Dale los enlaces a la persona. Si no lo "
+                            "encuentra, sigue con la solicitud.",
+}
 _MIENTRAS = ("No detengas tu carta: entrégala en la oficialía de partes, "
              "dirigida al cargo, aunque todavía no sepas el nombre.")
 
@@ -42,6 +72,9 @@ def _puesto(ficha, cargo):
         return cargo
     if es_representante(ficha["id"]) or "-area-" in ficha["id"]:
         return ficha["nombre"]
+    if ficha["id"].startswith("mun-"):
+        return ("Titular de la alcaldía" if ficha["id"][4:6] == "09"
+                else "Presidencia municipal")
     rol = ficha.get("rol") or ""
     # «Presidente … durante diciembre 2026» dice quién era, no el puesto.
     return rol if rol and not re.search(r"\d", rol) else (
@@ -58,6 +91,37 @@ def _que_pide(puesto):
         "quien atiende hoy esos asuntos",
         "La dirección de internet del directorio completo y la fecha en que "
         "se actualizó"]
+
+
+def _pasos(puesto, institucion, electo):
+    primeros = [
+        f"Entra al sitio de {institucion} y busca la lista de integrantes "
+        "de la legislatura actual, por distrito o por estado.",
+        f"Confirma quién ocupa hoy el cargo: {puesto}. Puede haber licencia "
+        "o suplencia. El instituto electoral dice quién ganó, no quién está "
+        "hoy."] if electo else [
+        f"Confirma qué área lo atiende ({institucion}): organigrama, "
+        "reglamento interior o manual de organización. El nombre del área "
+        "cambia en cada lugar.",
+        f"Busca quién está a cargo hoy: {puesto}. Directorio, sección de "
+        "transparencia o nombramiento en el periódico oficial."]
+    return [
+        *primeros,
+        "Busca su correo oficial. Si no hay, sirve el del área, el de "
+        "atención ciudadana o el de oficialía de partes.",
+        "Abre cada página antes de dar el dato y anota enlace y fecha."]
+
+
+def _busquedas(puesto, institucion, estado, electo):
+    """Listas para copiar; solo nombran la oficina, el cargo y el estado."""
+    # Hay municipios con el mismo nombre en varios estados.
+    donde = institucion if not estado or norm(estado) in norm(
+        institucion) else f"{institucion} {estado}"
+    return [f"{donde} {puesto} directorio correo site:gob.mx",
+            f"{donde} {puesto} legislatura actual" if electo
+            else f"{donde} {puesto} titular actual",
+            f"{donde} directorio de integrantes" if electo
+            else f"{donde} organigrama reglamento interior"]
 
 
 class DirectorioMixin:
@@ -85,6 +149,10 @@ class DirectorioMixin:
         sitio = (institucion["contacto"] or {}).get("sitio")
         paginas = [{"que": "Su sitio oficial: busca «directorio» o "
                            "«transparencia».", "url": sitio}] if sitio else []
+        paginas.append({"que": "Consulta pública de la Plataforma Nacional "
+                               "de Transparencia: elige la institución y la "
+                               "obligación «Directorio».",
+                        "url": _CONSULTA_PUBLICA})
         clave = institucion["clave_entidad"]
         if clave and institucion["nivel"] != "federal":
             periodico = PERIODICOS[clave]
@@ -97,10 +165,33 @@ class DirectorioMixin:
                                 "url": periodico["otra"]})
         return paginas
 
+    def _investigar(self, ficha, puesto, institucion):
+        """Qué buscar, dónde y cuándo dar el dato por bueno."""
+        contacto = ficha.get("contacto") or {}
+        correo, estado = contacto.get("email"), estado_correo(contacto)
+        electo = es_representante(ficha["id"])
+        return {
+            "texto": None,
+            "investigar_primero": {
+                "puesto": puesto, "institucion": institucion["nombre"],
+                "falta": _que_falta(ficha),
+                **({"correo_por_comprobar": sin_vacios({
+                    "correo": correo,
+                    "fuente_url": contacto.get("email_fuente_url")
+                    or ficha.get("fuente_url")})}
+                   if correo and estado != "verificado" else {}),
+                "pasos": _pasos(puesto, institucion["nombre"], electo),
+                "donde_buscar": self._donde_buscar(institucion),
+                "busquedas": _busquedas(
+                    puesto, institucion["nombre"],
+                    ESTADOS.get(institucion["clave_entidad"]), electo),
+                **_REGLAS},
+            "tu_carta": _MIENTRAS}
+
     def solicitar_directorio(self, responsable_id=None, cargo=None,
                              estado=None, municipio=None,
-                             nombre_solicitante=None):
-        """La solicitud de transparencia para saber quién atiende y dónde."""
+                             nombre_solicitante=None, busqueda_previa=None):
+        """Cómo investigar quién atiende; si no aparece, la solicitud."""
         ficha = self._resolver_o_error(responsable_id, estado, municipio)
         if not ficha:
             lugar = self.catalogo_nacional.ubicar(estado, municipio)
@@ -115,6 +206,9 @@ class DirectorioMixin:
         puesto = _puesto(ficha, _texto(cargo, "cargo"))
         # Una diputación o un área la contesta su congreso o ayuntamiento.
         institucion, _ = self._quien_responde("informacion", ficha)
+        previa = _texto(busqueda_previa, "busqueda_previa")
+        if not previa:
+            return self._investigar(ficha, puesto, institucion)
         pedido = _que_pide(puesto)
         borrador = self.crear_borrador(
             "informacion", f"Directorio oficial: {puesto}",
@@ -124,11 +218,13 @@ class DirectorioMixin:
             que_pide=";\n".join(pedido),
             ubicacion=institucion["territorio"]
             if institucion["nivel"] == "municipal" else None)
+        borrador["avisos"].remove(AVISO_BUSCA_ANTES)
         if not cargo and not _que_falta(ficha):
             borrador["avisos"].insert(0, (
                 f"El catálogo ya tiene nombre y correo de {ficha['nombre']}: "
                 "revisa ahí su fuente y su fecha. Pídelo solo si cambió."))
         return {**borrador, "que_pide": "; ".join(pedido),
+                "busqueda_previa": previa,
                 "mientras_contestan": {
                     "tu_carta": _MIENTRAS,
                     "donde_buscar": self._donde_buscar(institucion)}}

@@ -1433,6 +1433,8 @@ class CasosMixin:
             nombre=nombre, intensidad=intensidad, emergencia=emergencia,
             falta_institucion=falta, **partes)
         avisos = acompana.pop("avisos_de_cuidado") + avisos
+        if e.directorio:
+            avisos.append(escritos.AVISO_BUSCA_ANTES)
         extra = {"opciones_de_institucion": opciones} if opciones else {}
         if not (e.informacion or e.recurso or e.riesgo or emergencia
                 or rid is None):

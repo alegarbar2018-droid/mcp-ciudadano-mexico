@@ -7,7 +7,7 @@ dos archivos junto a ella. Ya están los 300 distritos federales, los 679
 locales, las 500 diputaciones federales y las 128 senadurías. Faltan los nombres
 de los congresos locales y de los cabildos: mientras falten, da el distrito,
 dice una vez que los nombres están pendientes y no inventa. Con
-`solicitar_directorio` la persona puede pedirlos al congreso de su estado.
+`solicitar_directorio` se investigan y, si no aparecen, se piden al congreso.
 
 ## 1. `distritos_ine.json`: qué distrito le toca a cada lugar
 

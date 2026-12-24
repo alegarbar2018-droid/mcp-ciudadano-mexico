@@ -59,8 +59,12 @@ Además del responsable directo, el MCP sugiere la instancia competente:
   un sucesor único de todo: datos personales y garantes por poder/sector
   se cargan solo con fuente oficial. El garante estatal se carga por
   entidad cuando conste; mientras tanto, pendiente honesto.
-  - **Si no se sabe quién atiende o cuál es su correo**, también se pide así:
-    `solicitar_directorio` redacta la solicitud. El directorio es público en
+  - **Si no se sabe quién atiende o cuál es su correo**, primero se investiga:
+    `solicitar_directorio` dice qué área confirmar, dónde buscar y qué cuenta
+    como prueba (una página oficial abierta, con el puesto y vigente; no basta
+    el resumen de un buscador ni un correo deducido). El servidor no navega:
+    busca el asistente o la persona. Si no queda claro, la misma herramienta
+    redacta la solicitud de transparencia. El directorio es público en
     los tres niveles de gobierno (artículo 65, fracción VI, de la Ley General
     de Transparencia). Solo se piden datos del cargo, nunca los personales, y
     la carta de la persona no espera la respuesta: va dirigida al cargo.

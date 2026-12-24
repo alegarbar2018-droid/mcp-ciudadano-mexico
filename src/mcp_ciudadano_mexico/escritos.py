@@ -891,6 +891,9 @@ _DOCUMENTOS = (
       "Reportes recibidos y atendidos, sin datos personales.",
       "Área y cargo responsables.")),
 )
+AVISO_BUSCA_ANTES = (
+    "Este dato puede estar ya publicado. Antes de presentar la solicitud, "
+    "investígalo: solicitar_directorio dice dónde.")
 _DEL_DIRECTORIO = ("directorio", (
     "Nombre completo, cargo y fecha de alta de quien hoy ocupa ese puesto.",
     "Su teléfono, domicilio para recibir correspondencia y correo "

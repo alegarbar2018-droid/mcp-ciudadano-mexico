@@ -20,8 +20,10 @@ personales.
   el nombre: lo escribe en la carta y no sale del navegador. Un correo por
   confirmar no se usa hasta que la persona marca que abrió su página oficial.
   La página no envía nada: abre el correo de la persona con el texto puesto.
-- **Pedir quién atiende** (`solicitar_directorio`). Sale un botón junto a la
-  autoridad o la diputación local si no consta su nombre o su correo. Solo
+- **Buscar quién atiende** (`solicitar_directorio`). Sale un botón junto a la
+  autoridad o la diputación local si no consta su nombre o su correo. Primero
+  da páginas oficiales y búsquedas listas; si la persona no lo encuentra,
+  escribe la solicitud de transparencia. Solo
   viaja el id de esa oficina, nada de lo que contó la persona. Si hay una carta
   abierta, pregunta antes de reemplazarla.
 - Herramientas MCP que consume: `identificar_competencia` (responsable

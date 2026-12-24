@@ -8,8 +8,8 @@ import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
-from mcp_ciudadano_mexico import senales
-from mcp_ciudadano_mexico.catalogo import leer_json
+from mcp_ciudadano_mexico import escritos, senales
+from mcp_ciudadano_mexico.catalogo import estado_correo, leer_json
 from mcp_ciudadano_mexico.directorio import PERIODICOS
 from mcp_ciudadano_mexico.server import HERRAMIENTAS_REMOTAS, ServidorMCP
 from mcp_ciudadano_mexico.store import Almacen, ErrorDominio
@@ -24,10 +24,65 @@ class ConAlmacen(unittest.TestCase):
         cls.a = Almacen(":memory:")
         cls.addClassCleanup(cls.a.cerrar)
 
+    def solicitar(self, **datos):
+        """La solicitud, cuando ya se investigó sin resultado."""
+        return self.a.solicitar_directorio(
+            busqueda_previa="Abrí su sitio y no trae directorio.", **datos)
+
+
+class InvestigarPrimeroTest(ConAlmacen):
+    def investigar(self, **datos):
+        r = self.a.solicitar_directorio(**datos)
+        self.assertIsNone(r["texto"])
+        self.assertIn("No detengas tu carta", r["tu_carta"])
+        return r["investigar_primero"]
+
+    def test_antes_de_la_solicitud_dice_como_investigar(self):
+        r = self.investigar(cargo="Dirección de Obras Públicas", **TIZAYUCA)
+        self.assertEqual(r["falta"], ["nombre", "correo"])
+        self.assertIn("qué área", r["pasos"][0])
+        for busqueda in r["busquedas"]:
+            self.assertIn("Tizayuca Hidalgo", busqueda)
+        self.assertIn("Obras Públicas", r["busquedas"][0])
+        self.assertIn("busqueda_previa", r["si_no_es_concluyente"])
+        self.assertIn("deducido", " ".join(r["no_basta"]))
+        self.assertIn(PERIODICOS["13"]["url"],
+                      [p["url"] for p in r["donde_buscar"]])
+
+    def test_a_quien_se_elige_no_se_le_busca_nombramiento(self):
+        r = self.investigar(responsable_id="loc-13-16")
+        self.assertIn("legislatura actual", r["pasos"][0])
+        self.assertNotIn("nombramiento", " ".join(
+            r["pasos"] + r["busquedas"]))
+
+    def test_tambien_sirve_para_comprobar_un_correo_dudoso(self):
+        contacto = self.a.resolver_responsable("dip-13-7")["contacto"]
+        self.assertEqual(estado_correo(contacto), "por_reverificar")
+        dudoso = self.investigar(
+            responsable_id="dip-13-7")["correo_por_comprobar"]
+        self.assertIn("@", dudoso["correo"])
+        self.assertTrue(dudoso["fuente_url"].startswith("https://"))
+        firme = self.investigar(responsable_id="ent-02-congreso")
+        self.assertNotIn("correo_por_comprobar", firme)
+
+    def test_lo_que_se_busco_no_sale_en_la_solicitud(self):
+        r = self.solicitar(**TIZAYUCA)
+        self.assertNotIn("no trae directorio", r["texto"])
+        self.assertIn("no trae directorio", r["busqueda_previa"])
+        self.assertNotIn(escritos.AVISO_BUSCA_ANTES, r["avisos"])
+        self.assertIsNone(self.a.solicitar_directorio(
+            busqueda_previa="  ", **TIZAYUCA)["texto"])
+
+    def test_pedirlo_con_sus_palabras_recuerda_buscar_antes(self):
+        r = self.a.crear_borrador(
+            "informacion", "quién es el director de obras y su correo",
+            delicado=False, **TIZAYUCA)
+        self.assertIn(escritos.AVISO_BUSCA_ANTES, r["avisos"])
+
 
 class SolicitudTest(ConAlmacen):
     def test_pide_los_datos_del_cargo_con_su_ley(self):
-        r = self.a.solicitar_directorio(
+        r = self.solicitar(
             cargo="Dirección de Obras Públicas", **TIZAYUCA)
         texto = r["texto"]
         self.assertTrue(texto.startswith(
@@ -46,10 +101,10 @@ class SolicitudTest(ConAlmacen):
 
     def test_solo_queda_por_llenar_a_donde_contestan(self):
         # El nombre no es requisito, y nadie debe creer que sí.
-        texto = self.a.solicitar_directorio(**TIZAYUCA)["texto"]
+        texto = self.solicitar(**TIZAYUCA)["texto"]
         self.assertEqual(re.findall(r"\[[^\]]+\]", texto),
                          ["[correo o teléfono para recibir la respuesta]"])
-        firmado = self.a.solicitar_directorio(
+        firmado = self.solicitar(
             nombre_solicitante="Ana Ruiz", **TIZAYUCA)["texto"]
         self.assertTrue(firmado.endswith("Ana Ruiz"))
 
@@ -58,9 +113,9 @@ class SolicitudTest(ConAlmacen):
                 ("loc-13-16", "Congreso del Estado de Hidalgo"),
                 ("mun-15058-area-alumbrado", "Ayuntamiento de Nezahualcóyotl"),
                 ("cfe", "Comisión Federal de Electricidad (CFE)")):
-            r = self.a.solicitar_directorio(responsable_id=id_)
+            r = self.solicitar(responsable_id=id_)
             self.assertEqual(r["institucion"], institucion)
-        local = self.a.solicitar_directorio(responsable_id="loc-13-16")
+        local = self.solicitar(responsable_id="loc-13-16")
         self.assertIn("Diputación local del distrito 16", local["texto"])
 
     def test_sin_institucion_dice_que_falta(self):
@@ -70,32 +125,32 @@ class SolicitudTest(ConAlmacen):
                       {"responsable_id": "estado-mexicano"}):
             with self.subTest(datos=datos), self.assertRaisesRegex(
                     ErrorDominio, "a qué institución"):
-                self.a.solicitar_directorio(**datos)
+                self.solicitar(**datos)
 
     def test_un_cargo_no_parte_la_lista(self):
-        r = self.a.solicitar_directorio(cargo="Obras;\nAlumbrado", **TIZAYUCA)
+        r = self.solicitar(cargo="Obras;\nAlumbrado", **TIZAYUCA)
         self.assertIn("Obras Alumbrado", r["texto"])
         self.assertIn("\n4. ", r["texto"])
         self.assertNotIn("\n5. ", r["texto"])
 
     def test_dice_donde_buscar_y_que_la_carta_no_espera(self):
-        r = self.a.solicitar_directorio(responsable_id="loc-13-16")
+        r = self.solicitar(responsable_id="loc-13-16")
         espera = r["mientras_contestan"]
         self.assertIn("No detengas tu carta", espera["tu_carta"])
         self.assertIn(PERIODICOS["13"]["url"],
                       [p["url"] for p in espera["donde_buscar"]])
-        federal = self.a.solicitar_directorio(responsable_id="cfe")
+        federal = self.solicitar(responsable_id="cfe")
         self.assertEqual(
-            len(federal["mientras_contestan"]["donde_buscar"]), 1)
+            len(federal["mientras_contestan"]["donde_buscar"]), 2)
 
     def test_avisa_si_ya_consta(self):
-        r = self.a.solicitar_directorio(responsable_id="mun-15058")
+        r = self.solicitar(responsable_id="mun-15058")
         consta = self.a._datos_por_pedir("mun-15058") is None
         self.assertEqual(consta, any("ya tiene nombre" in a
                                      for a in r["avisos"]))
 
     def test_se_puede_guardar_igual_como_caso(self):
-        r = self.a.solicitar_directorio(responsable_id="ent-13")
+        r = self.solicitar(responsable_id="ent-13")
         caso = self.a.crear_caso(
             tipo="informacion", titulo="Directorio", delicado=False,
             descripcion="Directorio", responsable_id="ent-13",
@@ -141,7 +196,7 @@ class OfrecerloTest(ConAlmacen):
                     if t["name"] == "solicitar_directorio")
         self.assertEqual(set(tool["inputSchema"]["properties"]), {
             "responsable_id", "cargo", "estado", "municipio",
-            "nombre_solicitante"})
+            "busqueda_previa", "nombre_solicitante"})
 
 
 class PedidoConSusPalabrasTest(ConAlmacen):

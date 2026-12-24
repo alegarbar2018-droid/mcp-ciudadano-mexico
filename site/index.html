@@ -369,10 +369,10 @@ function persona(o, fuente, sinNombres){
   return `<li>${quien}${lugar}
     ${o.email?`<br><a href="mailto:${esc(o.email)}">${esc(o.email)}</a>${sinConfirmar(o)}`:''}${enlace(o.fuente_url||fuente,'fuente')}</li>`;
 }
-const enlace = (u, texto) => /^https?:\/\//.test(u||'') ? ` <a href="${esc(u)}" rel="noopener">${esc(texto)}</a>` : '';
-// Lo que no consta se puede pedir por transparencia: {id: 'nombre y correo'}.
+const enlace = (u, texto, aparte) => /^https?:\/\//.test(u||'') ? ` <a href="${esc(u)}"${aparte ? ' target="_blank"' : ''} rel="noopener">${esc(texto)}</a>` : '';
+// Lo que no consta se busca primero y, si no aparece, se pide por transparencia: {id: 'nombre y correo'}.
 let faltan = {};
-const botonPedir = id => faltan[id] ? `<button type="button" class="chip" data-pedir="${esc(id)}">Pedir su ${esc(faltan[id])} por transparencia</button>` : '';
+const botonPedir = id => faltan[id] ? `<button type="button" class="chip" data-pedir="${esc(id)}">Buscar su ${esc(faltan[id])}</button>` : '';
 function representantes(r){
   if(!r) return '';
   const tarjetas = NIVELES_REP.filter(([k])=>r[k]).map(([k,titulo])=>{ const n=r[k];
@@ -561,20 +561,36 @@ $('g').onsubmit = async e => {
 };
 // Solo viaja a qué oficina se le pregunta: nada de lo que contó la persona.
 async function pedirDatos(e){
-  const id = e.target.dataset?.pedir;
+  const {pedir: id, buscado} = e.target.dataset || {};
   if(!id || $('escrito').innerHTML.includes('id="carta"') && !confirm('Se va a cerrar la carta que tienes abierta. ¿Ya la guardaste o la mandaste?')) return;
   const n = ++turnoCarta;
   $('pedir').hidden = false;
-  $('escrito').innerHTML = '<p class="mut">Escribiendo…</p>';
+  $('escrito').innerHTML = '<p class="mut">Un momento…</p>';
   try{
-    const c = await mcpCall('solicitar_directorio', {responsable_id: id});
-    if(n === turnoCarta) mostrarCarta(c, 'no');
+    const c = await mcpCall('solicitar_directorio', {responsable_id: id,
+      ...(buscado ? {busqueda_previa: 'La persona dijo en la página que ya buscó y no lo encontró.'} : {})});
+    if(n === turnoCarta) c.investigar_primero ? mostrarBusqueda(c, id) : mostrarCarta(c, 'no');
   }catch(err){
     if(n === turnoCarta) $('escrito').innerHTML = `<p class="err">${falla(err)}</p>`;
   }
   if(n === turnoCarta) $('escrito').scrollIntoView?.({block: 'start'});
 }
-$('result').onclick = $('org').onclick = pedirDatos;
+$('result').onclick = $('org').onclick = $('escrito').onclick = pedirDatos;
+function mostrarBusqueda(c, id){
+  const b = c.investigar_primero, x = b.correo_por_comprobar;
+  $('escrito').innerHTML = `<h2>Primero, búscalo</h2>
+    <p>Puede que ya esté publicado, y así no esperas semanas. Buscas: <b>${esc(b.puesto)}</b>, ${esc(b.institucion)}.</p>
+    ${x ? `<p>Hay un correo por comprobar: ${esc(x.correo)}${enlace(x.fuente_url, 'Abrir su página', true)}</p>` : ''}
+    <h3>Dónde buscar</h3>
+    <p class="mut">Los enlaces se abren en otra pestaña.</p>
+    ${lista('', [...b.donde_buscar.map(p => `${esc(p.que)}${enlace(p.url, 'Abrir', true)}`),
+      ...b.busquedas.map(q => `En el buscador: ${enlace(`https://www.google.com/search?q=${encodeURIComponent(q)}`, q, true)}`)])}
+    <h3>Cuándo darlo por bueno</h3>
+    ${lista('', b.es_concluyente_si.map(esc))}
+    <p>Si lo encuentras, usa ese correo o nombre en tu carta. ${esc(c.tu_carta)}</p>
+    <div class="botones"><button type="button" class="boton" data-pedir="${esc(id)}" data-buscado="1">No lo encontré: pedirlo por transparencia</button></div>`;
+  $('escrito').focus();
+}
 const lista = (titulo, cosas) => cosas?.length ? `${titulo ? `<p><b>${titulo}</b></p>` : ''}<ul>${cosas.map(x=>`<li>${x}</li>`).join('')}</ul>` : '';
 const quien = p => `${esc(p.nombre ? `${p.nombre}, ${p.cargo}` : p.cargo)}`;
 function mostrarCarta(c, d0){
