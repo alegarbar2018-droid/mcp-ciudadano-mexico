@@ -118,6 +118,12 @@ Escríbele a tu asistente como hablas:
    `consultar_caso` te dice qué sigue y `preparar_seguimiento` redacta el
    recordatorio con tu folio. Un acuse de recibo no cuenta como respuesta.
 
+El campo `deber_ser` ya trae el proceso aprendido: en un parque, fotos, mapa
+marcado, ficha del predio y propuesta a consideración de la autoridad; en
+transparencia, pedir la información tal como obre, dividir solicitudes
+grandes, anticipar registro en portales como SAIMEX sin pedir contraseña en
+chat, y escalar con folio si no hay respuesta sustantiva.
+
 Si tu cliente muestra *prompts*, también puedes empezar con
 `reportar_problema`, `pedir_informacion` o `dar_seguimiento` (este último,
 solo en la versión local).

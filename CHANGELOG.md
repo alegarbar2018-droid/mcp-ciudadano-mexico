@@ -5,6 +5,14 @@ con `cobertura_catalogo`.
 
 ## 0.6.0 — sin publicar
 
+- Aprendizaje ejecutable de casos reales: `crear_borrador` y
+  `reclamar_transparencia` devuelven `deber_ser`. Parque/espacio público con
+  fotos, mapa marcado, ficha del predio y propuesta a consideración (la
+  autoridad decide); transparencia tal como obre, dividida si es grande para
+  evitar consulta directa; SAIMEX sin cuenta con registro seguro, aviso de
+  privacidad y sin prometer anonimato; Para/CC/escalamiento, folio, plazos,
+  recurso y cuenta pública donde el acuse no cuenta como respuesta.
+
 - Encabezado de correo explícito para que nadie tenga que corregirlo:
   `identificar_competencia` devuelve `para`, `copias_cc` y `escalamiento`
   en la ruta institucional, y `crear_borrador` repite `copias_cc` y

@@ -83,6 +83,34 @@ Llama a `crear_borrador` con lo que contó, sin agregar ni exagerar.
 - Avisa que quienes reciben copia verán su nombre y todo el texto.
 - En un asunto delicado no sumes copias.
 
+## 4.1 Deber ser aprendido
+
+Sigue el campo `deber_ser` de `crear_borrador` y `reclamar_transparencia` sin
+esperar a que la persona corrija el proceso.
+
+- **Parque o espacio público:** fotos actuales, mapa con el predio marcado,
+  ficha del punto (coordenadas, medidas estimadas y fuente; clave catastral o
+  propietario solo si constan en datos abiertos) y propuesta con posible
+  solución y estimación **a consideración**. La autoridad valida, decide
+  obras, fases y presupuesto oficial. Pide inspección, folio, fecha y
+  respuesta escrita.
+- **Para/CC/escalamiento:** Para al área responsable; CC a coadyuvantes
+  relevantes; escalamiento a control si no hay respuesta sustantiva, citando
+  el mismo folio. Solo correos institucionales verificados.
+- **Transparencia:** pide información **tal como obre** en archivos o
+  sistemas, con periodo y fecha de corte. Si es grande, divide en solicitudes
+  independientes: expediente específico; presupuesto/gasto; planeación o
+  cartera; primero relación de contratos y contratos, después facturas
+  puntuales. Así se evita consulta directa y el argumento de tablas ad hoc.
+- **Portal sin cuenta:** anticipa registro nuevo. Explica aviso de
+  privacidad y correo de notificación elegido por la persona. La contraseña
+  solo por flujo seguro, nunca en chat. Seudónimo solo si el portal lo
+  permite de verdad; no prometas anonimato si guarda nombre real. En Estado
+  de México, SAIMEX y cada folio por separado.
+- **Cuenta pública:** acuse automático o con folio es recepción, no
+  respuesta. Registra folio, fecha oficial, límite, respuesta sustantiva y
+  resultado confirmado por la persona; publica solo agregados.
+
 ## 5. Entregar
 
 Dale a la persona, en este orden:

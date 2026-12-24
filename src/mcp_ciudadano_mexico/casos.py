@@ -18,7 +18,7 @@ from collections import Counter
 from contextlib import contextmanager
 from datetime import date, datetime, timedelta, timezone
 
-from . import escritos, publicos, senales
+from . import aprendizaje, escritos, publicos, senales
 from .competencia import (PUNTOS_ORIENTA, TEMAS, canon_tema, confianza_tema,
                           detectar_emergencia, puntuar)
 from .destinatarios import aviso_correo
@@ -1368,6 +1368,7 @@ class CasosMixin:
             "preguntas": escritos.preguntas(
                 e, falta_seccion, falta_institucion),
             "que_adjuntar": escritos.que_adjuntar(e),
+            "deber_ser": aprendizaje.aprendizaje_para(e),
             "por_que_estas_leyes": leyes}
         if malo:
             salida["antes_de_enviar"] = escritos.aviso_no_asi(

@@ -957,7 +957,9 @@ def _redactar_informacion(e):
                 else "",
                 f"Periodo: {_sin_punto(e.desde_cuando)}."
                 if e.desde_cuando else "",
-                "Formato: electrónico, con datos abiertos si existen."]
+                "Formato: electrónico, tal como obre en sus archivos o "
+                "sistemas, con datos abiertos si existen. Si ya está "
+                "publicado, pido la liga directa específica."]
     # El nombre no es requisito: solo va si la persona lo dio.
     firma = "\n".join(p for p in (
         f"Medio para recibir la respuesta: {_MEDIO}", e.nombre) if p)
@@ -974,7 +976,8 @@ def _redactar_informacion(e):
         if e.directorio else "",
         "Pido el folio de esta solicitud y la fecha límite de respuesta. Si "
         "la información la tiene otra institución, pido que me digan cuál. "
-        "Si algo no es claro, pido que me lo pregunten.",
+        "Si algo no es claro, pido que me lo pregunten. Si no existe, pido "
+        "que me digan qué áreas y archivos se buscaron.",
         "Hago esta solicitud con fundamento en el artículo 6o. de la "
         f"Constitución y en {ley}.",
         firma)

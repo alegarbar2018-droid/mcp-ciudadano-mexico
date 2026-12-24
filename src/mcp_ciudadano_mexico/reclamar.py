@@ -11,6 +11,7 @@ import re
 from .casos import (
     PLAZO_INFORMACION_FEDERAL, PLAZO_RECURSO_FEDERAL, _fecha, _fecha_larga,
     _hoy, _opcion, _texto, sumar_habiles)
+from .aprendizaje import deber_ser_transparencia_resumen
 from .catalogo import leer_json
 from .directorio import _SIN_OFICINA
 from .errores import ErrorDominio
@@ -402,6 +403,8 @@ class ReclamarMixin:
                 *([] if que_paso == "no_contestaron" else
                   ["La respuesta que te dieron."])],
             "avisos": avisos,
+            "deber_ser": deber_ser_transparencia_resumen(
+                institucion.get("clave_entidad")),
             "despues": despues,
             "por_que_estas_leyes": [ley(x) for x in leyes],
             "aviso_leyes": AVISO_LEYES,

@@ -298,6 +298,35 @@ de la comunidad.
   guarda casos y debe decirlo, en lugar de mostrar ceros.
 - Mismas definiciones y métricas para todas las instituciones y partidos.
 
+## 7.1 Deber ser aprendido de casos reales
+
+El asistente no debe esperar a que el ciudadano promedio corrija el proceso.
+`crear_borrador` y `reclamar_transparencia` devuelven `deber_ser`:
+
+- **Parque o espacio público:** evidencia con fotos actuales, mapa marcado y
+  ficha del predio o punto; propuesta e estimación como posible solución a
+  consideración. La ciudadanía investiga y propone; la autoridad valida,
+  decide obras, fases y presupuesto oficial, inspecciona y responde con
+  folio y fecha.
+- **Para/CC/escalamiento:** Para al responsable directo, CC a coadyuvantes
+  relevantes y escalamiento a control citando el mismo folio. Solo correos
+  institucionales verificados; sin verificar, `pendiente_verificacion`.
+- **Transparencia sin bloqueo:** pedir información tal como obre en archivos
+  o sistemas, no tablas ad hoc; delimitar periodo y corte; liga directa si
+  está publicada; áreas buscadas y acuerdo de inexistencia si aplica. Una
+  petición grande se divide: expediente específico, presupuesto/gasto,
+  planeación/cartera y relación de contratos primero, facturas puntuales
+  después, para evitar consulta directa.
+- **SAIMEX y portales:** anticipar que la persona puede no tener cuenta.
+  Registro nuevo con correo de notificación elegido por ella, aviso de
+  privacidad explicado y contraseña solo por flujo seguro, nunca en chat.
+  Seudónimo solo si el flujo lo permite; no prometer anonimato si queda
+  nombre real. Cada solicitud dividida lleva su folio y su fecha oficial.
+- **Plazos y escalamiento:** confirmar inhábiles y suspensiones, prevención
+  o aclaración, prórroga avisada, recurso de revisión con folio y, si el
+  incumplimiento persiste, denuncia ante autoridad garante y fiscalía cuando
+  aplique, con evidencia.
+
 ## 8. Jev / OpenRouter con catálogo
 
 Solo actúa en la herramienta `catalogo_jev`; `identificar_competencia` y el
