@@ -4,8 +4,8 @@
   {
    "de": "mun-15058",
    "sitio": "https://www.neza.gob.mx/",
-   "revisado_en": "2026-12-24",
-   "alcance": "Revisión en curso: van las secciones principales. El sitio pide pausas largas y faltan páginas por abrir.",
+   "revisado_en": "2026-12-25",
+   "alcance": "Se leyeron los documentos principales y las páginas que abrieron. No es el sitio completo.",
    "encontrado": [
     {
      "seccion": "directorio",
@@ -126,10 +126,65 @@
      "que": "Quién puede verificar, notificar o ejecutar a nombre del ayuntamiento",
      "sirve_para": "Comprobar si quien te visita está autorizado.",
      "url": "https://www.neza.gob.mx/notificadores.php"
+    },
+    {
+     "seccion": "obras",
+     "que": "Obras de 2025 con dinero federal, por calle y colonia",
+     "sirve_para": "Saber si en tu calle ya hubo obra y si puede seguir en garantía.",
+     "url": "https://www.neza.gob.mx/Planeacion/archivos/2026/04%20Evaluaci%C3%B3n%20Procesos%20Extenso%202026.pdf"
+    },
+    {
+     "seccion": "metas",
+     "que": "Lo que Obras Públicas debe mejorar tras su evaluación",
+     "sirve_para": "Recordar que se le pidió fortalecer la participación de la gente al elegir y vigilar obras.",
+     "url": "https://www.neza.gob.mx/Planeacion/archivos/2026/05.1.%20ASM%2009.11.26.pdf",
+     "fecha": "2026-11-09"
+    },
+    {
+     "seccion": "contraloria",
+     "que": "Reporte ciudadano de obras y programas sociales",
+     "sirve_para": "Avisar de una obra mal hecha o de un apoyo que no llegó.",
+     "url": "https://www.neza.gob.mx/contraloria/archivos/Contralor%C3%ADa%20Social%202026/REPORTE%20CIUDADANO.pdf"
+    },
+    {
+     "seccion": "contraloria",
+     "que": "Cómo atiende denuncias el Comité de Ética",
+     "sirve_para": "Conocer sus plazos: acuse en 3 días hábiles y conclusión en 3 meses desde que ve una probable falta. Solo recomienda; para sancionar está la Contraloría.",
+     "url": "https://www.neza.gob.mx/contraloria/archivos/CEyPCI%202025%20-%202027/PROTOCOLO%20CEyPCIN%202025.pdf"
+    },
+    {
+     "seccion": "participar",
+     "que": "Consejos de Participación Ciudadana 2025-2027",
+     "sirve_para": "Acudir al consejo de tu colonia, que puede participar en la supervisión de los servicios (Bando, artículo 80).",
+     "url": "https://www.neza.gob.mx/publicaciones/convocatorias/2025/CONVOCATORIA%202025-2027%20COPACIS.pdf"
+    },
+    {
+     "seccion": "participar",
+     "que": "Canasta del Bienestar 2026, para mayores de 60 años",
+     "sirve_para": "Conocer los requisitos. El registro de 2026 fue en febrero y marzo, y es gratuito.",
+     "url": "https://www.neza.gob.mx/publicaciones/convocatorias/2026/CONVOCATORIA%20CANASTA%20DEL%20BIENESTAR%20NEZA%202026.pdf"
+    },
+    {
+     "seccion": "participar",
+     "que": "Empleo temporal 2026",
+     "sirve_para": "Conocer los requisitos. El registro de 2026 fue el 14 y 15 de enero, y es gratuito.",
+     "url": "https://www.neza.gob.mx/publicaciones/convocatorias/2026/CONVOCATORIA%20EMPLEO%20TEMPORAL%202026.pdf"
+    },
+    {
+     "seccion": "transparencia",
+     "que": "Portal de transparencia del ayuntamiento",
+     "sirve_para": "Llegar a IPOMEX, SAIMEX y las leyes desde un solo lugar.",
+     "url": "https://www.neza.gob.mx/transparencia.php"
+    },
+    {
+     "seccion": "tramites",
+     "que": "Protesta Ciudadana: si te niegan un trámite o no te contestan",
+     "sirve_para": "Inconformarte ante Mejora Regulatoria, que avisa al control interno. Confirma que siga vigente.",
+     "url": "https://www.neza.gob.mx/Protesta_Ciudadana.php"
     }
    ],
    "no_se_pudo_abrir": [
-    "Gacetas: el sitio pidió parar. Ábrelas en tu navegador: https://www.neza.gob.mx/gacetas.php"
+    "El sitio pidió parar en ODAPAS, oficialías, directorio, reglamentos, manuales, planeación, interés público, datos abiertos, DIF, edictos, cuentas y gacetas. Ábrelas en tu navegador."
    ]
   }
  ]

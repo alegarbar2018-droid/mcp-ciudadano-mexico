@@ -99,9 +99,18 @@ class TestInvestigar(Base):
 
     def test_cabe_en_una_respuesta(self):
         for rid in ("mun-15058", "mun-15058-area-odapas"):
-            r = json.dumps(self.ver(responsable_id=rid, tema="drenaje"),
-                           ensure_ascii=False)
-            self.assertLess(len(r), 11000)
+            for tema in (None, *sorted(set().union(
+                    *investigar._PRIMERO.values()))):
+                r = json.dumps(self.ver(responsable_id=rid, tema=tema),
+                               ensure_ascii=False)
+                self.assertLess(len(r), 11000, (rid, tema))
+
+    def test_explica_para_que_sirve_lo_que_toca_al_tema(self):
+        vistos = self.ver(responsable_id="mun-15058", tema="baches")[
+            "ya_revisado"]["encontrado"]
+        con_uso = [h["que"] for h in vistos if "sirve_para" in h]
+        self.assertTrue(con_uso and "Obras de 2025" in con_uso[0])
+        self.assertTrue(all(h["url"] for h in vistos))
 
 
 class TestCabildo(Base):

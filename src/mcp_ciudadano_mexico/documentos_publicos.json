@@ -92,6 +92,21 @@
    "fuente_url": "https://www.neza.gob.mx/contraloria/archivos/Contralor%C3%ADa%20Social%202026/LINEAMIENTOS%20PARA%20LA%20OPERACI%C3%93N%20DEL%20PROGRAMA%20DE%20CONTRALOR%C3%8DA%20SOCIAL%202026.pdf",
    "fecha_documento": "2026-06-02",
    "consultado_en": "2026-12-24"
+  },
+  {
+   "id": "neza-reporte-ciudadano",
+   "tipo": "formato_reporte",
+   "de": "mun-15058",
+   "nombre": "Reporte ciudadano de obras y programas sociales",
+   "cita": "Indicar tiempo, modo y lugar",
+   "que_incluye": [
+    "Obras: no ha iniciado, materiales de baja calidad, no se apega al expediente, trabajos suspendidos o defectuosos.",
+    "Programas: el apoyo no llegó, productos de baja calidad o caducados, mal manejo o baja injustificada del padrón."
+   ],
+   "cuidado": "No trae fecha. Es de muestra: dice «formato sin validez oficial». Pide el válido en la Contraloría; lo puede llenar cualquier persona.",
+   "fuente_url": "https://www.neza.gob.mx/contraloria/archivos/Contralor%C3%ADa%20Social%202026/REPORTE%20CIUDADANO.pdf",
+   "fecha_documento": null,
+   "consultado_en": "2026-12-25"
   }
  ]
 }

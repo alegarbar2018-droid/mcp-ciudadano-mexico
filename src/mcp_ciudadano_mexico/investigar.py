@@ -175,15 +175,20 @@ class InvestigarMixin:
 
     @staticmethod
     def _ya_revisado(visto, tema):
-        """Lo que ya se encontró, primero lo que toca al tema."""
+        """Lo que ya se encontró, primero lo que toca al tema. Lo demás va
+        solo con título y enlace, para que quepa en la respuesta.
+        """
         orden = [clave for clave, *_ in secciones("municipio", tema)]
+        hallados = sorted(visto["encontrado"],
+                          key=lambda h: orden.index(h["seccion"]))
+        del_tema = [h for h in hallados
+                    if tema in _PRIMERO.get(h["seccion"], ())][:3]
         return {
             "revisado_en": visto["revisado_en"], "alcance": visto["alcance"],
             "aviso": "Es un punto de partida: abre el enlace y confirma que "
                      "siga vigente.",
             "encontrado": [
                 {k: h[k] for k in ("que", "sirve_para", "url", "fecha")
-                 if h.get(k)}
-                for h in sorted(visto["encontrado"],
-                                key=lambda h: orden.index(h["seccion"]))],
+                 if h.get(k) and (k != "sirve_para" or h in del_tema)}
+                for h in hallados],
             "no_se_pudo_abrir": visto.get("no_se_pudo_abrir")}

@@ -7,17 +7,23 @@ gente puede organizarse para vigilarlo: es la contraloría social.
 Todo se ofrece aparte. La carta no cambia si la persona no lo agrega.
 """
 
+import re
+
 from . import senales
 from .catalogo import leer_json
 from .escritos import FUNDAMENTOS, explicar_leyes
+from .territorio import norm
 
 DOCUMENTOS = leer_json("documentos_publicos.json")["documentos"]
+OBRAS = leer_json("obras_publicadas.json")["informes"]
 # Quién revisa la transparencia en los estados donde ya consta.
 ENTIDADES = leer_json("reclamos.json")["entidades"]
 TIPOS_DE_DOCUMENTO = ("compromiso", "debe_publicar", "formato_vigilancia",
-                      "guia_denuncia", "reglas_vigilancia")
+                      "guia_denuncia", "reglas_vigilancia", "formato_reporte")
 # Hablan de obras de particulares, no del gobierno.
 _DE_VECINOS = {"ruido", "licencias_locales"}
+# Lo que una obra de calle pudo arreglar o dejar mal.
+_DE_LA_CALLE = {"baches", "agua_municipal", "drenaje", "parques_mercados"}
 
 
 def aviso_del_estado(ficha):
@@ -60,6 +66,7 @@ def _contraloria_social(e):
                  else ("esta obra", "lcf-33"))
     formato = _documento("formato_vigilancia", e)
     reglas = _documento("reglas_vigilancia", e)
+    reporte = _documento("formato_reporte", e)
     return {
         "que_es": "Personas beneficiadas se organizan en un comité para "
                   f"revisar que {esto} cumpla y que el dinero se use bien.",
@@ -74,7 +81,56 @@ def _contraloria_social(e):
                                    "contraloría social y cómo integrarme",
         "leyes": explicar_leyes([f for f in FUNDAMENTOS if f["id"] == ley]),
         **({"reglas": reglas} if reglas else {}),
+        **({"reporte": reporte} if reporte else {}),
         **({"formato": formato} if formato else {})}
+
+
+def _es_esa_calle(obra, hechos, lugar):
+    """Nombra la calle y no la ubica en otra colonia. Un número se repite en
+    varias colonias: solo cuenta si dice cuál. Sin la palabra «calle», solo
+    cuenta en la dirección: «un caminante» no es la calle Caminante.
+    """
+    texto = f"{hechos} {lugar}"
+    en_la_colonia = any(f" {c} " in f" {texto} " for c in obra["colonias"])
+    if not en_la_colonia and (obra.get("exige_colonia")
+                              or re.search(r"\bcol(?:onia)?\b", texto)):
+        return False
+    # «Calle 9 de mayo» no es la calle 9.
+    calle = (rf"(?:{'|'.join(map(re.escape, obra['calles']))})\b"
+             r"(?! de (?!la |el |colonia ))")
+    via = r"\b(?:calle|avenida|av|camellon de(?: la)?) (?:avenida |av )?"
+    return bool(re.search(via + calle, texto) or (
+        en_la_colonia and not obra.get("exige_colonia")
+        and re.search(r"\b" + calle, lugar)))
+
+
+def _obra_reciente(e):
+    """La obra que el gobierno dice haber hecho en esa calle, o None."""
+    if not e.problema or e.gestion or e.tema not in _DE_LA_CALLE:
+        return None
+    hechos, lugar = norm(e.hechos), norm(e.lugar)
+    for informe in OBRAS:
+        if informe["de"] != e.municipio_id:
+            continue
+        for obra in informe["obras"]:
+            if _es_esa_calle(obra, hechos, lugar):
+                hizo = ", ".join(obra["se_hizo"])
+                return {
+                    "que_es": f"El municipio informa que en {informe['ano']} "
+                              f"terminó una obra en {obra['donde']}: {hizo}.",
+                    "confirma": "Confirma que sea tu colonia y tu tramo: el "
+                                "documento no dice de qué número a cuál.",
+                    "que_hacer": [
+                        "Pregunta si la obra sigue en garantía. Si es así, "
+                        "quien la hizo podría tener que repararla.",
+                        "Puedes pedir por transparencia el contrato, el "
+                        "costo, quién la hizo y el acta de entrega."],
+                    "para_agregar_a_la_carta":
+                        f"En {informe['ano']} se hizo una obra en esta calle "
+                        f"({hizo}). Les pido revisar si sigue en garantía",
+                    **{k: informe[k] for k in (
+                        "nombre", "fuente_url", "consultado_en")}}
+    return None
 
 
 def _como_sigue_la_denuncia(e):
@@ -110,6 +166,7 @@ def lo_que_ya_publico(e):
     pregunta = e.informacion and senales.pregunta_por_programas(
         f"{e.hechos} {e.que_pide or ''}")
     salida = {
+        "obra_reciente": _obra_reciente(e),
         "compromiso_publico": _compromiso(e),
         "contraloria_social": vigilar,
         "debe_estar_publicado": _documento("debe_publicar", e)
