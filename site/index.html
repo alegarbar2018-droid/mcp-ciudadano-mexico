@@ -427,6 +427,8 @@ function representantes(r){
       ${n.opciones?.length ? n.nombres && n.opciones.every(o=>o.distrito && !o.email)
         ? `<p>Distrito ${n.opciones.map(o=>esc(o.distrito)).join(', ')}</p>`
         : `<ul class="gente">${n.opciones.map(o=>persona(o, n.fuente_url, n.nombres)).join('')}</ul>` : ''}
+      ${Array.isArray(n.integrantes) ? `<details><summary>Ver sus ${n.integrantes.length} integrantes</summary><ul class="gente">${n.integrantes.map(o=>
+        `<li><b>${esc(o.nombre)}</b>, ${esc(o.cargo)}${o.email?`<br><a href="mailto:${esc(o.email)}">${esc(o.email)}</a>`:''}</li>`).join('')}</ul>${enlace(n.fuente_url,'Ver la página oficial')}</details>` : ''}
       ${n.nombres||(n.estado==='pendiente'&&!n.como_precisar)?'<p class="pend">Nombres por confirmar</p>':''}
       ${n.como_precisar?`<p>${esc(n.como_precisar)}</p>`:''}
       ${n.opciones?.length === 1 ? botonPedir(n.opciones[0].id) : ''}
@@ -454,6 +456,13 @@ function renderResult(t, tema){
   org = representantes(t.representantes) + (org ? `<details><summary>Ver quién dirige cada poder y otras instancias</summary>${org}</details>` : '');
   $('org').innerHTML = org || '<p class="mut">Falta el lugar. Agrega tu estado y municipio para ver quién lo representa.</p>';
 
+  if(t.pregunta_quien_es){
+    const m = tp.ejecutivo?.municipal;
+    $('result').innerHTML = `<div class="principal"><h2>Quién gobierna y te representa</h2>
+      ${m ? node(m) : '<p>Agrega tu estado y municipio para darte los nombres.</p>'}
+      <p>${m ? '<a href="#organigrama">Ver tu cabildo, diputaciones y senadurías</a>' : ''}</p></div>${avisos(t.avisos)}`;
+    return;
+  }
   const posibles = t.municipios_posibles || [];
   // En una emergencia no se pide elegir tema.
   const otras = t.emergencia || t.confianza_tema === 'alta' ? [] : t.alternativas || [];
@@ -513,7 +522,7 @@ async function buscar(tema){
   args.seccion_electoral = $('seccion').value.trim() || undefined;
   try{
     const t = await mcpCall('identificar_competencia', args);
-    if(n === turno){ renderResult(t, tema); ofrecerCarta(args, t); }
+    if(n === turno){ renderResult(t, tema); if(!t.pregunta_quien_es) ofrecerCarta(args, t); }
   }catch(err){
     if(n === turno) $('result').innerHTML = `<p class="err">${falla(err)}
       Si hay peligro, <a href="tel:911">llama al 911</a>.</p>`;

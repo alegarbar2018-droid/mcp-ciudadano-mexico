@@ -272,6 +272,27 @@ class TestEnHerramientas(unittest.TestCase):
         self.assertNotIn("representantes", self.a.buscar_responsable(
             "un bache representa un peligro"))
 
+    def test_preguntar_quien_es_no_es_un_problema(self):
+        neza = {"estado": "Edomex", "municipio": "Neza"}
+        for texto in ("quién es mi regidor", "quien me representa en neza",
+                      "cómo se llama el presidente municipal"):
+            r = self.a.identificar_competencia(texto, **neza)
+            self.assertTrue(r["pregunta_quien_es"], texto)
+            self.assertNotIn("temas_disponibles", r)
+            cabildo = r["representantes"]["cabildo"]
+            self.assertEqual(len(cabildo["integrantes"]), 14)
+            self.assertIn("verificado_en", cabildo)
+            self.assertLess(len(json.dumps(r, ensure_ascii=False)), 8500)
+        # Sin padrón del cabildo, no se inventa a nadie.
+        r = self.a.identificar_competencia(
+            "quién es mi regidor", estado="Edomex", municipio="Toluca")
+        self.assertNotIn("integrantes", r["representantes"]["cabildo"])
+        # Con un problema, o con una queja, no es solo una pregunta.
+        for texto in ("quién es mi regidor, hay un bache",
+                      "mi regidor me pidió favores"):
+            self.assertNotIn("pregunta_quien_es",
+                             self.a.identificar_competencia(texto, **neza))
+
     def test_la_busqueda_interpreta_la_consulta_una_sola_vez(self):
         for nombre in ("norm", "canon_tema"):
             with mock.patch.object(

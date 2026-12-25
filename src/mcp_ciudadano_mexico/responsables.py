@@ -13,7 +13,8 @@ from .emergencias import TEMA_DEL_PELIGRO
 from .jev import (ENDPOINT, ENDPOINT_ALT, MODELO, candidatos_etapa2,
                   clasificar_con_jev, construir_request,
                   resumen_catalogo_jev)
-from .representacion import registro_representante, representantes
+from .representacion import (cabildo_de, registro_representante,
+                             representantes)
 from .ruteo import EXCEPCIONES, Ruteador, organo_por_rol
 from .territorio import canon_estado, norm
 
@@ -68,6 +69,20 @@ def _pide_representante(consulta):
                for fin in ("", "s", "es")}
     return bool(sueltas & _PIDE_REPRESENTANTE
                 or re.search(r"\b(?:me|nos) representan?\b", texto))
+
+
+_ENCABEZA = re.compile(
+    r"\b(?:president[ea] municipal|alcaldes?a?|gobernador\w*)\b")
+_PREGUNTA_QUIEN = re.compile(
+    r"\bquien(?:es)?\b|\bcomo se llaman?\b|\b(?:nombres?|correos?|telefonos?|"
+    r"contactos?) (?:de|del)\b|\b(?:hablar|comunicar\w*|contactar|escribirle)\b")
+
+
+def _pregunta_quien_es(consulta):
+    """«¿Quién es mi regidor?» no es un problema: es una pregunta."""
+    texto = norm(consulta)
+    return bool(_PREGUNTA_QUIEN.search(texto) and (
+        _pide_representante(consulta) or _ENCABEZA.search(texto)))
 
 
 def _despues_del_peligro(emergencia, paso):
@@ -348,7 +363,8 @@ class ResponsablesMixin:
             respuesta.update(self._competencia(
                 resultados, descripcion, lugar, emergencia, seguro))
         else:
-            respuesta.update(self._sin_tema(emergencia, lugar))
+            pregunta = not emergencia and _pregunta_quien_es(descripcion)
+            respuesta.update(self._sin_tema(emergencia, lugar, pregunta))
         if indicado:
             respuesta["tema_indicado"] = True
             if not emergencia:
@@ -358,6 +374,8 @@ class ResponsablesMixin:
         respuesta["tres_poderes"] = self._tres_poderes(
             lugar, tema, ficha_breve)
         respuesta["representantes"] = self._representantes(lugar, ubicacion)
+        if not resultados and pregunta:
+            self._con_nombres(respuesta["representantes"], lugar)
         por_pedir = not emergencia and self._datos_por_pedir(
             directo and directo["id"],
             self._distrito_unico(respuesta["representantes"]), tema=tema)
@@ -419,7 +437,17 @@ class ResponsablesMixin:
                 f"tratar de «{del_texto[0]['tema']}». Confírmalo con la "
                 "persona."]
 
-    def _sin_tema(self, emergencia, lugar):
+    @staticmethod
+    def _con_nombres(representan, lugar):
+        """Agrega quién integra el cabildo, si consta."""
+        conocido = lugar["municipio"] and cabildo_de(lugar["municipio"]["id"])
+        if conocido and "cabildo" in representan:
+            representan["cabildo"].update(
+                integrantes=[{c: p[c] for c in ("cargo", "nombre", "email")
+                              if p.get(c)} for p in conocido["integrantes"]],
+                verificado_en=conocido["verificado_en"])
+
+    def _sin_tema(self, emergencia, lugar, pregunta=False):
         lugar_falta = ([] if lugar["municipio"]
                        else ["municipio o alcaldía y estado"])
         if emergencia:
@@ -428,6 +456,19 @@ class ResponsablesMixin:
                 "por_que": "Primero atiende la emergencia; el trámite puede "
                            "esperar.",
                 "siguiente_paso": emergencia["accion_inmediata"],
+                "datos_faltan": lugar_falta}
+        elif pregunta:
+            segun_el_caso = {
+                "pregunta_quien_es": True,
+                "por_que": "Pregunta quién gobierna o representa a ese lugar, "
+                           "no por un problema.",
+                "siguiente_paso":
+                    "Contesta con «representantes» (cabildo, diputaciones y "
+                    "senadurías) y, si pregunta por quien encabeza el "
+                    "gobierno, con «tres_poderes». El cabildo suele "
+                    "representar a todo el municipio, no a una colonia: puede "
+                    "acudir a cualquiera de sus integrantes. Si quiere "
+                    "pedirles algo, pregúntale qué.",
                 "datos_faltan": lugar_falta}
         else:
             segun_el_caso = {

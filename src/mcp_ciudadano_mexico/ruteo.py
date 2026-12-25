@@ -221,6 +221,15 @@ def organo_por_rol(id_, catalogo):
     return None
 
 
+_PASO_DIF = ("Pide en el DIF la respuesta por escrito, con folio, y qué "
+             "requisito falta.")
+# Con un riesgo para alguien, va a la procuraduría de protección.
+_RIESGO_DE_NINEZ = re.compile(
+    r"\b(?:maltrat|golpe|peg(?:a|o|ue)|abus|viol|abandon|encerr|amarr|explot|"
+    r"descuid|omision|adopci|adoptar|quit(?:o|aron|ar)|toc(?:o|a|aron)\b|"
+    r"acos|amenaz|pidiendo|trabajando|peligro|sol(?:o|a|os|as|it[oa]s?)\b)")
+
+
 class Ruteador:
     """Aplica las reglas con el catálogo y las áreas que hay cargadas."""
 
@@ -262,6 +271,8 @@ class Ruteador:
                 return {
                     "id": f"{municipio['id']}-area-{regla['area']}",
                     "nivel": "municipal", "atiende": regla["atiende"],
+                    **({"siguiente_paso": _PASO_DIF}
+                       if regla["area"] == "dif" else {}),
                     "fundamento":
                         "Lo dice el "
                         f"{regla.get('reglamento') or suyo['reglamento']}, "
@@ -371,6 +382,30 @@ class Ruteador:
                               "autoridad atiende tu caso: confírmalo cuanto "
                               "antes. PROFEDET puede orientarte si trabajas "
                               "para una empresa."}
+
+    def _ninez(self, _inst, texto, clave, municipio):
+        return (self._del_dif("ninez", texto, clave, municipio)
+                or self._en_estado(clave, "proteccion-ninez"))
+
+    def _programas_sociales(self, _inst, texto, clave, municipio):
+        return (self._del_dif("programas_sociales", texto, clave, municipio)
+                or {"id": "bienestar", "nivel": "federal"})
+
+    def _del_dif(self, tema, texto, clave, municipio):
+        """Un servicio del DIF lo resuelve el DIF; un riesgo, no."""
+        if (not re.search(r"\bdif\b", texto) or _RIESGO_DE_NINEZ.search(texto)
+                or re.search(r"\bdif (?:del )?(?:estado|estatal|nacional)\b",
+                             texto)):
+            return None
+        return self._segun_su_reglamento(tema, texto, municipio) or {
+            "id": None, "nivel": "estatal" if clave == "09" else "municipal",
+            "institucion": "DIF de la Ciudad de México" if clave == "09"
+                           else "DIF de tu municipio",
+            "rol": "Da asistencia social: despensas, terapias, consultas y "
+                   "apoyo a familias",
+            "fundamento": "Lo que se pide en el DIF lo resuelve el DIF que da "
+                          "el servicio.",
+            "siguiente_paso": _PASO_DIF}
 
     def _salud(self, inst, _texto, clave, _municipio):
         if inst and inst["ref"] in ("imss", "issste"):
