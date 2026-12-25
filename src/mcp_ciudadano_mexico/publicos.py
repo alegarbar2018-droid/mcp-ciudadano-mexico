@@ -15,7 +15,7 @@ DOCUMENTOS = leer_json("documentos_publicos.json")["documentos"]
 # Quién revisa la transparencia en los estados donde ya consta.
 ENTIDADES = leer_json("reclamos.json")["entidades"]
 TIPOS_DE_DOCUMENTO = ("compromiso", "debe_publicar", "formato_vigilancia",
-                      "guia_denuncia")
+                      "guia_denuncia", "reglas_vigilancia")
 # Hablan de obras de particulares, no del gobierno.
 _DE_VECINOS = {"ruido", "licencias_locales"}
 
@@ -59,6 +59,7 @@ def _contraloria_social(e):
     esto, ley = (("este programa", "lgds-69") if programa
                  else ("esta obra", "lcf-33"))
     formato = _documento("formato_vigilancia", e)
+    reglas = _documento("reglas_vigilancia", e)
     return {
         "que_es": "Personas beneficiadas se organizan en un comité para "
                   f"revisar que {esto} cumpla y que el dinero se use bien.",
@@ -72,6 +73,7 @@ def _contraloria_social(e):
         "para_agregar_a_la_carta": f"Que me digan si {esto} tiene comité de "
                                    "contraloría social y cómo integrarme",
         "leyes": explicar_leyes([f for f in FUNDAMENTOS if f["id"] == ley]),
+        **({"reglas": reglas} if reglas else {}),
         **({"formato": formato} if formato else {})}
 
 

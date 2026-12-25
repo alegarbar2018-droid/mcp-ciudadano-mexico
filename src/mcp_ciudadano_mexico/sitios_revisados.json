@@ -38,6 +38,13 @@
      "url": "https://www.neza.gob.mx/ordendeldia.php"
     },
     {
+     "seccion": "gobierno",
+     "que": "Convocatoria a cabildo abierto, diciembre de 2026",
+     "sirve_para": "Cómo inscribirse para hablar ante el cabildo.",
+     "url": "https://www.neza.gob.mx/publicaciones/convocatorias/2026/CONVOCATORIA%20VIG%C3%89SIMA%20SESIO%CC%81N%20DE%20CABILDO%20ABIERTO.pdf",
+     "fecha": "2026-11-17"
+    },
+    {
      "seccion": "normas",
      "que": "Bandos municipales de 2019 a 2026",
      "sirve_para": "Citar la regla vigente. El de 2026 tiene una reforma del 18 de mayo.",
@@ -93,6 +100,13 @@
      "que": "Guía de una página para denunciar a alguien del gobierno",
      "sirve_para": "Los pasos, si puede ser anónima y qué hacer si dicen que no hay falta.",
      "url": "https://www.neza.gob.mx/docs/CARTEL%20DENUNCIAS%20cpc.pdf"
+    },
+    {
+     "seccion": "contraloria",
+     "que": "Reglas de la contraloría social 2026 y requisitos",
+     "sirve_para": "Formar un comité de vecinos que vigile una obra o un programa.",
+     "url": "https://www.neza.gob.mx/contraloria/archivos/Contralor%C3%ADa%20Social%202026/LINEAMIENTOS%20PARA%20LA%20OPERACI%C3%93N%20DEL%20PROGRAMA%20DE%20CONTRALOR%C3%8DA%20SOCIAL%202026.pdf",
+     "fecha": "2026-06-02"
     },
     {
      "seccion": "metas",

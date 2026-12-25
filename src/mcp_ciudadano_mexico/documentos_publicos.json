@@ -74,6 +74,24 @@
    "fuente_url": "https://www.neza.gob.mx/docs/CARTEL%20DENUNCIAS%20cpc.pdf",
    "fecha_documento": null,
    "consultado_en": "2026-12-24"
+  },
+  {
+   "id": "neza-reglas-contraloria-social",
+   "tipo": "reglas_vigilancia",
+   "de": "mun-15058",
+   "nombre": "Lineamientos del Programa de Contraloría Social de Nezahualcóyotl 2026",
+   "cita": "Dar seguimiento y vigilar la ejecución de la obra, programa o acción gubernamental de que se trate",
+   "que_incluye": [
+    "Un comité son tres personas de la colonia donde está la obra o el programa.",
+    "Piden ser mayor de edad, INE con domicilio en la colonia y comprobante reciente. No puede ser alguien del gobierno, dirigente político ni ministro de culto.",
+    "El comité recibe una ficha de la obra, puede pedir aclaraciones y entrevistar a quien la supervisa, y presenta sus quejas por escrito. No puede dar órdenes ni cambiar la obra.",
+    "Si el dinero es federal o estatal, el comité es otro (COCICOVI) y lo lleva la Secretaría de la Contraloría del Estado."
+   ],
+   "cuidado": "La inscripción de 2026 fue del 15 de junio al 10 de julio. Pregunta en la Contraloría municipal cuándo abre la siguiente.",
+   "nota_interna": "Escaneo leído con reconocimiento de texto: artículos 11, 12, 16, 24 y 26, y disposición sexta. Plazo: convocatoria CoCiCoSo 2026.",
+   "fuente_url": "https://www.neza.gob.mx/contraloria/archivos/Contralor%C3%ADa%20Social%202026/LINEAMIENTOS%20PARA%20LA%20OPERACI%C3%93N%20DEL%20PROGRAMA%20DE%20CONTRALOR%C3%8DA%20SOCIAL%202026.pdf",
+   "fecha_documento": "2026-06-02",
+   "consultado_en": "2026-12-24"
   }
  ]
 }

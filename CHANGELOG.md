@@ -33,6 +33,10 @@ con `cobertura_catalogo`.
 - Al denunciar corrupción explica qué sigue: puede ser anónima, qué datos
   ayudan y los 5 días hábiles para inconformarse si dicen que la falta no es
   grave.
+- En Nezahualcóyotl explica cómo hablar en persona ante el cabildo: hasta diez
+  minutos, con qué requisitos y dónde inscribirse.
+- En Nezahualcóyotl dice cómo formar un comité que vigile una obra o un programa:
+  quiénes, con qué papeles y qué pueden pedir.
 - En un asunto delicado, `deber_ser` ya no habla de poner copias.
 - En Nezahualcóyotl, las cartas de agua, drenaje, alumbrado y basura pueden
   citar el artículo 215 del bando.

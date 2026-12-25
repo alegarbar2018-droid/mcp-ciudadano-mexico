@@ -90,7 +90,19 @@
      "email": "12regidora@neza.gob.mx",
      "telefono": "55 5716 9070 ext. 1412"
     }
-   ]
+   ],
+   "sesion_abierta": {
+    "que_es": "Quien vive en el municipio puede hablar ante el cabildo en una sesión abierta, hasta diez minutos, con voz pero sin voto.",
+    "requisitos": [
+     "Una propuesta por escrito, de dos cuartillas, sobre el tema de esa convocatoria.",
+     "Credencial para votar vigente y otra identificación, con domicilio en el municipio.",
+     "Acta de nacimiento o CURP.",
+     "Original y copia, en la Oficialía de Partes de la Secretaría del Ayuntamiento, dentro del plazo."
+    ],
+    "cuidado": "Cada sesión tiene un tema fijo y lo que se sale de él se desecha. La última que leímos fue el 11 de diciembre de 2026, sobre ansiedad y estrés: busca la convocatoria siguiente antes de prepararte.",
+    "fuente_url": "https://www.neza.gob.mx/publicaciones/convocatorias/2026/CONVOCATORIA%20VIG%C3%89SIMA%20SESIO%CC%81N%20DE%20CABILDO%20ABIERTO.pdf",
+    "fecha_documento": "2026-11-17"
+   }
   }
  }
 }

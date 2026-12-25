@@ -90,9 +90,11 @@ class TestCarta(Base):
         self.assertIn("Ley de Coordinación Fiscal", c["leyes"][0]["norma"])
         self.assertIn("depende de cada estado", c["leyes"][0]["cuidado"])
         self.assertIn("sin validez oficial", c["formato"]["cuidado"])
+        self.assertIn("tres personas", c["reglas"]["que_incluye"][0])
         self.assertIn("evaluaciones", b["debe_estar_publicado"]["cita"])
         fuera = self.carta(OBRA, "reportar", municipio="Toluca")
         self.assertNotIn("formato", fuera["contraloria_social"])
+        self.assertNotIn("reglas", fuera["contraloria_social"])
         self.assertNotIn("debe_estar_publicado", fuera)
 
     def test_un_programa_social_cita_su_ley_y_no_la_de_obras(self):
