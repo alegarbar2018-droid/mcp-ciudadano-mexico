@@ -140,7 +140,7 @@ class TestCompetenciaYPersonas(unittest.TestCase):
             ("No hay medicamento en el hospital", "Estado de México", None, None, "salud", "Celina Castañeda de la Lanza"),
             ("Transporte público, el camión no pasa", "Estado de México", None, None, "transporte", None),
             ("Un inspector del ayuntamiento me pidió mordida", "Estado de México", "Nezahualcóyotl", None, "corrupcion", "Alejandro Barrios Padilla"),
-            ("Permiso de negocio y licencia de funcionamiento", "Estado de México", "Nezahualcóyotl", None, "licencias_locales", "Edzon Omar Palacios Cuenca"),
+            ("Permiso de negocio y licencia de funcionamiento", "Estado de México", "Nezahualcóyotl", None, "licencias_locales", "María Guadalupe Pérez Hernández"),
             ("Ruido y música fuerte", "Estado de México", "Nezahualcóyotl", None, "ruido", "Omar Said Abad González"),
             ("Poda de árbol peligroso", "Estado de México", "Nezahualcóyotl", None, "poda", "Omar Said Abad González"),
             ("Drenaje tapado", "Estado de México", "Nezahualcóyotl", None, "drenaje", "Ricardo Armando Ordiano Pérez"),

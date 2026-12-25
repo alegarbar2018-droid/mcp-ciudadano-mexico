@@ -23,6 +23,23 @@ con `cobertura_catalogo`.
 
 ### Para la persona que lo usa
 
+- Nezahualcóyotl: el problema va a la oficina que dice su reglamento, con el
+  artículo. Mercados, tianguis y licencias de negocio a Fomento Económico;
+  puestos en la banqueta y coches abandonados a Movilidad; semáforos y multas a
+  la Comisaría; animales a Medio Ambiente; panteón a la Secretaría del
+  Ayuntamiento, y rayas de los cruces a Servicios Públicos. Antes varios iban a
+  otra oficina. Los demás municipios no cambian: para sumar uno se
+  agrega su reglamento en `reparto_local.json`.
+- Al denunciar corrupción explica qué sigue: puede ser anónima, qué datos
+  ayudan y los 5 días hábiles para inconformarse si dicen que la falta no es
+  grave.
+- En Nezahualcóyotl explica cómo hablar en persona ante el cabildo: hasta diez
+  minutos, con qué requisitos y dónde inscribirse.
+- En Nezahualcóyotl dice cómo formar un comité que vigile una obra o un programa:
+  quiénes, con qué papeles y qué pueden pedir.
+- En un asunto delicado, `deber_ser` ya no habla de poner copias.
+- En Nezahualcóyotl, las cartas de agua, drenaje, alumbrado y basura pueden
+  citar el artículo 215 del bando.
 - Herramienta nueva `solicitar_directorio`: si no consta quién atiende o su
   correo, primero dice cómo investigarlo (qué área, dónde y qué cuenta como
   prueba). Si no queda claro, redacta la solicitud de transparencia para

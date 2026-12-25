@@ -7,8 +7,7 @@ folio. Nada de esto envía mensajes ni promete resultados.
 """
 
 TEMAS_ESPACIO_PUBLICO = {
-    "parques_mercados", "alumbrado", "calles_baches", "basura",
-    "areas_verdes", "deporte", "cultura", "obras_publicas",
+    "parques_mercados", "alumbrado", "baches", "basura",
 }
 
 
@@ -156,6 +155,15 @@ def aprendizaje_para(e):
     """Salida que acompaña a crear_borrador según tipo y tema."""
     if getattr(e, "informacion", False):
         return deber_ser_transparencia(getattr(e, "clave", None))
+    if getattr(e, "riesgo", False) or getattr(e, "anonimo", False):
+        # Una copia puede llegar a quien está señalado.
+        return {
+            "tipo": "denuncia_o_asunto_delicado",
+            "principio": "Hechos verificables y sin copias: va solo a quien "
+                         "investiga. No pidas pruebas que la pongan en "
+                         "riesgo.",
+            "cuenta_publica": _cuenta_publica(),
+        }
     if getattr(e, "tema", None) in TEMAS_ESPACIO_PUBLICO:
         return deber_ser_espacio_publico()
     return {

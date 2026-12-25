@@ -28,8 +28,13 @@ class TestDocumentos(unittest.TestCase):
                 url = urlsplit(d["fuente_url"])
                 self.assertEqual(url.scheme, "https")
                 self.assertTrue(url.hostname.endswith(".gob.mx"))
-                for fecha in ("fecha_documento", "consultado_en"):
-                    self.assertRegex(d[fecha], r"^\d{4}-\d\d-\d\d$")
+                self.assertRegex(d["consultado_en"], r"^\d{4}-\d\d-\d\d$")
+                if not d["fecha_documento"]:
+                    # Si el documento no trae fecha, se avisa.
+                    self.assertIn("No trae fecha", d["cuidado"])
+                    continue
+                self.assertRegex(d["fecha_documento"],
+                                 r"^\d{4}-\d\d-\d\d$")
                 self.assertLessEqual(d["fecha_documento"], d["consultado_en"])
 
 
@@ -49,9 +54,15 @@ class TestCarta(Base):
         for caso in (
                 self.carta("Hay un bache enorme", municipio="Toluca"),
                 self.carta("Hay un bache enorme", intensidad="formal"),
-                self.carta("No hay agua en mi colonia",
+                self.carta("Me cobran de más en el recibo",
                            responsable_id="mun-15058-area-odapas")):
             self.assertNotIn("compromiso_publico", caso)
+
+    def test_un_servicio_cita_el_bando_y_no_el_decalogo(self):
+        for texto in ("No hay agua en mi colonia", "La luminaria no prende"):
+            c = self.carta(texto)["compromiso_publico"]
+            self.assertIn("artículo 215", c["nombre"])
+            self.assertNotIn("temas", c)
 
     def test_en_un_delito_no_sale_nada(self):
         for texto in ("Un policía me pidió dinero por la obra de mi calle",
@@ -61,15 +72,29 @@ class TestCarta(Base):
             for clave in CLAVES:
                 self.assertNotIn(clave, b, texto)
 
+    def test_al_denunciar_corrupcion_dice_que_sigue(self):
+        texto = "El director de obras del ayuntamiento me pide mordida"
+        for municipio, con_guia in (("Neza", True), ("Toluca", False)):
+            b = self.carta(texto, "reportar", delicado=True,
+                           quiere_denunciar=True, municipio=municipio)
+            sigue = b["como_sigue_tu_denuncia"]
+            self.assertIn("5 días hábiles", " ".join(sigue["que_saber"]))
+            self.assertEqual("guia" in sigue, con_guia)
+            self.assertFalse(b["destinatarios"]["con_copia"])
+        self.assertNotIn("como_sigue_tu_denuncia",
+                         self.carta("Hay un bache enorme"))
+
     def test_una_obra_se_puede_vigilar_entre_vecinos(self):
         b = self.carta(OBRA, "reportar")
         c = b["contraloria_social"]
         self.assertIn("Ley de Coordinación Fiscal", c["leyes"][0]["norma"])
         self.assertIn("depende de cada estado", c["leyes"][0]["cuidado"])
         self.assertIn("sin validez oficial", c["formato"]["cuidado"])
+        self.assertIn("tres personas", c["reglas"]["que_incluye"][0])
         self.assertIn("evaluaciones", b["debe_estar_publicado"]["cita"])
         fuera = self.carta(OBRA, "reportar", municipio="Toluca")
         self.assertNotIn("formato", fuera["contraloria_social"])
+        self.assertNotIn("reglas", fuera["contraloria_social"])
         self.assertNotIn("debe_estar_publicado", fuera)
 
     def test_un_programa_social_cita_su_ley_y_no_la_de_obras(self):

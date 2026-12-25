@@ -153,7 +153,11 @@ TEMAS = {
             "reporte por poste y circuito de alumbrado",
         ],
         "claves": {
-            12: ["no hay luz en la calle", "sin luz en la calle", "calle sin luz"],
+            12: [
+                "no hay luz en la calle", "sin luz en la calle",
+                "calle sin luz", "no hay luz en el parque",
+                "parque sin luz",
+            ],
             11: [
                 "luminaria no prende", "lámpara de la calle",
                 "luces de la calle no prenden",
@@ -1265,7 +1269,8 @@ TEMAS = {
             ],
             8: ["panteón"],
             7: [
-                "parque", "mercado", "jardín público", "resbaladilla",
+                "parque", "mercado", "tianguis", "jardín público",
+                "resbaladilla",
                 "unidad deportiva", "plaza pública",
             ],
             6: [
@@ -2157,6 +2162,9 @@ TEMAS = {
         "claves": {
             10: [
                 "semáforo", "falta un tope", "poner un tope", "necesit* tope",
+                "coche* abandonado*", "carro* abandonado*",
+                "auto* abandonado*", "vehículo* abandonado*",
+                "camioneta* abandonada*",
                 "falta* tope", "pon* tope",
             ],
             9: [
@@ -2172,7 +2180,7 @@ TEMAS = {
             ],
             7: [
                 "tope", "multa de tránsito", "tráfico por obra",
-                "paso peatonal", "estacionan en mi cochera", "multa",
+                "paso peatonal", "rayas del cruce", "carro* chatarra", "coche* chatarra", "estacionan en mi cochera", "multa",
             ],
         },
         "ejemplos": ["El semáforo no sirve", "La grúa se llevó mi coche sin motivo"],

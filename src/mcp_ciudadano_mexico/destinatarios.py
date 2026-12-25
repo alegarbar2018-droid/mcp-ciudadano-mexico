@@ -362,7 +362,9 @@ class DestinatariosMixin:
             "linea": ", ".join(p["email"] for p in personas),
             "integrantes": [f"{p['nombre']}, {p['cargo']}" for p in personas],
             "fuente_url": cabildo["fuente_url"],
-            "verificado_en": cabildo["verificado_en"]}
+            "verificado_en": cabildo["verificado_en"],
+            **({"hablar_en_sesion": cabildo["sesion_abierta"]}
+               if cabildo.get("sesion_abierta") else {})}
 
     def _cabildo(self, responsable):
         municipio = self.catalogo_nacional.nodo(responsable["id"][:9])

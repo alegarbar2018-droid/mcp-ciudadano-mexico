@@ -123,6 +123,14 @@ class TestCabildo(Base):
         self.assertNotIn("Cabildo", json.dumps(d["sin_correo"]))
         self.assertIn("adolfopresidente@neza.gob.mx", d["linea_cc"])
 
+    def test_dice_como_hablar_en_la_sesion_abierta(self):
+        h = self.carta()["destinatarios"]["cabildo"]["hablar_en_sesion"]
+        self.assertIn("sin voto", h["que_es"])
+        self.assertIn("tema fijo", h["cuidado"])
+        self.assertTrue(h["requisitos"])
+        self.assertTrue(urlsplit(h["fuente_url"]).hostname.endswith(
+            ".gob.mx"))
+
     def test_no_se_ofrece_si_expone_a_la_persona(self):
         for datos in ({"delicado": True}, {"copias": False},
                       {"tema": "corrupcion", "descripcion":
