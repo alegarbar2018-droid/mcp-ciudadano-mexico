@@ -11,6 +11,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from test_directorio import ConAlmacen as Base  # antes: también abre src
 
 from mcp_ciudadano_mexico import publicos, senales
+from mcp_ciudadano_mexico.territorio import norm
 
 NEZA = {"estado": "Edomex", "municipio": "Neza", "delicado": False}
 CLAVES = ("compromiso_publico", "contraloria_social", "debe_estar_publicado")
@@ -36,6 +37,22 @@ class TestDocumentos(unittest.TestCase):
                 self.assertRegex(d["fecha_documento"],
                                  r"^\d{4}-\d\d-\d\d$")
                 self.assertLessEqual(d["fecha_documento"], d["consultado_en"])
+
+
+class TestObras(unittest.TestCase):
+    def test_cada_obra_dice_donde_y_que_se_hizo(self):
+        for informe in publicos.OBRAS:
+            url = urlsplit(informe["fuente_url"])
+            self.assertTrue(url.hostname.endswith(".gob.mx"))
+            lugares = [o["donde"] for o in informe["obras"]]
+            self.assertEqual(len(lugares), len(set(lugares)))
+            for o in informe["obras"]:
+                self.assertTrue(o["se_hizo"], o["donde"])
+                for nombre in o["calles"] + o["colonias"]:
+                    self.assertEqual(nombre, norm(nombre))
+                # Una calle con solo número se repite en otras colonias.
+                if any(c.isdigit() for c in o["calles"]):
+                    self.assertTrue(o["exige_colonia"], o["donde"])
 
 
 class TestCarta(Base):
@@ -96,6 +113,38 @@ class TestCarta(Base):
         self.assertNotIn("formato", fuera["contraloria_social"])
         self.assertNotIn("reglas", fuera["contraloria_social"])
         self.assertNotIn("debe_estar_publicado", fuera)
+
+    def test_el_formato_de_reporte_solo_sale_en_su_municipio(self):
+        r = self.carta(OBRA, "reportar")["contraloria_social"]["reporte"]
+        self.assertIn("sin validez oficial", r["cuidado"])
+        fuera = self.carta(OBRA, "reportar", municipio="Toluca")
+        self.assertNotIn("reporte", fuera["contraloria_social"])
+
+    def test_avisa_si_en_esa_calle_ya_hubo_obra(self):
+        for texto, tema, donde in (
+                ("Hay un bache en la calle Gavilanes", None, "Gavilanes"),
+                ("Hay un bache en calle 9 de la colonia Porvenir", None,
+                 "calle 9"),
+                ("Se tapó el drenaje en calle Oriente 2, col. Reforma",
+                 "drenaje", "Oriente 2")):
+            b = self.carta(texto, tema=tema)
+            o = b["obra_reciente"]
+            self.assertIn(donde, o["que_es"])
+            self.assertIn("Confirma", o["confirma"])
+            self.assertIn("garantía", o["para_agregar_a_la_carta"])
+            self.assertNotIn("garantía", b["texto"])
+            self.assertNotIn("nota_interna", o)
+
+    def test_no_confunde_una_calle_con_otra(self):
+        for texto in ("Hay un bache en la calle 9",
+                      "Hay un bache en calle 9 de mayo, colonia Porvenir",
+                      "Hay un bache en calle 9, colonia Esperanza",
+                      "Hay un bache en calle Oriente 20, colonia Reforma",
+                      "Hay un bache en calle Azahar, colonia La Perla",
+                      "Un caminante cayó en un bache en la colonia Aurora"):
+            self.assertNotIn("obra_reciente", self.carta(texto), texto)
+        self.assertNotIn("obra_reciente", self.carta(
+            "Hay un bache en la calle Gavilanes", municipio="Toluca"))
 
     def test_un_programa_social_cita_su_ley_y_no_la_de_obras(self):
         b = self.carta("No me llegó el apoyo", "reportar",

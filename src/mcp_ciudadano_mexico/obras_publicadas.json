@@ -1,0 +1,412 @@
+{
+ "nota": "Obras que la propia autoridad reporta terminadas, por calle. Solo entran las que el documento ubica; «calles» y «colonias» van sin acentos, para comparar.",
+ "informes": [
+  {
+   "de": "mun-15058",
+   "ano": 2025,
+   "nombre": "Evaluación de Procesos del FAISMUN 2025, tablas 31 y 45",
+   "fuente_url": "https://www.neza.gob.mx/Planeacion/archivos/2026/04%20Evaluaci%C3%B3n%20Procesos%20Extenso%202026.pdf",
+   "consultado_en": "2026-12-25",
+   "nota_interna": "38 proyectos «concluidos y entregados». Fuera: equipo de oficina, senderos, pozos, tanques y el parque de Campestre Guadalupana, que no dan calle. No trae el costo de cada una.",
+   "obras": [
+    {
+     "donde": "la zona escolar de la Normal 2, colonia Campestre Guadalupana",
+     "calles": [
+      "normal 2",
+      "normal no 2",
+      "normal numero 2"
+     ],
+     "colonias": [
+      "campestre guadalupana"
+     ],
+     "se_hizo": [
+      "guarniciones, banquetas y coladeras"
+     ]
+    },
+    {
+     "donde": "el camellón de avenida Bosques de los Continentes, colonia Bosques de Aragón",
+     "calles": [
+      "bosques de los continentes"
+     ],
+     "colonias": [
+      "bosques de aragon"
+     ],
+     "se_hizo": [
+      "parque público"
+     ]
+    },
+    {
+     "donde": "la calle Iztacalco, colonia General José Vicente Villada",
+     "calles": [
+      "iztacalco"
+     ],
+     "colonias": [
+      "vicente villada"
+     ],
+     "se_hizo": [
+      "pavimento"
+     ]
+    },
+    {
+     "donde": "la calle Lago Eje 5, colonia Ampliación Ciudad Lago",
+     "calles": [
+      "lago eje 5"
+     ],
+     "colonias": [
+      "ciudad lago"
+     ],
+     "se_hizo": [
+      "red de agua"
+     ]
+    },
+    {
+     "donde": "la calle Lago Mejac, colonia Ampliación Ciudad Lago",
+     "calles": [
+      "lago mejac"
+     ],
+     "colonias": [
+      "ciudad lago"
+     ],
+     "se_hizo": [
+      "red de agua"
+     ]
+    },
+    {
+     "donde": "la calle El Organillero, colonia Aurora (Benito Juárez)",
+     "calles": [
+      "el organillero",
+      "organillero"
+     ],
+     "colonias": [
+      "aurora",
+      "benito juarez"
+     ],
+     "se_hizo": [
+      "red de agua",
+      "drenaje",
+      "guarniciones y banquetas"
+     ]
+    },
+    {
+     "donde": "la calle 9, colonias Porvenir y Nezahualcóyotl I",
+     "calles": [
+      "9"
+     ],
+     "colonias": [
+      "porvenir",
+      "nezahualcoyotl i",
+      "nezahualcoyotl 1"
+     ],
+     "se_hizo": [
+      "red de agua",
+      "drenaje",
+      "pavimento",
+      "guarniciones y banquetas"
+     ],
+     "exige_colonia": true
+    },
+    {
+     "donde": "la calle 11, colonias Porvenir y Nezahualcóyotl I",
+     "calles": [
+      "11"
+     ],
+     "colonias": [
+      "porvenir",
+      "nezahualcoyotl i",
+      "nezahualcoyotl 1"
+     ],
+     "se_hizo": [
+      "red de agua",
+      "drenaje",
+      "pavimento",
+      "guarniciones y banquetas"
+     ],
+     "exige_colonia": true
+    },
+    {
+     "donde": "la calle 12, colonias Porvenir y Nezahualcóyotl I",
+     "calles": [
+      "12"
+     ],
+     "colonias": [
+      "porvenir",
+      "nezahualcoyotl i",
+      "nezahualcoyotl 1"
+     ],
+     "se_hizo": [
+      "red de agua",
+      "drenaje",
+      "pavimento",
+      "guarniciones y banquetas"
+     ],
+     "exige_colonia": true
+    },
+    {
+     "donde": "la calle Gavilanes, colonia Aurora",
+     "calles": [
+      "gavilanes"
+     ],
+     "colonias": [
+      "aurora",
+      "benito juarez"
+     ],
+     "se_hizo": [
+      "red de agua",
+      "drenaje",
+      "pavimento",
+      "guarniciones y banquetas"
+     ]
+    },
+    {
+     "donde": "la calle Hacienda de Cote, colonia Impulsora Popular Avícola",
+     "calles": [
+      "hacienda de cote"
+     ],
+     "colonias": [
+      "impulsora"
+     ],
+     "se_hizo": [
+      "red de agua",
+      "drenaje",
+      "pavimento",
+      "guarniciones y banquetas"
+     ]
+    },
+    {
+     "donde": "la calle Mixtecas, colonia Aurora",
+     "calles": [
+      "mixtecas"
+     ],
+     "colonias": [
+      "aurora",
+      "benito juarez"
+     ],
+     "se_hizo": [
+      "red de agua",
+      "drenaje",
+      "pavimento",
+      "guarniciones y banquetas"
+     ]
+    },
+    {
+     "donde": "la calle Valle de Dniéper, colonia Valle de Aragón Primera Sección",
+     "calles": [
+      "valle de dnieper",
+      "valle dnieper"
+     ],
+     "colonias": [
+      "valle de aragon"
+     ],
+     "se_hizo": [
+      "red de agua",
+      "drenaje",
+      "pavimento",
+      "guarniciones y banquetas"
+     ]
+    },
+    {
+     "donde": "la calle 19, colonia Esperanza",
+     "calles": [
+      "19"
+     ],
+     "colonias": [
+      "esperanza"
+     ],
+     "se_hizo": [
+      "red de agua",
+      "drenaje",
+      "pavimento",
+      "guarniciones y banquetas"
+     ],
+     "exige_colonia": true
+    },
+    {
+     "donde": "la avenida Valle de las Zapatas, colonia Valle de Aragón 1a Sección",
+     "calles": [
+      "valle de las zapatas"
+     ],
+     "colonias": [
+      "valle de aragon"
+     ],
+     "se_hizo": [
+      "drenaje"
+     ]
+    },
+    {
+     "donde": "la avenida Valle de Yukón, colonia Valle de Aragón 1a Sección",
+     "calles": [
+      "valle de yukon",
+      "valle del yukon"
+     ],
+     "colonias": [
+      "valle de aragon"
+     ],
+     "se_hizo": [
+      "drenaje"
+     ]
+    },
+    {
+     "donde": "la avenida Vicente Riva Palacio, colonia México Segunda Sección",
+     "calles": [
+      "vicente riva palacio",
+      "riva palacio"
+     ],
+     "colonias": [
+      "mexico segunda seccion",
+      "mexico 2a seccion",
+      "mexico ii"
+     ],
+     "se_hizo": [
+      "drenaje"
+     ]
+    },
+    {
+     "donde": "la calle 3, colonia El Sol",
+     "calles": [
+      "3"
+     ],
+     "colonias": [
+      "el sol"
+     ],
+     "se_hizo": [
+      "drenaje"
+     ],
+     "exige_colonia": true
+    },
+    {
+     "donde": "la calle Azahar, colonia Tamaulipas Sección El Palmar",
+     "calles": [
+      "azahar"
+     ],
+     "colonias": [
+      "tamaulipas",
+      "el palmar"
+     ],
+     "se_hizo": [
+      "drenaje"
+     ]
+    },
+    {
+     "donde": "la calle Bugambilia, colonia Tamaulipas Sección El Palmar",
+     "calles": [
+      "bugambilia",
+      "bugambilias"
+     ],
+     "colonias": [
+      "tamaulipas",
+      "el palmar"
+     ],
+     "se_hizo": [
+      "drenaje"
+     ]
+    },
+    {
+     "donde": "la calle Orquídea, colonia Tamaulipas Sección El Palmar",
+     "calles": [
+      "orquidea",
+      "orquideas"
+     ],
+     "colonias": [
+      "tamaulipas",
+      "el palmar"
+     ],
+     "se_hizo": [
+      "drenaje"
+     ]
+    },
+    {
+     "donde": "la calle Cafetal, colonia Aurora (Benito Juárez)",
+     "calles": [
+      "cafetal"
+     ],
+     "colonias": [
+      "aurora",
+      "benito juarez"
+     ],
+     "se_hizo": [
+      "drenaje"
+     ]
+    },
+    {
+     "donde": "la calle Caminante, colonia Aurora (Benito Juárez)",
+     "calles": [
+      "caminante",
+      "el caminante"
+     ],
+     "colonias": [
+      "aurora",
+      "benito juarez"
+     ],
+     "se_hizo": [
+      "drenaje"
+     ]
+    },
+    {
+     "donde": "la calle Guaymas, colonia San Agustín Atlapulco",
+     "calles": [
+      "guaymas"
+     ],
+     "colonias": [
+      "san agustin atlapulco"
+     ],
+     "se_hizo": [
+      "drenaje"
+     ]
+    },
+    {
+     "donde": "la calle Malinalco, colonias El Barco 2a Sección y Maravillas",
+     "calles": [
+      "malinalco"
+     ],
+     "colonias": [
+      "el barco",
+      "maravillas"
+     ],
+     "se_hizo": [
+      "drenaje"
+     ]
+    },
+    {
+     "donde": "la calle Valle Fértil, colonia Valle de Aragón 1a Sección",
+     "calles": [
+      "valle fertil"
+     ],
+     "colonias": [
+      "valle de aragon"
+     ],
+     "se_hizo": [
+      "drenaje"
+     ]
+    },
+    {
+     "donde": "la calle Oriente 2, colonia Reforma",
+     "calles": [
+      "oriente 2"
+     ],
+     "colonias": [
+      "reforma"
+     ],
+     "se_hizo": [
+      "drenaje",
+      "pavimento"
+     ],
+     "exige_colonia": true
+    },
+    {
+     "donde": "la calle Prolongación 4ta Avenida, colonia Esperanza",
+     "calles": [
+      "prolongacion 4ta avenida",
+      "prolongacion cuarta avenida"
+     ],
+     "colonias": [
+      "esperanza"
+     ],
+     "se_hizo": [
+      "drenaje",
+      "pavimento"
+     ]
+    }
+   ]
+  }
+ ]
+}

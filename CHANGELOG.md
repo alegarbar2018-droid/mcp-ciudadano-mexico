@@ -37,6 +37,11 @@ con `cobertura_catalogo`.
   minutos, con qué requisitos y dónde inscribirse.
 - En Nezahualcóyotl dice cómo formar un comité que vigile una obra o un programa:
   quiénes, con qué papeles y qué pueden pedir.
+- En Nezahualcóyotl avisa si en esa calle ya hubo una obra en 2025, para
+  preguntar si sigue en garantía. Son las 28 obras que el ayuntamiento ubica por
+  calle o colonia; si no es seguro que sea la misma, no dice nada.
+- También enseña el formato de la Contraloría para reportar una obra mal hecha
+  o un apoyo que no llegó.
 - En un asunto delicado, `deber_ser` ya no habla de poner copias.
 - En Nezahualcóyotl, las cartas de agua, drenaje, alumbrado y basura pueden
   citar el artículo 215 del bando.
