@@ -29,6 +29,16 @@ EN_NEZA = {
     "Un bar sin permiso abrió junto a mi casa": "fomento-economico",
     "El panteón está abandonado": "secretaria-ayuntamiento",
     "Hay un perro abandonado": "medio-ambiente",
+    "cerraron la calle con una pluma los vecinos": "movilidad",
+    "vecinos apartan lugar con botes en la calle": "movilidad",
+    "me multaron injustamente": "seguridad",
+    # Como lo escribe la gente, con todo y faltas.
+    "hay un bachesote en av pantitlan": "obras-publicas",
+    "ay un oyo grandote en la calle 7": "obras-publicas",
+    "se inunda toda la calle cuando llueve": "odapas",
+    "no ay agua en mi casa desde el lunes": "odapas",
+    "no a pasado la basura en toda la semana": "servicios-publicos",
+    "me multaron en mi negocio": "fomento-economico",
     # Lo que no cambia, aunque comparta palabras.
     "Falta un tope": "movilidad",
     "Hay un bache": "obras-publicas",
@@ -47,6 +57,16 @@ class TestReparto(Base):
             with self.subTest(texto):
                 self.assertEqual(self.quien(texto)["responsable"]["id"],
                                  f"mun-15058-area-{area}")
+
+    def test_la_mordida_de_una_patrulla_no_es_extorsion(self):
+        r = self.quien("la patrulla me pidió dinero para no llevarme")
+        self.assertEqual((r["tema"], r["emergencia"]), ("corrupcion", None))
+        r = self.quien("un policía municipal me pidió dinero para no llevarme")
+        self.assertEqual(r["responsable"]["id"], "mun-15058-area-contraloria")
+        for texto in ("me piden dinero para no llevarse a mi hijo",
+                      "unos policías me piden dinero o me matan"):
+            self.assertEqual(self.quien(texto)["emergencia"]["tipo"],
+                             "extorsion", texto)
 
     def test_dice_el_articulo_y_no_la_oficina_usual(self):
         r = self.quien("Quiero abrir un negocio")

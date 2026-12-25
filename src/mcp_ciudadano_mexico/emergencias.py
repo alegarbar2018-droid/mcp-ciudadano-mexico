@@ -806,8 +806,11 @@ _EXTORSION = (
     r"(?:dejar|trabajar|proteccion|seguridad|no )",
     r"\btienen secuestrad|\b(?:pid|quier|exig)\w+ (?:\w+ )?rescate\b",
     r"\b(?:pid|exig)\w+ (?:\w+ )?(?:dinero|deposito) .{0,12}\bno (?:"
-    r"matar|golpear|quemar|llevar|hacer(?! (?:el|la|los|las|un|una) "
+    r"matar|golpear|quemar|hacer(?! (?:el|la|los|las|un|una) "
     r"(?:examen|multa|infraccion|tramite|fila|prueba|cita)))",
+    # «La patrulla me pidió dinero para no llevarme» es una mordida.
+    r"^(?!.*\b(?:policias?|patrullas?|patruller\w+|agentes?|transitos?)\b)"
+    r".*\b(?:pid|exig)\w+ (?:\w+ )?(?:dinero|deposito) .{0,12}\bno llevar",
     rf"\btienen a {_UNA} {_FAMILIA}\b.{{0,30}}\b(?:dinero|deposit|"
     r"pag|rescate)",
     r"\b(?:muerte|mat[aeo]\w*|dano|quem\w+|golpe\w+)\b.{0,25}\bsi no "

@@ -44,6 +44,7 @@ TEMAS = {
                 "no tengo agua", "cortaron agua",
             ],
             9: [
+                "no ay agua",
                 "no hay agua", "tuberia rota", "no hubo agua", "falta de agua",
                 "agua sale sucia", "agua sale café", "días sin agua",
                 "se fue el agua", "llega* el agua", "quedamos sin agua", "CEA",
@@ -102,6 +103,9 @@ TEMAS = {
             "atención de aguas negras en vía pública", "tapas de coladera",
         ],
         "claves": {
+            10: [
+                "se inunda calle", "inunda la calle",
+            ],
             9: [
                 "alcantarillado", "desazolve", "coladera tapada",
                 "inundacion por drenaje", "coladera", "alcantarilla",
@@ -219,8 +223,11 @@ TEMAS = {
             "pavimentación local", "señalización vial local cuando aplica",
         ],
         "claves": {
-            10: ["vache", "bache"],
+            10: [
+                "bachesot*", "bachezot*", "bachot*", "bachesit*", "bachecit*", "vachesot*",
+                "vache", "bache"],
             9: [
+                "hoyote", "oyote", "hoyo grand*", "oyo grand*", "oyo en la calle",
                 "bacheo", "hoyo calle", "hoyo en la calle", "banqueta rota",
                 "banqueta está rota", "socavón", "socabón", "repaviment*",
                 "banqueta destroz*", "banqueta destruid*", "pavimento mal",
@@ -281,7 +288,9 @@ TEMAS = {
         ],
         "claves": {
             11: ["camión recolector", "camión de la basura"],
-            10: ["no pasó la basura", "no recogieron la basura"],
+            10: [
+                "no a pasado la basura", "no ha pasado la basura",
+                "no pasó la basura", "no recogieron la basura"],
             9: [
                 "basura acumulada", "recoleccion de basura",
                 "tiradero clandestino", "camión de desechos",
@@ -351,6 +360,7 @@ TEMAS = {
                 "me arrebataron", "me despojaron", "se metieron a mi casa",
             ],
             8: [
+                "se drogan",
                 "inseguridad", "delincuencia", "robo", "robar*", "robaron",
                 "patrulla no viene", "pandilla", "más policías",
                 "más vigilancia", "ladrones", "ratero",
@@ -551,6 +561,7 @@ TEMAS = {
                 "no quiso subir",
             ],
             8: [
+                "mexibús", "mexicable",
                 "ruta de camion", "microbus*", "metrobús", "tren ligero",
                 "cablebús", "camión tardado", "pesero", "pesera",
                 "ruta dejó de pasar", "parada", "microbusero", "micro",
@@ -690,7 +701,7 @@ TEMAS = {
             ],
             9: [
                 "uso de suelo", "permiso de construccion", "vecino construyó",
-                "cerraron mi local", "cerraron mi negocio", "constru* pisos",
+                "cerraron mi local", "multaron negocio", "cerraron mi negocio", "constru* pisos",
                 "letrero de permiso", "constru* sin licencia",
                 "levantando edificio", "abri* sin licencia",
                 "negocio sin permiso", "bar sin permiso", "taller sin permiso",
@@ -1598,7 +1609,9 @@ TEMAS = {
             "albergues y prevención",
         ],
         "claves": {
-            10: ["se metió el agua casa"],
+            10: [
+                "mete el agua casa",
+                "se metió el agua casa"],
             9: [
                 "incendio", "inundó mi casa", "se inundó casa", "derrumbe",
                 "deslave", "riesgo de colapso", "alud", "casa por caerse",
@@ -2168,17 +2181,20 @@ TEMAS = {
                 "falta* tope", "pon* tope",
             ],
             9: [
+                "bloque* la calle", "reja en la calle", "pluma en la calle", "apart* lugar*",
                 "corralón", "cruce peligroso", "ciclovía invadida",
                 "señalamiento vial", "multa injusta", "tránsito multa",
                 "señal* vial", "van muy rápido",
             ],
             8: [
+                "motos banqueta",
                 "señal de alto", "agente de tránsito",
                 "me levantaron la multa", "grúa", "parquímetro", "foto multa",
                 "fotomulta", "licencia de conducir",
                 "carril confinado invadido", "doble fila",
             ],
             7: [
+                "me multaron", "cerr* la calle",
                 "tope", "multa de tránsito", "tráfico por obra",
                 "paso peatonal", "rayas del cruce", "carro* chatarra", "coche* chatarra", "estacionan en mi cochera", "multa",
             ],
