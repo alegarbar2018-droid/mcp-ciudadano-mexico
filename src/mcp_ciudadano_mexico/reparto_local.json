@@ -22,7 +22,7 @@
      "temas": [
       "vialidad"
      ],
-     "dice": "\\b(?:multas?|fotomultas?|infraccion(?:es)?|agentes? de transito)\\b",
+     "dice": "\\b(?:multas?|multaron|fotomultas?|multaron|infraccion(?:es)?|agentes? de transito)\\b",
      "articulo": "83, fracción V",
      "cita": "Vigilar el cumplimiento del Reglamento de Tránsito vigente en el Estado de México, levantando infracciones",
      "atiende": "Tránsito y Vialidad, dentro de la Comisaría: multas de tránsito"
@@ -48,6 +48,16 @@
      "articulo": "79, fracción XIV",
      "cita": "Remitir a los depósitos correspondientes a los vehículos que se encuentren abandonados",
      "atiende": "Movilidad: retiro de vehículos abandonados"
+    },
+    {
+     "area": "movilidad",
+     "temas": [
+      "vialidad"
+     ],
+     "dice": "\\b(?:cerr|bloque|obstru)\\w+ (?:\\w+ ){0,3}(?:calle|avenida|banqueta|paso)\\b|\\b(?:rejas?|plumas?) (?:\\w+ ){0,3}calle\\b|\\bapart\\w+ (?:\\w+ ){0,2}lugar(?:es)?\\b",
+     "articulo": "79, fracciones XII y XX",
+     "cita": "Mantener la vialidad libre de cualquier tipo de obstáculos u objetos que impidan, dificulten, u obstruyan el tránsito peatonal, ciclista, o vehicular",
+     "atiende": "Movilidad: retirar lo que estorba en la calle"
     },
     {
      "area": "movilidad",
