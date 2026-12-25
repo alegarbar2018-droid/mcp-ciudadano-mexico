@@ -5,7 +5,7 @@
    "de": "mun-15058",
    "sitio": "https://www.neza.gob.mx/",
    "revisado_en": "2026-12-25",
-   "alcance": "Revisión en curso: van las secciones principales. El sitio pide pausas largas y faltan páginas por abrir.",
+   "alcance": "Se leyeron los documentos principales y las páginas que abrieron. No es el sitio completo.",
    "encontrado": [
     {
      "seccion": "directorio",
@@ -175,10 +175,16 @@
      "que": "Portal de transparencia del ayuntamiento",
      "sirve_para": "Llegar a IPOMEX, SAIMEX y las leyes desde un solo lugar.",
      "url": "https://www.neza.gob.mx/transparencia.php"
+    },
+    {
+     "seccion": "tramites",
+     "que": "Protesta Ciudadana: si te niegan un trámite o no te contestan",
+     "sirve_para": "Inconformarte ante Mejora Regulatoria, que avisa al control interno. Confirma que siga vigente.",
+     "url": "https://www.neza.gob.mx/Protesta_Ciudadana.php"
     }
    ],
    "no_se_pudo_abrir": [
-    "Gacetas: el sitio pidió parar. Ábrelas en tu navegador: https://www.neza.gob.mx/gacetas.php"
+    "El sitio pidió parar en ODAPAS, oficialías, directorio, reglamentos, manuales, planeación, interés público, datos abiertos, DIF, edictos, cuentas y gacetas. Ábrelas en tu navegador."
    ]
   }
  ]

@@ -42,6 +42,8 @@ con `cobertura_catalogo`.
   calle o colonia; si no es seguro que sea la misma, no dice nada.
 - También enseña el formato de la Contraloría para reportar una obra mal hecha
   o un apoyo que no llegó.
+- El índice del sitio de Nezahualcóyotl suma nueve documentos, como la
+  «Protesta Ciudadana» para cuando niegan un trámite, y dice qué no abrió.
 - En un asunto delicado, `deber_ser` ya no habla de poner copias.
 - En Nezahualcóyotl, las cartas de agua, drenaje, alumbrado y basura pueden
   citar el artículo 215 del bando.
