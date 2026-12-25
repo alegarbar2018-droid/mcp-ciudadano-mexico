@@ -7,7 +7,7 @@ nombre oficial por confirmar.
 
 import re
 
-from .catalogo import de_estado
+from .catalogo import de_estado, leer_json
 from .competencia import (
     TEMAS, empleo_publico, institucion_nombrada, sin_nombres_de_lugar)
 from .territorio import ESTADOS, norm
@@ -38,6 +38,8 @@ AREAS_POR_TEMA = {
     "predial": "tesoreria", "corrupcion": "contraloria",
     "transparencia": "transparencia",
 }
+# Donde el reglamento del ayuntamiento reparte de otra forma, con su artículo.
+REPARTO_LOCAL = leer_json("reparto_local.json")["municipios"]
 # Temas en los que importa la institución de la propia persona.
 _TEMAS_DE_AFILIACION = {"salud", "seguridad_social"}
 # Servicios locales que en esa entidad no presta el municipio, o no consta.
@@ -249,6 +251,23 @@ class Ruteador:
             return id_
         return municipio["id"]
 
+    def _segun_su_reglamento(self, tema, texto, municipio):
+        """A qué área se lo encarga el reglamento de ese ayuntamiento."""
+        suyo = REPARTO_LOCAL.get(municipio["id"]) if municipio else None
+        for regla in suyo["reglas"] if suyo else ():
+            if (tema in regla["temas"]
+                    and re.search(regla.get("dice", ""), texto)
+                    and not ("salvo" in regla
+                             and re.search(regla["salvo"], texto))):
+                return {
+                    "id": f"{municipio['id']}-area-{regla['area']}",
+                    "nivel": "municipal", "atiende": regla["atiende"],
+                    "fundamento":
+                        "Lo dice el "
+                        f"{regla.get('reglamento') or suyo['reglamento']}, "
+                        f"artículo {regla['articulo']}."}
+        return None
+
     # ---------- reglas ----------
     def rutear(self, tema, descripcion, clave=None, municipio=None):
         """{id, nivel} y, si hace falta: institucion, rol, falta, opciones,
@@ -276,8 +295,8 @@ class Ruteador:
         if (clave, tema) in EXCEPCIONES:
             return {**self._excepcion(clave, tema, municipio, texto),
                     "fundamento": _FUNDAMENTO_EXCEPCION[clave]}
-        destino = {"id": self.municipal(municipio, tema),
-                   "nivel": "municipal"}
+        destino = self._segun_su_reglamento(tema, texto, municipio) or {
+            "id": self.municipal(municipio, tema), "nivel": "municipal"}
         # Solo hay certeza si el organismo está en el catálogo, con fuente.
         if AREAS_POR_TEMA.get(tema) == "odapas" and (
                 destino["id"] not in self.ids_de_areas):

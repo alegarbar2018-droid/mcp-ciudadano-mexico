@@ -2,6 +2,25 @@
  "nota": "Documentos que publica cada autoridad y que casi nadie consulta. Solo entran los que alguien abrió y leyó completos en su sitio oficial. «de» es el responsable del catálogo y vale para sus áreas.",
  "documentos": [
   {
+   "id": "neza-bando-215",
+   "tipo": "compromiso",
+   "de": "mun-15058",
+   "temas": [
+    "agua_municipal",
+    "drenaje",
+    "alumbrado",
+    "basura"
+   ],
+   "nombre": "Bando Municipal de Nezahualcóyotl 2026, artículo 215",
+   "cita": "Los servicios públicos municipales deberán prestarse en forma continua, regular, general y uniforme",
+   "cuidado": "Es la versión con la reforma de mayo. Hubo otra en octubre de 2026: comprueba la vigente.",
+   "nota_interna": "El artículo 212 cuenta entre esos servicios agua, drenaje, alumbrado y limpia; por eso también vale para ODAPAS.",
+   "fuente_url": "https://www.neza.gob.mx/publicaciones/2026/BANDO%20MUNICIPAL%202026%20REFORMA%2018%20DE%20MAYO%20DEL%202026.pdf",
+   "fecha_documento": "2026-05-18",
+   "consultado_en": "2026-12-24",
+   "para_agregar_a_la_carta": "El artículo 215 del Bando Municipal dice que los servicios públicos deben prestarse «en forma continua, regular, general y uniforme»: resolverlo ayuda a cumplirlo."
+  },
+  {
    "id": "neza-decalogo-2026",
    "tipo": "compromiso",
    "de": "mun-15058",
@@ -43,6 +62,18 @@
    "nota_interna": "La Contraloría Municipal supervisa que se publiquen las metas (Décima Primera y Tercero transitorio, 1). Que deban publicarlo no prueba que ya esté.",
    "fuente_url": "https://www.neza.gob.mx/Planeacion/archivos/2026/01%20Lineamientos%20de%20evaluaci%C3%B3n%202026.pdf",
    "fecha_documento": "2026-04-28",
+   "consultado_en": "2026-12-24"
+  },
+  {
+   "id": "neza-guia-denuncias",
+   "tipo": "guia_denuncia",
+   "de": "mun-15058",
+   "nombre": "Guía para la ciudadanía sobre las denuncias a servidores públicos de Nezahualcóyotl",
+   "cita": "Presencial, escrita, electrónica, incluso anónima si aportas datos mínimos que permitan investigar",
+   "cuidado": "Explica los ocho pasos, de la denuncia a la resolución. No trae fecha.",
+   "nota_interna": "Cartel de una página del Comité de Participación Ciudadana y la Contraloría 2025-2027.",
+   "fuente_url": "https://www.neza.gob.mx/docs/CARTEL%20DENUNCIAS%20cpc.pdf",
+   "fecha_documento": null,
    "consultado_en": "2026-12-24"
   }
  ]

@@ -708,8 +708,11 @@ const lista = (titulo, cosas) => cosas?.length ? `${titulo ? `<p><b>${titulo}</b
 const quien = p => `${esc(p.nombre ? `${p.nombre}, ${p.cargo}` : p.cargo)}`;
 const documento = p => `${esc(p.nombre)}${p.cita ? `: «${esc(p.cita)}».` : '.'} ${esc(p.cuidado || '')}${enlace(p.fuente_url, 'Abrir el documento')}`;
 function publicados(c){
-  const m = c.compromiso_publico, s = c.contraloria_social, p = c.debe_estar_publicado;
-  return `${s ? `<details><summary>Vigílalo con tus vecinos</summary><p>${esc(s.que_es)}</p>
+  const m = c.compromiso_publico, s = c.contraloria_social, p = c.debe_estar_publicado, q = c.como_sigue_tu_denuncia;
+  return `${q ? `<details><summary>Qué pasa después de denunciar</summary>
+      ${lista('', [...q.que_saber.map(esc), ...(q.guia ? [documento({...q.guia, cita: ''})] : [])])}
+      <p>${esc(q.ley)}.${enlace(q.fuente_url, 'Leer la ley')}</p></details>` : ''}
+    ${s ? `<details><summary>Vigílalo con tus vecinos</summary><p>${esc(s.que_es)}</p>
       ${lista('', [...s.que_hacer.map(esc), ...(s.formato ? [documento({...s.formato, cita: ''})] : [])])}
       <p>Puedes agregar a tu carta: «${esc(s.para_agregar_a_la_carta)}».</p></details>` : ''}
     ${p ? `<details><summary>Esto ya deberían tenerlo publicado</summary>${lista('', p.que_incluye.map(esc))}<p>${documento(p)}</p></details>` : ''}

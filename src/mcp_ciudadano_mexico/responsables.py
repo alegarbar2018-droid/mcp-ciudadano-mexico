@@ -492,7 +492,8 @@ class ResponsablesMixin:
                             or self._coadyuvante(tema, lugar)),
             "organo_control_escalamiento": self._control(
                 directo, datos, tema)["nombre"],
-            "rol_directo": destino.get("rol") or datos["rol"],
+            "rol_directo": (destino.get("rol") or destino.get("atiende")
+                            or datos["rol"]),
             "alternativas": [
                 {"tema": r["tema"], "rol": TEMAS[r["tema"]]["rol"],
                  "score": r["score"]} for r in resultados[1:4]],

@@ -14,7 +14,8 @@ from .escritos import FUNDAMENTOS, explicar_leyes
 DOCUMENTOS = leer_json("documentos_publicos.json")["documentos"]
 # Quién revisa la transparencia en los estados donde ya consta.
 ENTIDADES = leer_json("reclamos.json")["entidades"]
-TIPOS_DE_DOCUMENTO = ("compromiso", "debe_publicar", "formato_vigilancia")
+TIPOS_DE_DOCUMENTO = ("compromiso", "debe_publicar", "formato_vigilancia",
+                      "guia_denuncia")
 # Hablan de obras de particulares, no del gobierno.
 _DE_VECINOS = {"ruido", "licencias_locales"}
 
@@ -32,9 +33,11 @@ def _documento(tipo, e):
     rid = e.responsable_id or e.municipio_id or ""
     d = next((d for d in DOCUMENTOS if d["tipo"] == tipo
               and (rid == d["de"] or rid.startswith(f"{d['de']}-"))
-              and rid not in d.get("excepto", ())), None)
+              and rid not in d.get("excepto", ())
+              and e.tema in d.get("temas", (e.tema,))), None)
     return d and {k: v for k, v in d.items()
-                  if k not in ("id", "tipo", "de", "excepto", "nota_interna")}
+                  if k not in ("id", "tipo", "de", "excepto", "temas",
+                                "nota_interna")}
 
 
 def _compromiso(e):
@@ -72,8 +75,33 @@ def _contraloria_social(e):
         **({"formato": formato} if formato else {})}
 
 
+def _como_sigue_la_denuncia(e):
+    """Qué pasa después de denunciar a alguien del gobierno, o None."""
+    if e.tema != "corrupcion" or e.recurso or e.informacion:
+        return None
+    guia = _documento("guia_denuncia", e)
+    return {
+        "que_saber": [
+            "Puedes denunciar sin dar tu nombre. Incluye datos que permitan "
+            "investigar: qué pasó, cuándo, dónde y en qué oficina.",
+            "Si no das cómo localizarte, no te podrán avisar qué "
+            "decidieron. Pide el folio al entregarla.",
+            "Si te avisan que la falta no es grave o que no abrirán el "
+            "procedimiento, tienes 5 días hábiles desde ese aviso para "
+            "presentar un recurso de inconformidad ante quien investigó."],
+        "ley": "Ley General de Responsabilidades Administrativas, artículos "
+               "91, 93, 102 y 103",
+        "fuente_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LGRA.pdf",
+        **({"guia": guia} if guia else {})}
+
+
 def lo_que_ya_publico(e):
-    """Lo que acompaña a la carta; vacío en delitos y asuntos delicados."""
+    """Lo que acompaña a la carta. En delitos y asuntos delicados, solo cómo
+    sigue la denuncia.
+    """
+    denuncia = _como_sigue_la_denuncia(e)
+    if denuncia:
+        return {"como_sigue_tu_denuncia": denuncia}
     if e.recurso or e.sobrio or e.riesgo or e.datos_propios or e.directorio:
         return {}
     vigilar = _contraloria_social(e)

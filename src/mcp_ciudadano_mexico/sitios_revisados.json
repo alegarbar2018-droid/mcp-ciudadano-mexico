@@ -50,6 +50,20 @@
      "url": "https://www.neza.gob.mx/catalogo_regulaciones.php"
     },
     {
+     "seccion": "normas",
+     "que": "Reglamento Orgánico: qué oficina atiende cada cosa",
+     "sirve_para": "Mercados, negocios, puestos, semáforos, multas, coches abandonados, animales y panteón, con su artículo.",
+     "url": "https://www.neza.gob.mx/publicaciones/2026/REGLAMENTO%20%C3%93RGANICO%20DE%20LA%20ADMINISTRACI%C3%93N%20P%C3%9ABLICA%20MUNICIPAL%202025-2027.pdf",
+     "fecha": "2026-10-27"
+    },
+    {
+     "seccion": "normas",
+     "que": "Bando Municipal 2026, con la reforma de mayo",
+     "sirve_para": "Servicios que debe dar (arts. 212 y 215), derechos de vecinas y vecinos (28), consejos de participación (78 a 80) y contraloría social (234).",
+     "url": "https://www.neza.gob.mx/publicaciones/2026/BANDO%20MUNICIPAL%202026%20REFORMA%2018%20DE%20MAYO%20DEL%202026.pdf",
+     "fecha": "2026-05-18"
+    },
+    {
      "seccion": "tramites",
      "que": "App TransformaNeza",
      "sirve_para": "Reportar baches, fugas y pedir pipas de agua. Guarda el folio.",
@@ -73,6 +87,12 @@
      "sirve_para": "Recordar con respeto lo que el propio ayuntamiento pide a su personal.",
      "url": "https://www.neza.gob.mx/contraloria/archivos/Decalogo%202026/DECALOGO%2006%2005%202026.pdf",
      "fecha": "2026-05-06"
+    },
+    {
+     "seccion": "contraloria",
+     "que": "Guía de una página para denunciar a alguien del gobierno",
+     "sirve_para": "Los pasos, si puede ser anónima y qué hacer si dicen que no hay falta.",
+     "url": "https://www.neza.gob.mx/docs/CARTEL%20DENUNCIAS%20cpc.pdf"
     },
     {
      "seccion": "metas",

@@ -7,9 +7,10 @@ RAIZ = os.path.join(os.path.dirname(__file__), "..")
 sys.path.insert(0, os.path.join(RAIZ, "src"))
 
 from mcp_ciudadano_mexico.aprendizaje import (
-    deber_ser_espacio_publico, deber_ser_transparencia)
+    TEMAS_ESPACIO_PUBLICO, deber_ser_espacio_publico, deber_ser_transparencia)
 from mcp_ciudadano_mexico.server import INSTRUCCIONES_LOCAL, INSTRUCCIONES_REMOTO
 from mcp_ciudadano_mexico.store import Almacen
+from mcp_ciudadano_mexico.temas import TEMAS
 
 
 class AprendizajeTest(unittest.TestCase):
@@ -56,6 +57,23 @@ class AprendizajeTest(unittest.TestCase):
                          "solicitud_de_informacion_publica")
         self.assertIn("estado_de_mexico_saimex", info["deber_ser"])
         self.assertIn("tal como obre", info["texto"])
+
+    def test_en_un_asunto_delicado_no_sugiere_copias(self):
+        app = Almacen(":memory:")
+        for texto, tema in (
+                ("El director de obras me pide mordida", "corrupcion"),
+                ("Un policía me amenazó por quejarme del parque",
+                 "parques_mercados")):
+            b = app.crear_borrador(
+                "reportar", texto, estado="Estado de México",
+                municipio="Nezahualcóyotl", tema=tema, delicado=True,
+                quiere_denunciar=True)
+            self.assertFalse(b["destinatarios"]["con_copia"])
+            self.assertIn("sin copias", b["deber_ser"]["principio"])
+            self.assertNotIn("encabezado_correo", b["deber_ser"])
+
+    def test_solo_nombra_temas_que_existen(self):
+        self.assertLessEqual(TEMAS_ESPACIO_PUBLICO, set(TEMAS))
 
     def test_instrucciones_cortas_y_con_deber_ser(self):
         for texto in (INSTRUCCIONES_LOCAL, INSTRUCCIONES_REMOTO):
