@@ -39,6 +39,8 @@ EN_NEZA = {
     "no ay agua en mi casa desde el lunes": "odapas",
     "no a pasado la basura en toda la semana": "servicios-publicos",
     "me multaron en mi negocio": "fomento-economico",
+    "en el dif no me quieren atender": "dif",
+    "quiero terapia en el dif": "dif",
     # Lo que no cambia, aunque comparta palabras.
     "Falta un tope": "movilidad",
     "Hay un bache": "obras-publicas",
@@ -67,6 +69,15 @@ class TestReparto(Base):
                       "unos policías me piden dinero o me matan"):
             self.assertEqual(self.quien(texto)["emergencia"]["tipo"],
                              "extorsion", texto)
+
+    def test_un_riesgo_en_el_dif_no_se_manda_al_dif(self):
+        for texto in ("en el DIF maltratan a los niños",
+                      "el DIF me quitó a mis hijos"):
+            self.assertEqual(self.quien(texto)["responsable"]["id"],
+                             "ent-15-proteccion-ninez", texto)
+        r = self.quien("en el DIF no me quieren atender",
+                       estado="Jalisco", municipio="Guadalajara")
+        self.assertEqual(r["responsable"]["nombre"], "DIF de tu municipio")
 
     def test_dice_el_articulo_y_no_la_oficina_usual(self):
         r = self.quien("Quiero abrir un negocio")

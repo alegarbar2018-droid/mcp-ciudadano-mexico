@@ -210,6 +210,22 @@ class ConductaTest(unittest.TestCase):
         """)
         self.assertIn("&lt;Suplente&gt; está en funciones", salida["org"])
 
+    def test_quien_es_mi_regidor_se_contesta_sin_ofrecer_carta(self):
+        salida = self.correr("""
+          contestar = () => ({pregunta_quien_es: true,
+            siguiente_paso: 'PARA EL ASISTENTE',
+            tres_poderes: {ejecutivo: {municipal: {titular: 'Encabeza'}}},
+            representantes: {cabildo: {integrantes: [
+              {nombre: '<Ana>', cargo: 'Regidora', email: 'a@x.gob.mx'}]}}});
+          await enviar('quién es mi regidor');
+          salida.r = resultado(); salida.org = elemento('org').innerHTML;
+          salida.carta = elemento('pedir').hidden;
+        """)
+        self.assertIn("Encabeza", salida["r"])
+        self.assertNotIn("PARA EL ASISTENTE", salida["r"])
+        self.assertIn("&lt;Ana&gt;</b>, Regidora", salida["org"])
+        self.assertTrue(salida["carta"])
+
     def test_la_carta_no_sale_sin_preguntar_si_es_delicado(self):
         salida = self.correr("""
           contestar = ({descripcion: d}) => d.includes('mordida')

@@ -112,6 +112,17 @@
      "articulo": "98",
      "cita": "Atender y canalizar los reportes que se susciten dentro del municipio, sobre maltrato animal",
      "atiende": "Unidad Municipal de Control y Bienestar Animal, de Medio Ambiente"
+    },
+    {
+     "area": "dif",
+     "temas": [
+      "ninez",
+      "programas_sociales"
+     ],
+     "dice": "\\bdif\\b",
+     "articulo": "111, fracción I",
+     "cita": "Asegurar la atención permanente a la población marginada, brindando servicios integrales de asistencia social",
+     "atiende": "DIF municipal: asistencia social a las familias"
     }
    ]
   }

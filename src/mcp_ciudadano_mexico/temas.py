@@ -2361,6 +2361,9 @@ TEMAS = {
                 "pensión adultos mayores",
             ],
             9: [
+                "dif atender", "dif quier* atender", "dif atiende*", "dif despensa*", "despensa* dif",
+                "terapia* dif", "dif terapia*", "cita* dif", "trámite* dif",
+                "apoyo* dif", "dif apoyo*", "consulta* dif",
                 "programa social", "programas sociales", "bienestar",
                 "apoyo de adulto mayor", "apoyo adultos mayores",
                 "apoyo no llega", "depositaron la beca",
