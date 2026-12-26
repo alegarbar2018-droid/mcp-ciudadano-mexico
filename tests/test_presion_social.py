@@ -4,7 +4,8 @@ import unittest
 
 from mcp_ciudadano_mexico.presion_social import (
     PresionSocialMixin, clasificar_acuse, correccion_publica, diseno,
-    revisar_texto, siguiente_escalamiento, tablero_desde_cuenta)
+    revisar_texto, ruta_internacional, siguiente_escalamiento,
+    tablero_desde_cuenta)
 
 
 CUENTA = {
@@ -94,6 +95,33 @@ class TestTablero(unittest.TestCase):
                                   "alcance": "No guarda casos."})
         self.assertFalse(r["datos_disponibles"])
         self.assertIsNone(r["tablero"])
+
+
+class TestRutaInternacional(unittest.TestCase):
+    def test_parque_va_a_onu_habitat_sin_promesa(self):
+        r = ruta_internacional(problema="parque abandonado en la colonia")
+        instituciones = [x["institucion"] for x in r["rutas"]]
+        self.assertIn("ONU-Habitat México", instituciones)
+        hab = next(x for x in r["rutas"]
+                   if x["institucion"] == "ONU-Habitat México")
+        self.assertEqual(hab["correo_oficial"], "unhabitat-mexico@un.org")
+        self.assertIn("No es mecanismo de queja", hab["limite"])
+        self.assertIn("Primero folio", r["regla"])
+
+    def test_derechos_y_trabajo_y_empresa(self):
+        r = ruta_internacional(problema="abuso policial e impunidad")
+        self.assertIn("CIDH / OEA",
+                      [x["institucion"] for x in r["rutas"]])
+        r = ruta_internacional(problema="sindicato y despido laboral")
+        self.assertIn("OIT", [x["institucion"] for x in r["rutas"]])
+        r = ruta_internacional(problema="empresa multinacional contamina")
+        self.assertTrue(any("OCDE" in x["institucion"]
+                            for x in r["rutas"]))
+
+    def test_sin_tema_no_inventa(self):
+        r = ruta_internacional(problema="algo raro")
+        self.assertEqual(r["rutas"], [])
+        self.assertIsNotNone(r["sin_ruta"])
 
 
 class _Falso(PresionSocialMixin):

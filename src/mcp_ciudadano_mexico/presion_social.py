@@ -79,6 +79,13 @@ ESCALAMIENTO = [
     {"paso": 7, "accion": "Recurso de revisión, queja ante la instancia "
                            "competente o denuncia formal.",
      "cuando": "Solo con evidencia y, cuando aplique, asesoría."},
+    {"paso": 8, "accion": "Ruta internacional por competencia (CIDH/OEA, "
+                           "OACNUDH/ONU, OCDE, Banco Mundial/BID, "
+                           "ONU-Habitat, OPS/OMS, UNESCO u OIT), con el "
+                           "expediente y folio nacional primero.",
+     "cuando": "La vía nacional no respondió o no resolvió y el tema "
+               "entra en el mandato internacional. No sustituye a la "
+               "autoridad nacional ni ejecuta la obra."},
 ]
 
 SALVAGUARDAS = {
@@ -126,6 +133,188 @@ METRICAS_BIENESTAR = [
 ]
 
 
+# Ruta internacional: solo canales oficiales verificados el 2026-12-26.
+# Primero el folio y la vía nacional; lo internacional presiona, observa
+# o media según su mandato, no ejecuta obra ni sustituye al responsable.
+RUTA_INTERNACIONAL = [
+    {"temas": ["derechos_humanos", "seguridad", "justicia", "salud",
+               "vivienda", "agua", "medio_ambiente", "educacion"],
+     "institucion": "CIDH / OEA",
+     "mecanismo": "Petición individual y medidas cautelares ante la "
+                  "Comisión Interamericana de Derechos Humanos",
+     "canal_oficial": "https://www.oas.org/ipsp/default.aspx?lang=es",
+     "correo_oficial": "cidhdenuncias@oas.org",
+     "requisito": "Regla general: agotar los recursos internos y "
+                  "presentar dentro del plazo del sistema (6 meses de "
+                  "la decisión final, con excepciones). Guardar folio "
+                  "y respuestas nacionales.",
+     "limite": "Determina responsabilidad internacional del Estado; no "
+               "repara directamente el problema local."},
+    {"temas": ["derechos_humanos", "seguridad", "justicia", "salud",
+               "vivienda", "agua", "medio_ambiente", "trabajo",
+               "educacion"],
+     "institucion": "OACNUDH / ONU",
+     "mecanismo": "Comunicaciones a Procedimientos Especiales "
+                  "(relatorías y grupos de trabajo) y órganos de "
+                  "tratados cuando aplique",
+     "canal_oficial":
+         "https://www.ohchr.org/es/special-procedures-human-rights-council",
+     "correo_oficial": None,
+     "requisito": "Hechos, fecha, lugar, presuntas víctimas y autores; "
+                  "lenguaje sin abuso ni motivación política evidente. "
+                  "No exige agotar recursos internos.",
+     "limite": "Expertos independientes: piden información y recomiendan; "
+               "no son tribunal ni pueden obligar."},
+    {"temas": ["empresa", "multinacional", "corrupcion_empresarial",
+               "medio_ambiente", "trabajo", "derechos_humanos"],
+     "institucion": "OCDE — Punto Nacional de Contacto de México",
+     "mecanismo": "Instancia específica por posible incumplimiento de "
+                  "las Líneas Directrices OCDE por una empresa "
+                  "multinacional, con mediación",
+     "canal_oficial": "https://ventanillaunica.economia.gob.mx/objective/1882?l=es",
+     "correo_oficial": "pnc.mexico@economia.gob.mx",
+     "requisito": "Identificar empresa multinacional, directriz "
+                  "incumplida, daño y gestión nacional previa si la hay.",
+     "limite": "Media y declara; no sanciona como un juez ni sustituye "
+               "a la autoridad mexicana."},
+    {"temas": ["proyecto_banco_mundial", "obra_financiada", "medio_ambiente",
+               "vivienda"],
+     "institucion": "Banco Mundial — Mecanismo de Rendición de Cuentas",
+     "mecanismo": "Solicitud de inspección al Panel de Inspección / "
+                  "resolución de disputas por proyecto financiado",
+     "canal_oficial":
+         "https://www.inspectionpanel.org/sites/default/files/publications/Accountability-Mechanism-Brochure-Spanish.pdf",
+     "correo_oficial": "accountability@worldbank.org",
+     "requisito": "Dos o más personas afectadas por un proyecto "
+                  "financiado por el Banco Mundial; nombrar proyecto y "
+                  "daño. Sin proyecto del Banco, no aplica.",
+     "limite": "Revisa si el Banco cumplió sus políticas; no juzga al "
+               "municipio en general."},
+    {"temas": ["proyecto_bid", "obra_financiada", "medio_ambiente",
+               "vivienda"],
+     "institucion": "BID — MICI",
+     "mecanismo": "Mecanismo Independiente de Consulta e Investigación "
+                  "del Grupo BID, último recurso",
+     "canal_oficial":
+         "https://www.iadb.org/es/quienes-somos/buzon-de-quejas/portal-de-quejas",
+     "correo_oficial": "mecanismo@iadb.org",
+     "requisito": "Comunidad afectada por proyecto del Grupo BID y "
+                  "contacto previo con la oficina del BID en el país. "
+                  "Sin proyecto BID, no aplica.",
+     "limite": "Consulta e investigación sobre políticas del Grupo BID; "
+               "no ejecuta obra municipal."},
+    {"temas": ["ciudad", "vivienda", "parque", "espacio_publico",
+               "urbano", "agua"],
+     "institucion": "ONU-Habitat México",
+     "mecanismo": "Colaboración técnica y seguimiento de Nueva Agenda "
+                  "Urbana / ODS 11 con la oficina en México",
+     "canal_oficial": "https://mexico.un.org/es/contact-us",
+     "correo_oficial": "unhabitat-mexico@un.org",
+     "requisito": "Expediente nacional primero: folio, evidencia, "
+                  "indicadores urbanos y propuesta. Es ruta de "
+                  "acompañamiento y visibilidad técnica.",
+     "limite": "No es mecanismo de queja individual ni ejecuta obra; "
+               "no prometer que intervendrá en un parque concreto."},
+    {"temas": ["salud"],
+     "institucion": "OPS/OMS",
+     "mecanismo": "Sin queja individual contra el sistema nacional de "
+                  "salud; su portal es para faltas de conducta de la "
+                  "propia OPS. El derecho a la salud se escala por "
+                  "CIDH/OACNUDH según el caso",
+     "canal_oficial": "https://www.paho.org/es/denuncia-las-faltas-de-conducta",
+     "correo_oficial": "investigations@paho.org",
+     "requisito": "Solo usar ese correo si la falta es de personal o "
+                  "programas de la OPS; para atención nacional, folio "
+                  "nacional y ruta de derechos humanos.",
+     "limite": "No sustituye a la autoridad de salud ni resuelve un "
+               "caso clínico individual."},
+    {"temas": ["educacion", "cultura", "patrimonio", "ciencia"],
+     "institucion": "UNESCO",
+     "mecanismo": "Comunicaciones relativas a derechos humanos en "
+                  "educación, ciencia y cultura ante el Comité de "
+                  "Convenciones y Recomendaciones",
+     "canal_oficial": "https://www.unesco.org/es/node/164789",
+     "correo_oficial": None,
+     "requisito": "Carta firmada en inglés o francés al Director de la "
+                  "Oficina de Normas Internacionales y Asuntos "
+                  "Jurídicos, con hechos breves; luego se llena el "
+                  "formulario que remite la Secretaría.",
+     "limite": "Procedimiento confidencial de examen; no es tribunal "
+               "ni ordena directamente a la autoridad local."},
+    {"temas": ["trabajo", "sindical", "laboral"],
+     "institucion": "OIT",
+     "mecanismo": "Reclamaciones (art. 24) y quejas de libertad "
+                  "sindical ante el Comité de Libertad Sindical",
+     "canal_oficial":
+         "https://www.ilo.org/es/normas-internacionales-del-trabajo/aplicacion-y-promocion-de-las-normas-internacionales-del-trabajo-comprender/sistema-de-control-de-la-oit-procedimientos-especiales/reclamaciones",
+     "correo_oficial": None,
+     "requisito": "La reclamación la presenta una organización de "
+                  "trabajadores o empleadores, no una persona sola; "
+                  "citar convenio ratificado y gestión nacional.",
+     "limite": "Examina y recomienda al gobierno; no sustituye al "
+               "tribunal laboral ni a la inspección nacional."},
+]
+
+_PALABRAS_TEMA = {
+    "derechos_humanos": ("derecho", "discrimin", "desaparec", "tortura",
+                         "abuso", "represalia"),
+    "seguridad": ("policía", "policia", "seguridad", "detención",
+                  "detencion"),
+    "justicia": ("fiscalía", "fiscalia", "juez", "justicia", "impunidad"),
+    "salud": ("salud", "hospital", "médico", "medico", "medicamento",
+              "clínica", "clinica"),
+    "vivienda": ("vivienda", "desalojo", "casa", "habitat", "hábitat"),
+    "agua": ("agua", "drenaje", "saneamiento"),
+    "medio_ambiente": ("ambiente", "contamin", "río", "rio", "basura",
+                       "árbol", "arbol"),
+    "educacion": ("educación", "educacion", "escuela", "maestro"),
+    "cultura": ("cultura", "patrimonio", "museo"),
+    "patrimonio": ("patrimonio", "histórico", "historico"),
+    "ciencia": ("ciencia", "investigador"),
+    "trabajo": ("trabajo", "laboral", "despido", "salario"),
+    "sindical": ("sindicato", "sindical", "huelga"),
+    "empresa": ("empresa", "multinacional", "fábrica", "fabrica",
+                "planta"),
+    "ciudad": ("ciudad", "urbano", "colonia", "municipio"),
+    "parque": ("parque", "juegos", "cancha", "espacio público",
+               "espacio publico"),
+    "espacio_publico": ("parque", "plaza", "espacio público",
+                        "espacio publico"),
+    "urbano": ("urbano", "ciudad", "movilidad", "transporte"),
+    "proyecto_banco_mundial": ("banco mundial",),
+    "proyecto_bid": ("bid", "banco interamericano"),
+    "obra_financiada": ("proyecto financiado", "obra financiada"),
+}
+
+
+def ruta_internacional(tema=None, problema=None):
+    """Instituciones internacionales por competencia, sin inventar.
+
+    Primero folio y vía nacional. Solo canales oficiales verificados;
+    cada ruta dice su requisito y su límite para no prometer de más.
+    """
+    texto = f"{tema or ''} {problema or ''}".lower()
+    temas = {t for t, palabras in _PALABRAS_TEMA.items()
+             if t in texto or any(p in texto for p in palabras)}
+    if tema:
+        temas.add(str(tema).strip().lower())
+    rutas = [dict(r, verificado_en="2026-12-26")
+             for r in RUTA_INTERNACIONAL if temas & set(r["temas"])]
+    return {
+        "regla": "Primero folio y vía nacional documentada; lo "
+                 "internacional es escalamiento por competencia, con "
+                 "las mismas reglas para todo gobierno y partido. "
+                 "Ninguna institución internacional ejecuta la obra "
+                 "local ni sustituye al responsable nacional.",
+        "temas_detectados": sorted(temas),
+        "rutas": rutas,
+        "sin_ruta": None if rutas else (
+            "Sin tema internacional claro: no se inventa una ruta; "
+            "seguir la vía nacional y revisar el mandato antes de "
+            "escribir fuera."),
+    }
+
+
 def diseno():
     """El diseño completo, para que cualquier Muse lo aplique igual."""
     return {
@@ -138,6 +327,7 @@ def diseno():
         "escalamiento": ESCALAMIENTO,
         "salvaguardas": SALVAGUARDAS,
         "metricas_de_bienestar": METRICAS_BIENESTAR,
+        "ruta_internacional": ruta_internacional(),
         "imparcialidad": "Las mismas definiciones y métricas para todas "
                          "las instituciones, niveles y partidos. No es "
                          "una muestra representativa ni una "
@@ -336,7 +526,7 @@ class PresionSocialMixin:
 
     def presion_social_etica(self, nivel=None, institucion=None,
                              tema=None, estado=None, municipio=None,
-                             para_publicar=False, texto_a_revisar=None):
+                             para_publicar=False, texto_a_revisar=None, problema=None):
         cuenta = self.estadisticas_publicas(
             nivel=nivel, institucion=institucion, tema=tema,
             estado=estado, municipio=municipio,
@@ -349,6 +539,8 @@ class PresionSocialMixin:
                 "vence sin respuesta sustantiva, escalar un paso "
                 "citando el mismo folio; si resuelven, reconocerlo."),
         }
+        resultado["ruta_internacional"] = ruta_internacional(
+            tema=tema, problema=problema)
         if texto_a_revisar:
             resultado["revision_texto"] = revisar_texto(texto_a_revisar)
         return resultado

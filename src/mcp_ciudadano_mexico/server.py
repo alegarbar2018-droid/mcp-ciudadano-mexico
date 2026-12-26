@@ -534,7 +534,10 @@ TOOLS = [
           "responsable, solución, folio y plazo, tablero público "
           "enviado/respondido/resuelto/vencido, reconocimiento a quien "
           "resuelve, escalamiento legal por plazo vencido y salvaguardas "
-          "anti-partidismo y anti-acoso. Mismas métricas para toda "
+          "anti-partidismo y anti-acoso, y ruta internacional por "
+          "competencia (CIDH/OEA, OACNUDH, OCDE, Banco Mundial/BID, "
+          "ONU-Habitat, OPS/OMS, UNESCO, OIT) con folio nacional "
+          "primero y solo canales oficiales. Mismas métricas para toda "
           "institución y partido; un acuse no es respuesta. En el "
           "servidor público devuelve el diseño sin inventar casos.",
           {"nivel": NIVEL,
@@ -547,6 +550,10 @@ TOOLS = [
                "description": "true si el tablero se va a compartir: "
                               "agrupa conteos pequeños para no señalar "
                               "a nadie."},
+           "problema": _texto(
+               "Problema en palabras de la persona, para elegir la "
+               "ruta internacional por competencia si la vía nacional "
+               "no responde.", 1000),
            "texto_a_revisar": _texto(
                "Texto ciudadano a revisar contra las salvaguardas: sin "
                "campaña ni partido, sin insultos, amenazas, teléfonos "

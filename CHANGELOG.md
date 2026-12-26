@@ -5,7 +5,7 @@ con `cobertura_catalogo`.
 
 ## 0.6.0 — sin publicar
 
-- Presión social ética y objetiva (`presion_social_etica`): diseño ejecutable con fórmula evidencia + responsable + solución + folio y plazo + tablero público enviado/respondido/resuelto/vencido, reconocimiento a quien responde o resuelve, escalamiento legal solo con plazo vencido y silencio documentado, corrección pública y salvaguardas anti-partidismo, anti-acoso y anti-desinformación. Registro, folio, respuesta y resolución son estados distintos: un acuse no es respuesta. El sitio muestra el tablero. Ver `docs/presion-social-etica.md`.
+- Presión social ética y objetiva (`presion_social_etica`): diseño ejecutable con fórmula evidencia + responsable + solución + folio y plazo + tablero público enviado/respondido/resuelto/vencido, reconocimiento a quien responde o resuelve, escalamiento legal solo con plazo vencido y silencio documentado, corrección pública y salvaguardas anti-partidismo, anti-acoso y anti-desinformación. Registro, folio, respuesta y resolución son estados distintos: un acuse no es respuesta. El sitio muestra el tablero. Ver `docs/presion-social-etica.md`. Incluye ruta internacional por competencia con canales oficiales verificados (CIDH/OEA, OACNUDH/ONU, OCDE PNC México, Banco Mundial, BID MICI, ONU-Habitat, OPS/OMS, UNESCO y OIT), siempre con folio y vía nacional primero y con el límite de cada mandato.
 
 - Aprendizaje 2026-12-25: verificar publicación en PNT/portal estatal en
   navegador humano antes de denunciar (una lectura de texto vieja no

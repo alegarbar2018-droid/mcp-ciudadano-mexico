@@ -86,3 +86,29 @@ actualizadas con campos vacíos) y confianza ciudadana.
 
 La presión nace de la comparación justa: no «este partido es malo»,
 sino «esta dependencia tarda 40 días y aquella 6, con la misma regla».
+
+## Ruta internacional, con folio nacional primero
+
+Cuando la vía nacional no responde o no resuelve, el MCP ofrece la
+ruta internacional **por competencia**, solo con canales oficiales
+verificados (2026-12-26) y diciendo el límite de cada mandato. Ninguna
+institución internacional ejecuta la obra local ni sustituye al
+responsable nacional; presiona, observa, media o determina
+responsabilidad según su mandato, con las mismas reglas para todo
+gobierno y partido.
+
+| Tema | Institución | Mecanismo | Límite honesto |
+|---|---|---|---|
+| Derechos humanos | CIDH/OEA | Petición individual y medidas cautelares (portal oficial; `cidhdenuncias@oas.org`) | Regla general: agotar recursos internos; determina responsabilidad del Estado, no repara el problema local |
+| Derechos humanos | OACNUDH/ONU | Comunicaciones a Procedimientos Especiales y órganos de tratados | Expertos independientes: piden información y recomiendan, no obligan |
+| Empresa multinacional | OCDE, Punto Nacional de Contacto de México | Instancia específica con mediación (`pnc.mexico@economia.gob.mx`) | Media y declara; no sanciona como juez |
+| Proyecto financiado | Banco Mundial | Panel de Inspección / rendición de cuentas (`accountability@worldbank.org`) | Solo proyectos del Banco; revisa sus políticas |
+| Proyecto financiado | BID, MICI | Consulta e investigación, último recurso (`mecanismo@iadb.org`) | Solo proyectos del Grupo BID, tras contacto con oficina de país |
+| Ciudad, vivienda, parque | ONU-Habitat México | Colaboración técnica y seguimiento Nueva Agenda Urbana/ODS 11 (`unhabitat-mexico@un.org`) | No es queja individual ni ejecuta obra |
+| Salud | OPS/OMS | Sin queja individual contra el sistema nacional; su portal es para faltas de la propia OPS (`investigations@paho.org`) | El derecho a la salud se escala por CIDH/OACNUDH |
+| Educación, cultura, patrimonio | UNESCO | Comunicaciones al Comité de Convenciones y Recomendaciones, carta firmada en inglés o francés | Examen confidencial, no tribunal |
+| Trabajo, libertad sindical | OIT | Reclamaciones art. 24 y Comité de Libertad Sindical | La presenta una organización de trabajadores o empleadores, no una persona sola |
+
+La herramienta acepta `problema` en palabras de la persona y devuelve
+solo las rutas cuyo mandato toca ese tema. Sin tema claro, no inventa
+una ruta internacional.
