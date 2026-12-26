@@ -5,6 +5,14 @@ con `cobertura_catalogo`.
 
 ## 0.6.0 — sin publicar
 
+- Aprendizaje 2026-12-25: verificar publicación en PNT/portal estatal en
+  navegador humano antes de denunciar (una lectura de texto vieja no
+  prueba incumplimiento); fracción actualizada con campos en blanco no
+  cumple; denuncia con nombre opcional/seudónimo, correo de
+  notificaciones, vía PNT si el sistema estatal está caído, y acuse de
+  registro que no es folio ni respuesta. Parque: evidencia en un solo
+  PDF y senadurías que gestionan, no ejecutan.
+
 - Aprendizaje ejecutable de casos reales: `crear_borrador` y
   `reclamar_transparencia` devuelven `deber_ser`. Parque/espacio público con
   fotos, mapa marcado, ficha del predio y propuesta a consideración (la

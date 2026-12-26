@@ -38,6 +38,10 @@ def deber_ser_espacio_publico():
             "calles de referencia, medidas o superficie estimada y fuente; "
             "si la clave catastral o el propietario no constan en datos "
             "abiertos, decirlo y no inventarlos.",
+            "Anexar todo en un solo PDF ordenado (ficha, mapa marcado y "
+            "fotos con pie descriptivo, recortando personas o placas "
+            "identificables); un enlace temporal solo como respaldo, "
+            "porque vence y cualquiera con el enlace puede abrirlo.",
             "Hechos verificables: qué está roto, desde cuándo se observa y "
             "a quién afecta, sin insultos ni acusaciones sin prueba.",
         ],
@@ -55,6 +59,11 @@ def deber_ser_espacio_publico():
             "cc": "Coadyuvantes o áreas técnicas y representantes que "
                   "puedan ayudar, solo con correo institucional "
                   "verificado; pocas copias y relevantes.",
+            "representantes": "Senadurías y diputaciones legislan y "
+                         "representan: pueden gestionar, presionar y "
+                         "pedir cuentas, pero no ejecutan la obra ni "
+                         "sustituyen al área responsable; copiarlas "
+                         "es gestión, no ejecución.",
             "escalamiento": "Control o contraloría si no hay respuesta "
                             "sustantiva, citando el mismo folio.",
             "sin_correo_verificado": "pendiente_verificacion; no deducir "
@@ -127,6 +136,7 @@ def deber_ser_transparencia(clave_entidad=None):
             "cuando aplique en el estado, denuncia por incumplimiento "
             "ante la fiscalía, con folios y fechas como evidencia.",
         ],
+        "verificacion_y_denuncia": verificacion_publicacion_y_denuncia(),
         "cuenta_publica": _cuenta_publica(),
     }
     if str(clave_entidad or "") == "15":
@@ -185,8 +195,58 @@ def deber_ser_transparencia_resumen(clave_entidad=None):
         d["dividir_si_es_grande"]["por_que"],
         "presentacion": d["presentacion"][:3],
         "plazos_y_escalamiento": d["plazos_y_escalamiento"][-2:],
+        "verificacion_y_denuncia": d["verificacion_y_denuncia"],
         "cuenta_publica": d["cuenta_publica"]["regla"],
     }
     if "estado_de_mexico_saimex" in d:
         salida["estado_de_mexico_saimex"] = d["estado_de_mexico_saimex"]
     return salida
+
+
+def verificacion_publicacion_y_denuncia():
+    """Aprendido 2026-12-25 verificando publicación en Neza (sin datos personales).
+
+    Una lectura de texto puede mostrar una carga vieja o incompleta: no
+    prueba incumplimiento. La materia denunciable sale de abrir PNT e
+    IPOMEX en navegador humano el mismo día, fracción por fracción.
+    """
+    return {
+        "verificar_antes_de_denunciar": [
+            "Abrir en navegador humano la Plataforma Nacional de "
+            "Transparencia (PNT) y el portal estatal (en Estado de "
+            "México, IPOMEX) el mismo día; una lectura de texto, un "
+            "resumen de buscador o una carga vieja no prueban que algo "
+            "no esté publicado ni desde cuándo.",
+            "Revisar fracción por fracción y sujeto por sujeto "
+            "(ayuntamiento y cada organismo descentralizado por "
+            "separado), con ejercicio y trimestre, URL y fecha de "
+            "captura. Denunciar solo fracciones demostradas.",
+            "Distinguir tres hallazgos: (1) PNT sin resultados para el "
+            "ejercicio vigente, (2) fracción actualizada pero con "
+            "campos sustantivos en blanco —fecha nueva sin dato no "
+            "cumple—, y (3) dato presente y completo, que no se "
+            "denuncia aunque otro portal falle.",
+            "Si un portal muestra actualización vigente y el otro no "
+            "muestra resultados, decir exactamente eso; no afirmar "
+            "años sin publicar sin captura que lo demuestre.",
+        ],
+        "denuncia_incumplimiento": [
+            "Nombre opcional cuando la ley lo permite: si el campo es "
+            "obligatorio, usar seudónimo genérico («Denunciante») y "
+            "ningún dato personal extra.",
+            "Correo de notificaciones sí, elegido y revisado por la "
+            "persona; sin correo pueden notificar por estrados y "
+            "perderse la prevención. Explicar que iniciar sesión con "
+            "un proveedor puede asociar nombre/correo a la cuenta del "
+            "portal, aunque el formulario omita el nombre.",
+            "Si el sistema estatal de denuncias está caído (p. ej. "
+            "502) o suspendido, verificar el enlace oficial y usar la "
+            "vía de la PNT si está disponible; guardar evidencia de "
+            "la caída con fecha.",
+            "El correo de «registro correcto» confirma recepción: no "
+            "es folio ni respuesta sustantiva. Registrar fecha/hora, "
+            "sujeto, fracciones y canal; pedir folio si no aparece y "
+            "dar seguimiento a prevención, informe y resolución.",
+        ],
+        "cuenta_publica": _cuenta_publica(),
+    }

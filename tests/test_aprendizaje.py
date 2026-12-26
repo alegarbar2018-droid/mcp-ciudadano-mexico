@@ -7,7 +7,8 @@ RAIZ = os.path.join(os.path.dirname(__file__), "..")
 sys.path.insert(0, os.path.join(RAIZ, "src"))
 
 from mcp_ciudadano_mexico.aprendizaje import (
-    TEMAS_ESPACIO_PUBLICO, deber_ser_espacio_publico, deber_ser_transparencia)
+    TEMAS_ESPACIO_PUBLICO, deber_ser_espacio_publico, deber_ser_transparencia,
+    deber_ser_transparencia_resumen, verificacion_publicacion_y_denuncia)
 from mcp_ciudadano_mexico.server import INSTRUCCIONES_LOCAL, INSTRUCCIONES_REMOTO
 from mcp_ciudadano_mexico.store import Almacen
 from mcp_ciudadano_mexico.temas import TEMAS
@@ -71,6 +72,28 @@ class AprendizajeTest(unittest.TestCase):
             self.assertFalse(b["destinatarios"]["con_copia"])
             self.assertIn("sin copias", b["deber_ser"]["principio"])
             self.assertNotIn("encabezado_correo", b["deber_ser"])
+
+    def test_verificar_pnt_ipomex_antes_de_denunciar(self):
+        texto = str(verificacion_publicacion_y_denuncia())
+        for frase in ("navegador humano", "lectura de texto",
+                      "no prueban", "fracción por fracción",
+                      "PNT sin resultados", "campos sustantivos en blanco",
+                      "Nombre opcional", "Denunciante",
+                      "Correo de notificaciones", "502", "vía de la PNT",
+                      "no es folio ni respuesta sustantiva"):
+            self.assertIn(frase, texto)
+        # También llega por deber_ser completo y resumen (reclamar).
+        self.assertIn("verificacion_y_denuncia",
+                      deber_ser_transparencia("15"))
+        self.assertIn("navegador humano",
+                      str(deber_ser_transparencia_resumen("15")))
+
+    def test_parque_pdf_unico_y_senadores_gestionan_no_ejecutan(self):
+        texto = str(deber_ser_espacio_publico())
+        for frase in ("un solo PDF", "enlace temporal solo como respaldo",
+                      "pueden gestionar", "no ejecutan la obra",
+                      "gestión, no ejecución"):
+            self.assertIn(frase, texto)
 
     def test_solo_nombra_temas_que_existen(self):
         self.assertLessEqual(TEMAS_ESPACIO_PUBLICO, set(TEMAS))
