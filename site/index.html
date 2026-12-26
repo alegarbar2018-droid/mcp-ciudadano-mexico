@@ -332,7 +332,7 @@ footer a{color:#fff}
 <p id="stats">Buscamos en <b>2,478</b> municipios y alcaldías, los 32 estados y la federación. Llevamos <b>…</b> titulares y <b>…</b> correos comprobados en su página oficial.</p>
 <p>Lo que falta lo decimos; nunca lo inventamos. ¿Viste un dato mal o viejo? <a href="https://github.com/alegarbar2018-droid/mcp-ciudadano-mexico/issues/new/choose">Avísanos</a>, con la página oficial donde consta.</p>
 <details><summary>Ver la tabla por nivel</summary><div id="cob"><p class="mut">Cargando…</p></div></details>
-<details><summary>Cuenta pública de casos</summary><div id="statsPub"><p class="mut">Cargando…</p></div></details>
+<details><summary>Tablero público: enviado, respondido, resuelto</summary><p class="mut">Presión social ética y objetiva: evidencia + responsable + solución + folio y plazo + tablero público. Mismas métricas para toda institución y partido. Un acuse no es respuesta; a quien resuelve se le reconoce, y solo se escala cuando vence el plazo sin respuesta sustantiva.</p><div id="statsPub"><p class="mut">Cargando…</p></div></details>
 </div></section>
 </main>
 
@@ -832,13 +832,17 @@ function mostrarCarta(c, d0){
       </table></div><p class="mut">${esc(c.nota||'')}</p>`;
   }catch(e){ $('cob').innerHTML=`<p class="err">No pudimos cargar esta tabla. ${falla(e)}</p>`; }
   try{
-    const s = await mcpCall('estadisticas_publicas', {});
-    if(s.datos_disponibles===false){ $('statsPub').innerHTML = `<p class="mut">${esc(s.alcance||'Este servidor público no guarda casos.')}</p>`; return; }
-    const t=s.totales||{};
+    const s = await mcpCall('presion_social_etica', {para_publicar:true});
+    const frase = s.diseno?.frase || '';
+    if(s.datos_disponibles===false || !s.tablero){ $('statsPub').innerHTML = `<p class="mut">${esc(s.alcance||'Este servidor público no guarda casos.')}</p><p class="mut">${esc(frase)}</p>`; return; }
+    const t=s.tablero||{};
+    const reconocimiento = (s.reconocimiento||[]).map(r=>`<li>${esc(r.institucion)}: ${r.resueltos??0} resueltos, ${r.respondidos_en_plazo??0} respondidos en plazo</li>`).join('');
     $('statsPub').innerHTML = `<ul>
-      ${[['Enviados',t.enviados],['Respondidos',t.respondidos_validos],['Resueltos',t.resueltos],['Vencidos sin respuesta',t.vencidos_sin_respuesta]]
+      ${[['Enviados',t.enviados],['Con folio',t.con_folio],['Respondidos',t.respondidos],['Resueltos',t.resueltos],['Vencidos sin respuesta',t.vencidos_sin_respuesta]]
         .map(([k,v])=>`<li>${k}: <b>${v??0}</b></li>`).join('')}</ul>
-      <p class="mut">${esc(s.definiciones?.respuesta_valida||'')}</p>`;
+      ${reconocimiento ? `<p><b>Reconocimiento a quien responde o resuelve</b></p><ul>${reconocimiento}</ul>` : ''}
+      <p class="mut">${esc(t.definiciones?.respuesta_valida||'Un acuse automático no cuenta como respuesta.')}</p>
+      <p class="mut">${esc(frase)}</p>`;
   }catch(e){ $('statsPub').innerHTML=`<p class="err">No pudimos cargar esta cuenta. ${falla(e)}</p>`; }
 })();
 </script>

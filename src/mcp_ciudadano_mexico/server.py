@@ -529,6 +529,28 @@ TOOLS = [
                               "otra versión con filtros distintos ni de una "
                               "fecha cercana: al compararlas se puede deducir "
                               "un caso."}}),
+    _tool("presion_social_etica", "Presión social ética y tablero público",
+          "Diseño de presión social ética y objetiva: evidencia, "
+          "responsable, solución, folio y plazo, tablero público "
+          "enviado/respondido/resuelto/vencido, reconocimiento a quien "
+          "resuelve, escalamiento legal por plazo vencido y salvaguardas "
+          "anti-partidismo y anti-acoso. Mismas métricas para toda "
+          "institución y partido; un acuse no es respuesta. En el "
+          "servidor público devuelve el diseño sin inventar casos.",
+          {"nivel": NIVEL,
+           "institucion": _texto("Nombre de la institución."),
+           "tema": TEMA,
+           "estado": _texto("Entidad federativa."),
+           "municipio": _texto("Municipio o alcaldía."),
+           "para_publicar": {
+               "type": "boolean", "default": False,
+               "description": "true si el tablero se va a compartir: "
+                              "agrupa conteos pequeños para no señalar "
+                              "a nadie."},
+           "texto_a_revisar": _texto(
+               "Texto ciudadano a revisar contra las salvaguardas: sin "
+               "campaña ni partido, sin insultos, amenazas, teléfonos "
+               "personales ni envíos masivos.", 2000)}),
 ]
 HERRAMIENTAS = {t["name"]: t for t in TOOLS}
 
@@ -537,7 +559,7 @@ HERRAMIENTAS_REMOTAS = (
     "identificar_competencia", "buscar_responsable", "cobertura_catalogo",
     "catalogo_jev", "crear_borrador", "solicitar_directorio",
     "investigar_sitio_oficial", "reclamar_transparencia",
-    "estadisticas_publicas")
+    "estadisticas_publicas", "presion_social_etica")
 
 
 # --- Instrucciones y prompts ----------------------------------------------
@@ -567,6 +589,9 @@ verán nombre y texto. Escalamiento con el mismo folio.
 - No inventes datos ni leyes; di pendiente_verificacion. Faltan: solicitar_directorio. No publican/contestan: reclamar_transparencia.
 - No prometas resultados ni plazos. Un acuse no es respuesta. No es asesoría \
 legal.
+- Presión ética: evidencia + responsable + solución + folio/plazo + tablero \
+público; escalar solo con plazo vencido, reconocer a quien resuelve, \
+corregir en público si la verificación cambia. Usa presion_social_etica.
 - Privacidad: evita INE, domicilio exacto, teléfono y datos de otras personas.
 """
 INSTRUCCIONES_LOCAL = _INSTRUCCIONES + """\
