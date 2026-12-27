@@ -161,7 +161,7 @@ footer a{color:#fff}
 
 <header class="portada"><div class="ancho">
 <nav aria-label="Secciones">
-<a href="#org-titulo">Quién te representa</a><a href="#asistente">Úsalo con Claude</a><a href="#cobertura">Qué tan completo está</a>
+<a href="#organigrama-visible">Organigrama</a><a href="#mapa-mexico">Mapa</a><a href="#tablero-visible">Tablero</a><a href="#org-titulo">Quién te representa</a><a href="#asistente">Úsalo con Claude</a><a href="#cobertura">Qué tan completo está</a>
 </nav>
 <h1>¿A quién le toca?</h1>
 <div class="dos-hojas">
@@ -248,6 +248,87 @@ footer a{color:#fff}
 </div></section>
 <div class="ancho" id="escrito" tabindex="-1"></div>
 
+<section class="parte" id="organigrama-visible"><div class="ancho">
+<h2>Organigrama: quién manda y quién le reporta</h2>
+<p>Horizontal y clicable. Elige nivel y toca un cargo: arriba su jefe, abajo en fila horizontal quienes le reportan. Sin nombres inventados: el titular verificado sale al buscar tu lugar arriba.</p>
+<style>
+.org-niveles,.org-fila{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.org-fila{flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px}
+.org-nodo{flex:0 0 auto;max-width:230px;text-align:left;border:1px solid #888;border-radius:14px;padding:12px 14px;background:linear-gradient(160deg,#fff,#eef6f1);cursor:pointer;font:inherit}
+.org-nodo b{display:block}.org-nodo small{opacity:.75}
+.org-nodo[aria-pressed="true"]{outline:3px solid #1b7a4d}
+.mapa-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px;margin:14px 0}
+.mapa-estado{border:1px solid #888;border-radius:12px;padding:10px;background:linear-gradient(160deg,#fff,#eef3fb);cursor:pointer;font:inherit;text-align:left}
+.mapa-estado[aria-pressed="true"]{outline:3px solid #2456a6}
+</style>
+<div class="org-niveles" role="group" aria-label="Nivel de gobierno">
+<button type="button" class="org-nodo" data-nivel="federal"><b>Federal</b><small>3 poderes e instancias</small></button>
+<button type="button" class="org-nodo" data-nivel="estatal"><b>Estado</b><small>Gobernador, congreso, tribunal</small></button>
+<button type="button" class="org-nodo" data-nivel="municipal"><b>Municipio / alcaldía</b><small>Cabildo y áreas que atienden</small></button>
+</div>
+<p class="mut">Jefe</p><div class="org-fila" id="org-jefe"></div>
+<p class="mut">Cargo elegido</p><div class="org-fila" id="org-actual"></div>
+<p class="mut">Le reportan →</p><div class="org-fila" id="org-reportan"></div>
+<div id="org-detalle" role="status"></div>
+</div></section>
+
+<section class="parte" id="mapa-mexico"><div class="ancho">
+<h2>Mapa de México</h2>
+<p>Mapa esquemático por estado. Toca tu estado y queda puesto en el buscador; luego escribe tu municipio o alcaldía y, si es Prados de Aragón, abre su mapa real de calles.</p>
+<div class="mapa-grid" id="mapa-estados"></div>
+<p><a class="boton enlace" href="/prados">Abrir mapa real de Prados de Aragón</a>
+<a class="boton enlace" href="#buscar">Buscar por colonia, municipio o código postal</a></p>
+</div></section>
+
+<section class="parte" id="tablero-visible"><div class="ancho">
+<h2>Tablero público: enviado, respondido, resuelto</h2>
+<p>Presión social ética y objetiva: evidencia + responsable + solución + folio y plazo + tablero público. Mismas métricas para toda institución y partido. Un acuse no es respuesta; a quien resuelve se le reconoce, y solo se escala cuando vence el plazo sin respuesta sustantiva, incluida la ruta internacional por competencia con folio nacional primero.</p>
+<p><a href="#cobertura">Ver la cuenta pública de casos</a></p>
+</div></section>
+
+<script>
+(function(){
+var ORG={
+federal:{jefe:[["Pueblo de México","Elige y puede pedir cuentas"]],
+actual:[["Presidencia de la República","Ejecutivo federal"],["Congreso de la Unión","Legislativo: diputaciones y senadurías"],["Poder Judicial de la Federación","Juzga; no ejecuta obras"]],
+reportan:[["Secretarías federales","Salud, educación, infraestructura y demás"],["Instancias","PROFECO, CONDUSEF, COFEPRIS, INE, CNDH, ASF según tema"],["Representantes","Gestionan y piden cuentas; no tapan baches"]]},
+estatal:{jefe:[["Presidencia / Federación","Coordina y transfiere recursos"]],
+actual:[["Gubernatura","Ejecutivo estatal"],["Congreso local","Diputaciones locales"],["Tribunal Superior de Justicia","Poder judicial estatal"]],
+reportan:[["Secretarías estatales","Salud, seguridad, movilidad, agua estatal"],["Contraloría estatal","Control y escalamiento"],["Transparencia estatal","Revisa información pública"]]},
+municipal:{jefe:[["Gubernatura y Congreso local","Marco estatal del municipio"]],
+actual:[["Presidencia municipal / Alcaldía","Ejecutivo local"],["Cabildo","Síndicos y regidores: votan y vigilan"],["Juzgados cívicos","Justicia cotidiana local"]],
+reportan:[["Servicios Públicos","Parques, alumbrado, limpia"],["Obras Públicas","Calles, drenaje, obra"],["Medio Ambiente","Áreas verdes y arbolado"],["Seguridad / Movilidad","Policía y tránsito local"],["DIF municipal","Apoyo social y adulto mayor"],["Contraloría interna","Escalamiento con folio"]]}
+};
+function nodo(n){return '<button type="button" class="org-nodo" aria-pressed="false"><b>'+n[0]+'</b><small>'+n[1]+'</small></button>';}
+function pintar(nivel){
+ var d=ORG[nivel];
+ document.getElementById('org-jefe').innerHTML=d.jefe.map(nodo).join('');
+ document.getElementById('org-actual').innerHTML=d.actual.map(nodo).join('');
+ document.getElementById('org-reportan').innerHTML=d.reportan.map(nodo).join('');
+ document.getElementById('org-detalle').innerHTML='<p><b>'+nivel+':</b> toca un cargo para ver qué hace. Para el nombre verificado y correo institucional, busca tu problema y lugar arriba.</p>';
+ document.querySelectorAll('#organigrama-visible .org-nodo[data-nivel]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.nivel===nivel?'true':'false');});
+ document.querySelectorAll('#org-jefe .org-nodo,#org-actual .org-nodo,#org-reportan .org-nodo').forEach(function(b){
+  b.onclick=function(){
+   document.querySelectorAll('#org-jefe .org-nodo,#org-actual .org-nodo,#org-reportan .org-nodo').forEach(function(x){x.setAttribute('aria-pressed','false');});
+   b.setAttribute('aria-pressed','true');
+   document.getElementById('org-detalle').innerHTML='<p><b>'+b.querySelector('b').textContent+'</b> — '+b.querySelector('small').textContent+'. <a href="#buscar">Buscar responsable de mi problema</a></p>';
+  };
+ });
+}
+document.querySelectorAll('[data-nivel]').forEach(function(b){b.onclick=function(){pintar(b.dataset.nivel);};});
+pintar('municipal');
+var estados=["Aguascalientes","Baja California","Baja California Sur","Campeche","Chiapas","Chihuahua","Ciudad de México","Coahuila","Colima","Durango","Estado de México","Guanajuato","Guerrero","Hidalgo","Jalisco","Michoacán","Morelos","Nayarit","Nuevo León","Oaxaca","Puebla","Querétaro","Quintana Roo","San Luis Potosí","Sinaloa","Sonora","Tabasco","Tamaulipas","Tlaxcala","Veracruz","Yucatán","Zacatecas"];
+var grid=document.getElementById('mapa-estados');
+grid.innerHTML=estados.map(function(e){return '<button type="button" class="mapa-estado" aria-pressed="false" data-estado="'+e+'">'+e+'</button>';}).join('');
+grid.querySelectorAll('.mapa-estado').forEach(function(b){b.onclick=function(){
+ grid.querySelectorAll('.mapa-estado').forEach(function(x){x.setAttribute('aria-pressed','false');});
+ b.setAttribute('aria-pressed','true');
+ var sel=document.getElementById('estado'); if(sel) sel.value=b.dataset.estado;
+ document.getElementById('buscar').scrollIntoView({behavior:'smooth'});
+ var mun=document.getElementById('municipio'); if(mun) mun.focus();
+};});
+})();
+</script>
 <section class="parte" id="organigrama"><div class="ancho">
 <h2 id="org-titulo">Quién te representa</h2>
 <div id="org"><p>Cuando busques, aquí sale quién representa a tu lugar y qué puede hacer por ti. Las diputaciones y senadurías no tapan baches, pero pueden gestionar, pedir cuentas y conseguir presupuesto.</p></div>
